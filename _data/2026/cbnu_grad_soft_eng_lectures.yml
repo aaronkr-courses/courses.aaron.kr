@@ -178,10 +178,10 @@
   supp:
   readings: Chp 10 + SWE@Google Ch.10
   hw:
-  slides:
-  _slides2: "https://docs.google.com/presentation/d/12XaxF0c8OOlitcSoPgNB56Tz3r721qL_/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true"
-  _slides2_title: "Ch.10 DevOps (Original)"
-  img: 2026/cbnu-grad-soft-eng/
+  slides: "https://docs.google.com/presentation/d/1R97Zyq2vTJNRzQUDuTtolKAtU9vTApAsBzbIA0xwWIQ/edit?usp=sharing"
+  slides2: "https://docs.google.com/presentation/d/12XaxF0c8OOlitcSoPgNB56Tz3r721qL_/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true"
+  slides2_title: "Ch.10 DevOps (Original)"
+  img: 2026/cbnu-grad-soft-eng/14-devops.jpg
   logistics: >
     README, API docs, ADRs, CI setup
 
