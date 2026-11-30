@@ -188,8 +188,10 @@
     <strong>14장) 합성곱 신경망을 사용한 컴퓨터 비전</strong>
   supp:
   readings: p.
-  hw: 
-  hw2: 
+  hw_label: "AM 오전 과제"
+  hw: "https://classroom50.org/aaronkr-2026-2/knut-2-am/assignments/13-cv/accept"
+  hw2_label: "PM 오후 과제"
+  hw2: "https://classroom50.org/aaronkr-2026-2/knut-1-pm/assignments/13-cv/accept"
   slides: "https://docs.google.com/presentation/d/1QrBSXQ03YFvQ9fvnp_p0zFit5HBjztRjMctJdBcxHyY/edit?usp=sharing"
   img: 2024/ut-data/14-cv.jpg
   logistics: >
