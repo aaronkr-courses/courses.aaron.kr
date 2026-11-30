@@ -56,6 +56,9 @@ information:
       "📊 표 형식": https://drive.google.com/file/d/1uXoNNbvCSzPB83Y86ill3FGAvnkMAsUD/view?usp=sharing
       "⏱️ 시계열/순차 형식": https://drive.google.com/file/d/1uRk4gUHuaeL8wD7KIgTpjR5-Edw4Nj5c/view?usp=sharing
       "🖼️ 이미지 형식": https://drive.google.com/file/d/1KXOUHX9sqi6diGrzgKWKtymRqX_iPjP5/view?usp=sharing
+    "4. 최종 튜닝":
+      "📊 표/시간 형식": https://drive.google.com/file/d/1kLHoUAn5uKxLuCDHqEt8qYxZzcsOCNqq/view?usp=sharing
+      "🖼️ 이미지 형식": https://drive.google.com/file/d/1DounPqHDnZbJdHIusXeIUymGiifN5Ioy/view?usp=sharing
 
 Main-Text:
   - text: "주교재"
