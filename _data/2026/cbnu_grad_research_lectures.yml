@@ -158,9 +158,10 @@
   supp:
   readings:
   hw:
-  slides: 
-  slides2:
-  img: 2026/cbnu-grad-research/
+  slides: "https://docs.google.com/presentation/d/1e9faFNex2u3PhI-xBme7v7vj2rJacl8IiV2xtxvRN-4/edit?usp=sharing"
+  slides2: "https://www.aaron.kr/talks/become-a-better-presenter"
+  slides2_title: "Become a Better Presenter"
+  img: 2026/cbnu-grad-research/14-talks.jpg
   logistics: >
     PAI U5; Craft's new presentations chapter; WCS
 
@@ -176,7 +177,7 @@
   logistics: >
     PAI U6, U8; WCS ch. on refereeing
 
-- date: 12/17
+- date: 12/15
   week: 16
   title: >
     <strong>Final Test</strong><br>

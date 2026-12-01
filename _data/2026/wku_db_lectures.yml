@@ -195,12 +195,12 @@
   title: >
     데이터베이스 활용 (Chp 8 일부)
     <hr>
-    Chapter 18: Protecting Salary Data with Views
+    Chapter 18: Protecting Salary Data with Views (기말고사 실기)
   supp:
   readings:
   hw: 
-  slides: 
-  img: 2026/wku-db/
+  slides: "https://docs.google.com/presentation/dbc1qnmz2l8lr0yzj9eun48dyds7rlzg6t6hk5vw5ztKi69g/edit?usp=sharing"
+  img: 2026/wku-db/14-use.jpg
   logistics:
 
 - date: 12/9

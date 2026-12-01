@@ -177,9 +177,9 @@
   supp:
   readings:
   hw:
-  slides:
+  slides: "https://docs.google.com/presentation/d/14ihY8pl-xQQL6M-vJZ9CFHCCkZwUq8tIf6oUNbQz_sc/edit?usp=sharing"
   slides2:
-  img: 2026/kongju-bio-net/
+  img: 2026/kongju-bio-net/14-esp32.jpg
   logistics: >
     프로젝트 작업 및 피드백  
 
