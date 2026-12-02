@@ -201,7 +201,8 @@
   hw: 
   slides: "https://docs.google.com/presentation/d/1XLucre4RPwpR4QynZw5E8ek1YWNFxBVgHiFTy-Ki69g/edit?usp=sharing"
   img: 2026/wku-db/14-use.jpg
-  logistics:
+  logistics: >
+    <a href="https://drive.google.com/drive/folders/18n-phNIILE4srUjqkyA7svGapP3jdgaR?usp=sharing">Voting 트리거</a>
 
 - date: 12/9
   week: 15
