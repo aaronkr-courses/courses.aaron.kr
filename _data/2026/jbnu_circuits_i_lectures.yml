@@ -171,9 +171,7 @@
   week: 15
   title: >
     <strong>Final Test</strong><br>
-    <div style="display:none;">
-      <a href="https://docs.google.com/presentation/d/1b1rAy5iCSO1If5ptMIG3z5lUf9WH8Tm6y4P0_CmV2x4/edit?usp=sharing">Final Study Guide</a>
-    </div>
+    <a href="https://docs.google.com/presentation/d/1b1rAy5iCSO1If5ptMIG3z5lUf9WH8Tm6y4P0_CmV2x4/edit?usp=sharing">Final Study Guide</a>
   _title: >
     <span style="color: red"><a href="https://lms.jbnu.ac.kr/">LMS Asynchronous Lecture</a></span><br>
     <strong>Review</strong>
