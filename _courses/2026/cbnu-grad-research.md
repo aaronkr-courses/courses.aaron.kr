@@ -29,10 +29,13 @@ information:
     "🔬 Scientia": https://sci.aaron.kr/
   
   - links: Resources
-    "📝 IEEE Template": https://docs.google.com/document/d/17-BaNC1jGPIa5ENJyO5FYts_uMhe99Xk/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
-    "📈 Synthesis XLS": https://docs.google.com/spreadsheets/d/1A7IoObsh7_ln-mFgHpAREJwDpMMftPrMBwMswKDCwmE/edit?usp=sharing
-    "✍️ Final Paper Instructions": https://docs.google.com/presentation/d/11m6eLgYFIIl3walZ3gNl4Pn6x3zgxoGoXcKlmJbzwsw/edit?usp=sharing
-    "✅ Checklist": https://docs.google.com/document/d/1ijfp2GffGIuQZWq9aj6JKB9VGY9t0ysUN5dfsJjUBFA/edit?usp=sharing
+    "Lit Review":
+      "📝 Lit Review Template": https://docs.google.com/document/d/17-BaNC1jGPIa5ENJyO5FYts_uMhe99Xk/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
+      "📈 Synthesis XLS": https://docs.google.com/spreadsheets/d/1A7IoObsh7_ln-mFgHpAREJwDpMMftPrMBwMswKDCwmE/edit?usp=sharing
+    "Final Paper":
+      "✍️ Final IEEE Template": https://docs.google.com/document/d/1DHFSVTN_BggG27SLv0uFqcbCTSXGKz7X/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
+      "✍️ Final Paper Instructions": https://docs.google.com/presentation/d/11m6eLgYFIIl3walZ3gNl4Pn6x3zgxoGoXcKlmJbzwsw/edit?usp=sharing
+      "✅ Checklist": https://docs.google.com/document/d/1ijfp2GffGIuQZWq9aj6JKB9VGY9t0ysUN5dfsJjUBFA/edit?usp=sharing
 
 Main-Text:
   - text: "주교재"
