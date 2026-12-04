@@ -176,12 +176,14 @@
     Ch 13 사용성과 UX 또는 Ch 20 간호정보학
   supp:
   readings:
-  hw:
+  hw: "https://drive.google.com/file/d/1un5DbALjJ7uWl6b-ONABB9HXF7Boeswu/view?usp=sharing"
+  hw_label: "config.py"
+  hw2: "https://drive.google.com/file/d/1rK-aa1RWr4aYXuyt9InKKwdhInMZ6CJz/view?usp=sharing"
+  hw2_label: "flows.json"
   slides: "https://docs.google.com/presentation/d/14ihY8pl-xQQL6M-vJZ9CFHCCkZwUq8tIf6oUNbQz_sc/edit?usp=sharing"
   slides2:
   img: 2026/kongju-bio-net/14-esp32.jpg
-  logistics: >
-    프로젝트 작업 및 피드백  
+  logistics:
 
 - date: 12/11
   week: 15
