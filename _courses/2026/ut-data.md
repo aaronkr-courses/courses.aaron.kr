@@ -59,6 +59,14 @@ information:
     "4. 최종 튜닝":
       "📊 표/시간 형식": https://drive.google.com/file/d/1kLHoUAn5uKxLuCDHqEt8qYxZzcsOCNqq/view?usp=sharing
       "🖼️ 이미지 형식": https://drive.google.com/file/d/1DounPqHDnZbJdHIusXeIUymGiifN5Ioy/view?usp=sharing
+    "5. 발표 PPT 준비":
+      "🗂️ PPT 발표자료 구성 가이드": https://docs.google.com/document/d/1ZjY4IyK52x9QnQC-F6od6wRY_uQUghWSWTDElmIc3Vc/edit?usp=sharing
+      "🎨 Slidesgo": https://slidesgo.com/
+      "🎨 Slidescarnival": https://www.slidescarnival.com/
+      "🎨 Slides.com": https://slides.com/
+      "🎨 Miricanvas": https://www.miricanvas.com/ko
+      "🎨 Canva": https://www.canva.com/ko_kr/
+      "🎨 Gamma": https://gamma.app/ko
 
 Main-Text:
   - text: "주교재"
