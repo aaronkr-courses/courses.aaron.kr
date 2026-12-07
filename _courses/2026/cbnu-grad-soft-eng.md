@@ -27,6 +27,16 @@ information:
     github: https://classroom50.org/aaronkr-2026-2/cbnu-soft-eng/assignments/software-engineering-project/accept
     "🔗 LIVE Link": https://forms.gle/eMZF76rrvZvqeBTQ6
 
+  - links:
+    "PPT Prep":
+      "🗂️ Software PPT Guide": https://docs.google.com/document/d/1AnCHS-Q_NAq_u2mFUBhiINIfM1ZIVuxI5zbJQTw07ig/edit?usp=sharing
+      "🎨 Slidesgo": https://slidesgo.com/
+      "🎨 Slidescarnival": https://www.slidescarnival.com/
+      "🎨 Slides.com": https://slides.com/
+      "🎨 Miricanvas": https://www.miricanvas.com/ko
+      "🎨 Canva": https://www.canva.com/ko_kr/
+      "🎨 Gamma": https://gamma.app/ko
+
 Main-Text:
   - text: "주교재"
     author: "Sommerville, Ian"
