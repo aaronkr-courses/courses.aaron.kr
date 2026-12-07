@@ -36,6 +36,14 @@ information:
       "✍️ Final IEEE Template": https://docs.google.com/document/d/1DHFSVTN_BggG27SLv0uFqcbCTSXGKz7X/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
       "✍️ Final Paper Instructions": https://docs.google.com/presentation/d/11m6eLgYFIIl3walZ3gNl4Pn6x3zgxoGoXcKlmJbzwsw/edit?usp=sharing
       "✅ Checklist": https://docs.google.com/document/d/1ijfp2GffGIuQZWq9aj6JKB9VGY9t0ysUN5dfsJjUBFA/edit?usp=sharing
+    "PPT Prep":
+      "🗂️ Research PPT Guide": https://docs.google.com/document/d/1VIrH1VAt-_cU15sIeaznNwiUl1ZvqQgTSWmJ5keJfKQ/edit?usp=sharing
+      "🎨 Slidesgo": https://slidesgo.com/
+      "🎨 Slidescarnival": https://www.slidescarnival.com/
+      "🎨 Slides.com": https://slides.com/
+      "🎨 Miricanvas": https://www.miricanvas.com/ko
+      "🎨 Canva": https://www.canva.com/ko_kr/
+      "🎨 Gamma": https://gamma.app/ko
 
 Main-Text:
   - text: "주교재"
