@@ -208,8 +208,10 @@
     </strong>
   supp:
   readings: p. 
-  hw: 
-  hw2: 
+  hw_label: "AM 오전 과제"
+  hw: "https://classroom50.org/aaronkr-2026-2/knut-2-am/assignments/14-rnn/accept"
+  hw2_label: "PM 오후 과제"
+  hw2: "https://classroom50.org/aaronkr-2026-2/knut-1-pm/assignments/14-rnn-pm/accept"
   slides: "https://docs.google.com/presentation/d/1WQE4IOD2IAE5bpbmAsKOxv4ASBM8MgoC5i903Ju1nnk/edit?usp=sharing"
   img: 2024/ut-data/15-rnn.jpg
   logistics: >
