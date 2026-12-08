@@ -1,33 +1,24 @@
 ---
-layout: distill
+layout: course
+init: WKU
 title: Interactive Contents
 subtitle: 인터랙티브콘텐츠
 description: ??? • 2025년 2학기 • 원광대학교
-logo: wku-logo.png
+uni: wku
 img: assets/img/books/react.jpg
 importance: 5
 category: 2025-2
-now: Yes
+data_file: canceled/2025_wku_hci_lectures
+visible: false
 
-toc:
-  - name: Schedule 강의일정
-  - name: Instructor 강사소개
-  - name: Textbook 교재
-  - name: Overview 개요
-  - name: Resources 자료실
-  - name: Logistics 수업운영
-    subsections:
-      - name: Grading 평가방법
-      - name: Assignments 과제
-      - name: Midterm 중간고사
-      - name: Final 기말고사
-      - name: Project 프로젝트
+grading:
+  attendance: 10
+  midterm: 30
+  final: 30
+  homework: 30
 
 information:
-  - section:
-    time: 수 4-7pm
-    location:
-    kakaotalk:
+  - time: 수 4-7pm
 
 Main-Text:
   - text: "부교재"
@@ -36,8 +27,6 @@ Main-Text:
       <strong>UX/UI의 10가지 심리학 법칙</strong> 사용자의 마음을 읽는 인간 중심 제품과 서비스 디자인 [개정증보판]
     publisher: "책만 | 2024년 04월 17일"
     link: "https://www.yes24.com/product/goods/125886358"
-    code:
-    notes:
     image: books/ui-ux-2.jpg
 
 Supplementary:
@@ -47,8 +36,6 @@ Supplementary:
       <strong>UX/UI 디자이너를 위한 실무 피그마</strong> 디자인 시스템에서 개발 전달까지 [3판]
     publisher: "한빛미디어 | 2025년 05월 21일"
     link: "https://www.yes24.com/product/goods/146705191"
-    code:
-    notes:
     image: books/figma.jpg
 
   - text: "부교재"
@@ -57,8 +44,6 @@ Supplementary:
       <strong>리액트를 다루는 기술</strong>
     publisher: "길벗 | 2019년 08월 31일"
     link: "https://www.yes24.com/product/goods/78233628"
-    code:
-    notes:
     image: books/react.jpg
 
   - text: "부교재"
@@ -67,40 +52,8 @@ Supplementary:
       <strong>리액트 네이티브를 다루는 기술</strong>
     publisher: "길벗 | 2021년 10월 31일"
     link: "https://www.yes24.com/product/goods/104643906"
-    code:
-    notes:
     image: books/react-native.jpg
 ---
-
-#### Grading 평가방법
-
-| 출석 (Att): <strong style="color: #9b65ff;">10%</strong> | 중간고사 (Midterm): <strong style="color: #9b65ff;">30%</strong> | 기말고사 (Final): <strong style="color: #9b65ff;">30%</strong> | 과제 (HW): <strong style="color: #9b65ff;">30%</strong> |
-
-## Schedule 강의일정
-
-{% include schedule.md data_file="2025_wku_hci_lectures" %}
-
-<a class="btncv" href="#">Top</a>
-
----
-
-## Instructor 강사소개
-
-{% include aboutAaron.html %}
-
-<a class="btncv" href="#">Top</a>
-
----
-
-## Textbook 교재
-
-{% include textbooks.html %}
-
-<a class="btncv" href="#">Top</a>
-
----
-
-## Overview 개요
 
 <img style="float: left; width: 150px; margin: 0 10px 10px 0;" src="/assets/img/books/ui-ux-2.jpg" />
 
@@ -127,18 +80,3 @@ UX/UI 현업 디자이너는 물론, 사용자를 이해하고 싶어 하는 실
 **기본기를 꼼꼼하게! 실전에서 효과적으로 활용하는 방법까지 알차게 배우자**
 
 『리액트를 다루는 기술』(개정판)은 리액트 16.8 버전에 Hooks라는 기능이 도입되면서 함수형 컴포넌트에서도 상태 관리를 할 수 있게 된 것에 맞춰 책에 사용된 주요 예시를 모두 함수형 컴포넌트 형태로 전환하였다. 저자는 기존 내용을 보강 및 개선하고, 초판에 다루지 않았던 새로운 내용도 많이 수록하였다. 또한, 리액트를 공부할 때 알아야 할 자바스크립트 기초 및 ES6 문법을 다룬 링크(벨로퍼트와 함께하는 모던 자바스크립트)와 책에서 사용한 리액트 라이브러리와 관련 도구의 버전이 업그레이드되면 필요한 변경 사항을 공지하는 링크(저자 깃허브)도 제공한다.
-
----
-
-## Policies 규정
-
-### Grading Curve 성적평가
-
-- 출석 (Attendance): **10%**
-- 중간고사 (Midterm): **30%**
-- 기말고사 (Final): **30%**
-- 과제 (연습문제, 실습코드, 등) (HW): **30%**
-
-{% include_relative common/policies.md %}
-
-<a class="btncv" href="#">Top</a>

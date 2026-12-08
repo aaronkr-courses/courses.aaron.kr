@@ -10,7 +10,7 @@ importance: 6
 category: 2026-2
 now: Yes
 grad: true
-data_file: 2026/cbnu_grad_mongo_lectures
+data_file: canceled/cbnu_grad_mongo_lectures
 visible: false
 
 grading:
