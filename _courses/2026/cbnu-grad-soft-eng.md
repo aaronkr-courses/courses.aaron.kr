@@ -27,7 +27,7 @@ information:
     github: https://classroom50.org/aaronkr-2026-2/cbnu-soft-eng/assignments/software-engineering-project/accept
     "🔗 LIVE Link": https://forms.gle/eMZF76rrvZvqeBTQ6
 
-  - links:
+  - links: Resources
     "PPT Prep":
       "🗂️ Software PPT Guide": https://docs.google.com/document/d/1AnCHS-Q_NAq_u2mFUBhiINIfM1ZIVuxI5zbJQTw07ig/edit?usp=sharing
       "🎨 Slidesgo": https://slidesgo.com/

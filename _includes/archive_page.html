@@ -273,7 +273,10 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
       li.classList.toggle('arch-hidden', !(semOk && uniOk && topicOk && levelOk));
     });
     document.querySelectorAll('.semester-group').forEach(sec => {
-      const anyVis = [...sec.querySelectorAll('li')].some(li => !li.classList.contains('arch-hidden'));
+      // `.archive-list > li` only — the todo list inside each row has its own <li>s
+      const todoOnly = main.classList.contains('archive-main-todo-only');
+      const anyVis = [...sec.querySelectorAll('.archive-list > li')].some(li =>
+        !li.classList.contains('arch-hidden') && (!todoOnly || li.classList.contains('has-todo')));
       sec.style.display = anyVis ? '' : 'none';
     });
     countVisible();
@@ -369,11 +372,7 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
     todoToggle.addEventListener('click', () => {
       const on = main.classList.toggle('archive-main-todo-only');
       todoToggle.classList.toggle('active', on);
-      document.querySelectorAll('.semester-group').forEach(sec => {
-        const any = [...sec.querySelectorAll('li')].some(li =>
-          !li.classList.contains('arch-hidden') && (!on || li.classList.contains('has-todo')));
-        sec.style.display = any ? '' : 'none';
-      });
+      applyFilters();
     });
   }
 
