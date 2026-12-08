@@ -30,6 +30,7 @@ information:
   - links: Resources
     "PPT Prep":
       "🗂️ Software PPT Guide": https://docs.google.com/document/d/1AnCHS-Q_NAq_u2mFUBhiINIfM1ZIVuxI5zbJQTw07ig/edit?usp=sharing
+      "🖼️ PPT Template": https://docs.google.com/presentation/d/1AUQVB_8xi6A5Q0bsvJPPcm96hTHOlBzyl3zygUU8anM/edit?usp=sharing
       "🎨 Slidesgo": https://slidesgo.com/
       "🎨 Slidescarnival": https://www.slidescarnival.com/
       "🎨 Slides.com": https://slides.com/

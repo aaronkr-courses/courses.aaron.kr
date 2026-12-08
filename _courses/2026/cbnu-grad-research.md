@@ -38,6 +38,7 @@ information:
       "✅ Checklist": https://docs.google.com/document/d/1ijfp2GffGIuQZWq9aj6JKB9VGY9t0ysUN5dfsJjUBFA/edit?usp=sharing
     "PPT Prep":
       "🗂️ Research PPT Guide": https://docs.google.com/document/d/1VIrH1VAt-_cU15sIeaznNwiUl1ZvqQgTSWmJ5keJfKQ/edit?usp=sharing
+      "🖼️ PPT Template": https://docs.google.com/presentation/d/1AUQVB_8xi6A5Q0bsvJPPcm96hTHOlBzyl3zygUU8anM/edit?usp=sharing
       "🎨 Slidesgo": https://slidesgo.com/
       "🎨 Slidescarnival": https://www.slidescarnival.com/
       "🎨 Slides.com": https://slides.com/

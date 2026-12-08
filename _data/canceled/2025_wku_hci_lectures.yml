@@ -1,0 +1,213 @@
+- date: 9/3
+  week: 1
+  title: >
+    <strong>교과목소개 및 오리엔테이션 (개발 환경 설정 소개, 과제물 제출 방법)</strong>
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1wX-Wi2tyItGqT95JWppGKDMOfqHwfyHjiYbZWRcwmlc/edit?usp=sharing"
+  slides2:
+  img: 2025/wku-hci/1-intro.jpg
+  logistics:
+
+- date: 9/10
+  week: 2
+  title: >
+    1장 제이콥의 법칙<br>
+    Chapter 1 피그마 시작하기<br>
+    1장 리액트 시작<br>
+    2장 JSX
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 9/17
+  week: 3
+  title: >
+    2장 피츠의 법칙<br>
+    Chapter 2 그래픽 스타일과 라이브러리<br>
+    3장 컴포넌트<br>
+    4장 이벤트 핸들링
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 9/24
+  week: 4
+  title: >
+    3장 밀러의 법칙<br>
+    Chapter 3 정렬과 레이아웃<br>
+    5장 ref: DOM에 이름 달기<br>
+    6장 컴포넌트 반복
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 10/1
+  week: 5
+  title: >
+    4장 힉의 법칙<br>
+    Chapter 4 컴포넌트, 플러그인, 오토레이아웃<br>
+    7장 컴포넌트의 라이프사이클 메서드<br>
+    8장 Hooks
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 10/8
+  week: 6
+  title: >
+    <span style="color: red"><strong>No Class</strong> Chuseok!~</span>
+
+- date: 10/15
+  week: 7
+  title: >
+    5장 포스텔의 법칙<br>
+    Chapter 5 디자인 시스템과 협업<br>
+    9장 컴포넌트 스타일링<br>
+    10장 일정 관리 웹 애플리케이션 만들기
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 10/22
+  week: 8
+  title: >
+    <strong>Midterm Test</strong>
+    <div style="display: none;">
+      <br><a href="https://docs.google.com/presentation/d/10fbnjsPThjdAY70T_91tLPwxrTQ9JssKHU52dmVtvzs/edit?usp=sharing">스터디 가이드</a>
+      <br><a href="https://forms.gle/wBXEg8Byt55so6VY7">중간퀴즈</a>
+    </div>
+
+- date: 10/29
+  week: 9
+  title: >
+    6장 피크엔드 법칙<br>
+    Chapter 6 iOS 뉴스 앱 디자인</br>
+    11장 컴포넌트 성능 최적화<br>
+    12장 immer를 사용하여 더 쉽게 불변성 유지하기
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 11/5
+  week: 10
+  title: >
+    7장 심미적 사용성 효과<br>
+    Chapter 7 안드로이드 스포츠 클래스 앱 디자인</br>
+    13장 리액트 라우터로 SPA 개발하기<br>
+    14장 외부 API를 연동하여 뉴스 뷰어 만들기
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 11/12
+  week: 11
+  title: >
+    8장 폰 레스토프 효과<br>
+    Chapter 8 반응형 패션 라이브 커머스 디자인</br>
+    15장 Context API<br>
+    16장 리덕스 라이브러리 이해하기
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 11/19
+  week: 12
+  title: >
+    9장 테슬러의 법칙<br>
+    Chapter 9 디자인 시스템<br>
+    17장 리덕스를 사용하여 리액트 애플리케이션 상태 관리하기<br>
+    18장 리덕스 미들웨어를 통한 비동기 작업 관리
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 11/26
+  week: 13
+  title: >
+    10장 도허티 임계<br>
+    Chapter 10 글로벌 NFT 마켓<br>
+    19장 코드 스플리팅<br>
+    20장 서버 사이드 렌더링
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 12/3
+  week: 14
+  title: >
+    11장 디자인, 심리학을 만나다<br>
+    부록 A 개발 전달과 파일 관리<br>
+    20장 서버 사이드 렌더링<br>
+    22장 mongoose를 이용한 MongoDB 연동 실습
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 12/10
+  week: 15
+  title: >
+    12장 힘에는 책임이 따른다<br>
+    23장 JWT를 통한 회원 인증 시스템 구현하기<br>
+    24, 25, 26, 27장 최종 프로젝트
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  img:
+  logistics:
+
+- date: 12/17
+  week: 16
+  title: >
+    <strong>Final Test</strong>
+    <div style="display: none;">
+      <br><a href="https://docs.google.com/presentation/d/10fbnjsPThjdAY70T_91tLPwxrTQ9JssKHU52dmVtvzs/edit?usp=sharing">스터디 가이드</a>
+      <br><a href="https://forms.gle/wBXEg8Byt55so6VY7">중간퀴즈</a>
+    </div>
