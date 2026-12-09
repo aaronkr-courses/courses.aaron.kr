@@ -1,7 +1,7 @@
 ---
 layout: course
 init: KJNU
-title: Biomedical Network
+title: Biomedical Database
 subtitle: 바이오메디컬데이터베이스
 description: TBD • 2027년 1학기 • 공주대학교
 uni: kjnu

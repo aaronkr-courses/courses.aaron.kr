@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>발표 피드백 · Talk Feedback</title>
+<!-- Same Firebase project + config as /attend/ (generated at build time by deploy.yml) -->
+<script src="../attend/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{
+  --teal:#0F6E56;--teal-lt:#E1F5EE;--teal-md:#1D9E75;
+  --red:#993C1D;--red-lt:#FAECE7;
+  --amber:#854F0B;--amber-lt:#FAEEDA;
+  --blue:#185FA5;--blue-lt:#E6F1FB;
+  --border:#D3D1C7;--bg:#F5F5F2;--surface:#FFF;--gray-lt:#F1EFE8;
+  --text:#2C2C2A;--muted:#888780;--r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+     background:var(--bg);color:var(--text);min-height:100vh;
+     display:flex;align-items:flex-start;justify-content:center;padding:70px 1rem 1.5rem}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.25rem;
+        display:flex;align-items:center;justify-content:space-between;height:50px;
+        position:fixed;width:100%;top:0;left:0;z-index:10}
+.topbar h2{font-size:15px;font-weight:600}
+.topbar-l,.topbar-r{display:flex;align-items:center;gap:10px}
+.tb-btn{padding:5px 10px;border:1px solid var(--border);border-radius:var(--rs);
+        background:none;cursor:pointer;font-size:15px;color:var(--text)}
+.card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);
+      padding:1.75rem 1.5rem;width:100%;max-width:480px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.hdr{text-align:center;margin-bottom:1.25rem}
+.hdr .icon{font-size:34px;margin-bottom:.4rem}
+.hdr h1{font-size:18px;font-weight:700;margin-bottom:3px}
+.hdr .sub{font-size:13px;color:var(--muted);line-height:1.6}
+.badge{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;
+       font-size:12px;font-weight:600;background:var(--teal-lt);color:var(--teal)}
+.state{display:none}.state.on{display:block}
+.box{text-align:center;padding:1.75rem 1rem;background:var(--bg);border-radius:var(--rs)}
+.box .icon{font-size:32px;margin-bottom:.5rem}
+.box h2{font-size:15px;font-weight:600;margin-bottom:5px}
+.box p{font-size:13px;color:var(--muted);line-height:1.6}
+.box.ok{background:var(--teal-lt)} .box.ok h2,.box.ok p{color:var(--teal)}
+.box.err{background:var(--red-lt)} .box.err h2,.box.err p{color:var(--red)}
+/* talk header + timer */
+.talk-hdr{padding:12px 14px;background:var(--bg);border-radius:var(--rs);margin-bottom:1rem}
+.talk-title{font-size:16px;font-weight:700;line-height:1.35}
+.talk-team{font-size:12px;color:var(--muted);margin-top:3px}
+.timer-bar{display:flex;align-items:center;justify-content:space-between;
+           padding:7px 11px;background:var(--teal-lt);border-radius:var(--rs);
+           margin-bottom:1rem;font-size:13px;color:var(--teal)}
+.timer-val{font-family:monospace;font-weight:700;font-size:14px}
+/* form */
+.field{margin-bottom:1rem}
+label,.crit-lbl{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.crit-help{font-size:12px;color:var(--muted);margin:-2px 0 6px;line-height:1.45}
+.opt{font-size:11px;font-weight:400;color:var(--muted)}
+input[type=text],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);
+  border-radius:var(--rs);font-size:15px;font-family:inherit;color:var(--text);background:var(--surface)}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal-md);outline-offset:1px;border-color:var(--teal-md)}
+:focus-visible{outline:2px solid var(--teal-md);outline-offset:2px}
+/* score buttons */
+.scale{display:flex;gap:6px}
+.scale button{flex:1;padding:11px 0;border:1px solid var(--border);border-radius:var(--rs);
+  background:var(--surface);font-size:16px;font-weight:600;color:var(--text);cursor:pointer;font-family:inherit;
+  transition:background .12s,border-color .12s}
+.scale.three button{font-size:13px;padding:11px 2px}
+.scale button:hover{background:var(--gray-lt)}
+.scale button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.scale.three button.sel[data-v="2"]{background:var(--amber);border-color:var(--amber)}
+.scale.three button.sel[data-v="1"]{background:var(--red);border-color:var(--red)}
+.scale-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}
+.crit{padding-bottom:.9rem;margin-bottom:.9rem;border-bottom:1px solid var(--border)}
+.btn{width:100%;padding:12px;background:var(--teal);color:#fff;border:none;
+     border-radius:var(--rs);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--teal-md)} .btn:disabled{background:var(--muted);cursor:not-allowed}
+.btn-ghost{width:100%;padding:10px;background:none;border:1px solid var(--border);color:var(--text);
+     border-radius:var(--rs);font-size:14px;cursor:pointer;font-family:inherit;margin-top:10px}
+.notice{padding:8px 11px;background:var(--blue-lt);border-radius:var(--rs);
+        font-size:12px;color:var(--blue);margin-bottom:1rem;line-height:1.55}
+.err-box{padding:7px 11px;background:var(--red-lt);border-radius:var(--rs);
+         font-size:12px;color:var(--red);margin-top:10px;display:none}
+.char-count{font-size:11px;color:var(--muted);text-align:right;margin-top:3px}
+.spinner{display:flex;align-items:center;justify-content:center;padding:2rem 0;gap:8px;color:var(--muted);font-size:13px}
+.spin{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--teal-md);
+      border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer{text-align:center;margin-top:1rem;font-size:11px;color:var(--muted)}
+body.dark{
+  --border:#3a3a38;--bg:#1a1a18;--surface:#242422;--gray-lt:#2a2a28;
+  --text:#e8e6e0;--muted:#888780;
+  --teal-lt:#0a2e26;--amber-lt:#2e1f00;--blue-lt:#0a1e35;--red-lt:#2e1008;--blue:#8DBDF0;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-l"><span style="font-size:20px">💬</span><h2>Aaronkr Feedback</h2></div>
+  <div class="topbar-r">
+    <button class="tb-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="hdr">
+    <div class="icon">🎤</div>
+    <h1>발표 피드백 · Talk Feedback</h1>
+    <div class="badge" id="event-badge" style="display:none"></div>
+  </div>
+
+  <div class="state on" id="s-loading"><div class="spinner"><div class="spin"></div>Loading…</div></div>
+
+  <div class="state" id="s-error">
+    <div class="box err"><div class="icon">⚠️</div>
+      <h2 id="err-title">이벤트를 찾을 수 없습니다 · Event not found</h2>
+      <p id="err-text">QR 코드를 다시 스캔하세요.<br>Please scan the QR code again.</p>
+    </div>
+  </div>
+
+  <!-- First visit only (classroom events): who are you + which team are you on -->
+  <div class="state" id="s-register">
+    <div class="notice">
+      처음 한 번만 입력합니다. 다른 학생들에게는 익명으로 표시됩니다.<br>
+      Only asked once. Your ratings are shown to other students anonymously.
+    </div>
+    <form onsubmit="doRegister(event)">
+      <div class="field">
+        <label for="r-name">이름 · Name</label>
+        <input type="text" id="r-name" required maxlength="80" autocomplete="name" placeholder="홍길동"/>
+      </div>
+      <div class="field">
+        <label for="r-id">학번 · Student ID</label>
+        <input type="text" id="r-id" required maxlength="40" inputmode="numeric" autocomplete="off" placeholder="20231234"/>
+      </div>
+      <div class="field">
+        <label for="r-team">내 팀 · My team</label>
+        <select id="r-team" required></select>
+        <div class="crit-help" style="margin-top:4px">자기 팀은 평가할 수 없습니다 · You won't be asked to rate your own team. This can't be changed later.</div>
+      </div>
+      <button class="btn" type="submit" id="reg-btn">시작 · Start</button>
+      <div class="err-box" id="reg-err"></div>
+    </form>
+  </div>
+
+  <div class="state" id="s-closed">
+    <div class="box"><div class="icon">⏸</div>
+      <h2>평가가 닫혀 있습니다 · Rating is closed</h2>
+      <p>다음 발표가 곧 시작됩니다. 이 페이지를 열어 두세요.<br>Next talk soon — keep this page open, it updates by itself.</p>
+    </div>
+  </div>
+
+  <div class="state" id="s-own">
+    <div class="talk-hdr"><div class="talk-title" data-talk-title></div><div class="talk-team" data-talk-team></div></div>
+    <div class="box ok"><div class="icon">🙌</div>
+      <h2>우리 팀 발표입니다 · This is your team's talk</h2>
+      <p>자기 팀은 평가하지 않습니다. 발표 잘 하세요!<br>You don't rate your own team. Good luck!</p>
+    </div>
+  </div>
+
+  <div class="state" id="s-form">
+    <div class="talk-hdr"><div class="talk-title" data-talk-title></div><div class="talk-team" data-talk-team></div></div>
+    <div class="timer-bar">
+      <span>✅ 평가 중 · Open</span>
+      <span>남은 시간 · Closes in <span class="timer-val" data-timer>--:--</span></span>
+    </div>
+    <div class="notice" id="anon-notice" style="display:none">
+      익명으로 제출됩니다 — 솔직하되 존중하는 표현으로 작성해 주세요. 발표자에게 그대로 전달됩니다.<br>
+      Anonymous — but presenters will read every word. Be honest, specific and kind.
+    </div>
+    <form onsubmit="doSubmit(event)">
+      <div id="criteria"></div>
+      <div class="field">
+        <label for="f-comment" id="comment-lbl"></label>
+        <textarea id="f-comment" maxlength="1000" rows="3"></textarea>
+        <div class="char-count" id="char-count"></div>
+      </div>
+      <button class="btn" type="submit" id="submit-btn">제출 · Submit</button>
+      <div class="err-box" id="err-box"></div>
+    </form>
+  </div>
+
+  <div class="state" id="s-done">
+    <div class="talk-hdr"><div class="talk-title" data-talk-title></div><div class="talk-team" data-talk-team></div></div>
+    <div class="box ok"><div class="icon">✅</div>
+      <h2>감사합니다! · Thanks!</h2>
+      <p>다음 발표를 기다려 주세요. 이 페이지는 자동으로 바뀝니다.<br>Wait for the next talk — this page updates by itself.</p>
+      <p style="margin-top:8px;font-size:12px">마감까지 수정 가능 · You can edit until it closes (<span data-timer>--:--</span>)</p>
+    </div>
+    <button class="btn-ghost" onclick="editAgain()">✏️ 수정 · Edit my response</button>
+  </div>
+
+  <div class="footer" id="footer"></div>
+</div>
+
+<script>
+function escHtml(str) {
+  if (str == null) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+                    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function toggleTheme() {
+  const dark = document.body.classList.toggle('dark');
+  document.getElementById('theme-toggle').textContent = dark ? '☀️' : '🌙';
+  localStorage.setItem('attend-theme', dark ? 'dark' : 'light');   // shared with /attend/
+}
+if (localStorage.getItem('attend-theme') === 'dark') {
+  document.body.classList.add('dark');
+  document.getElementById('theme-toggle').textContent = '☀️';
+}
+
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const db   = firebase.firestore();
+
+const eventCode = (new URLSearchParams(location.search).get('e') || '').trim().toUpperCase();
+
+// 3-level scale used by "feedback" sessions (research talks)
+const THREE = [
+  { v: 3, ko: '명확',   en: 'Clear' },
+  { v: 2, ko: '보완 필요', en: 'Needs work' },
+  { v: 1, ko: '없음',   en: 'Missing' },
+];
+
+let uid = null, event = null, rater = null, talk = null, sess = null;
+let myRating = null;     // existing rating doc for the open talk (if any)
+let editing  = false;    // user tapped "Edit" on the thanks screen
+let scores   = {};       // criterion key → value, for the form being filled
+let unsubTalk = null, tickTimer = null, formTalkId = null;
+const sessCache = {};
+
+function show(state) {
+  document.querySelectorAll('.state').forEach(el => el.classList.toggle('on', el.id === 's-' + state));
+}
+function fail(title, text) {
+  document.getElementById('err-title').innerHTML = title;
+  document.getElementById('err-text').innerHTML  = text;
+  show('error');
+}
+
+// ── Boot: anonymous sign-in → event → rater ───────────────────────
+if (!eventCode) {
+  fail('QR 코드로 접속하세요 · Scan the QR code',
+       '이 페이지는 발표 QR 코드를 통해서만 열 수 있습니다.<br>Open this page from the QR code on the slide.');
+} else {
+  const stop = auth.onAuthStateChanged(async user => {
+    if (!user) { auth.signInAnonymously().catch(e => fail('로그인 실패 · Sign-in failed', escHtml(e.message))); return; }
+    stop();
+    uid = user.uid;
+    start();
+  });
+}
+
+function start() {
+  db.collection('fb_events').doc(eventCode).onSnapshot(async snap => {
+    if (!snap.exists) { fail('이벤트를 찾을 수 없습니다 · Event not found', 'QR 코드를 다시 스캔하세요.<br>Please scan the QR code again.'); return; }
+    const first = !event;
+    event = snap.data();
+    const badge = document.getElementById('event-badge');
+    badge.textContent = event.name; badge.style.display = '';
+    if (first) {
+      const r = await db.collection('fb_raters').doc(eventCode + '_' + uid).get();
+      if (r.exists) rater = r.data();
+      else if (event.mode === 'classroom') { showRegister(); return; }
+      else rater = await createRater('', '', '');      // conference: anonymous, no team
+    }
+    if (rater) watchTalk(event.openTalkId || null);
+  }, e => fail('연결 오류 · Connection error', escHtml(e.message)));
+}
+
+function showRegister() {
+  const sel = document.getElementById('r-team');
+  const teams = (event.teams || []).slice().sort((a, b) => a.localeCompare(b, 'ko'));
+  sel.innerHTML = '<option value="">— 선택 · Choose —</option>'
+    + teams.map(t => `<option value="${escHtml(t)}">${escHtml(t)}</option>`).join('')
+    + '<option value="__none__">발표 팀 없음 · Not on a presenting team</option>';
+  show('register');
+}
+
+async function createRater(name, studentId, team) {
+  const doc = { eventId: eventCode, uid, name, studentId, team,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+  await db.collection('fb_raters').doc(eventCode + '_' + uid).set(doc);
+  return doc;
+}
+
+async function doRegister(e) {
+  e.preventDefault();
+  const name = document.getElementById('r-name').value.trim();
+  const sid  = document.getElementById('r-id').value.trim();
+  let team   = document.getElementById('r-team').value;
+  if (!name || !sid || !team) return;
+  if (team === '__none__') team = '';
+  const btn = document.getElementById('reg-btn'); btn.disabled = true;
+  try {
+    rater = await createRater(name, sid, team);
+    watchTalk(event.openTalkId || null);
+  } catch (err) {
+    btn.disabled = false;
+    const el = document.getElementById('reg-err'); el.textContent = '저장 실패 · ' + err.message; el.style.display = 'block';
+  }
+}
+
+// ── Follow whichever talk is open right now ───────────────────────
+let watchedTalkId;
+function watchTalk(talkId) {
+  if (talkId === watchedTalkId) return;
+  watchedTalkId = talkId;
+  if (unsubTalk) { unsubTalk(); unsubTalk = null; }
+  talk = null; myRating = null; editing = false;
+  if (!talkId) { render(); return; }
+  unsubTalk = db.collection('fb_talks').doc(talkId).onSnapshot(async snap => {
+    const t = snap.exists ? { id: snap.id, ...snap.data() } : null;
+    if (t && !sessCache[t.sessionId]) {
+      const s = await db.collection('fb_sessions').doc(t.sessionId).get();
+      sessCache[t.sessionId] = s.data();
+    }
+    if (t && myRating === null) {
+      const r = await db.collection('fb_ratings').doc(t.id + '_' + uid).get();
+      if (watchedTalkId !== talkId) return;
+      myRating = r.exists ? r.data() : false;
+    }
+    if (watchedTalkId !== talkId) return;     // the open talk changed while we were loading
+    talk = t;
+    sess = t ? sessCache[t.sessionId] : null;
+    render();
+  });
+}
+
+function closesAt() {
+  if (!talk || !talk.openedAt) return 0;
+  return talk.openedAt.toMillis() + talk.windowSec * 1000;
+}
+function isOpen() { return talk && talk.status === 'open' && Date.now() < closesAt(); }
+
+function render() {
+  clearInterval(tickTimer);
+  if (!isOpen()) { show('closed'); return; }
+
+  document.querySelectorAll('[data-talk-title]').forEach(el => el.textContent = talk.title);
+  document.querySelectorAll('[data-talk-team]').forEach(el =>
+    el.textContent = talk.team + (talk.members?.length ? ' · ' + talk.members.join(', ') : ''));
+
+  if (rater.team && rater.team === talk.team) show('own');
+  else if (myRating && !editing) show('done');
+  else { buildForm(); show('form'); }
+
+  tick();
+  tickTimer = setInterval(tick, 1000);
+}
+
+function tick() {
+  if (!isOpen()) { clearInterval(tickTimer); show('closed'); return; }
+  const tl = Math.max(0, Math.floor((closesAt() - Date.now()) / 1000));
+  const txt = String(Math.floor(tl / 60)).padStart(2, '0') + ':' + String(tl % 60).padStart(2, '0');
+  document.querySelectorAll('[data-timer]').forEach(el => { el.textContent = txt; el.style.color = tl < 30 ? 'var(--red)' : ''; });
+}
+
+// ── Rating form ───────────────────────────────────────────────────
+function buildForm() {
+  if (formTalkId === talk.id + (editing ? ':e' : '')) return;   // don't wipe a half-filled form on a re-render
+  formTalkId = talk.id + (editing ? ':e' : '');
+  const three = sess.scale === 3;
+  scores = myRating ? { ...myRating.scores } : {};
+
+  document.getElementById('criteria').innerHTML = (sess.criteria || []).map((c, i) => {
+    const key = 'c' + i;
+    const btns = three
+      ? THREE.map(o => `<button type="button" data-k="${key}" data-v="${o.v}">${o.ko}<br><span style="font-weight:400;font-size:11px">${o.en}</span></button>`).join('')
+      : [1, 2, 3, 4, 5].map(v => `<button type="button" data-k="${key}" data-v="${v}">${v}</button>`).join('');
+    return `<div class="crit">
+      <div class="crit-lbl">${escHtml(c.label)}</div>
+      ${c.help ? `<div class="crit-help">${escHtml(c.help)}</div>` : ''}
+      <div class="scale ${three ? 'three' : ''}" role="group" aria-label="${escHtml(c.label)}">${btns}</div>
+      ${three ? '' : '<div class="scale-ends"><span>1 · 부족 Poor</span><span>5 · 우수 Excellent</span></div>'}
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.scale button').forEach(b => {
+    if (scores[b.dataset.k] === +b.dataset.v) b.classList.add('sel');
+    b.onclick = () => {
+      scores[b.dataset.k] = +b.dataset.v;
+      b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+    };
+  });
+
+  const min = sess.commentMin || 0;
+  const ta  = document.getElementById('f-comment');
+  ta.value = myRating ? (myRating.comment || '') : '';
+  ta.required = min > 0;
+  ta.placeholder = sess.commentPrompt ||
+    (min ? '구체적으로: 무엇이 좋았고, 무엇을 고치면 좋을까요? · Be specific: what worked, what to improve?'
+         : '잘한 점 한 가지 / 제안 한 가지 · One thing they did well / one suggestion');
+  document.getElementById('comment-lbl').innerHTML = min
+    ? `코멘트 · Comment <span class="opt">(필수, ${min}자 이상 · required, ${min}+ chars)</span>`
+    : 'One thing they did well / one suggestion <span class="opt">(선택 · optional)</span>';
+  document.getElementById('anon-notice').style.display = event.mode === 'classroom' ? 'none' : '';
+  updateCount();
+  document.getElementById('submit-btn').textContent = myRating ? '수정 저장 · Save changes' : '제출 · Submit';
+  hideErr();
+}
+
+function updateCount() {
+  const min = sess?.commentMin || 0;
+  const n = document.getElementById('f-comment').value.trim().length;
+  const el = document.getElementById('char-count');
+  el.textContent = min ? (n < min ? `${n} / ${min}+` : `${n} ✓`) : (n ? `${n} / 1000` : '');
+  el.style.color = min && n >= min ? 'var(--teal-md)' : 'var(--muted)';
+}
+document.getElementById('f-comment').addEventListener('input', updateCount);
+
+async function doSubmit(e) {
+  e.preventDefault();
+  const n = (sess.criteria || []).length;
+  for (let i = 0; i < n; i++) {
+    if (scores['c' + i] == null) { showErr('모든 항목을 평가해 주세요 · Please rate every criterion'); return; }
+  }
+  const comment = document.getElementById('f-comment').value.trim();
+  const min = sess.commentMin || 0;
+  if (comment.length < min) { showErr(`코멘트를 ${min}자 이상 입력해 주세요 · Comment needs at least ${min} characters`); return; }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true; btn.textContent = '제출 중… · Submitting…'; hideErr();
+  const ts = firebase.firestore.FieldValue.serverTimestamp();
+  const doc = {
+    eventId: eventCode, sessionId: talk.sessionId, talkId: talk.id, uid,
+    scores, comment, updatedAt: ts,
+    createdAt: myRating?.createdAt || ts,
+  };
+  try {
+    const ref = db.collection('fb_ratings').doc(talk.id + '_' + uid);
+    await ref.set(doc);
+    myRating = (await ref.get()).data();
+    editing = false; formTalkId = null;
+    render();
+  } catch (err) {
+    const closed = /permission/i.test(err.message);
+    showErr(closed ? '저장되지 않았습니다 — 평가가 마감되었거나 너무 빨리 다시 제출했습니다. · Not saved: rating closed, or you saved again too quickly.'
+                   : '저장 실패 · Save error: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = myRating ? '수정 저장 · Save changes' : '제출 · Submit';
+  }
+}
+
+function editAgain() { editing = true; formTalkId = null; render(); }
+function showErr(m) { const el = document.getElementById('err-box'); el.textContent = m; el.style.display = 'block'; }
+function hideErr()  { document.getElementById('err-box').style.display = 'none'; }
+
+// Event doc listener switches the talk; this keeps the page following it.
+setInterval(() => { if (event && rater) watchTalk(event.openTalkId || null); }, 1000);
+
+document.getElementById('footer').textContent = eventCode ? 'Event ' + eventCode : '';
+</script>
+</body>
+</html>

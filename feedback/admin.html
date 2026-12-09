@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Talk Feedback Admin · Aaron Snowberger</title>
+<!-- Same Firebase project + config as /attend/ (generated at build time by deploy.yml) -->
+<script src="../attend/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+  --teal:#0F6E56;--teal-lt:#E1F5EE;--teal-md:#1D9E75;
+  --red:#993C1D;--red-lt:#FAECE7;
+  --amber:#854F0B;--amber-lt:#FAEEDA;
+  --blue:#185FA5;--blue-lt:#E6F1FB;
+  --gray:#5F5E5A;--gray-lt:#F1EFE8;
+  --border:#D3D1C7;--bg:#F5F5F2;--surface:#FFF;
+  --text:#2C2C2A;--muted:#888780;
+  --r:10px;--rs:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;font-size:14px;
+     background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--teal)}
+
+#auth-screen{display:flex;align-items:center;justify-content:center;min-height:100vh}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+           padding:2.5rem 2rem;text-align:center;width:340px}
+.auth-card h1{font-size:20px;font-weight:600;margin-bottom:6px}
+.auth-card p{font-size:13px;color:var(--muted);margin-bottom:1.5rem}
+.btn-google{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;
+            border:1px solid var(--border);border-radius:var(--rs);background:var(--surface);color:var(--text);
+            font-size:14px;cursor:pointer;width:100%;justify-content:center}
+
+#main-screen{display:none}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.25rem;
+        display:flex;align-items:center;justify-content:space-between;height:50px;
+        position:sticky;top:0;z-index:10}
+.topbar h1{font-size:15px;font-weight:600}
+.topbar-l,.topbar-r{display:flex;align-items:center;gap:10px}
+.tb-link{font-size:13px;color:var(--muted);text-decoration:none;padding:5px 10px;
+         border:1px solid var(--border);border-radius:var(--rs);white-space:nowrap}
+.page{max-width:1120px;margin:0 auto;padding:1.25rem}
+
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.25rem}
+.tab{padding:8px 15px;font-size:14px;cursor:pointer;border:none;background:none;
+     color:var(--muted);border-bottom:2px solid transparent}
+.tab.active{color:var(--text);font-weight:600;border-bottom-color:var(--teal-md)}
+.panel{display:none}.panel.active{display:block}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+      padding:1.25rem;margin-bottom:1rem}
+.card-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;
+            letter-spacing:.04em;margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:760px){.g2{grid-template-columns:1fr}}
+
+.lbl{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+input[type=text],input[type=number],select,textarea{padding:8px 11px;border:1px solid var(--border);
+  border-radius:var(--rs);font-size:14px;background:var(--surface);color:var(--text);font-family:inherit;width:100%}
+textarea{resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal-md);outline-offset:1px;border-color:var(--teal-md)}
+.field-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.btn-g{padding:9px 18px;background:var(--teal);color:#fff;border:none;
+       border-radius:var(--rs);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn-g:hover{background:var(--teal-md)} .btn-g:disabled{background:var(--muted);cursor:not-allowed}
+.btn-r{padding:9px 18px;background:var(--red);color:#fff;border:none;
+       border-radius:var(--rs);font-size:14px;font-weight:500;cursor:pointer}
+.btn-s{padding:6px 12px;border:1px solid var(--border);border-radius:var(--rs);
+       background:none;font-size:13px;cursor:pointer;color:var(--text);white-space:nowrap}
+.btn-s:hover{background:var(--gray-lt)}
+.btn-xs{padding:3px 8px;font-size:12px}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;
+       border-radius:999px;font-size:11px;font-weight:500;white-space:nowrap}
+.b-on{background:var(--teal-lt);color:var(--teal)}
+.b-off{background:var(--gray-lt);color:var(--gray)}
+.b-warn{background:var(--amber-lt);color:var(--amber)}
+.b-info{background:var(--blue-lt);color:var(--blue)}
+
+.ev-meta{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ev-code{font-family:monospace;font-size:26px;font-weight:700;letter-spacing:.12em}
+.url-pill{font-family:monospace;font-size:11px;color:var(--muted);word-break:break-all;
+          padding:5px 8px;background:var(--bg);border-radius:var(--rs)}
+#qr-small{padding:8px;background:#F1EFE8;border-radius:var(--rs);cursor:pointer}
+
+/* live */
+.next-btn{width:100%;padding:18px;font-size:20px;font-weight:700;background:var(--teal);color:#fff;
+          border:none;border-radius:var(--r);cursor:pointer;line-height:1.3}
+.next-btn:hover{background:var(--teal-md)} .next-btn:disabled{background:var(--muted);cursor:not-allowed}
+.next-btn small{display:block;font-size:13px;font-weight:400;opacity:.85;margin-top:3px}
+.live-box{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.live-timer{font-family:monospace;font-size:44px;font-weight:700}
+.live-count{font-size:44px;font-weight:700;color:var(--teal)}
+.live-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:6px 10px;color:var(--muted);font-weight:600;font-size:11px;
+   border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.03em;background:var(--bg)}
+td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr.is-open td{background:var(--teal-lt)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.mono{font-family:monospace;font-size:12px}
+.muted{color:var(--muted)}
+.help{font-size:12px;color:var(--muted);line-height:1.6}
+details.cm{margin:6px 0}
+details.cm summary{cursor:pointer;font-weight:600;font-size:13px}
+details.cm ul{margin:6px 0 0 1.2rem;font-size:13px;line-height:1.6}
+.award{display:inline-block;margin:0 8px 6px 0;padding:5px 10px;border-radius:var(--rs);
+       background:var(--amber-lt);color:var(--amber);font-size:12px}
+
+#status-msg{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);padding:9px 16px;
+            border-radius:var(--rs);font-size:13px;display:none;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.msg-ok{background:var(--teal);color:#fff}
+.msg-err{background:var(--red);color:#fff}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;
+               align-items:center;justify-content:center;flex-direction:column;gap:1.25rem}
+.modal-overlay.open{display:flex}
+.modal-qr-box{padding:20px;background:#F1EFE8;border-radius:16px}
+.modal-meta{color:#fff;text-align:center;font-size:15px}
+.modal-code{font-family:monospace;font-size:30px;font-weight:700;letter-spacing:.15em;color:#fff}
+.modal-close{position:fixed;top:1.25rem;right:1.5rem;background:none;border:1px solid rgba(255,255,255,.3);
+             color:#fff;border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer}
+
+body.dark{
+  --border:#3a3a38;--bg:#1a1a18;--surface:#242422;
+  --text:#e8e6e0;--muted:#888780;--gray-lt:#2a2a28;
+  --teal-lt:#0a2e26;--amber-lt:#2e1f00;--blue-lt:#0a1e35;--red-lt:#2e1008;--blue:#8DBDF0;--amber:#E8B26A;
+}
+</style>
+</head>
+<body>
+
+<div id="auth-screen">
+  <div class="auth-card">
+    <div style="font-size:40px;margin-bottom:.75rem">🎤</div>
+    <h1>Talk Feedback</h1>
+    <p>Sign in with your Google account to run talk ratings and feedback.</p>
+    <button class="btn-google" onclick="signIn()">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      Sign in with Google
+    </button>
+    <div id="auth-err" style="font-size:12px;color:var(--red);margin-top:10px;display:none"></div>
+  </div>
+</div>
+
+<div id="main-screen">
+  <div class="topbar">
+    <div class="topbar-l"><span style="font-size:20px">🎤</span><h1>Talk Feedback</h1></div>
+    <div class="topbar-r">
+      <a class="tb-link" href="../attend/admin.html">📋 Attendance</a>
+      <a class="tb-link" href="../">← Courses</a>
+      <button class="btn-s" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+      <span style="font-size:12px;color:var(--muted)" id="user-email"></span>
+      <button class="btn-s" onclick="auth.signOut()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="page">
+
+    <!-- ── EVENT ── -->
+    <div class="card">
+      <div class="card-label">Event · one permanent QR code</div>
+      <div class="field-row">
+        <div style="flex:1;min-width:240px">
+          <select id="ev-sel" onchange="selectEvent(this.value)"></select>
+        </div>
+        <button class="btn-s" onclick="toggleBox('ev-new')">＋ New event</button>
+      </div>
+      <div id="ev-new" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+        <div class="field-row">
+          <div style="flex:2;min-width:220px"><label class="lbl" for="ev-name">Event name</label>
+            <input type="text" id="ev-name" placeholder="e.g. ASE Fall 2026 Finals"/></div>
+          <div style="flex:1;min-width:200px"><label class="lbl" for="ev-mode">Audience</label>
+            <select id="ev-mode">
+              <option value="classroom">Classroom — name + student ID + my team</option>
+              <option value="conference">Conference — anonymous, one per device</option>
+            </select></div>
+          <button class="btn-g" onclick="createFbEvent()">Create event</button>
+        </div>
+      </div>
+      <div id="ev-info" style="display:none">
+        <div class="ev-meta">
+          <div id="qr-small" onclick="openQRModal()" title="Click for fullscreen"></div>
+          <div style="flex:1;min-width:240px">
+            <div class="ev-code" id="ev-code"></div>
+            <div style="margin:4px 0 8px"><span class="badge" id="ev-mode-badge"></span></div>
+            <div class="url-pill" id="ev-url"></div>
+            <div class="field-row" style="margin-top:8px">
+              <button class="btn-g" style="font-size:12px;padding:7px 14px" onclick="openQRModal()">⤢ Fullscreen QR</button>
+              <button class="btn-s" onclick="copyText(audienceUrl(), 'Link copied')">⧉ Copy link</button>
+              <button class="btn-s" onclick="window.open(audienceUrl(), '_blank')">↗ Open audience page</button>
+            </div>
+            <p class="help" style="margin-top:8px">This QR never changes — put it on your last slide or print it. It always shows whichever talk is open now.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SESSION ── -->
+    <div class="card" id="ss-card" style="display:none">
+      <div class="card-label">Session · criteria + window</div>
+      <div class="field-row">
+        <div style="flex:1;min-width:240px"><select id="ss-sel" onchange="selectSession(this.value)"></select></div>
+        <button class="btn-s" onclick="openSessionForm(false)">＋ New session</button>
+        <button class="btn-s" id="ss-edit-btn" onclick="openSessionForm(true)">✎ Edit session</button>
+      </div>
+      <div id="ss-summary" class="help" style="margin-top:8px"></div>
+      <div id="ss-form" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+        <div class="field-row" style="margin-bottom:10px">
+          <div style="flex:2;min-width:220px"><label class="lbl" for="ss-name">Session name</label>
+            <input type="text" id="ss-name" placeholder="e.g. 12/10 Software presentations"/></div>
+          <div style="flex:2;min-width:230px"><label class="lbl" for="ss-kind">Type</label>
+            <select id="ss-kind" onchange="applyKindDefaults()">
+              <option value="rating">Peer rating — 1–5 scale, ranked + normalized</option>
+              <option value="feedback">Feedback — Clear / Needs work / Missing, required comment, no ranking</option>
+            </select></div>
+          <div style="width:110px"><label class="lbl" for="ss-window">Window (min)</label>
+            <input type="number" id="ss-window" min="1" max="60" value="6"/></div>
+          <div style="width:130px"><label class="lbl" for="ss-cmin">Min. comment chars</label>
+            <input type="number" id="ss-cmin" min="0" max="500" value="0"/></div>
+        </div>
+        <label class="lbl" for="ss-crit">Criteria — 3 to 5 lines, <code>Label | short help text</code></label>
+        <textarea id="ss-crit" rows="5"></textarea>
+        <div class="field-row" style="margin-top:10px">
+          <button class="btn-g" id="ss-save" onclick="saveSession()">Save session</button>
+          <button class="btn-s" onclick="toggleBox('ss-form', false)">Cancel</button>
+          <span class="help" id="ss-form-warn"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="work" style="display:none">
+      <div class="tabs" role="tablist">
+        <button class="tab active" onclick="switchTab('live',this)">Live control</button>
+        <button class="tab" onclick="switchTab('talks',this)">Talks</button>
+        <button class="tab" onclick="switchTab('results',this)">Results</button>
+      </div>
+
+      <!-- ── LIVE ── -->
+      <div class="panel active" id="tab-live">
+        <div class="card">
+          <button class="next-btn" id="next-btn" onclick="openNextTalk()">▶ Open next talk<small id="next-sub"></small></button>
+          <p class="help" style="margin-top:8px">Opening a talk closes the previous one. A talk closes by itself when its window ends — the server rejects late responses even if this laptop sleeps.</p>
+        </div>
+        <div class="card" id="live-card" style="display:none">
+          <div class="card-label">Open now</div>
+          <div style="font-size:18px;font-weight:700" id="live-title"></div>
+          <div class="muted" style="margin-bottom:12px" id="live-team"></div>
+          <div class="live-box">
+            <div><div class="live-lbl">Closes in</div><div class="live-timer" id="live-timer">--:--</div></div>
+            <div><div class="live-lbl">Responses</div><div class="live-count" id="live-count">0</div></div>
+            <div class="field-row" style="margin-left:auto">
+              <button class="btn-s" onclick="extendTalk()">＋2 min</button>
+              <button class="btn-r" onclick="closeTalk(liveTalk()?.id)">■ Close now</button>
+            </div>
+          </div>
+          <p class="help" id="live-elig" style="margin-top:8px"></p>
+        </div>
+        <div class="card">
+          <div class="card-label">Queue — this session</div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>Team</th><th>Title</th><th>Status</th><th class="num">Responses</th><th></th></tr></thead>
+            <tbody id="queue-body"></tbody>
+          </table></div>
+          <div id="queue-empty" class="help" style="padding:1rem;text-align:center">No talks yet — add them in the <strong>Talks</strong> tab.</div>
+        </div>
+      </div>
+
+      <!-- ── TALKS ── -->
+      <div class="panel" id="tab-talks">
+        <div class="card">
+          <div class="card-label">Add talks — paste a list</div>
+          <p class="help" style="margin-bottom:8px">One talk per line: <code>Team | Title | member, member, …</code> (tabs from a spreadsheet work too). A line with only one part uses it as both team and title. Team names must match exactly across talks — they're what blocks students from rating their own team.</p>
+          <textarea id="talk-paste" rows="6" placeholder="Team A | Campus Bike Share | 김민수, 이서연, 박지훈&#10;Team B | StudyBuddy Planner | …"></textarea>
+          <div class="field-row" style="margin-top:8px"><button class="btn-g" onclick="addTalks()">＋ Add talks</button></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Talks in this session</div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>#</th><th>Team</th><th>Title</th><th>Members</th><th>Status</th><th></th></tr></thead>
+            <tbody id="talks-body"></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- ── RESULTS ── -->
+      <div class="panel" id="tab-results">
+        <div class="card">
+          <div class="card-label">Sessions to include</div>
+          <div id="res-sessions" class="field-row" style="gap:14px"></div>
+          <div class="field-row" style="margin-top:12px">
+            <button class="btn-s" onclick="exportRatingsCSV()">↓ Ratings CSV</button>
+            <button class="btn-s" onclick="exportParticipationCSV()">↓ Participation CSV</button>
+            <button class="btn-g" style="font-size:13px;padding:7px 14px" onclick="publishReports()">⇪ Publish team reports</button>
+          </div>
+          <p class="help" style="margin-top:8px">Team reports are private links (one per talk) showing only that team's own scores and anonymous comments — no ranking. Read the comments below before publishing.</p>
+          <div id="report-links" style="display:none;margin-top:10px"></div>
+        </div>
+        <div id="res-body"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="qr-modal" onclick="if(event.target===this)closeQRModal()">
+  <button class="modal-close" onclick="closeQRModal()">✕ Close</button>
+  <div class="modal-qr-box" id="modal-qr-box"></div>
+  <div class="modal-meta">
+    <div class="modal-code" id="modal-code"></div>
+    <div style="opacity:.8;margin-top:4px" id="modal-name"></div>
+    <div style="opacity:.6;font-size:12px;margin-top:6px" id="modal-url"></div>
+  </div>
+</div>
+<div id="status-msg"></div>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+//  Data model (Firestore, same project as /attend/):
+//    fb_events/{CODE}          name, mode, teams[], openTalkId, openSessionId
+//    fb_sessions/{id}          eventId, name, kind, scale, criteria[{label,help}], commentMin, windowMinutes
+//    fb_talks/{id}             eventId, sessionId, order, team, title, members[], status, openedAt, windowSec, reportId
+//    fb_raters/{CODE_uid}      eventId, uid, name, studentId, team
+//    fb_ratings/{talkId_uid}   eventId, sessionId, talkId, uid, scores{c0..}, comment, createdAt, updatedAt
+//    fb_reports/{token}        per-talk summary for the team share link
+//  Every query is a single-field equality → no composite indexes needed.
+// ════════════════════════════════════════════════════════════════
+function escHtml(str) {
+  if (str == null) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+                    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function toggleTheme() {
+  const dark = document.body.classList.toggle('dark');
+  document.getElementById('theme-toggle').textContent = dark ? '☀️' : '🌙';
+  localStorage.setItem('attend-theme', dark ? 'dark' : 'light');
+}
+if (localStorage.getItem('attend-theme') === 'dark') {
+  document.body.classList.add('dark');
+  document.getElementById('theme-toggle').textContent = '☀️';
+}
+
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const db   = firebase.firestore();
+const TS   = () => firebase.firestore.FieldValue.serverTimestamp();
+const SNAP = { serverTimestamps: 'estimate' };
+
+const DEFAULTS = {
+  rating: {
+    scale: 5, commentMin: 0, window: 6,
+    criteria: 'Problem & users | Is it clear who it is for and what problem it solves?\n' +
+              'Working demo | Does the demo actually work?\n' +
+              'Quality & clarity | Tests, docs, and the talk itself',
+  },
+  feedback: {
+    scale: 3, commentMin: 15, window: 5,
+    criteria: 'Research question | Is the question clear and well-motivated?\n' +
+              'Method | Is the approach appropriate and explained?\n' +
+              'Evidence | Do the results support the claims?\n' +
+              'Presentation | Slides, pacing, clarity',
+  },
+};
+const THREE_LABEL = { 3: 'Clear', 2: 'Needs work', 1: 'Missing' };
+
+let events = [], event = null, eventId = null;
+let sessions = [], talks = [], raters = [], ratings = [];
+let sessionId = localStorage.getItem('fb-session') || null;
+let unsubs = [];
+
+// ── Auth ──────────────────────────────────────────────────────────
+auth.onAuthStateChanged(user => {
+  if (user && user.isAnonymous) { auth.signOut(); return; }   // left over from testing the audience page
+  if (user && user.email === PROFESSOR_EMAIL) {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('main-screen').style.display = 'block';
+    document.getElementById('user-email').textContent = user.email;
+    loadEvents();
+  } else if (user) {
+    auth.signOut();
+    authErr('Only ' + PROFESSOR_EMAIL + ' can access this page.');
+  } else {
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('main-screen').style.display = 'none';
+  }
+});
+function signIn() {
+  const p = new firebase.auth.GoogleAuthProvider();
+  p.setCustomParameters({ login_hint: PROFESSOR_EMAIL });
+  auth.signInWithPopup(p).catch(e => authErr(e.message));
+}
+function authErr(m) { const el = document.getElementById('auth-err'); el.textContent = m; el.style.display = ''; }
+
+// ── Helpers ───────────────────────────────────────────────────────
+function showMsg(txt, type = 'ok') {
+  const el = document.getElementById('status-msg');
+  el.textContent = txt; el.className = type === 'ok' ? 'msg-ok' : 'msg-err'; el.style.display = 'block';
+  clearTimeout(showMsg._t); showMsg._t = setTimeout(() => el.style.display = 'none', 4000);
+}
+function toggleBox(id, force) {
+  const el = document.getElementById(id);
+  el.style.display = (force ?? el.style.display === 'none') ? '' : 'none';
+}
+function copyText(t, msg) { navigator.clipboard.writeText(t).then(() => showMsg(msg || 'Copied')); }
+function randId(n, alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789') {
+  const a = new Uint32Array(n); crypto.getRandomValues(a);
+  return [...a].map(x => alphabet[x % alphabet.length]).join('');
+}
+function mmss(sec) { sec = Math.max(0, Math.floor(sec)); return String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0'); }
+function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
+function median(a) { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2; }
+function f2(x) { return x == null ? '—' : x.toFixed(2); }
+function csvCell(v) { v = v == null ? '' : String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function download(name, rows) {
+  const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = name; a.click();
+}
+async function hashId(s) {
+  if (!window.crypto?.subtle) {          // non-HTTPS page (e.g. LAN IP during testing): small non-crypto hash
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (const ch of s) { const c = ch.codePointAt(0); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0 & 0xff).toString(16).padStart(2, '0');
+  }
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].slice(0, 5).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const sess      = id => sessions.find(s => s.id === id);
+const curSess   = () => sess(sessionId);
+const sessTalks = id => talks.filter(t => t.sessionId === id).sort((a, b) => a.order - b.order);
+const liveTalk  = () => talks.find(t => t.status === 'open');
+const raterByUid = uid => raters.find(r => r.uid === uid);
+const closesAt  = t => t?.openedAt ? t.openedAt.toMillis() + t.windowSec * 1000 : 0;
+
+// ── Events ────────────────────────────────────────────────────────
+async function loadEvents(selectId) {
+  const snap = await db.collection('fb_events').get();
+  events = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+  const sel = document.getElementById('ev-sel');
+  sel.innerHTML = '<option value="">— Choose an event —</option>' +
+    events.map(e => `<option value="${e.id}">${escHtml(e.name)} · ${e.id}</option>`).join('');
+  const want = selectId || localStorage.getItem('fb-event');
+  if (want && events.some(e => e.id === want)) { sel.value = want; selectEvent(want); }
+  else if (!events.length) toggleBox('ev-new', true);
+}
+
+async function createFbEvent() {
+  const name = document.getElementById('ev-name').value.trim();
+  const mode = document.getElementById('ev-mode').value;
+  if (!name) { showMsg('Enter an event name', 'err'); return; }
+  let code;
+  for (let i = 0; i < 5; i++) {
+    code = randId(6);
+    if (!(await db.collection('fb_events').doc(code).get()).exists) break;
+  }
+  await db.collection('fb_events').doc(code).set({
+    name, mode, teams: [], openTalkId: null, openSessionId: null,
+    createdAt: TS(), createdBy: auth.currentUser.email,
+  });
+  document.getElementById('ev-name').value = '';
+  toggleBox('ev-new', false);
+  sessionId = null;
+  await loadEvents(code);
+  showMsg('Event created — now add a session.');
+  openSessionForm(false);
+}
+
+function selectEvent(id) {
+  unsubs.forEach(u => u()); unsubs = [];
+  eventId = id || null; event = null;
+  sessions = talks = raters = ratings = [];
+  document.getElementById('ev-info').style.display = id ? '' : 'none';
+  document.getElementById('ss-card').style.display = id ? '' : 'none';
+  document.getElementById('work').style.display   = 'none';
+  if (!id) return;
+  localStorage.setItem('fb-event', id);
+
+  const q = c => db.collection(c).where('eventId', '==', id);
+  unsubs.push(db.collection('fb_events').doc(id).onSnapshot(s => { event = s.data(SNAP); renderEvent(); renderAll(); }));
+  unsubs.push(q('fb_sessions').onSnapshot(s => {
+    sessions = s.docs.map(d => ({ id: d.id, ...d.data(SNAP) }))
+      .sort((a, b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0));
+    if (!sess(sessionId)) sessionId = event?.openSessionId || sessions.at(-1)?.id || null;
+    renderSessionSelect(); renderAll();
+  }));
+  unsubs.push(q('fb_talks').onSnapshot(s => { talks = s.docs.map(d => ({ id: d.id, ...d.data(SNAP) })); renderAll(); }));
+  unsubs.push(q('fb_raters').onSnapshot(s => { raters = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }));
+  unsubs.push(q('fb_ratings').onSnapshot(s => { ratings = s.docs.map(d => ({ id: d.id, ...d.data(SNAP) })); renderAll(); }));
+}
+
+function audienceUrl() {
+  return location.href.replace(/admin\.html.*$/, '').replace(/[?#].*$/, '') + '?e=' + eventId;
+}
+
+function renderEvent() {
+  if (!event) return;
+  document.getElementById('ev-code').textContent = eventId;
+  const b = document.getElementById('ev-mode-badge');
+  b.className = 'badge ' + (event.mode === 'classroom' ? 'b-on' : 'b-info');
+  b.textContent = event.mode === 'classroom' ? 'Classroom · named raters' : 'Conference · anonymous';
+  document.getElementById('ev-url').textContent = audienceUrl();
+  const box = document.getElementById('qr-small');
+  if (box.dataset.url !== audienceUrl()) {
+    box.dataset.url = audienceUrl(); box.innerHTML = '';
+    new QRCode(box, { text: audienceUrl(), width: 120, height: 120, colorDark: '#2C2C2A', colorLight: '#F1EFE8' });
+  }
+}
+function openQRModal() {
+  const box = document.getElementById('modal-qr-box'); box.innerHTML = '';
+  const size = Math.min(520, window.innerHeight - 220, window.innerWidth - 80);
+  new QRCode(box, { text: audienceUrl(), width: size, height: size, colorDark: '#2C2C2A', colorLight: '#F1EFE8' });
+  document.getElementById('modal-code').textContent = eventId;
+  document.getElementById('modal-name').textContent = (event?.name || '') + ' · 스캔해서 평가하세요 · Scan to rate';
+  document.getElementById('modal-url').textContent  = audienceUrl();
+  document.getElementById('qr-modal').classList.add('open');
+}
+function closeQRModal() { document.getElementById('qr-modal').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQRModal(); });
+
+// ── Sessions ──────────────────────────────────────────────────────
+function renderSessionSelect() {
+  const sel = document.getElementById('ss-sel');
+  sel.innerHTML = sessions.length
+    ? sessions.map(s => `<option value="${s.id}">${escHtml(s.name)} — ${s.kind === 'feedback' ? 'feedback' : 'rating'}</option>`).join('')
+    : '<option value="">— No sessions yet —</option>';
+  if (sessionId) sel.value = sessionId;
+  document.getElementById('ss-edit-btn').style.display = sessionId ? '' : 'none';
+  document.getElementById('work').style.display = sessionId ? '' : 'none';
+  const s = curSess();
+  document.getElementById('ss-summary').innerHTML = s
+    ? `${s.kind === 'feedback' ? 'Feedback (Clear / Needs work / Missing)' : 'Peer rating 1–5'} · ` +
+      `${s.windowMinutes} min window · comment ${s.commentMin ? s.commentMin + '+ chars required' : 'optional'} · ` +
+      `criteria: ${s.criteria.map(c => escHtml(c.label)).join(', ')}`
+    : 'Create a session to set criteria and add talks.';
+}
+function selectSession(id) {
+  sessionId = id || null; localStorage.setItem('fb-session', id || '');
+  renderSessionSelect(); renderAll();
+}
+
+let editingSession = false;
+function openSessionForm(edit) {
+  editingSession = edit && !!curSess();
+  const s = editingSession ? curSess() : null;
+  document.getElementById('ss-name').value   = s ? s.name : '';
+  document.getElementById('ss-kind').value   = s ? s.kind : 'rating';
+  if (s) {
+    document.getElementById('ss-window').value = s.windowMinutes;
+    document.getElementById('ss-cmin').value   = s.commentMin;
+    document.getElementById('ss-crit').value   = s.criteria.map(c => c.label + (c.help ? ' | ' + c.help : '')).join('\n');
+  } else applyKindDefaults();
+  const n = s ? ratings.filter(r => r.sessionId === s.id).length : 0;
+  document.getElementById('ss-form-warn').textContent = n
+    ? `⚠️ ${n} responses exist — scores are stored by criterion position, so don't reorder or remove criteria.` : '';
+  document.getElementById('ss-save').textContent = editingSession ? 'Save changes' : 'Create session';
+  toggleBox('ss-form', true);
+}
+function applyKindDefaults() {
+  const d = DEFAULTS[document.getElementById('ss-kind').value];
+  document.getElementById('ss-window').value = d.window;
+  document.getElementById('ss-cmin').value   = d.commentMin;
+  if (!editingSession) document.getElementById('ss-crit').value = d.criteria;
+}
+async function saveSession() {
+  const name = document.getElementById('ss-name').value.trim();
+  const kind = document.getElementById('ss-kind').value;
+  const windowMinutes = Math.max(1, Math.min(60, +document.getElementById('ss-window').value || 6));
+  const commentMin    = Math.max(0, Math.min(500, +document.getElementById('ss-cmin').value || 0));
+  const criteria = document.getElementById('ss-crit').value.split('\n').map(l => l.trim()).filter(Boolean)
+    .map(l => { const [label, ...h] = l.split('|'); return { label: label.trim(), help: h.join('|').trim() }; });
+  if (!name) { showMsg('Enter a session name', 'err'); return; }
+  if (criteria.length < 1 || criteria.length > 8) { showMsg('Use 3–5 criteria (max 8)', 'err'); return; }
+  const doc = { name, kind, scale: DEFAULTS[kind].scale, criteria, commentMin, windowMinutes };
+  try {
+    if (editingSession) {
+      await db.collection('fb_sessions').doc(sessionId).update(doc);
+    } else {
+      const ref = await db.collection('fb_sessions').add({ ...doc, eventId, createdAt: TS() });
+      sessionId = ref.id; localStorage.setItem('fb-session', ref.id);
+    }
+    toggleBox('ss-form', false);
+    showMsg(editingSession ? 'Session saved' : 'Session created — add talks in the Talks tab');
+    renderSessionSelect();
+  } catch (e) { showMsg(e.message, 'err'); }
+}
+
+// ── Tabs ──────────────────────────────────────────────────────────
+let activeTab = 'live';
+function switchTab(id, btn) {
+  activeTab = id;
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
+  renderAll();
+}
+function renderAll() {
+  if (!eventId) return;
+  renderLive();
+  if (activeTab === 'talks')   renderTalks();
+  if (activeTab === 'results') renderResults();
+}
+
+// ── Talks ─────────────────────────────────────────────────────────
+async function addTalks() {
+  if (!sessionId) return;
+  const lines = document.getElementById('talk-paste').value.split('\n').map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return;
+  let order = Math.max(0, ...sessTalks(sessionId).map(t => t.order));
+  const batch = db.batch(), teams = [];
+  lines.forEach(line => {
+    const p = line.split(/\t|\|/).map(x => x.trim());
+    const team = p[0], title = p[1] || p[0];
+    const members = (p[2] || '').split(/[,;]/).map(x => x.trim()).filter(Boolean);
+    teams.push(team);
+    batch.set(db.collection('fb_talks').doc(), {
+      eventId, sessionId, order: ++order, team, title, members,
+      status: 'waiting', openedAt: null, windowSec: 0, createdAt: TS(),
+    });
+  });
+  batch.update(db.collection('fb_events').doc(eventId), { teams: firebase.firestore.FieldValue.arrayUnion(...teams) });
+  try {
+    await batch.commit();
+    document.getElementById('talk-paste').value = '';
+    showMsg(`Added ${lines.length} talk${lines.length > 1 ? 's' : ''}`);
+  } catch (e) { showMsg(e.message, 'err'); }
+}
+
+function statusBadge(t) {
+  if (t.status === 'open')   return '<span class="badge b-on">● open</span>';
+  if (t.status === 'closed') return '<span class="badge b-off">closed</span>';
+  return '<span class="badge b-info">waiting</span>';
+}
+
+function renderTalks() {
+  const list = sessTalks(sessionId);
+  document.getElementById('talks-body').innerHTML = list.map((t, i) => `<tr>
+    <td class="muted">${t.order}</td>
+    <td><strong>${escHtml(t.team)}</strong></td>
+    <td>${escHtml(t.title)}</td>
+    <td class="muted" style="font-size:12px">${escHtml((t.members || []).join(', '))}</td>
+    <td>${statusBadge(t)}</td>
+    <td style="white-space:nowrap">
+      <button class="btn-s btn-xs" ${i === 0 ? 'disabled' : ''} onclick="moveTalk('${t.id}',-1)" aria-label="Move up">↑</button>
+      <button class="btn-s btn-xs" ${i === list.length - 1 ? 'disabled' : ''} onclick="moveTalk('${t.id}',1)" aria-label="Move down">↓</button>
+      <button class="btn-s btn-xs" onclick="editTalk('${t.id}')">✎</button>
+      <button class="btn-s btn-xs" style="color:var(--red)" onclick="deleteTalk('${t.id}')">✕</button>
+    </td></tr>`).join('') || '<tr><td colspan="6" class="muted" style="text-align:center;padding:1rem">No talks yet.</td></tr>';
+}
+async function moveTalk(id, dir) {
+  const list = sessTalks(sessionId), i = list.findIndex(t => t.id === id), j = i + dir;
+  if (j < 0 || j >= list.length) return;
+  const batch = db.batch();
+  batch.update(db.collection('fb_talks').doc(list[i].id), { order: list[j].order });
+  batch.update(db.collection('fb_talks').doc(list[j].id), { order: list[i].order });
+  await batch.commit();
+}
+async function editTalk(id) {
+  const t = talks.find(x => x.id === id);
+  const team = prompt('Team (must match exactly what students picked):', t.team); if (team == null) return;
+  const title = prompt('Title:', t.title); if (title == null) return;
+  const members = prompt('Members (comma-separated):', (t.members || []).join(', ')); if (members == null) return;
+  await db.collection('fb_talks').doc(id).update({
+    team: team.trim(), title: title.trim(),
+    members: members.split(/[,;]/).map(x => x.trim()).filter(Boolean),
+  });
+  if (team.trim()) await db.collection('fb_events').doc(eventId).update({ teams: firebase.firestore.FieldValue.arrayUnion(team.trim()) });
+}
+async function deleteTalk(id) {
+  const t = talks.find(x => x.id === id);
+  const rs = ratings.filter(r => r.talkId === id);
+  if (!confirm(`Delete "${t.title}"${rs.length ? ` and its ${rs.length} responses` : ''}? This cannot be undone.`)) return;
+  const batch = db.batch();
+  rs.forEach(r => batch.delete(db.collection('fb_ratings').doc(r.id)));
+  batch.delete(db.collection('fb_talks').doc(id));
+  if (event.openTalkId === id) batch.update(db.collection('fb_events').doc(eventId), { openTalkId: null });
+  await batch.commit();
+}
+
+// ── Live control ──────────────────────────────────────────────────
+function nextTalk() { return sessTalks(sessionId).find(t => t.status === 'waiting'); }
+
+async function openTalk(id) {
+  const t = talks.find(x => x.id === id), s = sess(t.sessionId);
+  const batch = db.batch();
+  talks.filter(x => x.status === 'open' && x.id !== id)
+       .forEach(x => batch.update(db.collection('fb_talks').doc(x.id), { status: 'closed', closedAt: TS() }));
+  batch.update(db.collection('fb_talks').doc(id), {
+    status: 'open', openedAt: TS(), windowSec: s.windowMinutes * 60, closedAt: null,
+  });
+  batch.update(db.collection('fb_events').doc(eventId), { openTalkId: id, openSessionId: t.sessionId });
+  try { await batch.commit(); } catch (e) { showMsg(e.message, 'err'); }
+}
+function openNextTalk() {
+  const t = nextTalk();
+  if (!t) { showMsg('No waiting talks left in this session', 'err'); return; }
+  openTalk(t.id);
+}
+function reopenTalk(id) {
+  if (liveTalk() && !confirm('Reopening this talk will close the one that is open now. Continue?')) return;
+  openTalk(id);
+}
+async function closeTalk(id) {
+  if (!id) return;
+  const batch = db.batch();
+  batch.update(db.collection('fb_talks').doc(id), { status: 'closed', closedAt: TS() });
+  if (event?.openTalkId === id) batch.update(db.collection('fb_events').doc(eventId), { openTalkId: null });
+  try { await batch.commit(); } catch (e) { showMsg(e.message, 'err'); }
+}
+async function extendTalk() {
+  const t = liveTalk(); if (!t) return;
+  await db.collection('fb_talks').doc(t.id).update({ windowSec: firebase.firestore.FieldValue.increment(120) });
+}
+
+// Eligible raters for a talk = registered raters not on the presenting team
+function eligibleCount(t) { return raters.filter(r => !r.team || r.team !== t.team).length; }
+function respCount(id) { return ratings.filter(r => r.talkId === id).length; }
+
+function renderLive() {
+  const nt = nextTalk(), lt = liveTalk();
+  const btn = document.getElementById('next-btn');
+  btn.disabled = !nt;
+  document.getElementById('next-sub').textContent = nt
+    ? `${nt.team} — ${nt.title}` : (sessTalks(sessionId).length ? 'All talks in this session have been opened' : 'Add talks first');
+
+  document.getElementById('live-card').style.display = lt ? '' : 'none';
+  if (lt) {
+    document.getElementById('live-title').textContent = lt.title;
+    document.getElementById('live-team').textContent  = lt.team + (lt.members?.length ? ' · ' + lt.members.join(', ') : '') +
+      (lt.sessionId !== sessionId ? `  (session: ${sess(lt.sessionId)?.name || '?'})` : '');
+    document.getElementById('live-count').textContent = respCount(lt.id);
+    document.getElementById('live-elig').textContent  = raters.length
+      ? `${eligibleCount(lt)} registered device${eligibleCount(lt) === 1 ? '' : 's'} can rate this talk (presenting team excluded). Scores stay hidden until the Results tab.`
+      : 'Scores stay hidden until the Results tab.';
+  }
+
+  const list = sessTalks(sessionId);
+  document.getElementById('queue-empty').style.display = list.length ? 'none' : '';
+  document.getElementById('queue-body').innerHTML = list.map(t => `<tr class="${t.status === 'open' ? 'is-open' : ''}">
+    <td class="muted">${t.order}</td><td><strong>${escHtml(t.team)}</strong></td><td>${escHtml(t.title)}</td>
+    <td>${statusBadge(t)}</td><td class="num">${respCount(t.id)}</td>
+    <td style="text-align:right">${
+      t.status === 'waiting' ? `<button class="btn-s btn-xs" onclick="openTalk('${t.id}')">▶ Open</button>`
+    : t.status === 'closed'  ? `<button class="btn-s btn-xs" onclick="reopenTalk('${t.id}')">↺ Reopen</button>`
+    : `<button class="btn-s btn-xs" onclick="closeTalk('${t.id}')">■ Close</button>`}</td>
+  </tr>`).join('');
+}
+
+// Timer + auto-close. The server enforces the window on its own (rules check
+// openedAt + windowSec), this just keeps the UI and talk status in step.
+let closing = null;
+setInterval(() => {
+  const t = liveTalk(); if (!t || !t.openedAt) return;
+  const left = (closesAt(t) - Date.now()) / 1000;
+  const el = document.getElementById('live-timer');
+  el.textContent = mmss(left); el.style.color = left < 30 ? 'var(--red)' : '';
+  if (left <= 0 && closing !== t.id) { closing = t.id; closeTalk(t.id).finally(() => closing = null); }
+}, 1000);
+
+// ── Results ───────────────────────────────────────────────────────
+let resSel = null;   // Set of selected session ids on the Results tab
+
+function computeSession(sid) {
+  const s = sess(sid), crit = s.criteria, keys = crit.map((_, i) => 'c' + i);
+  const tks = sessTalks(sid);
+  // One response per person per talk. Classroom raters are keyed by student ID,
+  // so a student who used two phones only counts once (latest response wins).
+  const keyOf = r => { const ra = raterByUid(r.uid); return ra?.studentId ? 'id:' + ra.studentId : 'u:' + r.uid; };
+  const best = {};
+  ratings.filter(r => r.sessionId === sid).forEach(r => {
+    const k = r.talkId + '|' + keyOf(r);
+    if (!best[k] || (r.updatedAt?.toMillis?.() || 0) > (best[k].updatedAt?.toMillis?.() || 0)) best[k] = r;
+  });
+  const rows = Object.values(best).map(r => {
+    const vals = keys.map(k => r.scores?.[k]).filter(v => typeof v === 'number');
+    return { ...r, key: keyOf(r), overall: mean(vals) };
+  });
+  // Per-rater normalization: z-score each rater's overall scores across all talks
+  // they rated in this session, then average the z-scores per talk.
+  const byRater = {};
+  rows.forEach(r => (byRater[r.key] = byRater[r.key] || []).push(r.overall));
+  const stats = {};
+  Object.entries(byRater).forEach(([k, v]) => {
+    const mu = mean(v), sd = Math.sqrt(mean(v.map(x => (x - mu) ** 2)));
+    stats[k] = { mu, sd };
+  });
+  rows.forEach(r => { const st = stats[r.key]; r.z = st.sd > 0 ? (r.overall - st.mu) / st.sd : 0; });
+
+  const res = tks.map(t => {
+    const rs = rows.filter(r => r.talkId === t.id);
+    return {
+      talk: t, n: rs.length, rows: rs,
+      crit: keys.map(k => {
+        const v = rs.map(r => r.scores?.[k]).filter(x => typeof x === 'number');
+        const dist = {}; v.forEach(x => dist[x] = (dist[x] || 0) + 1);
+        return { mean: mean(v), dist };
+      }),
+      overall: mean(rs.map(r => r.overall)),
+      median:  median(rs.map(r => r.overall)),
+      norm:    rs.length ? mean(rs.map(r => r.z)) : null,
+      comments: rs.filter(r => r.comment).map(r => ({ text: r.comment, who: raterByUid(r.uid) })),
+    };
+  });
+  return { s, res, rows, pending: tks.filter(t => t.status !== 'closed').length };
+}
+
+function renderResults() {
+  if (!resSel) resSel = new Set(sessionId ? [sessionId] : []);
+  document.getElementById('res-sessions').innerHTML = sessions.map(s =>
+    `<label style="font-size:13px;display:flex;gap:5px;align-items:center;cursor:pointer">
+       <input type="checkbox" ${resSel.has(s.id) ? 'checked' : ''} onchange="toggleResSession('${s.id}', this.checked)"> ${escHtml(s.name)}
+     </label>`).join('');
+
+  const chosen = sessions.filter(s => resSel.has(s.id));
+  let html = '';
+  if (chosen.length > 1) {
+    html += `<div class="card"><div class="card-label">Session comparison</div><div class="tbl-wrap"><table>
+      <thead><tr><th>Session</th><th>Type</th><th class="num">Talks</th><th class="num">Raters</th><th class="num">Responses</th><th class="num">Mean overall</th></tr></thead><tbody>` +
+      chosen.map(s => { const c = computeSession(s.id);
+        return `<tr><td>${escHtml(s.name)}</td><td>${s.kind}</td><td class="num">${c.res.length}</td>
+          <td class="num">${new Set(c.rows.map(r => r.key)).size}</td><td class="num">${c.rows.length}</td>
+          <td class="num">${s.kind === 'feedback' ? '—' : f2(mean(c.rows.map(r => r.overall)))}</td></tr>`; }).join('') +
+      `</tbody></table></div><p class="help" style="margin-top:6px">Sessions with the same criteria get the same columns below, so they can be compared side by side.</p></div>`;
+  }
+  chosen.forEach(s => html += renderSessionResults(computeSession(s.id)));
+  html += renderParticipation(chosen);
+  document.getElementById('res-body').innerHTML = html || '<div class="card help">Choose at least one session.</div>';
+}
+function toggleResSession(id, on) { on ? resSel.add(id) : resSel.delete(id); renderResults(); }
+
+function renderSessionResults({ s, res, pending }) {
+  const fb = s.kind === 'feedback';
+  const ranked = fb ? res : [...res].sort((a, b) => (b.norm ?? -99) - (a.norm ?? -99));
+  const head = s.criteria.map(c => `<th class="num" title="${escHtml(c.help)}">${escHtml(c.label)}</th>`).join('');
+  const body = ranked.map((r, i) => `<tr>
+      ${fb ? '' : `<td class="muted">${r.n ? i + 1 : '—'}</td>`}
+      <td><strong>${escHtml(r.talk.team)}</strong><div class="muted" style="font-size:12px">${escHtml(r.talk.title)}</div></td>
+      <td class="num">${r.n}</td>
+      ${r.crit.map(c => fb
+        ? `<td class="num" style="font-size:12px;white-space:nowrap">${[3, 2, 1].map(v => `<span title="${THREE_LABEL[v]}">${['', '✕', '△', '✓'][v]}${c.dist[v] || 0}</span>`).join(' ')}</td>`
+        : `<td class="num">${f2(c.mean)}</td>`).join('')}
+      ${fb ? '' : `<td class="num"><strong>${f2(r.overall)}</strong></td><td class="num">${f2(r.median)}</td><td class="num">${r.norm == null ? '—' : (r.norm >= 0 ? '+' : '') + r.norm.toFixed(2)}</td>`}
+    </tr>`).join('');
+
+  let awards = '';
+  if (!fb) {
+    // Awards need a fair sample: at least 3 responses (or the session's max, if smaller)
+    const minN = Math.max(1, Math.min(3, ...res.map(r => r.n)));
+    awards = s.criteria.map((c, k) => {
+      const withN = res.filter(r => r.n >= minN && r.crit[k].mean != null);
+      if (!withN.length) return '';
+      const top = Math.max(...withN.map(r => r.crit[k].mean));
+      const who = withN.filter(r => Math.abs(r.crit[k].mean - top) < 1e-9).map(r => escHtml(r.talk.team)).join(' & ');
+      return `<span class="award">🏆 Best ${escHtml(c.label)}: <strong>${who}</strong> (${top.toFixed(2)})</span>`;
+    }).join('');
+  }
+
+  const comments = res.filter(r => r.comments.length).map(r => `<details class="cm">
+      <summary>${escHtml(r.talk.team)} — ${escHtml(r.talk.title)} <span class="muted">(${r.comments.length})</span></summary>
+      <ul>${r.comments.map(c => `<li>${escHtml(c.text)}${c.who?.name ? ` <span class="muted" style="font-size:11px">— ${escHtml(c.who.name)}</span>` : ''}</li>`).join('')}</ul>
+    </details>`).join('');
+
+  return `<div class="card">
+    <div class="card-label">${escHtml(s.name)} — ${fb ? 'feedback' : 'ranking by normalized score'}</div>
+    ${pending ? `<div class="badge b-warn" style="margin-bottom:10px">Session still in progress — ${pending} talk${pending > 1 ? 's' : ''} not closed yet</div>` : ''}
+    <div class="tbl-wrap"><table><thead><tr>
+      ${fb ? '' : '<th>#</th>'}<th>Talk</th><th class="num">n</th>${head}
+      ${fb ? '' : '<th class="num">Overall</th><th class="num">Median</th><th class="num" title="Mean of per-rater z-scores — corrects for harsh/generous raters">Normalized</th>'}
+    </tr></thead><tbody>${body}</tbody></table></div>
+    ${fb ? '<p class="help" style="margin-top:6px">✓ Clear · △ Needs work · ✕ Missing</p>'
+         : '<p class="help" style="margin-top:6px">Normalized = average of each rater\'s z-score (their score relative to how they rated every other talk). 0 = average; ranks use this column.</p>'}
+    ${awards ? `<div style="margin-top:10px">${awards}</div>` : ''}
+    ${comments ? `<div style="margin-top:12px"><div class="card-label">Comments</div>${comments}</div>` : ''}
+  </div>`;
+}
+
+function participation(chosen) {
+  return raters.map(r => {
+    const per = chosen.map(s => {
+      const tks = sessTalks(s.id).filter(t => t.status !== 'waiting' && (!r.team || r.team !== t.team));
+      const done = new Set(ratings.filter(x => x.uid === r.uid && x.sessionId === s.id).map(x => x.talkId));
+      return { rated: tks.filter(t => done.has(t.id)).length, of: tks.length };
+    });
+    return { r, per, total: per.reduce((a, p) => a + p.rated, 0) };
+  }).sort((a, b) => (a.r.studentId || a.r.uid).localeCompare(b.r.studentId || b.r.uid));
+}
+function renderParticipation(chosen) {
+  if (!chosen.length || !raters.length) return '';
+  const rows = participation(chosen);
+  const named = event?.mode === 'classroom';
+  return `<div class="card"><div class="card-label">Participation — talks rated per person (host only)</div>
+    <div class="tbl-wrap"><table><thead><tr>
+      ${named ? '<th>Name</th><th>Student ID</th>' : '<th>Device</th>'}<th>Team</th>
+      ${chosen.map(s => `<th class="num">${escHtml(s.name)}</th>`).join('')}<th class="num">Total</th><th></th>
+    </tr></thead><tbody>${rows.map(({ r, per, total }) => `<tr>
+      ${named ? `<td>${escHtml(r.name)}</td><td class="mono">${escHtml(r.studentId)}</td>` : `<td class="mono">${escHtml(r.uid.slice(0, 8))}</td>`}
+      <td>${escHtml(r.team) || '<span class="muted">—</span>'}</td>
+      ${per.map(p => `<td class="num">${p.rated} / ${p.of}</td>`).join('')}<td class="num"><strong>${total}</strong></td>
+      <td><button class="btn-s btn-xs" title="Delete this registration so the student can sign up again (e.g. picked the wrong team). Their ratings are kept." onclick="resetRater('${r.id}')">reset</button></td>
+    </tr>`).join('')}</tbody></table></div></div>`;
+}
+async function resetRater(id) {
+  const r = raters.find(x => x.id === id);
+  if (!confirm(`Reset registration for ${r.name || r.uid.slice(0, 8)}? They'll be asked for name/ID/team again on their next visit.`)) return;
+  await db.collection('fb_raters').doc(id).delete();
+}
+
+async function exportRatingsCSV() {
+  const chosen = sessions.filter(s => resSel?.has(s.id));
+  if (!chosen.length) { showMsg('Choose a session', 'err'); return; }
+  const out = [['session', 'talk', 'team', 'rater_id', 'criterion', 'score', 'comment', 'timestamp']];
+  for (const s of chosen) {
+    const { rows } = computeSession(s.id);
+    for (const r of rows) {
+      const t = talks.find(x => x.id === r.talkId), rid = await hashId(eventId + '|' + r.key);
+      const ts = r.updatedAt?.toDate?.()?.toISOString() || '';
+      s.criteria.forEach((c, i) => {
+        const v = r.scores?.['c' + i];
+        out.push([s.name, t?.title, t?.team, rid, c.label, s.kind === 'feedback' ? THREE_LABEL[v] || v : v, r.comment, ts]);
+      });
+    }
+  }
+  download(`ratings_${eventId}_${new Date().toISOString().slice(0, 10)}.csv`, out);
+}
+function exportParticipationCSV() {
+  const chosen = sessions.filter(s => resSel?.has(s.id));
+  if (!chosen.length) { showMsg('Choose a session', 'err'); return; }
+  const out = [['name', 'student_id', 'team', ...chosen.map(s => s.name), 'total']];
+  participation(chosen).forEach(({ r, per, total }) =>
+    out.push([r.name, r.studentId, r.team, ...per.map(p => `${p.rated}/${p.of}`), total]));
+  download(`participation_${eventId}_${new Date().toISOString().slice(0, 10)}.csv`, out);
+}
+
+// One private link per talk: its own scores + anonymous comments, no ranking.
+async function publishReports() {
+  const chosen = sessions.filter(s => resSel?.has(s.id));
+  if (!chosen.length) { showMsg('Choose a session', 'err'); return; }
+  if (!confirm('Publish (or update) a private report link for every rated talk in the selected sessions?\nComments are shown to the team as written — check them first.')) return;
+  const links = [];
+  try {
+    for (const s of chosen) {
+      for (const r of computeSession(s.id).res) {
+        if (!r.n) continue;
+        const token = r.talk.reportId || randId(24, 'abcdefghijkmnpqrstuvwxyz23456789');
+        await db.collection('fb_reports').doc(token).set({
+          eventName: event.name, sessionName: s.name, kind: s.kind, scale: s.scale,
+          title: r.talk.title, team: r.talk.team, members: r.talk.members || [], n: r.n,
+          overall: s.kind === 'feedback' ? null : r.overall,
+          criteria: s.criteria.map((c, i) => ({ label: c.label, help: c.help, mean: r.crit[i].mean, dist: r.crit[i].dist })),
+          comments: r.comments.map(c => c.text).sort(() => Math.random() - .5),
+          publishedAt: TS(),
+        });
+        if (!r.talk.reportId) await db.collection('fb_talks').doc(r.talk.id).update({ reportId: token });
+        links.push([r.talk.team, r.talk.title, location.href.replace(/admin\.html.*$/, '') + 'report.html?r=' + token]);
+      }
+    }
+  } catch (e) { showMsg(e.message, 'err'); return; }
+  const box = document.getElementById('report-links');
+  box.style.display = '';
+  box.innerHTML = `<div class="field-row" style="margin-bottom:6px"><strong style="font-size:13px">${links.length} report links</strong>
+      <button class="btn-s btn-xs" onclick="copyText(this.dataset.t, 'All links copied')" data-t="${escHtml(links.map(l => l[0] + '\t' + l[2]).join('\n'))}">⧉ Copy all</button></div>
+    <table><tbody>${links.map(l => `<tr><td><strong>${escHtml(l[0])}</strong></td><td class="muted">${escHtml(l[1])}</td>
+      <td class="mono"><a href="${escHtml(l[2])}" target="_blank">${escHtml(l[2].split('?')[1])}</a></td></tr>`).join('')}</tbody></table>`;
+  showMsg('Reports published');
+}
+</script>
+</body>
+</html>

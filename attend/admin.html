@@ -150,6 +150,18 @@ tr:last-child td{border-bottom:none}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
 .filter-row select{width:auto;min-width:160px}
 
+/* ATTENDANCE SWITCH — green = attendance on, gray = feedback only */
+.mode-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--rs);
+          background:var(--bg);margin-bottom:12px}
+.switch{position:relative;width:52px;height:28px;border-radius:999px;border:none;flex-shrink:0;
+        background:#B4B2A9;cursor:pointer;transition:background .2s}
+.switch.on{background:#1D9E75}
+.switch .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+              background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.switch.on .knob{left:27px}
+.mode-title{font-size:14px;font-weight:600}
+.mode-sub{font-size:12px;color:var(--muted);margin-top:1px}
+
 /* INSERT in <style> */
 .modal-overlay {
   display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);
@@ -244,18 +256,23 @@ body.dark {
         <div class="class-selector" id="class-selector"></div>
         <div id="selected-class-info" style="margin-top:10px;font-size:13px;color:var(--muted);display:none"></div>
 
-        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-          <label class="lbl" for="oneoff-name">Or start a one-off session (talk, presentation, guest lecture)</label>
-          <div class="field-row">
-            <input type="text" id="oneoff-name" placeholder="e.g. KCSE Conference Talk" style="flex:1;min-width:220px" onkeydown="if(event.key==='Enter'){event.preventDefault();useOneOffSession();}">
-            <button class="btn-s" onclick="useOneOffSession()">Use this session</button>
-          </div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">
+          Rating team presentations or a conference talk?
+          Use the <a href="../feedback/admin.html" style="color:var(--teal)">Talk feedback app →</a>
         </div>
       </div>
 
       <!-- Session control -->
       <div class="card">
         <div class="card-label">Session control</div>
+        <div class="mode-row">
+          <button type="button" class="switch on" id="att-switch" role="switch" aria-checked="true"
+                  aria-labelledby="att-switch-title" onclick="toggleAttendanceMode()"><span class="knob"></span></button>
+          <div>
+            <div class="mode-title" id="att-switch-title">Attendance: ON</div>
+            <div class="mode-sub" id="att-switch-sub">Name + student ID required · comment optional · counts in gradebook</div>
+          </div>
+        </div>
         <div class="field-row">
           <button class="btn-g" id="start-btn" onclick="startSession()">▶ Start session</button>
           <button class="btn-r" id="stop-btn"  onclick="stopSession()" style="display:none">■ Stop</button>
@@ -407,7 +424,7 @@ body.dark {
         <div class="tbl-wrap" id="hist-wrap" style="display:none">
           <table>
             <thead><tr>
-              <th scope="col">Class</th><th scope="col">Semester</th><th scope="col">Session ID</th>
+              <th scope="col">Class</th><th scope="col">Mode</th><th scope="col">Semester</th><th scope="col">Session ID</th>
               <th scope="col">Started</th><th scope="col">Ended</th><th scope="col">Scans</th><th scope="col">Submitted</th><th scope="col">Off-campus</th>
             </tr></thead>
             <tbody id="hist-body"></tbody>
@@ -443,6 +460,7 @@ body.dark {
             <thead><tr>
               <th scope="col">Time</th>
               <th scope="col">Class</th>
+              <th scope="col">From</th>
               <th scope="col">Feedback</th>
             </tr></thead>
             <tbody id="fb-body"></tbody>
@@ -476,6 +494,7 @@ body.dark {
           <li><strong>wk1-mark</strong> — week 1 had exactly 1 QR session</li>
           <li><strong>wk2-1-mark, wk2-2-mark</strong> — week 2 had 2 sessions (numbered by time order)</li>
           <li>Weeks with no sessions (holidays, forgotten) are simply skipped</li>
+          <li>Sessions run with <strong>Attendance OFF</strong> (feedback only) are skipped — unless attendance was switched on at some point during that session</li>
           <li>Each QR "Start session" click = one column; multiple starts per class day each get their own column</li>
         </ul>
       </div>
@@ -531,6 +550,10 @@ let unsubSession  = null;
 window.logs       = [];
 let lastQrToken   = null;
 let allHistory    = [];
+// Attendance switch. ON = take attendance (name + ID required). OFF = anonymous-ish
+// class feedback (name/ID optional, comment required; not counted in the gradebook).
+// The last choice is remembered on this laptop; a live session's value always wins.
+let attendanceMode = localStorage.getItem('attend-mode') !== 'feedback';
 
 // ── Build class selector ───────────────────────────────────────
 function buildClassSelector() {
@@ -565,47 +588,49 @@ function selectClass(cls, btn) {
     `<strong>${cls.name}</strong> · ${cls.nameKo} · ${school.label} · ${cls.semester} · ${cls.students} students`;
 }
 
-// ── One-off sessions (talks, presentations, guest lectures) ────
-// Not part of the CLASSES config — these never appear in the gradebook
-// export (that needs a real recurring class), but they flow through the
-// exact same sessions/session_history/logs collections, so Access log,
-// Session history, and Session feedback all work for them unchanged.
-function slugify(str) {
-  return str.trim().toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 60) || 'session';
+// ── Attendance switch ──────────────────────────────────────────
+function renderAttendanceSwitch() {
+  const sw = document.getElementById('att-switch');
+  sw.classList.toggle('on', attendanceMode);
+  sw.setAttribute('aria-checked', attendanceMode ? 'true' : 'false');
+  document.getElementById('att-switch-title').textContent =
+    attendanceMode ? 'Attendance: ON' : 'Attendance: OFF — feedback only';
+  document.getElementById('att-switch-sub').textContent = attendanceMode
+    ? 'Name + student ID required · comment optional · counts in gradebook'
+    : 'Name + student ID optional · comment required · not counted in gradebook';
+  const lbl = document.getElementById('att-progress-label');
+  if (lbl) lbl.textContent = attendanceMode ? 'Attendance progress' : 'Feedback progress';
 }
 
-function useOneOffSession() {
-  if (sessionActive) { alert('⚠️ Stop the current session before starting a new one.'); return; }
-  const input = document.getElementById('oneoff-name');
-  const name  = input.value.trim();
-  if (!name) { alert('⚠️ Please enter a session name.'); return; }
-
-  document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('selected'));
-  const cls = {
-    id:       'talk-' + slugify(name) + '-' + Date.now().toString(36),
-    name:     name,
-    nameKo:   '',
-    school:   'TALK',
-    semester: new Date().getFullYear() + '-oneoff',
-    students: 0,
-    isOneOff: true
-  };
-  selectedClass = cls;
-  document.getElementById('selected-class-info').style.display = '';
-  document.getElementById('selected-class-info').innerHTML =
-    `<strong>${escHtml(cls.name)}</strong> · one-off session · id: <code>${escHtml(cls.id)}</code>`;
+// Can be flipped before or during a session. Students' open pages switch live.
+// session_history.attendance only ever goes false → true mid-session, so a session
+// that took attendance at any point stays in the gradebook export.
+async function toggleAttendanceMode() {
+  attendanceMode = !attendanceMode;
+  localStorage.setItem('attend-mode', attendanceMode ? 'attendance' : 'feedback');
+  renderAttendanceSwitch();
+  if (!sessionActive) return;
+  try {
+    await db.collection('sessions').doc('current').update({ attendance: attendanceMode });
+    if (attendanceMode && sessionId) {
+      await db.collection('session_history').doc(sessionId).update({ attendance: true });
+    }
+    showMsg(attendanceMode ? 'Attendance switched ON for this session.'
+                           : 'Attendance OFF — students now see the feedback form.', 'ok');
+  } catch(e) { showMsg('Error: ' + e.message, 'err'); }
 }
 
 // ── Auth ───────────────────────────────────────────────────────
 auth.onAuthStateChanged(user => {
-  if (user && user.email === PROFESSOR_EMAIL) {
+  if (user && user.isAnonymous) {
+    // Left over from testing the /feedback audience page in this browser — not an error.
+    auth.signOut();
+  } else if (user && user.email === PROFESSOR_EMAIL) {
     document.getElementById('auth-screen').style.display = 'none';
     document.getElementById('main-screen').style.display = 'block';
     document.getElementById('user-email').textContent = user.email;
     buildClassSelector();
+    renderAttendanceSwitch();
     buildAttendanceClassSelector();
     initListeners();
     loadHistory();
@@ -637,12 +662,14 @@ function initListeners() {
       sessionId     = d.sessionId;
       currentToken  = d.token;
       tokenSetAt    = typeof d.tokenSetAt === 'number' ? d.tokenSetAt : Date.now();
+      attendanceMode = !(d.attendance === false || d.isOneOff);
+      renderAttendanceSwitch();
       setBadge(true);
       document.getElementById('start-btn').style.display = 'none';
       document.getElementById('stop-btn').style.display  = '';
       document.getElementById('session-info').style.display = '';
       document.getElementById('session-info').textContent =
-        `Session ${sessionId} · Class: ${d.className || '—'} · Token rotates every ${TOKEN_INTERVAL_SECONDS}s`;
+        `Session ${sessionId} · Class: ${d.className || '—'} · ${attendanceMode ? 'Attendance' : 'Feedback only'} · Token rotates every ${TOKEN_INTERVAL_SECONDS}s`;
       document.getElementById('countdown-wrap').style.display = '';
       document.getElementById('url-display').style.display    = '';
       document.getElementById('url-display').textContent      = studentUrl();
@@ -701,7 +728,7 @@ async function startSession() {
       school:       cls.school,
       semester:     cls.semester,
       totalStudents:cls.students,
-      isOneOff:     !!cls.isOneOff,
+      attendance:   attendanceMode,
       startedAt:    firebase.firestore.FieldValue.serverTimestamp(),
       startedBy:    auth.currentUser.email
     });
@@ -711,11 +738,12 @@ async function startSession() {
       classId:      cls.id, className: cls.name,
       school:       cls.school, semester: cls.semester,
       totalStudents:cls.students,
-      isOneOff:     !!cls.isOneOff,
+      attendance:   attendanceMode,
       startedAt:    firebase.firestore.FieldValue.serverTimestamp()
     });
     tokenSetAt = startTs;
-    showMsg('Session started — QR code is live.','ok');
+    showMsg(attendanceMode ? 'Session started — QR code is live.'
+                           : 'Feedback session started — QR code is live (attendance OFF).','ok');
   } catch(e) { showMsg('Error: '+e.message,'err'); }
 }
 
@@ -819,7 +847,7 @@ function updateStats() {
   document.getElementById('att-rate').textContent       =
     logs.length>0?Math.round(subs/logs.length*100)+'% of scanners submitted':'—';
   document.getElementById('att-progress-label').textContent =
-    selectedClass?.isOneOff ? 'Feedback progress' : 'Attendance progress';
+    attendanceMode ? 'Attendance progress' : 'Feedback progress';
   const wEl = document.getElementById('offcampus-warn');
   if (offCmp>0) {
     wEl.style.display='flex';
@@ -876,12 +904,19 @@ function renderHistory(rows) {
     const school = SCHOOLS[h.school]||{color:'#888',label:h.school||'—'};
     return `<tr>
       <td><span class="school-dot" style="background:${escHtml(school.color)};display:inline-block;margin-right:5px"></span>${escHtml(h.className||h.classId)||'—'}</td>
+      <td>${countsAsAttendance(h) ? '<span class="badge b-on">Attendance</span>' : '<span class="badge b-info">Feedback</span>'}</td>
       <td>${escHtml(h.semester)||'—'}</td>
       <td class="mono" style="font-size:11px">${escHtml(h.sessionId)}</td>
       <td style="font-size:12px">${st}</td><td style="font-size:12px">${en}</td>
       <td>${h.scans??'—'}</td><td>${h.submissions??'—'}</td><td>${h.offCampusCount??'—'}</td>
     </tr>`;
   }).join('');
+}
+
+// Sessions run with the Attendance switch OFF (and legacy one-off talks) are
+// feedback-only: shown in history, skipped by the gradebook export.
+function countsAsAttendance(h) {
+  return h.attendance !== false && !h.isOneOff && h.school !== 'TALK';
 }
 
 function clearHistory() {
@@ -966,6 +1001,7 @@ function loadFeedback() {
     return `<tr>
       <td class="mono" style="font-size:11px;white-space:nowrap">${ts}</td>
       <td style="font-size:12px">${escHtml(l.className) || '—'}</td>
+      <td style="font-size:12px;color:var(--muted)">${escHtml(l.studentName || l.studentId) || 'anonymous'}</td>
       <td style="line-height:1.6">${escHtml(l.feedback)}</td>
     </tr>`;
   }).join('');
@@ -981,9 +1017,10 @@ function exportFeedbackCSV() {
 
   const rows = filtered.map(l => {
     const t = l.timestamp?.toDate?.()?.toISOString() || '';
-    return [t, l.className||'', (l.feedback||'').replace(/,/g,';')].join(',');
+    return [t, l.className||'', (l.studentName||'').replace(/,/g,' '), l.studentId||'',
+            (l.feedback||'').replace(/[\r\n]+/g,' ').replace(/,/g,';')].join(',');
   });
-  const blob = new Blob([['Time,Class,Feedback',...rows].join('\n')], {type:'text/csv'});
+  const blob = new Blob(['\uFEFF' + ['Time,Class,Name,Student ID,Feedback',...rows].join('\n')], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `feedback_${new Date().toISOString().slice(0,10)}.csv`;
@@ -1005,7 +1042,7 @@ function switchTab(id,btn) {
 // ── Status ─────────────────────────────────────────────────────
 function showMsg(txt,type) {
   const el=document.getElementById('status-msg');
-  el.textContent=txt; el.className=type==='ok'?'msg-ok':'msg-err'; el.style.display='';
+  el.textContent=txt; el.className=type==='ok'?'msg-ok':'msg-err'; el.style.display='block';
   setTimeout(()=>{el.style.display='none';},5000);
 }
 
@@ -1230,12 +1267,15 @@ async function exportAttendanceReport() {
     // 1. Fetch all session_history docs for this class (client-side sort avoids composite index)
     const histSnap = await db.collection('session_history')
       .where('classId', '==', classId).get();
-    const sessions = histSnap.docs.map(d => d.data())
-      .filter(s => s.startedAt)
+    const allSess  = histSnap.docs.map(d => d.data()).filter(s => s.startedAt);
+    const skipped  = allSess.filter(s => !countsAsAttendance(s)).length;
+    const sessions = allSess.filter(countsAsAttendance)
       .sort((a, b) => a.startedAt.toDate() - b.startedAt.toDate());
 
     if (!sessions.length) {
-      statusEl.textContent = 'No sessions recorded for this class yet.';
+      statusEl.textContent = skipped
+        ? `No attendance sessions for this class (${skipped} feedback-only session${skipped>1?'s':''} skipped).`
+        : 'No sessions recorded for this class yet.';
       return;
     }
     statusEl.textContent = `Found ${sessions.length} session(s). Loading attendance logs…`;
@@ -1336,7 +1376,8 @@ async function exportAttendanceReport() {
 
     statusEl.innerHTML =
       `✅ Exported: <strong>${studentIds.length}</strong> students × <strong>${columns.length}</strong> sessions ` +
-      `(${weekKeys.length} week${weekKeys.length !== 1 ? 's' : ''}).<br>` +
+      `(${weekKeys.length} week${weekKeys.length !== 1 ? 's' : ''})` +
+      (skipped ? ` · ${skipped} feedback-only session${skipped>1?'s':''} skipped` : '') + `.<br>` +
       `Columns: ${columns.map(c => c.label).join(', ')}`;
 
   } catch(e) {
@@ -1371,7 +1412,7 @@ function exportFilteredCSV() {
     const t = l.timestamp?.toDate?.()?.toISOString() || '';
     return [t, l.className||'', l.studentName||'', l.studentId||'',
             l.ip||'', l.onCampus?'Yes':'No', l.submitted?'Yes':'No',
-            (l.feedback||'').replace(/,/g,''), l.sessionId||''].join(',');
+            (l.feedback||'').replace(/[\r\n]+/g,' ').replace(/,/g,''), l.sessionId||''].join(',');
   });
   const blob = new Blob(
     [['Time,Class,Name,Student ID,IP,On Campus,Submitted,Feedback,Session ID',...rows].join('\n')],

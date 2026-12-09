@@ -1,24 +1,37 @@
-// Paste into: Firebase Console → Firestore Database → Rules tab
-// Replace YOUR_EMAIL with your actual professor Google account email.
+// Firestore rules for the WHOLE aaronkr-courses Firebase project:
+//   • /attend/    — QR attendance   (sessions, session_history, logs)
+//   • /feedback/  — talk ratings     (fb_events, fb_sessions, fb_talks, fb_raters, fb_ratings, fb_reports)
+// A Firebase project has only one rules file, so both apps live here.
+//
+// Paste into: Firebase Console → Firestore Database → Rules tab → Publish
+// Replace YOUR_EMAIL with your actual professor Google account email (ONE place: isProf()).
 
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function isProf() {
+      return request.auth != null
+          && request.auth.token.email == "YOUR_EMAIL";
+    }
+
+    // ════════════════════════════════════════════════════════════
+    //  ATTEND  (/attend/)
+    // ════════════════════════════════════════════════════════════
+
     // ── Current session ─────────────────────────────────────────
-    // Students read this to check if a session is active + get the token.
-    // Only the professor can write (start / stop / rotate token).
+    // Students read this to check if a session is active + get the token
+    // and whether Attendance is ON (attendance: true) or feedback-only.
+    // Only the professor can write (start / stop / rotate token / flip switch).
     match /sessions/current {
       allow read:  if true;
-      allow write: if request.auth != null
-                   && request.auth.token.email == "YOUR_EMAIL";
+      allow write: if isProf();
     }
 
     // ── Session history ─────────────────────────────────────────
     // Professor-only — stores completed session summaries.
     match /session_history/{id} {
-      allow read, write: if request.auth != null
-                         && request.auth.token.email == "YOUR_EMAIL";
+      allow read, write: if isProf();
     }
 
     // ── Attendance logs ─────────────────────────────────────────
@@ -35,15 +48,107 @@ service cloud.firestore {
                     && request.resource.data.tokenUsed ==
                          get(/databases/$(database)/documents/sessions/current).data.token;
 
-      // Students UPDATE their own (unsubmitted) entry to attach name + ID.
+      // Students UPDATE their own (unsubmitted) entry to attach name + ID + feedback.
       // Professors can update any entry (e.g. corrections).
-      allow update: if resource.data.submitted == false
-                    || (request.auth != null
-                        && request.auth.token.email == "YOUR_EMAIL");
+      allow update: if resource.data.submitted == false || isProf();
 
       // Only the professor can read or delete log entries.
-      allow read, delete: if request.auth != null
-                          && request.auth.token.email == "YOUR_EMAIL";
+      allow read, delete: if isProf();
+    }
+
+    // ════════════════════════════════════════════════════════════
+    //  FEEDBACK  (/feedback/)
+    //  Audience devices sign in with Firebase ANONYMOUS auth, so every
+    //  phone has a stable uid. That uid is what makes "one response per
+    //  person per talk" and "edit until it closes" enforceable here.
+    // ════════════════════════════════════════════════════════════
+
+    // Events, sessions and talks: anyone may GET a single doc by id (the
+    // audience page needs the event, its open talk and that talk's
+    // criteria), but only the professor may LIST them or write.
+    match /fb_events/{eventId} {
+      allow get:          if true;
+      allow list, write:  if isProf();
+    }
+    match /fb_sessions/{sessionId} {
+      allow get:          if true;
+      allow list, write:  if isProf();
+    }
+    match /fb_talks/{talkId} {
+      allow get:          if true;
+      allow list, write:  if isProf();
+    }
+
+    // ── Raters: doc id = <eventId>_<uid> ────────────────────────
+    // Created once per device per event. Classroom events require a
+    // student ID. A rater can't change their own team afterwards (that
+    // would let them rate their own team) — the professor can delete
+    // the doc to let them re-register.
+    match /fb_raters/{raterId} {
+      allow get: if isProf()
+                 || (request.auth != null
+                     && (resource == null || resource.data.uid == request.auth.uid));
+      allow list, delete: if isProf();
+
+      allow create: if request.auth != null
+                    && raterId == request.resource.data.eventId + '_' + request.auth.uid
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.name      is string && request.resource.data.name.size()      <= 80
+                    && request.resource.data.studentId is string && request.resource.data.studentId.size() <= 40
+                    && request.resource.data.team      is string && request.resource.data.team.size()      <= 80
+                    && exists(/databases/$(database)/documents/fb_events/$(request.resource.data.eventId))
+                    && (get(/databases/$(database)/documents/fb_events/$(request.resource.data.eventId)).data.mode != 'classroom'
+                        || (request.resource.data.studentId.size() > 0 && request.resource.data.name.size() > 0));
+
+      allow update: if isProf()
+                    || (request.auth != null
+                        && resource.data.uid == request.auth.uid
+                        && request.resource.data.uid     == resource.data.uid
+                        && request.resource.data.eventId == resource.data.eventId
+                        && request.resource.data.team    == resource.data.team);
+    }
+
+    // ── Ratings: doc id = <talkId>_<uid> → one per person per talk ──
+    match /fb_ratings/{ratingId} {
+      allow get: if isProf()
+                 || (request.auth != null
+                     && (resource == null || resource.data.uid == request.auth.uid));
+      allow list, delete: if isProf();
+
+      allow create: if validRating(ratingId);
+      // Edit until the talk closes; at most one save every 2 s (simple rate limit).
+      allow update: if validRating(ratingId)
+                    && resource.data.uid == request.auth.uid
+                    && request.time > resource.data.updatedAt + duration.value(2, 's');
+    }
+
+    function validRating(ratingId) {
+      let d = request.resource.data;
+      let t = get(/databases/$(database)/documents/fb_talks/$(d.talkId)).data;
+      let s = get(/databases/$(database)/documents/fb_sessions/$(t.sessionId)).data;
+      let r = get(/databases/$(database)/documents/fb_raters/$(t.eventId + '_' + request.auth.uid)).data;
+      return request.auth != null
+          && ratingId == d.talkId + '_' + request.auth.uid
+          && d.uid       == request.auth.uid
+          && d.eventId   == t.eventId
+          && d.sessionId == t.sessionId
+          // talk must be open, and still inside its window (+20 s grace for slow phones)
+          && t.status == 'open'
+          && request.time < t.openedAt + duration.value(t.windowSec + 20, 's')
+          // cannot rate your own team
+          && (r.team == '' || r.team != t.team)
+          && d.scores is map && d.scores.size() <= 10
+          && d.comment is string && d.comment.size() <= 1000
+          && d.comment.size() >= s.commentMin
+          && d.updatedAt == request.time;
+    }
+
+    // ── Team reports: doc id = long random token ────────────────
+    // Written by the professor ("Publish team reports"); anyone holding
+    // the link can read that ONE report, nobody can list them.
+    match /fb_reports/{reportId} {
+      allow get:          if true;
+      allow list, write:  if isProf();
     }
   }
 }

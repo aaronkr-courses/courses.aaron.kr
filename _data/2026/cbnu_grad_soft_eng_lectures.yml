@@ -192,11 +192,11 @@
   supp:
   readings:
   hw:
-  slides:
+  slides: "https://docs.google.com/presentation/d/1IUYgNjGs2lb8P0cYGM79BDyVo3-59KS9TaWSYR2QXO4/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-soft-eng/
+  img: 2026/cbnu-grad-soft-eng/15-licensing.jpg
   logistics: >
-    Presentation rehearsal
+    Presentation + live code walkthrough
 
 - date: 12/15
   week: 16

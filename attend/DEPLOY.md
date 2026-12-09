@@ -63,8 +63,10 @@ Live URLs:
 
 1. Firebase Console → **Firestore Database → Rules**
 2. Delete existing rules, paste the contents of `firestore.rules`
-3. Replace `YOUR_EMAIL@jbnu.ac.kr` with your real email (2 places)
+   (this one file covers both `/attend/` and `/feedback/` — a Firebase project has a single rules file)
+3. Replace `YOUR_EMAIL` with your real email (1 place: the `isProf()` function)
 4. Click **Publish**
+5. For `/feedback/`: **Authentication → Sign-in method → Anonymous → Enable** (see `../feedback/SETUP.md`)
 
 ---
 

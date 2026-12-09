@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>발표 피드백 결과 · Talk Feedback Report</title>
+<script src="../attend/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{
+  --teal:#0F6E56;--teal-lt:#E1F5EE;--teal-md:#1D9E75;
+  --red:#993C1D;--red-lt:#FAECE7;--amber:#854F0B;--amber-lt:#FAEEDA;
+  --border:#D3D1C7;--bg:#F5F5F2;--surface:#FFF;--text:#2C2C2A;--muted:#888780;--r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);
+     color:var(--text);padding:1.5rem 1rem;display:flex;justify-content:center}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+      padding:1.75rem 1.5rem;width:100%;max-width:620px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font-size:21px;margin:4px 0 2px;line-height:1.3}
+.team{font-size:13px;color:var(--muted)}
+.n{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--teal-lt);color:var(--teal);font-size:12px;font-weight:600}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:1.5rem 0 .6rem}
+.crit{padding:10px 0;border-bottom:1px solid var(--border)}
+.crit:last-child{border-bottom:none}
+.crit-top{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:14px}
+.crit-help{font-size:12px;color:var(--muted);margin-top:2px}
+.bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:6px;display:flex}
+.bar span{display:block;height:100%}
+.legend{font-size:11px;color:var(--muted);margin-top:4px}
+ul.comments{list-style:none}
+ul.comments li{padding:10px 12px;background:var(--bg);border-radius:var(--rs);margin-bottom:8px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.empty{text-align:center;color:var(--muted);padding:2rem 0}
+.foot{font-size:11px;color:var(--muted);margin-top:1.25rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="card" id="out"><div class="empty">Loading…</div></div>
+<script>
+function escHtml(s){return s==null?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+firebase.initializeApp(FIREBASE_CONFIG);
+const out = document.getElementById('out');
+const token = new URLSearchParams(location.search).get('r') || '';
+
+(async () => {
+  if (!token) { out.innerHTML = '<div class="empty">링크가 올바르지 않습니다 · Invalid link</div>'; return; }
+  let d;
+  try {
+    const snap = await firebase.firestore().collection('fb_reports').doc(token).get();
+    if (!snap.exists) throw new Error('missing');
+    d = snap.data();
+  } catch (e) { out.innerHTML = '<div class="empty">보고서를 찾을 수 없습니다 · Report not found</div>'; return; }
+
+  const fb = d.kind === 'feedback';
+  const crit = d.criteria.map(c => {
+    let right, bar;
+    if (fb) {
+      const n = (c.dist[3] || 0) + (c.dist[2] || 0) + (c.dist[1] || 0) || 1;
+      right = '';
+      bar = `<div class="bar">
+          <span style="width:${(c.dist[3]||0)/n*100}%;background:var(--teal-md)"></span>
+          <span style="width:${(c.dist[2]||0)/n*100}%;background:#E3A44B"></span>
+          <span style="width:${(c.dist[1]||0)/n*100}%;background:#D2694A"></span></div>
+        <div class="legend">명확 Clear ${c.dist[3]||0} · 보완 필요 Needs work ${c.dist[2]||0} · 없음 Missing ${c.dist[1]||0}</div>`;
+    } else {
+      right = c.mean == null ? '—' : c.mean.toFixed(2) + ' / 5';
+      bar = `<div class="bar"><span style="width:${(c.mean||0)/5*100}%;background:var(--teal-md)"></span></div>`;
+    }
+    return `<div class="crit"><div class="crit-top"><span>${escHtml(c.label)}</span><span>${right}</span></div>
+      ${c.help ? `<div class="crit-help">${escHtml(c.help)}</div>` : ''}${bar}</div>`;
+  }).join('');
+
+  out.innerHTML = `
+    <div class="eyebrow">${escHtml(d.eventName)} · ${escHtml(d.sessionName)}</div>
+    <h1>${escHtml(d.title)}</h1>
+    <div class="team">${escHtml(d.team)}${d.members?.length ? ' · ' + escHtml(d.members.join(', ')) : ''}</div>
+    <div class="n">${d.n} 명 응답 · ${d.n} response${d.n === 1 ? '' : 's'}${!fb && d.overall != null ? ` · 평균 Overall ${d.overall.toFixed(2)} / 5` : ''}</div>
+    <h2>${fb ? '항목별 피드백 · Feedback by criterion' : '항목별 점수 · Scores by criterion'}</h2>
+    ${crit}
+    <h2>코멘트 · Comments (${d.comments.length})</h2>
+    ${d.comments.length ? `<ul class="comments">${d.comments.map(c => `<li>${escHtml(c)}</li>`).join('')}</ul>`
+                        : '<div class="empty" style="padding:1rem 0">코멘트 없음 · No comments</div>'}
+    <div class="foot">익명 응답입니다 · All responses are anonymous. This page shows only your team's results.</div>`;
+  document.title = d.title + ' · 피드백 결과';
+})();
+</script>
+</body>
+</html>
