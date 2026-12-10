@@ -74,6 +74,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal-md);outline
        background:none;font-size:13px;cursor:pointer;color:var(--text);white-space:nowrap}
 .btn-s:hover{background:var(--gray-lt)}
 .btn-xs{padding:3px 8px;font-size:12px}
+.btn-r:hover{filter:brightness(1.12)}
+td.drag{cursor:grab;color:var(--muted);user-select:none;font-size:16px;letter-spacing:-3px;padding-right:2px;width:1%}
+td.drag:hover{color:var(--text)}
+tr.dragging{opacity:.45;background:var(--gray-lt)}
 
 .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;
        border-radius:999px;font-size:11px;font-weight:500;white-space:nowrap}
@@ -197,6 +201,7 @@ body.dark{
               <button class="btn-g" style="font-size:12px;padding:7px 14px" onclick="openQRModal()">⤢ Fullscreen QR</button>
               <button class="btn-s" onclick="copyText(audienceUrl(), 'Link copied')">⧉ Copy link</button>
               <button class="btn-s" onclick="window.open(audienceUrl(), '_blank')">↗ Open audience page</button>
+              <button class="btn-r btn-xs" style="margin-left:auto" onclick="deleteEvent()" title="Delete this event and everything in it">🗑 Delete event</button>
             </div>
             <p class="help" style="margin-top:8px">This QR never changes — put it on your last slide or print it. It always shows whichever talk is open now.</p>
           </div>
@@ -233,6 +238,7 @@ body.dark{
           <button class="btn-g" id="ss-save" onclick="saveSession()">Save session</button>
           <button class="btn-s" onclick="toggleBox('ss-form', false)">Cancel</button>
           <span class="help" id="ss-form-warn"></span>
+          <button class="btn-r" id="ss-del-btn" style="margin-left:auto;display:none" onclick="deleteSession()">🗑 Delete session</button>
         </div>
       </div>
     </div>
@@ -285,9 +291,10 @@ body.dark{
         <div class="card">
           <div class="card-label">Talks in this session</div>
           <div class="tbl-wrap"><table>
-            <thead><tr><th>#</th><th>Team</th><th>Title</th><th>Members</th><th>Status</th><th></th></tr></thead>
+            <thead><tr><th></th><th>#</th><th>Team</th><th>Title</th><th>Members</th><th>Status</th><th></th></tr></thead>
             <tbody id="talks-body"></tbody>
           </table></div>
+          <p class="help" style="margin-top:8px">Drag <strong>⋮⋮</strong> to reorder. <strong>Open next talk</strong> follows this order.</p>
         </div>
       </div>
 
@@ -563,6 +570,7 @@ function openSessionForm(edit) {
   document.getElementById('ss-form-warn').textContent = n
     ? `⚠️ ${n} responses exist — scores are stored by criterion position, so don't reorder or remove criteria.` : '';
   document.getElementById('ss-save').textContent = editingSession ? 'Save changes' : 'Create session';
+  document.getElementById('ss-del-btn').style.display = editingSession ? '' : 'none';
   toggleBox('ss-form', true);
 }
 function applyKindDefaults() {
@@ -641,9 +649,11 @@ function statusBadge(t) {
 }
 
 function renderTalks() {
+  if (dragRow) return;          // don't redraw the table under the mouse mid-drag
   const list = sessTalks(sessionId);
-  document.getElementById('talks-body').innerHTML = list.map((t, i) => `<tr>
-    <td class="muted">${t.order}</td>
+  document.getElementById('talks-body').innerHTML = list.map((t, i) => `<tr data-id="${t.id}">
+    <td class="drag" title="Drag to reorder" aria-label="Drag to reorder">⋮⋮</td>
+    <td class="muted">${i + 1}</td>
     <td><strong>${escHtml(t.team)}</strong></td>
     <td>${escHtml(t.title)}</td>
     <td class="muted" style="font-size:12px">${escHtml((t.members || []).join(', '))}</td>
@@ -652,8 +662,111 @@ function renderTalks() {
       <button class="btn-s btn-xs" ${i === 0 ? 'disabled' : ''} onclick="moveTalk('${t.id}',-1)" aria-label="Move up">↑</button>
       <button class="btn-s btn-xs" ${i === list.length - 1 ? 'disabled' : ''} onclick="moveTalk('${t.id}',1)" aria-label="Move down">↓</button>
       <button class="btn-s btn-xs" onclick="editTalk('${t.id}')">✎</button>
-      <button class="btn-s btn-xs" style="color:var(--red)" onclick="deleteTalk('${t.id}')">✕</button>
-    </td></tr>`).join('') || '<tr><td colspan="6" class="muted" style="text-align:center;padding:1rem">No talks yet.</td></tr>';
+      <button class="btn-r btn-xs" onclick="deleteTalk('${t.id}')" title="Delete this talk and its responses">🗑 Delete</button>
+    </td></tr>`).join('') || '<tr><td colspan="7" class="muted" style="text-align:center;padding:1rem">No talks yet.</td></tr>';
+}
+
+// ── Drag-and-drop reordering (grab the ⋮⋮ handle) ────────────────
+let dragRow = null;
+(() => {
+  const tb = document.getElementById('talks-body');
+  // Only the handle starts a drag, so text in the row stays selectable.
+  tb.addEventListener('mousedown', e => {
+    const tr = e.target.closest('tr[data-id]');
+    if (tr) tr.draggable = !!e.target.closest('td.drag');
+  });
+  tb.addEventListener('dragstart', e => {
+    dragRow = e.target.closest('tr[data-id]');
+    if (!dragRow) return;
+    dragRow.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', dragRow.dataset.id);   // Firefox needs data set
+  });
+  tb.addEventListener('dragover', e => {
+    if (!dragRow) return;
+    e.preventDefault();
+    const tr = e.target.closest('tr[data-id]');
+    if (!tr || tr === dragRow) return;
+    const r = tr.getBoundingClientRect();
+    tb.insertBefore(dragRow, e.clientY > r.top + r.height / 2 ? tr.nextSibling : tr);
+  });
+  tb.addEventListener('drop', e => e.preventDefault());
+  tb.addEventListener('dragend', async () => {
+    if (!dragRow) return;
+    dragRow.classList.remove('dragging'); dragRow.draggable = false; dragRow = null;
+    const ids = [...tb.querySelectorAll('tr[data-id]')].map(tr => tr.dataset.id);
+    await saveTalkOrder(ids);
+  });
+})();
+async function saveTalkOrder(ids) {
+  const batch = db.batch(); let n = 0;
+  ids.forEach((id, i) => {
+    const t = talks.find(x => x.id === id);
+    if (t && t.order !== i + 1) { batch.update(db.collection('fb_talks').doc(id), { order: i + 1 }); n++; }
+  });
+  if (!n) { renderTalks(); return; }
+  try { await batch.commit(); showMsg('Order saved'); }
+  catch (e) { showMsg(e.message, 'err'); renderTalks(); }
+}
+
+// ── Deleting sessions and events (children first, parent last) ───
+async function deleteRefs(refs) {
+  for (let i = 0; i < refs.length; i += 450) {          // Firestore batches max out at 500 writes
+    const b = db.batch();
+    refs.slice(i, i + 450).forEach(r => b.delete(r));
+    await b.commit();
+  }
+}
+const docRef = (c, id) => db.collection(c).doc(id);
+
+async function deleteSession() {
+  const s = curSess(); if (!s) return;
+  const tks = sessTalks(s.id), rs = ratings.filter(r => r.sessionId === s.id);
+  if (liveTalk()?.sessionId === s.id) { showMsg('Close the open talk first', 'err'); return; }
+  if (!confirm(`Delete session "${s.name}"?\n\nThis also deletes its ${tks.length} talks and ${rs.length} responses` +
+               (tks.some(t => t.reportId) ? ', and the team-report links you published for it will stop working' : '') +
+               '.\n\nThis cannot be undone. Export the CSVs first if you need them.')) return;
+  try {
+    await deleteRefs([
+      ...rs.map(r => docRef('fb_ratings', r.id)),
+      ...tks.filter(t => t.reportId).map(t => docRef('fb_reports', t.reportId)),
+      ...tks.map(t => docRef('fb_talks', t.id)),
+      docRef('fb_sessions', s.id),
+    ]);
+    if (event?.openSessionId === s.id)
+      await docRef('fb_events', eventId).update({ openSessionId: null, openTalkId: null });
+    resSel?.delete(s.id);
+    toggleBox('ss-form', false);
+    sessionId = null; localStorage.removeItem('fb-session');
+    showMsg('Session deleted');
+  } catch (e) { showMsg(e.message, 'err'); }
+}
+
+async function deleteEvent() {
+  if (!eventId || !event) return;
+  if (liveTalk()) { showMsg('Close the open talk first', 'err'); return; }
+  const code = prompt(`Delete event "${event.name}"?\n\nThis deletes ${sessions.length} sessions, ${talks.length} talks, ` +
+    `${raters.length} registered raters, ${ratings.length} responses and any published team reports.\n` +
+    `The QR code will stop working. This cannot be undone.\n\nType the event code ${eventId} to confirm:`);
+  if (code == null) return;
+  if (code.trim().toUpperCase() !== eventId) { showMsg('Code did not match, so nothing was deleted', 'err'); return; }
+  const id = eventId;
+  const refs = [
+    ...ratings.map(r => docRef('fb_ratings', r.id)),
+    ...raters.map(r => docRef('fb_raters', r.id)),
+    ...talks.filter(t => t.reportId).map(t => docRef('fb_reports', t.reportId)),
+    ...talks.map(t => docRef('fb_talks', t.id)),
+    ...sessions.map(s => docRef('fb_sessions', s.id)),
+    docRef('fb_events', id),
+  ];
+  selectEvent('');                                      // stop the listeners before deleting
+  try {
+    await deleteRefs(refs);
+    localStorage.removeItem('fb-event'); localStorage.removeItem('fb-session');
+    sessionId = null;
+    await loadEvents();
+    showMsg('Event deleted');
+  } catch (e) { showMsg(e.message, 'err'); await loadEvents(id); }
 }
 async function moveTalk(id, dir) {
   const list = sessTalks(sessionId), i = list.findIndex(t => t.id === id), j = i + dir;

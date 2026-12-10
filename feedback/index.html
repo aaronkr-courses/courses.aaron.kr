@@ -247,11 +247,38 @@ if (!eventCode) {
        '이 페이지는 발표 QR 코드를 통해서만 열 수 있습니다.<br>Open this page from the QR code on the slide.');
 } else {
   const stop = auth.onAuthStateChanged(async user => {
-    if (!user) { auth.signInAnonymously().catch(e => fail('로그인 실패 · Sign-in failed', escHtml(e.message))); return; }
+    if (!user) { auth.signInAnonymously().catch(e => fail('로그인 실패 · Sign-in failed', errTxt('auth', e))); return; }
     stop();
     uid = user.uid;
+    // Make sure a valid ID token exists BEFORE the first Firestore call. A stale
+    // persisted anonymous session (common in in-app browsers like KakaoTalk/Naver)
+    // otherwise makes the first requests go out unauthenticated → "permission denied".
+    try { await user.getIdToken(true); }
+    catch (e) {
+      try { await auth.signOut(); } catch (_) {}
+      auth.signInAnonymously().then(() => location.reload())
+        .catch(e2 => fail('로그인 실패 · Sign-in failed', errTxt('token', e2)));
+      return;
+    }
     start();
   });
+}
+
+// Short step tag + uid prefix on every error, so a student's screenshot says WHERE it failed.
+function errTxt(step, e) {
+  return escHtml((e && (e.code || e.message)) || String(e)) +
+    `<br><span style="font-size:11px;color:var(--muted)">[${step} · ${(uid || '------').slice(0, 6)}]</span>`;
+}
+const isPerm = e => /permission/i.test((e && (e.code + ' ' + e.message)) || '');
+
+// Run a Firestore call; on "permission denied" refresh the auth token once and retry.
+async function withRetry(fn) {
+  try { return await fn(); }
+  catch (e) {
+    if (!isPerm(e) || !auth.currentUser) throw e;
+    await auth.currentUser.getIdToken(true);
+    return await fn();
+  }
 }
 
 function start() {
@@ -262,13 +289,20 @@ function start() {
     const badge = document.getElementById('event-badge');
     badge.textContent = event.name; badge.style.display = '';
     if (first) {
-      const r = await db.collection('fb_raters').doc(eventCode + '_' + uid).get();
-      if (r.exists) rater = r.data();
-      else if (event.mode === 'classroom') { showRegister(); return; }
-      else rater = await createRater('', '', '');      // conference: anonymous, no team
+      try {
+        const r = await withRetry(() => db.collection('fb_raters').doc(eventCode + '_' + uid).get());
+        if (r.exists) rater = r.data();
+        else if (event.mode === 'classroom') { showRegister(); return; }
+        else rater = await createRater('', '', '');      // conference: anonymous, no team
+      } catch (e) {
+        event = null;    // so a later snapshot retries this block
+        fail('연결 오류 · Connection error', errTxt('rater', e) +
+             '<br><br>페이지를 새로고침하세요 · Please reload the page.');
+        return;
+      }
     }
     if (rater) watchTalk(event.openTalkId || null);
-  }, e => fail('연결 오류 · Connection error', escHtml(e.message)));
+  }, e => fail('연결 오류 · Connection error', errTxt('event', e)));
 }
 
 function showRegister() {
@@ -283,7 +317,16 @@ function showRegister() {
 async function createRater(name, studentId, team) {
   const doc = { eventId: eventCode, uid, name, studentId, team,
                 createdAt: firebase.firestore.FieldValue.serverTimestamp() };
-  await db.collection('fb_raters').doc(eventCode + '_' + uid).set(doc);
+  const ref = db.collection('fb_raters').doc(eventCode + '_' + uid);
+  try {
+    await withRetry(() => ref.set(doc));
+  } catch (e) {
+    // Already registered from another tab on this phone (e.g. the QR was scanned twice)?
+    // Then the write counts as an "edit" and is rejected if the team differs — just use it.
+    const existing = await ref.get().catch(() => null);
+    if (existing && existing.exists) return existing.data();
+    throw e;
+  }
   return doc;
 }
 
@@ -300,7 +343,7 @@ async function doRegister(e) {
     watchTalk(event.openTalkId || null);
   } catch (err) {
     btn.disabled = false;
-    const el = document.getElementById('reg-err'); el.textContent = '저장 실패 · ' + err.message; el.style.display = 'block';
+    const el = document.getElementById('reg-err'); el.innerHTML = '저장 실패 · Save failed: ' + errTxt('register', err); el.style.display = 'block';
   }
 }
 
@@ -314,20 +357,26 @@ function watchTalk(talkId) {
   if (!talkId) { render(); return; }
   unsubTalk = db.collection('fb_talks').doc(talkId).onSnapshot(async snap => {
     const t = snap.exists ? { id: snap.id, ...snap.data() } : null;
-    if (t && !sessCache[t.sessionId]) {
-      const s = await db.collection('fb_sessions').doc(t.sessionId).get();
-      sessCache[t.sessionId] = s.data();
-    }
-    if (t && myRating === null) {
-      const r = await db.collection('fb_ratings').doc(t.id + '_' + uid).get();
-      if (watchedTalkId !== talkId) return;
-      myRating = r.exists ? r.data() : false;
+    try {
+      if (t && !sessCache[t.sessionId]) {
+        const s = await withRetry(() => db.collection('fb_sessions').doc(t.sessionId).get());
+        sessCache[t.sessionId] = s.data();
+      }
+      if (t && myRating === null) {
+        const r = await withRetry(() => db.collection('fb_ratings').doc(t.id + '_' + uid).get());
+        if (watchedTalkId !== talkId) return;
+        myRating = r.exists ? r.data() : false;
+      }
+    } catch (e) {
+      if (watchedTalkId === talkId) fail('연결 오류 · Connection error', errTxt('talk-load', e) +
+        '<br><br>페이지를 새로고침하세요 · Please reload the page.');
+      return;
     }
     if (watchedTalkId !== talkId) return;     // the open talk changed while we were loading
     talk = t;
     sess = t ? sessCache[t.sessionId] : null;
     render();
-  });
+  }, e => fail('연결 오류 · Connection error', errTxt('talk', e)));
 }
 
 function closesAt() {
@@ -431,14 +480,14 @@ async function doSubmit(e) {
   };
   try {
     const ref = db.collection('fb_ratings').doc(talk.id + '_' + uid);
-    await ref.set(doc);
+    await withRetry(() => ref.set(doc));
     myRating = (await ref.get()).data();
     editing = false; formTalkId = null;
     render();
   } catch (err) {
-    const closed = /permission/i.test(err.message);
-    showErr(closed ? '저장되지 않았습니다 — 평가가 마감되었거나 너무 빨리 다시 제출했습니다. · Not saved: rating closed, or you saved again too quickly.'
-                   : '저장 실패 · Save error: ' + err.message);
+    const tag = ` [submit · ${uid.slice(0, 6)}]`;
+    showErr(isPerm(err) ? '저장되지 않았습니다 — 평가가 마감되었거나 너무 빨리 다시 제출했습니다. · Not saved: rating closed, or you saved again too quickly.' + tag
+                        : '저장 실패 · Save error: ' + err.message + tag);
   } finally {
     btn.disabled = false;
     btn.textContent = myRating ? '수정 저장 · Save changes' : '제출 · Submit';
