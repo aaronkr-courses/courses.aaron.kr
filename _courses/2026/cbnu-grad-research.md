@@ -25,6 +25,7 @@ information:
     location: N5-305
     kakaotalk: https://open.kakao.com/o/gPXSVpLi
     github: https://classroom50.org/aaronkr-2026-2/cbnu-research/assignments/research-files/accept
+    assignments_list: https://docs.google.com/document/d/1r2JY3ibMIjdXdQqmp3xAtZefskLTUeDE/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
     "💬 Discussions": https://github.com/aaronkr-2026-2/research-methods-course/discussions
     "🔬 Scientia": https://sci.aaron.kr/
   

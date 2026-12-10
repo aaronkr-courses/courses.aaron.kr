@@ -25,9 +25,14 @@ information:
     location: N5-305
     kakaotalk: https://open.kakao.com/o/gs1hWpLi
     github: https://classroom50.org/aaronkr-2026-2/cbnu-soft-eng/assignments/software-engineering-project/accept
+    assignments_list: https://docs.google.com/document/d/1GhSfxLUhUXu8pc6ru-cuRTdzbnRJfy5P/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
     "🔗 LIVE Link": https://forms.gle/eMZF76rrvZvqeBTQ6
 
   - links: Resources
+    "📝 Pull Request Template": https://docs.google.com/document/d/1PjR_ER5kpA16eWGnn4lR8lF-8K8zgAt3/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
+    "Checklists":
+      "📋 DOCS Checklist": https://docs.google.com/document/d/13yahBwJX-XCw6QlFNqyhVyvf1YlPUp6s/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
+      "☑️ FINAL REPO Checklist": https://docs.google.com/document/d/1GhSfxLUhUXu8pc6ru-cuRTdzbnRJfy5P/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
     "PPT Prep":
       "🗂️ Software PPT Guide": https://docs.google.com/document/d/1AnCHS-Q_NAq_u2mFUBhiINIfM1ZIVuxI5zbJQTw07ig/edit?usp=sharing
       "🖼️ PPT Template": https://docs.google.com/presentation/d/1AUQVB_8xi6A5Q0bsvJPPcm96hTHOlBzyl3zygUU8anM/edit?usp=sharing
