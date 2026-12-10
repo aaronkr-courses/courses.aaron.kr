@@ -47,17 +47,20 @@ Nothing else is needed:
    - *Feedback* (research talks): Clear / Needs work / Missing, **required comment (15+ chars)**, no ranking.
 
    Then edit the criteria (one per line, `Label | help text`) and set the window (minutes).
-3. **Talks tab:** paste one talk per line, `Team | Title | member, member`. Spreadsheet
+3. **＋ Add talks tab:** paste one talk per line, `Team | Title | member, member`. Spreadsheet
    columns pasted with tabs also work. Team names must be spelled the same everywhere,
-   because they are what hides a talk from its own team.
-   Drag the **⋮⋮** handle to reorder talks. **🗑 Delete** removes a talk and its responses.
-   **🗑 Delete session** is in the *Edit session* form. **🗑 Delete event** is next to the QR code
-   and asks you to type the event code. Each delete also removes everything inside it
-   (talks, responses, registrations, published report links), so export the CSVs first.
-4. **Live control:** **▶ Open next talk** opens the next waiting talk and closes the open one.
-   The talk closes on its own when the timer runs out, and the server rejects late responses
-   even if the laptop sleeps (20 s grace). There are also buttons for ＋2 min, Close now and
-   Reopen. During the session the host sees only response counts, not scores.
+   because they are what hides a talk from its own team. After adding, the page returns to
+   Live control.
+4. **Live control:** everything else happens on this tab.
+   - **▶ Open next talk** opens the first waiting talk in the queue and closes the open one.
+     The talk closes on its own when the timer runs out, and the server rejects late responses
+     even if the laptop sleeps (20 s grace). There are also buttons for ＋2 min, Close now and
+     Reopen. During the session the host sees only response counts, not scores.
+   - In the queue, drag the **⋮⋮** handle to reorder talks, **✎** to edit one and **🗑** to delete
+     it along with its responses.
+   - **🗑 Delete session** is in the *Edit session* form. **🗑 Delete event** is next to the QR code
+     and asks you to type the event code. Each delete also removes everything inside it
+     (talks, responses, registrations, published report links), so export the CSVs first.
 5. **Results tab** (host only):
    - Per talk: n, mean per criterion, overall mean, median, **normalized score**, and comments.
    - Ranking and "Best ‹criterion›" awards (awards need at least 3 responses).

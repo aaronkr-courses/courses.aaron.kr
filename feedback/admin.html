@@ -245,8 +245,8 @@ body.dark{
 
     <div id="work" style="display:none">
       <div class="tabs" role="tablist">
-        <button class="tab active" onclick="switchTab('live',this)">Live control</button>
-        <button class="tab" onclick="switchTab('talks',this)">Talks</button>
+        <button class="tab active" id="tabbtn-live" onclick="switchTab('live',this)">Live control</button>
+        <button class="tab" id="tabbtn-talks" onclick="switchTab('talks',this)">＋ Add talks</button>
         <button class="tab" onclick="switchTab('results',this)">Results</button>
       </div>
 
@@ -273,10 +273,11 @@ body.dark{
         <div class="card">
           <div class="card-label">Queue — this session</div>
           <div class="tbl-wrap"><table>
-            <thead><tr><th>#</th><th>Team</th><th>Title</th><th>Status</th><th class="num">Responses</th><th></th></tr></thead>
+            <thead><tr><th></th><th>#</th><th>Team</th><th>Title</th><th>Status</th><th class="num">Responses</th><th></th></tr></thead>
             <tbody id="queue-body"></tbody>
           </table></div>
-          <div id="queue-empty" class="help" style="padding:1rem;text-align:center">No talks yet — add them in the <strong>Talks</strong> tab.</div>
+          <div id="queue-empty" class="help" style="padding:1rem;text-align:center">No talks yet. Add them on the <strong>＋ Add talks</strong> tab.</div>
+          <p class="help" style="margin-top:8px">Drag <strong>⋮⋮</strong> to reorder. <strong>Open next talk</strong> opens the first waiting talk in this order.</p>
         </div>
       </div>
 
@@ -287,14 +288,7 @@ body.dark{
           <p class="help" style="margin-bottom:8px">One talk per line: <code>Team | Title | member, member, …</code> (tabs from a spreadsheet work too). A line with only one part uses it as both team and title. Team names must match exactly across talks — they're what blocks students from rating their own team.</p>
           <textarea id="talk-paste" rows="6" placeholder="Team A | Campus Bike Share | 김민수, 이서연, 박지훈&#10;Team B | StudyBuddy Planner | …"></textarea>
           <div class="field-row" style="margin-top:8px"><button class="btn-g" onclick="addTalks()">＋ Add talks</button></div>
-        </div>
-        <div class="card">
-          <div class="card-label">Talks in this session</div>
-          <div class="tbl-wrap"><table>
-            <thead><tr><th></th><th>#</th><th>Team</th><th>Title</th><th>Members</th><th>Status</th><th></th></tr></thead>
-            <tbody id="talks-body"></tbody>
-          </table></div>
-          <p class="help" style="margin-top:8px">Drag <strong>⋮⋮</strong> to reorder. <strong>Open next talk</strong> follows this order.</p>
+          <p class="help" style="margin-top:8px">New talks go to the end of the queue. Reorder, edit or delete them on the <strong>Live control</strong> tab.</p>
         </div>
       </div>
 
@@ -597,7 +591,7 @@ async function saveSession() {
       sessionId = ref.id; localStorage.setItem('fb-session', ref.id);
     }
     toggleBox('ss-form', false);
-    showMsg(editingSession ? 'Session saved' : 'Session created — add talks in the Talks tab');
+    showMsg(editingSession ? 'Session saved' : 'Session created. Add talks on the ＋ Add talks tab.');
     renderSessionSelect();
   } catch (e) { showMsg(e.message, 'err'); }
 }
@@ -613,7 +607,6 @@ function switchTab(id, btn) {
 function renderAll() {
   if (!eventId) return;
   renderLive();
-  if (activeTab === 'talks')   renderTalks();
   if (activeTab === 'results') renderResults();
 }
 
@@ -639,6 +632,7 @@ async function addTalks() {
     await batch.commit();
     document.getElementById('talk-paste').value = '';
     showMsg(`Added ${lines.length} talk${lines.length > 1 ? 's' : ''}`);
+    switchTab('live', document.getElementById('tabbtn-live'));
   } catch (e) { showMsg(e.message, 'err'); }
 }
 
@@ -648,28 +642,10 @@ function statusBadge(t) {
   return '<span class="badge b-info">waiting</span>';
 }
 
-function renderTalks() {
-  if (dragRow) return;          // don't redraw the table under the mouse mid-drag
-  const list = sessTalks(sessionId);
-  document.getElementById('talks-body').innerHTML = list.map((t, i) => `<tr data-id="${t.id}">
-    <td class="drag" title="Drag to reorder" aria-label="Drag to reorder">⋮⋮</td>
-    <td class="muted">${i + 1}</td>
-    <td><strong>${escHtml(t.team)}</strong></td>
-    <td>${escHtml(t.title)}</td>
-    <td class="muted" style="font-size:12px">${escHtml((t.members || []).join(', '))}</td>
-    <td>${statusBadge(t)}</td>
-    <td style="white-space:nowrap">
-      <button class="btn-s btn-xs" ${i === 0 ? 'disabled' : ''} onclick="moveTalk('${t.id}',-1)" aria-label="Move up">↑</button>
-      <button class="btn-s btn-xs" ${i === list.length - 1 ? 'disabled' : ''} onclick="moveTalk('${t.id}',1)" aria-label="Move down">↓</button>
-      <button class="btn-s btn-xs" onclick="editTalk('${t.id}')">✎</button>
-      <button class="btn-r btn-xs" onclick="deleteTalk('${t.id}')" title="Delete this talk and its responses">🗑 Delete</button>
-    </td></tr>`).join('') || '<tr><td colspan="7" class="muted" style="text-align:center;padding:1rem">No talks yet.</td></tr>';
-}
-
-// ── Drag-and-drop reordering (grab the ⋮⋮ handle) ────────────────
+// ── Drag-and-drop reordering of the Live queue (grab the ⋮⋮ handle) ──
 let dragRow = null;
 (() => {
-  const tb = document.getElementById('talks-body');
+  const tb = document.getElementById('queue-body');
   // Only the handle starts a drag, so text in the row stays selectable.
   tb.addEventListener('mousedown', e => {
     const tr = e.target.closest('tr[data-id]');
@@ -704,9 +680,9 @@ async function saveTalkOrder(ids) {
     const t = talks.find(x => x.id === id);
     if (t && t.order !== i + 1) { batch.update(db.collection('fb_talks').doc(id), { order: i + 1 }); n++; }
   });
-  if (!n) { renderTalks(); return; }
+  if (!n) { renderLive(); return; }
   try { await batch.commit(); showMsg('Order saved'); }
-  catch (e) { showMsg(e.message, 'err'); renderTalks(); }
+  catch (e) { showMsg(e.message, 'err'); renderLive(); }
 }
 
 // ── Deleting sessions and events (children first, parent last) ───
@@ -767,14 +743,6 @@ async function deleteEvent() {
     await loadEvents();
     showMsg('Event deleted');
   } catch (e) { showMsg(e.message, 'err'); await loadEvents(id); }
-}
-async function moveTalk(id, dir) {
-  const list = sessTalks(sessionId), i = list.findIndex(t => t.id === id), j = i + dir;
-  if (j < 0 || j >= list.length) return;
-  const batch = db.batch();
-  batch.update(db.collection('fb_talks').doc(list[i].id), { order: list[j].order });
-  batch.update(db.collection('fb_talks').doc(list[j].id), { order: list[i].order });
-  await batch.commit();
 }
 async function editTalk(id) {
   const t = talks.find(x => x.id === id);
@@ -855,15 +823,20 @@ function renderLive() {
       : 'Scores stay hidden until the Results tab.';
   }
 
+  if (dragRow) return;          // don't redraw the queue under the mouse mid-drag
   const list = sessTalks(sessionId);
   document.getElementById('queue-empty').style.display = list.length ? 'none' : '';
-  document.getElementById('queue-body').innerHTML = list.map(t => `<tr class="${t.status === 'open' ? 'is-open' : ''}">
-    <td class="muted">${t.order}</td><td><strong>${escHtml(t.team)}</strong></td><td>${escHtml(t.title)}</td>
+  document.getElementById('queue-body').innerHTML = list.map((t, i) => `<tr data-id="${t.id}" class="${t.status === 'open' ? 'is-open' : ''}">
+    <td class="drag" title="Drag to reorder" aria-label="Drag to reorder">⋮⋮</td>
+    <td class="muted">${i + 1}</td><td><strong>${escHtml(t.team)}</strong></td>
+    <td>${escHtml(t.title)}${t.members?.length ? `<div class="muted" style="font-size:12px">${escHtml(t.members.join(', '))}</div>` : ''}</td>
     <td>${statusBadge(t)}</td><td class="num">${respCount(t.id)}</td>
-    <td style="text-align:right">${
+    <td style="text-align:right;white-space:nowrap">${
       t.status === 'waiting' ? `<button class="btn-s btn-xs" onclick="openTalk('${t.id}')">▶ Open</button>`
     : t.status === 'closed'  ? `<button class="btn-s btn-xs" onclick="reopenTalk('${t.id}')">↺ Reopen</button>`
-    : `<button class="btn-s btn-xs" onclick="closeTalk('${t.id}')">■ Close</button>`}</td>
+    : `<button class="btn-s btn-xs" onclick="closeTalk('${t.id}')">■ Close</button>`}
+      <button class="btn-s btn-xs" onclick="editTalk('${t.id}')" title="Edit team, title, members">✎</button>
+      <button class="btn-r btn-xs" onclick="deleteTalk('${t.id}')" title="Delete this talk and its responses">🗑</button></td>
   </tr>`).join('');
 }
 
