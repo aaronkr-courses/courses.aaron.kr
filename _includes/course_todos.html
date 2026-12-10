@@ -10,7 +10,7 @@
     📄 syllabus          no information key containing "Syllabus" (and no `syllabus:` field)
     📚 textbook          university course (has `uni:`) with no Main-Text, or a TBD one
     🖼 image             no `img:`
-    📋 assignments list  grad: true course with no `assignments_list:` URL
+    📋 assignments list  grad: true course with no `assignments_list:` URL (top-level or in an information entry)
   Manual: `todo:` front matter — a string or a list of strings — for anything else
   (e.g. `todo: "replace cover image"`). Mark a check as intentionally N/A with
   `todo_skip: [syllabus, textbook]`.
@@ -45,7 +45,9 @@
   {%- if _c.img == nil or _c.img == "" -%}<li>🖼 <span class="lang-en">image</span><span class="lang-ko">이미지</span></li>{%- endif -%}
   {%- endunless -%}
 
-  {%- if _c.grad and _c.assignments_list == nil -%}<li>📋 <span class="lang-en">full assignments list</span><span class="lang-ko">전체 과제 목록</span></li>{%- endif -%}
+  {%- assign _al = _c.assignments_list -%}
+  {%- unless _al -%}{%- for _s in _c.information -%}{%- if _s.assignments_list -%}{%- assign _al = _s.assignments_list -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
+  {%- if _c.grad and _al == nil -%}<li>📋 <span class="lang-en">full assignments list</span><span class="lang-ko">전체 과제 목록</span></li>{%- endif -%}
 
   {%- if _c.todo -%}
     {%- assign _manual = _c.todo -%}

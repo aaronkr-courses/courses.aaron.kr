@@ -97,7 +97,7 @@ layout: default
           "Quick-link buttons"). A `links:` group with `dropdown: true` collapses
           the WHOLE group into one dropdown labeled with the group name.
         {%- endcomment -%}
-        {%- assign _reserved = "section,links,dropdown,time,location,kakaotalk,classroom,github" | split: "," -%}
+        {%- assign _reserved = "section,links,dropdown,time,location,kakaotalk,classroom,github,assignments_list" | split: "," -%}
         {%- if section.links and section.dropdown -%}
         <details class="ql-dd">
           <summary class="ql-btn ql-dd-btn">☰ <span class="txt">{{ section.links | escape }}</span><span class="ql-caret" aria-hidden="true">▾</span></summary>
@@ -130,11 +130,14 @@ layout: default
       {%- endfor -%}
       {%- comment -%}
         Full assignments list (one page/doc listing every assignment for the term).
-        Set `assignments_list: <url>` in front matter. Grad courses without one show a
-        ✎ placeholder so it's obvious it still needs adding (see course_todos.html).
+        Set `assignments_list: <url>` in front matter, either top-level or inside an
+        `information:` entry. Grad courses without one show a ✎ placeholder so it's
+        obvious it still needs adding (see course_todos.html).
       {%- endcomment -%}
-      {%- if page.assignments_list -%}
-        <a href="{{ page.assignments_list }}" class="ql-btn ql-assign" target="_blank" rel="noopener noreferrer">📋 <span class="txt"><span class="lang-en">Full Assignments List</span><span class="lang-ko">전체 과제 목록</span></span></a>
+      {%- assign _al = page.assignments_list -%}
+      {%- unless _al -%}{%- for _s in page.information -%}{%- if _s.assignments_list -%}{%- assign _al = _s.assignments_list -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
+      {%- if _al -%}
+        <a href="{{ _al }}" class="ql-btn ql-assign" target="_blank" rel="noopener noreferrer">📋 <span class="txt"><span class="lang-en">Full Assignments List</span><span class="lang-ko">전체 과제 목록</span></span></a>
       {%- elsif page.grad -%}
         <span class="ql-btn ql-todo" title="Placeholder — add assignments_list: to this course's front matter">✎ <span class="txt"><span class="lang-en">Full Assignments List</span><span class="lang-ko">전체 과제 목록</span> <em><span class="lang-en">coming soon</span><span class="lang-ko">준비 중</span></em></span></span>
       {%- endif -%}

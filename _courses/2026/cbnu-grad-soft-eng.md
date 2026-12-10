@@ -29,7 +29,9 @@ information:
     "🔗 LIVE Link": https://forms.gle/eMZF76rrvZvqeBTQ6
 
   - links: Resources
-    "📝 Pull Request Template": https://docs.google.com/document/d/1PjR_ER5kpA16eWGnn4lR8lF-8K8zgAt3/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
+    "📥 Pull Requests":
+      "👀 PR Teams": https://docs.google.com/spreadsheets/d/1p6j2bwInAuopK_sy9nSzc_L-4ZNn-Vy3YoIwG-YRjWk/edit?usp=sharing
+      "📝 Pull Request Template": https://docs.google.com/document/d/1PjR_ER5kpA16eWGnn4lR8lF-8K8zgAt3/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
     "Checklists":
       "📋 DOCS Checklist": https://docs.google.com/document/d/13yahBwJX-XCw6QlFNqyhVyvf1YlPUp6s/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
       "☑️ FINAL REPO Checklist": https://docs.google.com/document/d/1GhSfxLUhUXu8pc6ru-cuRTdzbnRJfy5P/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
