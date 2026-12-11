@@ -34,7 +34,8 @@ information:
       "📝 Lit Review Template": https://docs.google.com/document/d/17-BaNC1jGPIa5ENJyO5FYts_uMhe99Xk/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
       "📈 Synthesis XLS": https://docs.google.com/spreadsheets/d/1A7IoObsh7_ln-mFgHpAREJwDpMMftPrMBwMswKDCwmE/edit?usp=sharing
     "Final Paper":
-      "✍️ Final IEEE Template": https://docs.google.com/document/d/1DHFSVTN_BggG27SLv0uFqcbCTSXGKz7X/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
+      "✍️ Final IEEE Template (3-6 pages)": https://docs.google.com/document/d/1Sax0sWpvf1JG0coIO-HKZzwYI6H2RY9xrfaR4sLzsj0/edit?usp=sharing
+      "📄 KSPAI Template (optional)": https://kspai.org/assets/files/2026%20%EA%B3%B5%EB%8F%99%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%85%BC%EB%AC%B8%EC%96%91%EC%8B%9D.hwp
       "✍️ Final Paper Instructions": https://docs.google.com/presentation/d/11m6eLgYFIIl3walZ3gNl4Pn6x3zgxoGoXcKlmJbzwsw/edit?usp=sharing
       "✅ Checklist": https://docs.google.com/document/d/1ijfp2GffGIuQZWq9aj6JKB9VGY9t0ysUN5dfsJjUBFA/edit?usp=sharing
     "📚 Publishing":
