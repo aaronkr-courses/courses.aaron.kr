@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Upcoming Courses
-description: Draft and upcoming courses.
+title: Upcoming & Canceled Courses
+description: Draft (upcoming) and canceled courses.
 permalink: /archive/upcoming/
 archive_group: upcoming
 eyebrow: Teaching History

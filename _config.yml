@@ -69,18 +69,20 @@ collections:
     permalink: /courses/:path/
 
 # ─────────────────────────────────────────
-# Archive pagination
-# University courses are paginated by year (newest first): page 1 = the newest
-# `years_per_page` years, page 2 the next block, and so on. The LAST university page
-# that exists (a `_pages/archive*.md` file with `archive_page: N`) also takes every
-# older year, so nothing is ever hidden. Categories with `group: hs` (online + high
-# school) skip the university pages and are listed only on /archive/hs/, the final page.
+# Archive pages (_includes/archive_page.html)
+#   /archive/          every university category (no `group:`), one year at a time via
+#                      the year pills — newest year by default; Jan–Jun the newest year
+#                      also shows all of the previous year; any filter shows ALL years
+#   /archive/special/  `group: special` — Online + Special lectures (특강)
+#   /archive/hs/       `group: hs` — GPA high-school semesters
+#   /archive/upcoming/ `upcoming: true` + `canceled: true` courses (hidden 🟢🔴 button
+#                      left of the pager — invisible until hovered, double-click)
 # ─────────────────────────────────────────
 archive:
-  years_per_page: 5
   show_todos: true       # ✎ "To add: syllabus · textbook…" notes on archive rows (_includes/course_todos.html)
 
-# Course category display order (newest first). `group: hs` = High School & Online page.
+# Course category display order (newest first). No `group:` = university;
+# `group: special` = 특강 page; `group: hs` = High School (GPA) page.
 course_categories:
   - label: "2027-1"
     label_ko: "2027년 1학기"
@@ -112,11 +114,11 @@ course_categories:
   - label: "Online Courses"
     label_ko: "온라인 강의"
     key: "Online"
-    group: hs
+    group: special
   - label: "Special / HS"
     label_ko: "특수 / 고등학교"
     key: "Special"
-    group: hs
+    group: special
   - label: "GPA Spring 2019"
     label_ko: "GPA 2019년 1학기"
     key: "gpa-2019-1"

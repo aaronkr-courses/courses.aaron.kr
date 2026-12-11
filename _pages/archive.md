@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Course Archive
-description: Archive of Computer Science and Engineering courses taught by Prof. Aaron Snowberger at Korean universities, organized by semester. High-school and online courses are on the last archive page.
+description: Archive of Computer Science and Engineering courses taught by Prof. Aaron Snowberger at Korean universities, organized by year and semester. Special lectures and high-school courses have their own pages.
 permalink: /archive/
-archive_page: 1
+archive_group: uni
 eyebrow: Teaching History
 ---
 

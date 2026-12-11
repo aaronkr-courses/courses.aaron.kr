@@ -9,7 +9,7 @@ img: assets/img/books/react.jpg
 importance: 5
 category: 2025-2
 data_file: canceled/2025_wku_hci_lectures
-visible: false
+canceled: true
 
 grading:
   attendance: 10

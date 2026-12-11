@@ -21,22 +21,7 @@
       <div class="book-title">{{ text.title }}</div>
       <div class="book-author">{{ text.author }}</div>
       <div class="book-pub">{{ text.publisher }}</div>
-      {%- if text.link -%}
-        {%- if text.link contains '.pdf' -%}
-        <a href="{{ text.link }}" class="book-buy" target="_blank" aria-label="Download PDF (opens in new tab)"><span class="lang-en">Download (PDF)</span><span class="lang-ko">다운로드 (PDF)</span> →</a>
-        {%- else -%}
-        <a href="{{ text.link }}" class="book-buy" target="_blank"><span class="lang-en">Buy</span><span class="lang-ko">구매</span> →</a>
-        {%- endif -%}
-      {%- endif -%}
-      {%- if text.amazon -%}
-      <a href="{{ text.amazon }}" class="book-buy" target="_blank" style="margin-left:6px;">Amazon →</a>
-      {%- endif -%}
-      {%- if text.ebook -%}
-      <a href="{{ text.ebook }}" class="book-buy" target="_blank" style="margin-left:6px;">E-book →</a>
-      {%- endif -%}
-      {%- if text.code -%}
-      <a href="{{ text.code }}" class="book-buy" target="_blank" style="margin-left:6px;">Code →</a>
-      {%- endif -%}
+      {%- include book_links.html book=text -%}
     </div>
   </li>
   {%- endfor -%}
@@ -57,13 +42,7 @@
       <div class="book-title">{{ text.title }}</div>
       <div class="book-author">{{ text.author }}</div>
       <div class="book-pub">{{ text.publisher }}</div>
-      {%- if text.link -%}
-        {%- if text.link contains '.pdf' -%}
-        <a href="{{ text.link }}" class="book-buy" target="_blank" aria-label="Download PDF (opens in new tab)"><span class="lang-en">Download (PDF)</span><span class="lang-ko">다운로드 (PDF)</span> →</a>
-        {%- else -%}
-        <a href="{{ text.link }}" class="book-buy" target="_blank"><span class="lang-en">Buy</span><span class="lang-ko">구매</span> →</a>
-        {%- endif -%}
-      {%- endif -%}
+      {%- include book_links.html book=text -%}
     </div>
   </li>
   {%- endfor -%}

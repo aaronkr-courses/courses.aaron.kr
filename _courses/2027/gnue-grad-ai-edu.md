@@ -16,7 +16,7 @@ session_start: 2027-01-04
 session_end: 2027-01-22
 daily_hours: 3
 data_file: 2027/gnue_ai_edu_lectures
-visible: false
+upcoming: true
 
 grading:
   attendance: 20

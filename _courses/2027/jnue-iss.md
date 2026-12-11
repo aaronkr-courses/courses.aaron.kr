@@ -9,7 +9,7 @@ img: assets/img/books/excel.jpg
 importance: 8
 category: 2027-1
 data_file: 2027/jnue_iss_lectures
-visible: false
+upcoming: true
 
 grading:
   attendance: 10

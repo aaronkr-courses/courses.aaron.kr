@@ -9,7 +9,7 @@ img: assets/img/books/inst-analysis-morris.jpg
 importance: 7
 category: 2027-1
 data_file: 2027/jbnu_devs_lectures
-visible: false
+upcoming: true
 
 grading:
   attendance: 20

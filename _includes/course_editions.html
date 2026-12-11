@@ -17,7 +17,7 @@
 {%- capture _ed_html -%}
 {%- if _ek != "" -%}
   {%- for _cat in site.course_categories -%}
-    {%- assign _cands = site.courses | where: "category", _cat.key | where_exp: "c", "c.visible != false" -%}
+    {%- assign _cands = site.courses | where: "category", _cat.key | where_exp: "c", "c.upcoming != true" | where_exp: "c", "c.canceled != true" -%}
     {%- for _o in _cands -%}
       {%- if _o.url == _ec.url -%}{%- continue -%}{%- endif -%}
       {%- assign _ok = _o.twin_key | default: _o.subtitle | append: "" | split: " — " | first | append: "" | split: " (" | first | append: "" | strip -%}

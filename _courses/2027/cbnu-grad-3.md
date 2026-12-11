@@ -11,7 +11,7 @@ category: 2027-1
 now: No
 grad: true
 data_file: 2027/cbnu_grad_1_lectures
-visible: false
+upcoming: true
 
 grading:
   attendance: 10

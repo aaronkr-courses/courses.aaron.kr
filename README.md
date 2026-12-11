@@ -103,9 +103,10 @@ The section is hidden automatically when the file is empty.
 | URL | File | Description |
 |---|---|---|
 | `/` | `index.md` | Homepage — today pill, current courses |
-| `/archive/` | `_pages/archive.md` | University courses, newest 5 years, by semester (page 1) |
-| `/archive/N/` | `_pages/archive-N.md` | Older university years (only once you add the file — see "Course Archive Pages") |
-| `/archive/hs/` | `_pages/archive-hs.md` | High School & Online — the last archive page |
+| `/archive/` | `_pages/archive.md` | All university courses; year pills switch years (see "Course Archive Pages") |
+| `/archive/special/` | `_pages/archive-special.md` | 특강 — Online courses + Special lectures / workshops |
+| `/archive/hs/` | `_pages/archive-hs.md` | High school (GPA) — the last archive page |
+| `/archive/upcoming/` | `_pages/archive-upcoming.md` | Owner-only: `upcoming: true` + `canceled: true` courses (hidden 🟢🔴 button) |
 | `/courses/gpa/2015-2-computer-b/` | `_courses/gpa/*.md` | Global Prodigy Academy (high school) courses, 2013–2019 |
 | `/policies/` | `_pages/policies.md` | Shared academic policies |
 | `/office-hours/` | `_pages/office-hours.md` | Campus schedule + contact |
@@ -177,14 +178,16 @@ Main-Text:
     author: "Author"
     title: <strong>Book Title</strong>
     publisher: "Publisher | Year"
-    link: "https://..."
+    link: "https://..."               # button label from the URL: Yes24, Amazon, Kyobo, … else the domain
+    # link_label: "Free online"       # optional — overrides the auto label
+    # amazon: / ebook: / code:        # optional extra buttons (Amazon, E-book, Code)
     image: books/book.jpg
 ---
 [Overview markdown here]
 ```
 
 > **Notes:**
-> - **Quick-link buttons:** in `information:`, the keys `section`, `links`, `time`, `location`, `kakaotalk`, `classroom`, `github` are reserved. Any other key becomes a button at the top of the course page (key = text, value = link). Quote keys with spaces/emoji; a leading emoji becomes the icon (default 🔗), e.g. `"🔬 Scientia": https://sci.aaron.kr/`. See CLAUDE.md → "Quick-link buttons".
+> - **Quick-link buttons:** in `information:`, the keys `section`, `links`, `time`, `location`, `kakaotalk`, `classroom`, `github`, `assignments_list` are reserved. `assignments_list: <url>` becomes 📋 Full Assignments List inside the "Resources" group (or the first section if there's no Resources group). Any other key becomes a button at the top of the course page (key = text, value = link). Quote keys with spaces/emoji; a leading emoji becomes the icon (default 🔗), e.g. `"🔬 Scientia": https://sci.aaron.kr/`. See CLAUDE.md → "Quick-link buttons".
 > - **Links shared by all sections:** add an entry with `links: <group label>` instead of `section:` (e.g. `- links: EDA 템플릿`), then the link keys. It shows as its own labeled button group under the section links, with no extra section in the header strip.
 > - `now: Yes` in YAML is a boolean `true`. The site uses `where_exp: "c", "c.now"` — never `where: "now", "Yes"` (which matches nothing).
 > - `uni:` must match an `abbr:` in `_data/universities.yml`. For non-university courses (online, high school), use `logo: https://...` directly instead.
@@ -222,32 +225,22 @@ grading_items:                        # free-form grading bar (any number of cat
 
 ---
 
-## Course Archive Pages (pagination)
+## Course Archive Pages
 
-The archive is split into pages, all rendered by one include, `_includes/archive_page.html` (each page file is just front matter + `{% include archive_page.html %}`):
+Every archive page is rendered by one include, `_includes/archive_page.html` (each page file is just front matter + `{% include archive_page.html %}`), picked by `archive_group:`:
 
-| Page | File | Shows |
+| Pill | File | Shows |
 |---|---|---|
-| 1 | `_pages/archive.md` (`archive_page: 1`) | University courses from the newest `archive.years_per_page` (default 5) calendar years |
-| 2, 3, … | `_pages/archive-2.md` … (`archive_page: N`) | The next block of years — **only exists once you create the file** |
-| last | `_pages/archive-hs.md` (`archive_group: hs`) | Every `group: hs` category — Online first, then Special / HS workshops, then GPA semesters newest → oldest |
+| 2026 · 2025 · … | `_pages/archive.md` (`uni`) | Every university category (no `group:`), one year at a time |
+| Specials / 특강 | `_pages/archive-special.md` (`special`) | `group: special` categories — Online, Special |
+| HS / 고등학교 | `_pages/archive-hs.md` (`hs`) | `group: hs` categories — GPA semesters newest → oldest |
+| 🟢🔴 (hidden) | `_pages/archive-upcoming.md` (`upcoming`) | 🟢 Upcoming (`upcoming: true`) then 🔴 Canceled (`canceled: true`) |
 
-- A category's year is the first four characters of its `key` (`2027-winter` → 2027). Years are counted back from the newest year that has a visible course.
-- The highest-numbered university page that exists also shows **every older year**, so nothing is ever hidden. Right now all university courses (2023–2026) fit on page 1.
-- **To split older years onto a new page:** create `_pages/archive-2.md` with:
-  ```yaml
-  ---
-  layout: default
-  title: Course Archive
-  permalink: /archive/2/
-  archive_page: 2
-  eyebrow: Teaching History
-  ---
-
-  {% include archive_page.html %}
-  ```
-  The pager (year-range pills at the top and bottom of every archive page) picks it up automatically.
-- **New high-school / online semesters** go in `_config.yml` `course_categories` with `group: hs` — they're excluded from the university pages and listed on the HS page in config order.
+- **Year pills** are generated from the data (one per year that has a shown course; year = first four characters of the category `key`, so `2027-winter` → 2027) and switch years in the browser — no new page file is ever needed. `/archive/#y2025` links straight to a year.
+- The newest year is the default. **From January to June of that year it also shows the whole previous year** (e.g. in spring 2027 the 2027 pill shows 2027-1 + all of 2026); from July on, only its own courses. Every other year's pill always shows just that year.
+- **Turning on any filter** (semester, university, level, topic, ✎ To update) shows **all years** at once; clicking a year pill clears the filters again.
+- **Upcoming / Canceled:** the 🟢🔴 button sits in the left margin of the pager, invisible until you hover it (just 🔴 when nothing is upcoming), and only opens on **double-click**. Mark a draft with `upcoming: true` (delete the line to publish it) and a canceled course with `canceled: true`; both are hidden from the home page, nav, archive and "other editions".
+- **New high-school semesters** go in `_config.yml` `course_categories` with `group: hs`; online courses / workshops use `group: special`.
 
 ---
 
@@ -274,7 +267,7 @@ A course with multiple topics gets one pill per topic everywhere, and shows up u
 
 The **Level** and **Topic** rows are hand-maintained lists (there's no small backing data file for those), so adding a Topic value still means editing `archive_filters.html` as described above.
 
-Filters are **per archive page**: Semester and University pills only appear for the categories on the current page. On the High School & Online page the University row becomes a **School** row (one pill per course `init:` — GPA, HS, Eduonix, IETTP), the Level row is hidden, and the Topic row lists the HS topic set.
+Filters are **per archive page**: Semester and University pills only appear for the categories on the current page. On the Specials (특강) and High School pages the University row becomes a **School** row (one pill per course `init:` — GPA, HS, Eduonix, IETTP), the Level row is hidden, and the Topic row lists the HS topic set.
 
 ---
 
@@ -418,7 +411,7 @@ The static `<a class="lab-note-row">` rows in `index.md`'s source are a **pre-JS
 | `_sass/_variables.scss` | All color & layout variables |
 | `_data/universities.yml` | **Single source of truth** for university logos, names, abbrs, campus names, and URLs |
 | `_data/office_hours.yml` | **Single source of truth** for the weekday→university teaching schedule + vacation windows (drives Office Hours page, Today Pill, homepage uni-groups) |
-| `_config.yml` | Site settings, course categories (`group: hs` = HS & Online page), `archive.years_per_page`, GitHub/social handles, `display_defaults` |
+| `_config.yml` | Site settings, course categories (`group: special` = 특강 page, `group: hs` = HS page), `archive.show_todos`, GitHub/social handles, `display_defaults` |
 | `_data/nav.yml` | Nav links — edit here to add/remove nav items |
 | `_data/announcements.yml` | Homepage announcements strip |
 

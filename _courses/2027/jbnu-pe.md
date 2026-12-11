@@ -9,7 +9,7 @@ img: assets/img/books/pe-principles.jpg
 importance: 5
 category: 2027-1
 data_file: 2027/jbnu_pe_lectures
-visible: false
+upcoming: true
 
 grading:
   attendance: 20

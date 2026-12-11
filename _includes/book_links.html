@@ -1,0 +1,57 @@
+{%- comment -%}
+  Store/format buttons under one textbook (Main-Text or Supplementary).
+    {% include book_links.html book=text %}
+  Keys read from the book entry, in this order (blank values are skipped):
+    link:    label comes from the URL — yes24 → Yes24, amazon → Amazon, kyobo, aladin,
+             ridi, hanbit, packt, O'Reilly, Manning, Wiley, Springer, Udemy, Udacity,
+             Coursera, drive.google → Google Drive, *.pdf → Download (PDF); any other
+             site shows its domain (e.g. "deeplearningbook.org").
+             Override with `link_label: "Free online"`.
+    amazon:  "Amazon" (skipped if it repeats link)
+    ebook:   "E-book" (or `ebook_label:`) — if it repeats link, link is dropped instead
+    code:    "Code"
+{%- endcomment -%}
+{%- assign _b = include.book -%}
+{%- assign _bl = _b.link | append: "" | strip -%}
+{%- assign _be = _b.ebook | append: "" | strip -%}
+{%- assign _ba = _b.amazon | append: "" | strip -%}
+{%- assign _bc = _b.code | append: "" | strip -%}
+{%- if _bl == _be -%}{%- assign _bl = "" -%}{%- endif -%}
+{%- if _ba == _bl -%}{%- assign _ba = "" -%}{%- endif -%}
+{%- if _bl != "" or _be != "" or _ba != "" or _bc != "" -%}
+<div class="book-links">
+  {%- if _bl != "" -%}
+    {%- assign _u = _bl | downcase -%}
+    {%- assign _host = _u | split: "://" | last | split: "/" | first | split: "?" | first | remove_first: "www." -%}
+    {%- assign _en = _host -%}{%- assign _ko = _host -%}{%- assign _aria = "" -%}
+    {%- if _u contains ".pdf" -%}{%- assign _en = "Download (PDF)" -%}{%- assign _ko = "다운로드 (PDF)" -%}{%- assign _aria = "Download PDF (opens in new tab)" -%}
+    {%- elsif _host contains "yes24" -%}{%- assign _en = "Yes24" -%}{%- assign _ko = "예스24" -%}
+    {%- elsif _host contains "amazon." -%}{%- assign _en = "Amazon" -%}{%- assign _ko = "아마존" -%}
+    {%- elsif _host contains "kyobobook" -%}{%- assign _en = "Kyobo" -%}{%- assign _ko = "교보문고" -%}
+    {%- elsif _host contains "aladin" -%}{%- assign _en = "Aladin" -%}{%- assign _ko = "알라딘" -%}
+    {%- elsif _host contains "ridibooks" -%}{%- assign _en = "RIDI" -%}{%- assign _ko = "리디북스" -%}
+    {%- elsif _host contains "hanbit" -%}{%- assign _en = "Hanbit" -%}{%- assign _ko = "한빛미디어" -%}
+    {%- elsif _host contains "packtpub" -%}{%- assign _en = "Packt" -%}{%- assign _ko = "Packt" -%}
+    {%- elsif _host contains "oreilly" -%}{%- assign _en = "O'Reilly" -%}{%- assign _ko = "O'Reilly" -%}
+    {%- elsif _host contains "manning" -%}{%- assign _en = "Manning" -%}{%- assign _ko = "Manning" -%}
+    {%- elsif _host contains "wiley" -%}{%- assign _en = "Wiley" -%}{%- assign _ko = "Wiley" -%}
+    {%- elsif _host contains "springer" -%}{%- assign _en = "Springer" -%}{%- assign _ko = "Springer" -%}
+    {%- elsif _host contains "udemy" -%}{%- assign _en = "Udemy" -%}{%- assign _ko = "Udemy" -%}
+    {%- elsif _host contains "udacity" -%}{%- assign _en = "Udacity" -%}{%- assign _ko = "Udacity" -%}
+    {%- elsif _host contains "coursera" -%}{%- assign _en = "Coursera" -%}{%- assign _ko = "Coursera" -%}
+    {%- elsif _host contains "drive.google" -%}{%- assign _en = "Google Drive" -%}{%- assign _ko = "구글 드라이브" -%}
+    {%- endif -%}
+    {%- if _b.link_label -%}{%- assign _en = _b.link_label -%}{%- assign _ko = _b.link_label_ko | default: _b.link_label -%}{%- endif -%}
+  <a href="{{ _bl }}" class="book-buy" target="_blank" rel="noopener noreferrer"{% if _aria != "" %} aria-label="{{ _aria }}"{% endif %}>{% if _en == _ko %}{{ _en }}{% else %}<span class="lang-en">{{ _en }}</span><span class="lang-ko">{{ _ko }}</span>{% endif %} →</a>
+  {%- endif -%}
+  {%- if _ba != "" -%}
+  <a href="{{ _ba }}" class="book-buy" target="_blank" rel="noopener noreferrer"><span class="lang-en">Amazon</span><span class="lang-ko">아마존</span> →</a>
+  {%- endif -%}
+  {%- if _be != "" -%}
+  <a href="{{ _be }}" class="book-buy" target="_blank" rel="noopener noreferrer">{% if _b.ebook_label %}{{ _b.ebook_label }}{% else %}<span class="lang-en">E-book</span><span class="lang-ko">전자책</span>{% endif %} →</a>
+  {%- endif -%}
+  {%- if _bc != "" -%}
+  <a href="{{ _bc }}" class="book-buy" target="_blank" rel="noopener noreferrer"><span class="lang-en">Code</span><span class="lang-ko">코드</span> →</a>
+  {%- endif -%}
+</div>
+{%- endif -%}

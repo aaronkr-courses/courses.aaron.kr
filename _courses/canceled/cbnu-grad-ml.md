@@ -11,7 +11,7 @@ category: 2026-2
 now: Yes
 grad: true
 data_file: canceled/cbnu_grad_ml_lectures
-visible: false
+canceled: true
 
 grading:
   attendance: 20

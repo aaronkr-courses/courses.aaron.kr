@@ -9,7 +9,7 @@ img: assets/img/books/practical-dl.jpg
 importance: 2
 category: 2027-1
 data_file: 2027/jbnu_ai_lectures
-visible: false
+upcoming: true
 
 grading:
   attendance: 20

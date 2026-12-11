@@ -1,101 +1,87 @@
 {%- comment -%}
-  The whole Course Archive page body, shared by every archive page so they can't drift:
-    _pages/archive.md      archive_page: 1     /archive/      newest university years
-    _pages/archive-N.md    archive_page: N     /archive/N/    (add when needed, see below)
-    _pages/archive-hs.md   archive_group: hs   /archive/hs/   High School & Online (last page)
+  The whole Course Archive page body, shared by every archive page so they can't drift.
+  Which page = its `archive_group:` front matter:
+    uni       _pages/archive.md           /archive/           university courses (no `group:`)
+    special   _pages/archive-special.md   /archive/special/   `group: special` (Online + Special = 특강)
+    hs        _pages/archive-hs.md        /archive/hs/        `group: hs` (GPA high school)
+    upcoming  _pages/archive-upcoming.md  /archive/upcoming/  `upcoming: true` + `canceled: true` courses
 
-  University categories (no `group:` in _config.yml course_categories) are split into
-  blocks of `site.archive.years_per_page` calendar years, counted back from the newest
-  year that has a visible course (a category's year = first 4 chars of its key, e.g.
-  "2027-winter" -> 2027). The highest-numbered archive_page file that exists also takes
-  every year older than its block, so courses are never hidden; to split them off onto
-  a new page, add `_pages/archive-N.md` with `archive_page: N` (see CLAUDE.md decision
-  #40). `group: hs` categories appear only on the HS page, in _config.yml order.
+  Course flags (front matter):
+    upcoming: true   draft for a future semester — hidden from EVERY listing (home, nav,
+                     archive, editions) and shown only on /archive/upcoming/. Remove the
+                     line (or set false) to publish.
+    canceled: true   same hiding; listed under "🔴 Canceled" on /archive/upcoming/.
 
-  Builds `_page_keys` (",key1,key2," delimited so `contains` can't substring-match) for
-  the current page, plus the pager. String lists instead of arrays because this is
-  Jekyll 3.10 (no push filter) and where_exp can't see outer assigns (Bug #16).
+  /archive/ holds every university course; the year pills (one per year that has a
+  shown course) switch years client-side (#y2025 deep-links). Default = newest year,
+  and Jan–Jun of that calendar year it also shows the whole previous year. Turning on
+  ANY filter (semester/univ./level/topic/✎) shows ALL years. Other pages' year pills
+  link back to /archive/#yYYYY.
+
+  The upcoming page's button is out of the pager flow, left of it, invisible until
+  hovered (🟢🔴, or just 🔴 when nothing is upcoming) and only follows on DOUBLE-click.
+
+  String lists (",a,b,") instead of arrays: Jekyll 3.10 has no push filter and
+  where_exp can't see outer assigns or use and/or (Bug #16) — hence chained where_exps.
 {%- endcomment -%}
-{%- assign _ypp = site.archive.years_per_page | default: 5 -%}
-{%- assign _arch_pages = site.pages | where_exp: "p", "p.archive_page" | sort: "archive_page" -%}
+{%- assign _grp = page.archive_group | default: "uni" -%}
+{%- assign _is_uni = false -%}{%- if _grp == 'uni' -%}{%- assign _is_uni = true -%}{%- endif -%}
+{%- assign _is_up = false -%}{%- if _grp == 'upcoming' -%}{%- assign _is_up = true -%}{%- endif -%}
+{%- assign _is_school = false -%}{%- if _grp == 'hs' or _grp == 'special' -%}{%- assign _is_school = true -%}{%- endif -%}
+{%- assign _uni_page = site.pages | where: "archive_group", "uni" | first -%}
+{%- assign _sp_page = site.pages | where: "archive_group", "special" | first -%}
 {%- assign _hs_page = site.pages | where: "archive_group", "hs" | first -%}
-{%- assign _last_uni_n = 1 -%}
-{%- for _ap in _arch_pages -%}{%- assign _last_uni_n = _ap.archive_page -%}{%- endfor -%}
 {%- assign _up_page = site.pages | where: "archive_group", "upcoming" | first -%}
-{%- assign _is_hs = false -%}
-{%- if page.archive_group == 'hs' -%}{%- assign _is_hs = true -%}{%- endif -%}
-{%- assign _is_up = false -%}
-{%- if page.archive_group == 'upcoming' -%}{%- assign _is_up = true -%}{%- endif -%}
 
-{%- comment -%}
-  Upcoming page (_pages/archive-upcoming.md, archive_group: upcoming) lists every
-  `visible: false` course — drafts for next semester, plus canceled ones (anything
-  under _courses/canceled/ gets a "Canceled" chip). Its pager pill is deliberately
-  faded and only follows the link on DOUBLE-click (single click does nothing), so
-  casual visitors don't stumble in. Not secret — just out of the way.
-{%- endcomment -%}
-{%- assign _up_keys = "," -%}
+{%- assign _uni_keys = "," -%}{%- assign _sp_keys = "," -%}{%- assign _hs_keys = "," -%}
+{%- assign _up_keys = "," -%}{%- assign _cx_keys = "," -%}{%- assign _years_d = "," -%}
+{%- assign _n_up = 0 -%}{%- assign _n_cx = 0 -%}
 {%- for cat in site.course_categories -%}
-  {%- assign _n = site.courses | where: "category", cat.key | where_exp: "c", "c.visible == false" | size -%}
-  {%- if _n > 0 -%}{%- assign _up_keys = _up_keys | append: cat.key | append: "," -%}{%- endif -%}
-{%- endfor -%}
-
-{%- comment -%} Newest university year that has at least one visible course {%- endcomment -%}
-{%- assign _newest = 0 -%}
-{%- for cat in site.course_categories -%}
-  {%- if cat.group == 'hs' -%}{%- continue -%}{%- endif -%}
-  {%- assign _n = site.courses | where: "category", cat.key | where_exp: "c", "c.visible != false" | size -%}
-  {%- if _n > 0 -%}
-    {%- assign _y = cat.key | slice: 0, 4 | plus: 0 -%}
-    {%- if _y > _newest -%}{%- assign _newest = _y -%}{%- endif -%}
+  {%- assign _cc = site.courses | where: "category", cat.key -%}
+  {%- assign _nu = _cc | where_exp: "c", "c.upcoming == true" | where_exp: "c", "c.canceled != true" | size -%}
+  {%- assign _nc = _cc | where_exp: "c", "c.canceled == true" | size -%}
+  {%- assign _n = _cc | where_exp: "c", "c.upcoming != true" | where_exp: "c", "c.canceled != true" | size -%}
+  {%- if _nu > 0 -%}{%- assign _up_keys = _up_keys | append: cat.key | append: "," -%}{%- assign _n_up = _n_up | plus: _nu -%}{%- endif -%}
+  {%- if _nc > 0 -%}{%- assign _cx_keys = _cx_keys | append: cat.key | append: "," -%}{%- assign _n_cx = _n_cx | plus: _nc -%}{%- endif -%}
+  {%- if _n == 0 -%}{%- continue -%}{%- endif -%}
+  {%- if cat.group == 'hs' -%}{%- assign _hs_keys = _hs_keys | append: cat.key | append: "," -%}
+  {%- elsif cat.group == 'special' -%}{%- assign _sp_keys = _sp_keys | append: cat.key | append: "," -%}
+  {%- else -%}
+    {%- assign _uni_keys = _uni_keys | append: cat.key | append: "," -%}
+    {%- assign _yr = cat.key | slice: 0, 4 -%}
+    {%- assign _yk = "," | append: _yr | append: "," -%}
+    {%- unless _years_d contains _yk -%}{%- assign _years_d = _years_d | append: _yr | append: "," -%}{%- endunless -%}
   {%- endif -%}
 {%- endfor -%}
+{%- assign _years = _years_d | remove_first: "," | split: "," -%}
+{%- assign _newest = _years | first -%}
 
-{%- assign _page_keys = "," -%}
-{%- assign _page_lo = 9999 -%}
-{%- assign _page_hi = 0 -%}
+{%- case _grp -%}
+  {%- when 'hs' -%}{%- assign _page_keys = _hs_keys -%}
+  {%- when 'special' -%}{%- assign _page_keys = _sp_keys -%}
+  {%- when 'upcoming' -%}{%- assign _page_keys = _up_keys | append: _cx_keys -%}
+  {%- else -%}{%- assign _page_keys = _uni_keys -%}
+{%- endcase -%}
+
 {%- capture _pager -%}
-  {%- if _up_page and _up_keys != "," -%}
-  <a class="pill pill-upcoming{% if _is_up %} active{% endif %}" href="{{ _up_page.url | relative_url }}" data-dblclick title="Upcoming"{% if _is_up %} aria-current="page"{% endif %}><span class="lang-en">Upcoming</span><span class="lang-ko">예정</span></a>
+  {%- for _y in _years -%}
+  {%- if _is_uni -%}{%- assign _yh = "#y" | append: _y -%}
+  {%- else -%}{%- assign _yh = _uni_page.url | relative_url -%}{%- unless forloop.first -%}{%- assign _yh = _yh | append: "#y" | append: _y -%}{%- endunless -%}{%- endif -%}
+  <a class="pill pill-blue arch-year{% if _is_uni and forloop.first %} active{% endif %}" href="{{ _yh }}" data-year="{{ _y }}">{{ _y }}</a>
+  {%- endfor -%}
+  {%- if _sp_page and _sp_keys != "," -%}
+  <a class="pill pill-teal{% if _grp == 'special' %} active{% endif %}" href="{{ _sp_page.url | relative_url }}"{% if _grp == 'special' %} aria-current="page"{% endif %} title="Online courses, workshops &amp; special lectures"><span class="lang-en">Specials</span><span class="lang-ko">특강</span></a>
   {%- endif -%}
-  {%- for _ap in _arch_pages -%}
-    {%- assign _p = _ap.archive_page -%}
-    {%- assign _hi = _p | minus: 1 | times: _ypp -%}
-    {%- assign _hi = _newest | minus: _hi -%}
-    {%- assign _lo = _hi | minus: _ypp | plus: 1 -%}
-    {%- if _p == _last_uni_n -%}{%- assign _lo = 0 -%}{%- endif -%}
-    {%- assign _keys = "," -%}
-    {%- assign _min = 9999 -%}
-    {%- assign _max = 0 -%}
-    {%- for cat in site.course_categories -%}
-      {%- if cat.group == 'hs' -%}{%- continue -%}{%- endif -%}
-      {%- assign _y = cat.key | slice: 0, 4 | plus: 0 -%}
-      {%- if _y < _lo or _y > _hi -%}{%- continue -%}{%- endif -%}
-      {%- assign _n = site.courses | where: "category", cat.key | where_exp: "c", "c.visible != false" | size -%}
-      {%- if _n == 0 -%}{%- continue -%}{%- endif -%}
-      {%- assign _keys = _keys | append: cat.key | append: "," -%}
-      {%- if _y < _min -%}{%- assign _min = _y -%}{%- endif -%}
-      {%- if _y > _max -%}{%- assign _max = _y -%}{%- endif -%}
-    {%- endfor -%}
-    {%- if _max > 0 -%}
-      {%- if _p == page.archive_page -%}
-        {%- assign _page_keys = _keys -%}{%- assign _page_lo = _min -%}{%- assign _page_hi = _max -%}
-      {%- endif -%}
-      <a class="pill pill-blue{% if _p == page.archive_page %} active{% endif %}" href="{{ _ap.url | relative_url }}"{% if _p == page.archive_page %} aria-current="page"{% endif %}>{{ _min }}{% if _max != _min %}–{{ _max }}{% endif %}</a>
-    {%- endif -%}
-  {%- endfor -%}
-  {%- assign _hs_keys = "," -%}
-  {%- for cat in site.course_categories -%}
-    {%- if cat.group != 'hs' -%}{%- continue -%}{%- endif -%}
-    {%- assign _n = site.courses | where: "category", cat.key | where_exp: "c", "c.visible != false" | size -%}
-    {%- if _n > 0 -%}{%- assign _hs_keys = _hs_keys | append: cat.key | append: "," -%}{%- endif -%}
-  {%- endfor -%}
-  {%- if _is_hs -%}{%- assign _page_keys = _hs_keys -%}{%- endif -%}
-  {%- if _is_up -%}{%- assign _page_keys = _up_keys -%}{%- endif -%}
   {%- if _hs_page and _hs_keys != "," -%}
-  <a class="pill pill-teal{% if _is_hs %} active{% endif %}" href="{{ _hs_page.url | relative_url }}"{% if _is_hs %} aria-current="page"{% endif %}><span class="lang-en">High School &amp; Online</span><span class="lang-ko">고등학교 · 온라인</span></a>
+  <a class="pill pill-teal{% if _grp == 'hs' %} active{% endif %}" href="{{ _hs_page.url | relative_url }}"{% if _grp == 'hs' %} aria-current="page"{% endif %} title="High school (Global Prodigy Academy)"><span class="lang-en">HS</span><span class="lang-ko">고등학교</span></a>
   {%- endif -%}
 {%- endcapture -%}
+
+{%- assign _secret = "" -%}
+{%- if _up_page -%}{%- if _n_up > 0 or _n_cx > 0 -%}
+  {%- if _n_up > 0 and _n_cx > 0 -%}{%- assign _sec_t = "Upcoming / Canceled" -%}{%- elsif _n_up > 0 -%}{%- assign _sec_t = "Upcoming" -%}{%- else -%}{%- assign _sec_t = "Canceled" -%}{%- endif -%}
+  {%- capture _secret -%}<a class="arch-secret{% if _is_up %} active{% endif %}" href="{{ _up_page.url | relative_url }}" data-dblclick title="{{ _sec_t }}" aria-label="{{ _sec_t }} (double-click)"{% if _is_up %} aria-current="page"{% endif %}>{% if _n_up > 0 %}🟢{% endif %}{% if _n_cx > 0 %}🔴{% endif %}</a>{%- endcapture -%}
+{%- endif -%}{%- endif -%}
 
 <div class="wrap">
   <header class="page-header" data-waves>
@@ -104,62 +90,86 @@
       <span class="lang-ko">강의 이력</span>
     </div>
     {%- if _is_up -%}
-    <h1>Upcoming <em>Courses</em></h1>
+    {%- if _n_up > 0 -%}<h1>Upcoming &amp; <em>Canceled</em></h1>{%- else -%}<h1>Canceled <em>Courses</em></h1>{%- endif -%}
     <p class="hero-desc" style="margin-top:16px;">
-      <span class="lang-en">Drafts for upcoming semesters (hidden from the rest of the site until published), plus canceled courses.</span>
-      <span class="lang-ko">다음 학기 준비 중인 강좌(공개 전까지 사이트 목록에서 숨김)와 폐강된 강좌입니다.</span>
+      <span class="lang-en">{% if _n_up > 0 %}Drafts for upcoming semesters (<code>upcoming: true</code> — hidden everywhere else until removed), plus canceled courses (<code>canceled: true</code>).{% else %}Canceled courses (<code>canceled: true</code>). Nothing is marked <code>upcoming: true</code> right now.{% endif %}</span>
+      <span class="lang-ko">{% if _n_up > 0 %}다음 학기 준비 중인 강좌(<code>upcoming: true</code> — 삭제 전까지 다른 목록에서 숨김)와 폐강된 강좌(<code>canceled: true</code>)입니다.{% else %}폐강된 강좌(<code>canceled: true</code>)입니다.{% endif %}</span>
     </p>
-    {%- elsif _is_hs -%}
-    <h1>High School &amp; <em>Online</em></h1>
+    {%- elsif _grp == 'special' -%}
+    <h1>Special <em>Lectures</em></h1>
     <p class="hero-desc" style="margin-top:16px;">
-      <span class="lang-en">Online courses, high-school workshops, and every course taught at Global Prodigy Academy (2013–2019).</span>
-      <span class="lang-ko">온라인 강좌, 고등학교 특강, 그리고 Global Prodigy Academy에서 강의한 모든 과목(2013–2019)입니다.</span>
+      <span class="lang-en">Online courses, workshops, and special lectures.</span>
+      <span class="lang-ko">온라인 강좌, 워크숍 및 특강입니다.</span>
+    </p>
+    {%- elsif _grp == 'hs' -%}
+    <h1>High <em>School</em></h1>
+    <p class="hero-desc" style="margin-top:16px;">
+      <span class="lang-en">Every course taught at Global Prodigy Academy (2013–2019).</span>
+      <span class="lang-ko">Global Prodigy Academy에서 강의한 모든 과목(2013–2019)입니다.</span>
     </p>
     {%- else -%}
     <h1>Course <em>Archive</em></h1>
     <p class="hero-desc" style="margin-top:16px;">
-      <span class="lang-en">University courses taught {{ _page_lo }}–{{ _page_hi }}, organized by semester.</span>
-      <span class="lang-ko">{{ _page_lo }}–{{ _page_hi }}년에 강의한 대학 강좌를 학기별로 정리했습니다.</span>
+      <span class="lang-en">University courses taught in <span class="arch-yrs">{{ _newest }}</span>, organized by semester.</span>
+      <span class="lang-ko"><span class="arch-yrs">{{ _newest }}</span>년에 강의한 대학 강좌를 학기별로 정리했습니다.</span>
     </p>
     {%- endif -%}
 
-    <nav class="arch-pager" aria-label="Archive pages">{{ _pager }}</nav>
+    <nav class="arch-pager" aria-label="Archive pages">{{ _secret }}{{ _pager }}</nav>
 
-    {%- include archive_filters.html keys=_page_keys hs=_is_hs -%}
+    {%- include archive_filters.html keys=_page_keys hs=_is_school -%}
     <div class="hero-wave-ctrl">
       <button class="wave-btn ctrl-btn" aria-label="Toggle wave animation">🌊</button>
     </div>
   </header>
 
   {%- comment -%}
-    Edition counts: one "¦key¦" token per visible course (key rules in
+    Edition counts: one "¦key¦" token per shown course (key rules in
     _includes/course_editions.html), so each row counts its twins with one split
     instead of re-looping every course per row.
   {%- endcomment -%}
   {%- assign _show_todos = site.archive.show_todos | default: true -%}
   {%- assign _keyblob = "" -%}
-  {%- assign _vis_all = site.courses | where_exp: "c", "c.visible != false" -%}
+  {%- assign _vis_all = site.courses | where_exp: "c", "c.upcoming != true" | where_exp: "c", "c.canceled != true" -%}
   {%- for _o in _vis_all -%}
     {%- assign _ok = _o.twin_key | default: _o.subtitle | append: "" | split: " — " | first | append: "" | split: " (" | first | append: "" | strip -%}
     {%- if _ok != "" -%}{%- assign _keyblob = _keyblob | append: "¦" | append: _ok | append: "¦" -%}{%- endif -%}
   {%- endfor -%}
   {%- assign _keyblob = _keyblob | append: "#" -%}
 
-  <main id="archive-main" style="padding:32px 0 80px;">
+  {%- if _is_up -%}{%- assign _parts = "upcoming,canceled" | split: "," -%}{%- else -%}{%- assign _parts = "shown" | split: "," -%}{%- endif -%}
+  <main id="archive-main" style="padding:32px 0 80px;"{% if _is_uni %} data-yearmode{% endif %}>
+    {%- for _part in _parts -%}
+    {%- if _part == "upcoming" -%}
+      {%- if _n_up == 0 -%}{%- continue -%}{%- endif -%}{%- assign _pkeys = _up_keys -%}
+    {%- elsif _part == "canceled" -%}
+      {%- if _n_cx == 0 -%}{%- continue -%}{%- endif -%}{%- assign _pkeys = _cx_keys -%}
+    {%- else -%}{%- assign _pkeys = _page_keys -%}{%- endif -%}
+    <section class="arch-part arch-part-{{ _part }}">
+      {%- if _part == "upcoming" -%}
+      <h2 class="arch-part-heading">🟢 <span class="lang-en">Upcoming</span><span class="lang-ko">개설 예정</span></h2>
+      {%- elsif _part == "canceled" -%}
+      <h2 class="arch-part-heading">🔴 <span class="lang-en">Canceled</span><span class="lang-ko">폐강</span></h2>
+      {%- endif -%}
+      <div class="arch-groups">
     {%- for cat in site.course_categories -%}
       {%- assign _ck = "," | append: cat.key | append: "," -%}
-      {%- unless _page_keys contains _ck -%}{%- continue -%}{%- endunless -%}
-      {%- if _is_up -%}
-      {%- assign cat_courses = site.courses | where: "category", cat.key | where_exp: "c", "c.visible == false" | sort: "importance" -%}
+      {%- unless _pkeys contains _ck -%}{%- continue -%}{%- endunless -%}
+      {%- assign _cc = site.courses | where: "category", cat.key -%}
+      {%- if _part == "upcoming" -%}
+      {%- assign cat_courses = _cc | where_exp: "c", "c.upcoming == true" | where_exp: "c", "c.canceled != true" | sort: "importance" -%}
+      {%- elsif _part == "canceled" -%}
+      {%- assign cat_courses = _cc | where_exp: "c", "c.canceled == true" | sort: "importance" -%}
       {%- else -%}
-      {%- assign cat_courses = site.courses | where: "category", cat.key | where_exp: "c", "c.visible != false" | sort: "importance" -%}
+      {%- assign cat_courses = _cc | where_exp: "c", "c.upcoming != true" | where_exp: "c", "c.canceled != true" | sort: "importance" -%}
       {%- endif -%}
       {%- if cat_courses.size > 0 -%}
-      {%- assign is_current = cat_courses | where_exp: "c", "c.now" | size -%}
-      <div class="semester-group{% if is_current > 0 %} is-current{% endif %}" data-sem="{{ cat.key }}">
+      {%- assign is_current = 0 -%}
+      {%- if _part == "shown" -%}{%- assign is_current = cat_courses | where_exp: "c", "c.now" | size -%}{%- endif -%}
+      <div class="semester-group{% if is_current > 0 %} is-current{% endif %}" data-sem="{{ cat.key }}" data-year="{{ cat.key | slice: 0, 4 }}">
         <div class="group-heading">
           <span class="group-label">{{ cat.label }}</span>
-          {%- if is_current > 0 and _is_up == false -%}<span class="current-chip">Current</span>{%- endif -%}
+          {%- if is_current > 0 -%}<span class="current-chip">Current</span>{%- endif -%}
           <span class="group-line"></span>
         </div>
         <ul class="archive-list">
@@ -192,8 +202,8 @@
                   <div class="item-code">
                     {{ course.description | split: ' • ' | first }}
                     <span class="uni-init-tag">{{ _uni }}</span>
-                    {%- if course.path contains '_courses/canceled/' -%}<span class="archived-badge canceled-badge">Canceled</span>
-                    {%- elsif _is_up -%}<span class="archived-badge draft-badge">Draft</span>
+                    {%- if course.canceled -%}<span class="archived-badge canceled-badge">Canceled</span>
+                    {%- elsif course.upcoming -%}<span class="archived-badge draft-badge">Draft</span>
                     {%- elsif course.now == nil or course.now == false -%}<span class="archived-badge">Archived</span>{%- endif -%}
                   </div>
                   <div class="item-main">
@@ -232,12 +242,15 @@
       </div>
       {%- endif -%}
     {%- endfor -%}
+      </div>
+    </section>
+    {%- endfor -%}
     <nav class="arch-pager arch-pager-bottom" aria-label="Archive pages">{{ _pager }}</nav>
   </main>
 </div>
 
 <script>
-// Upcoming pill: single click does nothing, double-click navigates (see comment at top).
+// Upcoming/Canceled button: single click does nothing, double-click navigates (see comment at top).
 document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
   a.addEventListener('click', function(e) { if (!a.classList.contains('active')) e.preventDefault(); });
   a.addEventListener('dblclick', function() { location.href = a.href; });
@@ -256,14 +269,66 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
   // Store original group order for sort reset
   const origGroupOrder = [...document.querySelectorAll('.semester-group')];
 
+  // ── Year pills (/archive/ only — main[data-yearmode]) ──
+  const yearMode  = main.hasAttribute('data-yearmode');
+  const yearPills = [...document.querySelectorAll('.arch-year')];
+  const years     = [...new Set(yearPills.map(p => p.dataset.year))];   // newest first
+  let activeYear  = years[0];
+  if (yearMode) {
+    const m = location.hash.match(/^#y(\d{4})$/);
+    if (m && years.includes(m[1])) activeYear = m[1];
+  }
+  // Newest year, Jan–Jun of that calendar year: also show the whole previous year
+  function yearsFor(y) {
+    const out = [y], now = new Date(), prev = String(+y - 1);
+    if (y === years[0] && +y === now.getFullYear() && now.getMonth() < 6 && years.includes(prev)) out.push(prev);
+    return out;
+  }
+  function filtersOn() {
+    return activeSem !== 'all' || activeUni !== 'all' || activeTopic !== 'all' || activeLevel !== 'all' ||
+           main.classList.contains('archive-main-todo-only');
+  }
+  function applyYear() {
+    if (!yearMode || !years.length) return;
+    const all  = filtersOn();               // any filter → every year
+    const show = all ? years : yearsFor(activeYear);
+    document.querySelectorAll('.semester-group').forEach(g =>
+      g.classList.toggle('year-hidden', !show.includes(g.dataset.year)));
+    yearPills.forEach(p => {
+      const on = !all && p.dataset.year === activeYear;
+      p.classList.toggle('active', on);
+      if (on) p.setAttribute('aria-current', 'page'); else p.removeAttribute('aria-current');
+    });
+    const nums = show.map(Number), lo = Math.min(...nums), hi = Math.max(...nums);
+    document.querySelectorAll('.arch-yrs').forEach(s => s.textContent = lo === hi ? lo : lo + '–' + hi);
+  }
+  function resetFilters() {
+    activeSem = activeUni = activeTopic = activeLevel = 'all';
+    document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b.dataset.value === 'all'));
+    main.classList.remove('archive-main-todo-only');
+    const tt = document.getElementById('arch-todo-toggle');
+    if (tt) tt.classList.remove('active');
+  }
+  if (yearMode) yearPills.forEach(p => p.addEventListener('click', e => {
+    e.preventDefault();
+    resetFilters();
+    activeYear = p.dataset.year;
+    history.replaceState(null, '', activeYear === years[0] ? location.pathname : '#y' + activeYear);
+    applyFilters();
+    if (p.closest('.arch-pager-bottom')) document.querySelector('.page-header').scrollIntoView({ behavior: 'smooth' });
+  }));
+
   function countVisible() {
     let n = 0;
-    allRows.forEach(r => { if (!r.closest('li').classList.contains('arch-hidden')) n++; });
+    allRows.forEach(r => {
+      if (!r.closest('li').classList.contains('arch-hidden') && !r.closest('.semester-group').classList.contains('year-hidden')) n++;
+    });
     const el = document.getElementById('arch-count');
     if (el) el.textContent = n + ' course' + (n !== 1 ? 's' : '');
   }
 
   function applyFilters() {
+    applyYear();
     allRows.forEach(row => {
       const li    = row.closest('li');
       const semOk   = activeSem   === 'all' || row.dataset.sem   === activeSem;
@@ -279,21 +344,27 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
         !li.classList.contains('arch-hidden') && (!todoOnly || li.classList.contains('has-todo')));
       sec.style.display = anyVis ? '' : 'none';
     });
+    // Upcoming page: hide a 🟢/🔴 part whose groups are all filtered out
+    document.querySelectorAll('.arch-part').forEach(part => {
+      const any = [...part.querySelectorAll('.semester-group')].some(g =>
+        g.style.display !== 'none' && !g.classList.contains('year-hidden'));
+      part.classList.toggle('part-hidden', !any);
+    });
     countVisible();
   }
 
   function applySort() {
     if (activeSort === 'newest') {
-      origGroupOrder.forEach(g => main.appendChild(g));
+      origGroupOrder.forEach(g => g.parentNode.appendChild(g));
     } else if (activeSort === 'oldest') {
-      [...origGroupOrder].reverse().forEach(g => main.appendChild(g));
+      [...origGroupOrder].reverse().forEach(g => g.parentNode.appendChild(g));
     } else if (activeSort === 'az' || activeSort === 'byuni') {
       // Restore original group order first, then sort items within each group
-      origGroupOrder.forEach(g => main.appendChild(g));
+      origGroupOrder.forEach(g => g.parentNode.appendChild(g));
       document.querySelectorAll('.semester-group').forEach(group => {
         const ul = group.querySelector('.archive-list');
         if (!ul) return;
-        const items = [...ul.querySelectorAll('li')];
+        const items = [...ul.querySelectorAll(':scope > li')];
         if (activeSort === 'az') {
           items.sort((a, b) => {
             const ta = (a.querySelector('.archive-item')?.dataset.title || '');
@@ -376,6 +447,6 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
     });
   }
 
-  countVisible();
+  applyFilters();
 })();
 </script>

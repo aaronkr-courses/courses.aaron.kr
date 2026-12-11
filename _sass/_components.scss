@@ -32,6 +32,7 @@
 
 // ── Archive pager (university year blocks → High School & Online) ───────────────
 .arch-pager {
+  position: relative;
   display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
   background: transparent; border: none; backdrop-filter: none;
   a.pill { text-decoration: none; }
@@ -50,6 +51,33 @@
   &:empty { display: none; }
 }
 .arch-pager-bottom { justify-content: center; margin-top: 40px; }
+
+// Owner-only Upcoming/Canceled button (🟢🔴): out of the pager's flow, in the left
+// margin, invisible until hovered; double-click to follow (archive_page.html).
+.arch-secret {
+  position: absolute; right: 100%; top: 50%; transform: translateY(-50%);
+  margin-right: 14px; padding: 4px 6px;
+  font-size: .8rem; line-height: 1; letter-spacing: 2px; white-space: nowrap;
+  text-decoration: none; cursor: default; user-select: none;
+  opacity: 0; transition: opacity .2s;
+  &:hover, &:focus-visible { opacity: .85; }
+  &.active { opacity: 1; }
+}
+@media (max-width: 1080px) {
+  // no left margin to hide in — sit at the end of the row instead (still invisible)
+  .arch-secret { position: static; transform: none; margin: 0 0 0 auto; align-self: center; order: 99; }
+}
+
+// Year pills (/archive/): groups outside the chosen year(s); upcoming-page parts
+.semester-group.year-hidden, .arch-part.part-hidden { display: none !important; }
+.arch-part + .arch-part { margin-top: 24px; }
+.arch-part-heading {
+  font-family: 'Playfair Display', 'DM Serif Display', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 24px;
+}
 
 // ── Buttons ──────────────────────────────────────────────────────────────────
 .back-btn {

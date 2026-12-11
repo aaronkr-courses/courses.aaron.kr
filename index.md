@@ -20,7 +20,7 @@ permalink: /
     </p>
 
     <div class="stats-bar animate d4">
-      {%- assign visible_courses = site.courses | where_exp: "c", "c.visible != false" -%}
+      {%- assign visible_courses = site.courses | where_exp: "c", "c.upcoming != true" | where_exp: "c", "c.canceled != true" -%}
       {%- assign active_courses = visible_courses | where_exp: "c", "c.now" -%}
       {%- assign total_courses  = visible_courses | size -%}
       {%- comment -%} Count unique universities (by uni abbr — excludes high school / online) {%- endcomment -%}
@@ -124,7 +124,7 @@ permalink: /
     </script>
 
     <div id="thumb-section">
-      {%- assign current_courses = site.courses | where_exp: "c", "c.now" | where_exp: "c", "c.visible != false" -%}
+      {%- assign current_courses = site.courses | where_exp: "c", "c.now" | where_exp: "c", "c.upcoming != true" | where_exp: "c", "c.canceled != true" -%}
 
       {%- comment -%}
         University groups in teaching-day order — driven by _data/office_hours.yml

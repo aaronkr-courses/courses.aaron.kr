@@ -10,7 +10,7 @@ importance: 8
 category: 2027-1
 topic: Systems, BioMed
 data_file: 2027/kongju_bio_data_lectures
-visible: false
+upcoming: true
 
 grading:
   attendance: 10
