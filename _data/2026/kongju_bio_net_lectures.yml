@@ -187,7 +187,7 @@
   week: 15
   title: >
     <strong>Final Test (기말고사)</strong><br>
-    <a href="https://docs.google.com/presentation/d/1AfEubxCqIQWF0nN-w0ZpJzHWep06W9AVnp_bvjURF_g/edit?usp=sharing">스터디 가이드</a>
-    <div style="display: none">
-      <a href="">기말 퀴즈</a>
+    <a style="display: none" href="https://docs.google.com/presentation/d/1AfEubxCqIQWF0nN-w0ZpJzHWep06W9AVnp_bvjURF_g/edit?usp=sharing">스터디 가이드</a>
+    <div>
+      <a href="https://forms.gle/ZYQGDxp2pkYvriCdA">기말 퀴즈</a>
     </div>
