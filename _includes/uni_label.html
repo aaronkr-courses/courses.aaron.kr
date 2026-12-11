@@ -1,0 +1,23 @@
+{%- comment -%}
+  School label, bilingual and in the school's logo color — one source for the course
+  page badge, archive rows and home cards so they can't drift.
+    {% include uni_label.html course=course cls="uni-init-tag" %}
+  EN: the course's `init:` (CBNU, JBNU, …).  KO: the last " • " part of `description:`
+  (the Korean school name, e.g. 전북대학교) — for a non-university course (no
+  universities.yml match) only when there are 3+ parts, else `init:` on both sides
+  (e.g. "Eduonix • Online Course" → EDUONIX).
+  Color: `color_dark`/`color_light` of the _data/universities.yml entry whose `abbr`
+  matches `uni:` → adds class `branded` + --uni-c-dark/--uni-c-light (CSS in _course.scss
+  for .c-badge.uni, _components.scss for .uni-init-tag).
+{%- endcomment -%}
+{%- assign _ulc = include.course -%}
+{%- assign _ul_en = _ulc.init | append: "" | upcase -%}
+{%- assign _ul_parts = _ulc.description | append: "" | split: " • " -%}
+{%- assign _ul_u = nil -%}
+{%- for _u in site.data.universities -%}{%- if _u.abbr == _ulc.uni -%}{%- assign _ul_u = _u -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- assign _ul_ko = _ul_en -%}
+{%- if _ul_parts.size > 2 or _ul_u and _ul_parts.size > 1 -%}{%- assign _ul_ko = _ul_parts | last | strip -%}{%- endif -%}
+{%- if _ul_en == "" -%}{%- assign _ul_en = _ul_ko -%}{%- endif -%}
+{%- if _ul_en != "" -%}
+<span class="{{ include.cls }}{% if _ul_u.color_dark %} branded{% endif %}"{% if _ul_u.color_dark %} style="--uni-c-dark:{{ _ul_u.color_dark }};--uni-c-light:{{ _ul_u.color_light }};"{% endif %}{% if _ul_u.name %} title="{{ _ul_u.name }}"{% endif %}>{% if _ul_en == _ul_ko %}{{ _ul_en }}{% else %}<span class="lang-en">{{ _ul_en }}</span><span class="lang-ko">{{ _ul_ko }}</span>{% endif %}</span>
+{%- endif -%}

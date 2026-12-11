@@ -355,6 +355,17 @@ a.card.grad-card::after {
   border: 1px solid rgba(109,204,221,.22);
   letter-spacing: .06em;
   flex-shrink: 0;
+  // Logo color, same rule as .c-badge.uni.branded (_course.scss) — see _includes/uni_label.html
+  &.branded {
+    color: var(--uni-c-dark);
+    border-color: color-mix(in srgb, var(--uni-c-dark) 35%, transparent);
+    background: color-mix(in srgb, var(--uni-c-dark) 9%, transparent);
+    [data-theme="light"] & {
+      color: var(--uni-c-light);
+      border-color: color-mix(in srgb, var(--uni-c-light) 30%, transparent);
+      background: color-mix(in srgb, var(--uni-c-light) 7%, transparent);
+    }
+  }
 }
 .card-title { font-size: .9rem; font-weight: 500; color: var(--text); line-height: 1.35; }
 .card-subtitle { font-size: .78rem; color: var(--muted); margin-top: 2px; font-style: italic; }

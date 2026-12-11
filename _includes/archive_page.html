@@ -201,7 +201,7 @@
                 <div class="item-content">
                   <div class="item-code">
                     {{ course.description | split: ' • ' | first }}
-                    <span class="uni-init-tag">{{ _uni }}</span>
+                    {%- include uni_label.html course=course cls="uni-init-tag" -%}
                     {%- if course.canceled -%}<span class="archived-badge canceled-badge">Canceled</span>
                     {%- elsif course.upcoming -%}<span class="archived-badge draft-badge">Draft</span>
                     {%- elsif course.now == nil or course.now == false -%}<span class="archived-badge">Archived</span>{%- endif -%}

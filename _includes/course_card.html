@@ -19,7 +19,7 @@
     {%- endif -%}
     <div class="card-body">
       <div class="card-code">
-        {%- if uni_init != '' -%}<span class="uni-init-tag">{{ uni_init }}</span>{%- endif -%}
+        {%- include uni_label.html course=c cls="uni-init-tag" -%}
         {{ c.description | split: ' • ' | first }}
       </div>
       <div class="card-title">{{ c.title }}</div>

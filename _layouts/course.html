@@ -32,7 +32,7 @@ layout: default
       {%- else -%}
       <span class="c-badge sem">{{ page.category | replace: '-', ' ' }}</span>
       {%- endif -%}
-      <span class="c-badge uni{% if _page_uni.color_dark %} branded{% endif %}"{% if _page_uni.color_dark %} style="--uni-c-dark:{{ _page_uni.color_dark }};--uni-c-light:{{ _page_uni.color_light }};"{% endif %}>{{ page.description | split: ' • ' | last }}</span>
+      {%- include uni_label.html course=page cls="c-badge uni" -%}
       {%- for _cls in _tc_list -%}
         {%- assign _lbl = _tl_list[forloop.index0] -%}
         <span class="c-badge {{ _cls }}">{{ _lbl }}</span>
