@@ -6,7 +6,7 @@ subtitle: ??? 1 (대학원)
 description: ??? • 2027년 1학기 • 충북대학교
 uni: cbnu
 img: assets/img/books/0-placeholder.jpg
-importance: 7
+importance: 4
 category: 2027-1
 now: No
 grad: true

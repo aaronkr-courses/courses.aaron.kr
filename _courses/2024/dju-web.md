@@ -8,6 +8,7 @@ uni: dju
 img: assets/img/books/jsp-web.jpg
 importance: 5
 category: 2024-2
+topic: Web, Security
 data_file: 2024/dju_web_lectures
 
 grading:

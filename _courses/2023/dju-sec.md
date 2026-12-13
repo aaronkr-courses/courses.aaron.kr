@@ -8,6 +8,7 @@ uni: dju
 img: assets/img/books/sec-text.jpg
 importance: 2
 category: 2023
+topic: Web, Security
 data_file: 2023/dju_sec_lectures
 
 grading:

@@ -8,6 +8,7 @@ uni: dju
 img: assets/img/books/unix.jpg
 importance: 2
 category: 2024-1
+topic: Systems, Security
 data_file: 2024/dju_unix_lectures
 
 grading:

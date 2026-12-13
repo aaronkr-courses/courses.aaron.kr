@@ -6,7 +6,7 @@ subtitle: 바이오메디컬데이터베이스
 description: TBD • 2027년 1학기 • 공주대학교
 uni: kjnu
 img: assets/img/books/health-info.jpg
-importance: 8
+importance: 7
 category: 2027-1
 topic: Systems, BioMed
 data_file: 2027/kongju_bio_data_lectures
@@ -21,7 +21,7 @@ grading:
 
 information:
   - section: TBD
-    time: 금 567 | Fri 2pm-5pm
+    time: 목 234 | Thu 10am-1pm
     location: TBD
     kakaotalk:
 

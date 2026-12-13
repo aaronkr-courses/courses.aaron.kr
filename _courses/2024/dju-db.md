@@ -8,6 +8,7 @@ uni: dju
 img: assets/img/books/sql-nosql.jpg
 importance: 4
 category: 2024-2
+topic: Data, Security
 data_file: 2024/dju_db_lectures
 
 grading:

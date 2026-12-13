@@ -6,7 +6,7 @@ subtitle: 융합전력전자공학
 description: 0000131120 • 2027년 1학기 • 전북대학교
 uni: jbnu
 img: assets/img/books/pe-principles.jpg
-importance: 5
+importance: 1
 category: 2027-1
 data_file: 2027/jbnu_pe_lectures
 upcoming: true

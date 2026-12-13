@@ -70,6 +70,13 @@
 
 // Year pills (/archive/): groups outside the chosen year(s); upcoming-page parts
 .semester-group.year-hidden, .arch-part.part-hidden { display: none !important; }
+// /archive/ "Include" checkboxes: Specials+HS / Upcoming+Canceled parts start hidden
+.arch-part.inc-off { display: none !important; }
+label.arch-include {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+  input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .inc-n { opacity: .6; font-size: .9em; }
+}
 .arch-part + .arch-part { margin-top: 24px; }
 .arch-part-heading {
   font-family: 'Playfair Display', 'DM Serif Display', serif;
@@ -184,6 +191,7 @@
   &.data    { color: var(--accent);  border-color: rgba(155,101,255,.3); }
   &.ee      { color: var(--warn);    border-color: rgba(251,191,36,.28); }
   &.biomed  { color: #5ee6a3;        border-color: rgba(94,230,163,.3); }
+  &.security { color: #ff9a52;       border-color: rgba(255,154,82,.3); }
   &.design  { color: #e58cff;        border-color: rgba(229,140,255,.3); }
   &.gened   { color: var(--muted);   border-color: var(--border); }
   // Grad-course / winter-intensive markers — reuse the accent palette (subtle, not a
@@ -202,6 +210,7 @@
   &.data    { color: var(--accent);  border-color: rgba(155,101,255,.3); }
   &.ee      { color: var(--warn);    border-color: rgba(251,191,36,.28); }
   &.biomed  { color: #5ee6a3;        border-color: rgba(94,230,163,.3); }
+  &.security { color: #ff9a52;       border-color: rgba(255,154,82,.3); }
   &.design  { color: #e58cff;        border-color: rgba(229,140,255,.3); }
   &.gened   { color: var(--muted);   border-color: var(--border); }
   &.grad-tag      { color: var(--warn);    border-color: rgba(251,191,36,.3); }
@@ -213,6 +222,7 @@
   .tag.systems, .item-tag.systems, .c-badge.systems { color: var(--accent3); border-color: rgba(11,173,188,.25); }
   .tag.ai-tag,  .item-tag.ai-tag,  .c-badge.ai-tag  { color: #c0182e;        border-color: rgba(192,24,46,.25); } // was #e5294a — 3.74:1→5.16:1 on tag-bg
   .tag.biomed,  .item-tag.biomed,  .c-badge.biomed  { color: #066e3d;        border-color: rgba(6,110,61,.25); } // 5.38:1 on tag-bg-light
+  .tag.security, .item-tag.security, .c-badge.security { color: #9a4200; border-color: rgba(154,66,0,.25); } // 5.64:1 on tag-bg-light
   .tag.design,  .item-tag.design,  .c-badge.design  { color: #8b1fa8;        border-color: rgba(139,31,168,.25); }
 }
 

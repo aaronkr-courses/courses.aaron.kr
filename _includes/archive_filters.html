@@ -17,6 +17,10 @@
   The Level and Topic rows are NOT data-driven (there's no small config file backing
   "grad/undergrad" or the six-ish Topic values — see _includes/topic_tag.html for the
   Topic keys/labels) — add/remove those pills by hand here if the option set changes.
+
+  n_school / n_upcx — /archive/ only: course counts for the "Include" checkboxes, which
+  reveal the Specials+HS and Upcoming+Canceled parts that archive_page.html renders
+  hidden (.inc-off) at the bottom of /archive/. Row omitted when both are 0/unset.
 {%- endcomment -%}
 <!-- Filter + Thumbnail controls -->
 <div class="section-top" style="margin-top:28px;">
@@ -127,8 +131,20 @@
     <button class="pill" data-filter="topic" data-value="systems"><span class="lang-en">Systems</span><span class="lang-ko">시스템</span></button>
     <button class="pill" data-filter="topic" data-value="ee"><span class="lang-en">EE</span><span class="lang-ko">전기전자</span></button>
     <button class="pill" data-filter="topic" data-value="biomed"><span class="lang-en">BioMed</span><span class="lang-ko">바이오메디컬</span></button>
+    <button class="pill" data-filter="topic" data-value="security"><span class="lang-en">Security</span><span class="lang-ko">보안</span></button>
     {%- endif -%}
   </div>
+  {%- if include.n_school > 0 or include.n_upcx > 0 -%}
+  <div class="ctrl-row">
+    <span class="ctrl-row-label"><span class="lang-en">Include</span><span class="lang-ko">포함</span></span>
+    {%- if include.n_school > 0 -%}
+    <label class="pill arch-include"><input type="checkbox" data-include="school"> <span class="lang-en">Specials &amp; HS</span><span class="lang-ko">특강 · 고등학교</span> <span class="inc-n">{{ include.n_school }}</span></label>
+    {%- endif -%}
+    {%- if include.n_upcx > 0 -%}
+    <label class="pill arch-include"><input type="checkbox" data-include="upcx"> <span class="lang-en">Upcoming &amp; Canceled</span><span class="lang-ko">개설 예정 · 폐강</span> <span class="inc-n">{{ include.n_upcx }}</span></label>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
   <div class="ctrl-row">
     <span class="ctrl-row-label"><span class="lang-en">Sort</span><span class="lang-ko">정렬</span></span>
     <button class="pill active" data-sort="newest">

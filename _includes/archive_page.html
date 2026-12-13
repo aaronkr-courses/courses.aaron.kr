@@ -35,7 +35,7 @@
 
 {%- assign _uni_keys = "," -%}{%- assign _sp_keys = "," -%}{%- assign _hs_keys = "," -%}
 {%- assign _up_keys = "," -%}{%- assign _cx_keys = "," -%}{%- assign _years_d = "," -%}
-{%- assign _n_up = 0 -%}{%- assign _n_cx = 0 -%}
+{%- assign _n_up = 0 -%}{%- assign _n_cx = 0 -%}{%- assign _n_school = 0 -%}
 {%- for cat in site.course_categories -%}
   {%- assign _cc = site.courses | where: "category", cat.key -%}
   {%- assign _nu = _cc | where_exp: "c", "c.upcoming == true" | where_exp: "c", "c.canceled != true" | size -%}
@@ -44,6 +44,7 @@
   {%- if _nu > 0 -%}{%- assign _up_keys = _up_keys | append: cat.key | append: "," -%}{%- assign _n_up = _n_up | plus: _nu -%}{%- endif -%}
   {%- if _nc > 0 -%}{%- assign _cx_keys = _cx_keys | append: cat.key | append: "," -%}{%- assign _n_cx = _n_cx | plus: _nc -%}{%- endif -%}
   {%- if _n == 0 -%}{%- continue -%}{%- endif -%}
+  {%- if cat.group == 'hs' or cat.group == 'special' -%}{%- assign _n_school = _n_school | plus: _n -%}{%- endif -%}
   {%- if cat.group == 'hs' -%}{%- assign _hs_keys = _hs_keys | append: cat.key | append: "," -%}
   {%- elsif cat.group == 'special' -%}{%- assign _sp_keys = _sp_keys | append: cat.key | append: "," -%}
   {%- else -%}
@@ -117,7 +118,12 @@
 
     <nav class="arch-pager" aria-label="Archive pages">{{ _secret }}{{ _pager }}</nav>
 
+    {%- if _is_uni -%}
+    {%- assign _n_upcx = _n_up | plus: _n_cx -%}
+    {%- include archive_filters.html keys=_page_keys hs=_is_school n_school=_n_school n_upcx=_n_upcx -%}
+    {%- else -%}
     {%- include archive_filters.html keys=_page_keys hs=_is_school -%}
+    {%- endif -%}
     <div class="hero-wave-ctrl">
       <button class="wave-btn ctrl-btn" aria-label="Toggle wave animation">🌊</button>
     </div>
@@ -137,16 +143,29 @@
   {%- endfor -%}
   {%- assign _keyblob = _keyblob | append: "#" -%}
 
-  {%- if _is_up -%}{%- assign _parts = "upcoming,canceled" | split: "," -%}{%- else -%}{%- assign _parts = "shown" | split: "," -%}{%- endif -%}
+  {%- comment -%}
+    Parts: /archive/ also renders "school" (Specials + HS) and "upcoming"/"canceled"
+    after the university courses, hidden (.inc-off) until the Filters panel's
+    "Include" checkboxes reveal them (data-inc="school" / "upcx").
+  {%- endcomment -%}
+  {%- if _is_up -%}{%- assign _parts = "upcoming,canceled" | split: "," -%}
+  {%- elsif _is_uni -%}{%- assign _parts = "shown,school,upcoming,canceled" | split: "," -%}
+  {%- else -%}{%- assign _parts = "shown" | split: "," -%}{%- endif -%}
   <main id="archive-main" style="padding:32px 0 80px;"{% if _is_uni %} data-yearmode{% endif %}>
     {%- for _part in _parts -%}
     {%- if _part == "upcoming" -%}
       {%- if _n_up == 0 -%}{%- continue -%}{%- endif -%}{%- assign _pkeys = _up_keys -%}
     {%- elsif _part == "canceled" -%}
       {%- if _n_cx == 0 -%}{%- continue -%}{%- endif -%}{%- assign _pkeys = _cx_keys -%}
+    {%- elsif _part == "school" -%}
+      {%- if _n_school == 0 -%}{%- continue -%}{%- endif -%}{%- assign _pkeys = _sp_keys | append: _hs_keys -%}
     {%- else -%}{%- assign _pkeys = _page_keys -%}{%- endif -%}
-    <section class="arch-part arch-part-{{ _part }}">
-      {%- if _part == "upcoming" -%}
+    {%- assign _inc = "" -%}
+    {%- if _is_uni and _part != "shown" -%}{%- if _part == "school" -%}{%- assign _inc = "school" -%}{%- else -%}{%- assign _inc = "upcx" -%}{%- endif -%}{%- endif -%}
+    <section class="arch-part arch-part-{{ _part }}{% if _inc != '' %} inc-off{% endif %}"{% if _inc != '' %} data-inc="{{ _inc }}"{% endif %}>
+      {%- if _part == "school" -%}
+      <h2 class="arch-part-heading">🎒 <span class="lang-en">Specials &amp; High School</span><span class="lang-ko">특강 · 고등학교</span></h2>
+      {%- elsif _part == "upcoming" -%}
       <h2 class="arch-part-heading">🟢 <span class="lang-en">Upcoming</span><span class="lang-ko">개설 예정</span></h2>
       {%- elsif _part == "canceled" -%}
       <h2 class="arch-part-heading">🔴 <span class="lang-en">Canceled</span><span class="lang-ko">폐강</span></h2>
@@ -160,7 +179,7 @@
       {%- assign cat_courses = _cc | where_exp: "c", "c.upcoming == true" | where_exp: "c", "c.canceled != true" | sort: "importance" -%}
       {%- elsif _part == "canceled" -%}
       {%- assign cat_courses = _cc | where_exp: "c", "c.canceled == true" | sort: "importance" -%}
-      {%- else -%}
+      {%- else -%}{%- comment -%} shown + school {%- endcomment -%}
       {%- assign cat_courses = _cc | where_exp: "c", "c.upcoming != true" | where_exp: "c", "c.canceled != true" | sort: "importance" -%}
       {%- endif -%}
       {%- if cat_courses.size > 0 -%}
@@ -191,7 +210,7 @@
                  data-uni="{{ _uni }}"
                  data-sem="{{ course.category }}"
                  data-topic="{{ _topics_str }}"
-                 data-level="{% if course.grad %}grad{% else %}undergrad{% endif %}"
+                 data-level="{% if course.grad %}grad{% elsif cat.group == 'hs' or cat.group == 'special' %}other{% else %}undergrad{% endif %}"
                  data-title="{{ course.title | downcase }}">
                 {%- if course.img -%}
                 <div class="item-thumb" style="background-image:url('{{ course.img | relative_url }}')"></div>
@@ -262,6 +281,7 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
   let activeTopic = 'all';
   let activeLevel = 'all';
   let activeSort  = 'newest';
+  const included  = new Set();   // "Include" checkboxes (/archive/ only): school, upcx
 
   const main = document.getElementById('archive-main');
   const allRows = document.querySelectorAll('.archive-item');
@@ -286,13 +306,14 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
   }
   function filtersOn() {
     return activeSem !== 'all' || activeUni !== 'all' || activeTopic !== 'all' || activeLevel !== 'all' ||
-           main.classList.contains('archive-main-todo-only');
+           included.size > 0 || main.classList.contains('archive-main-todo-only');
   }
   function applyYear() {
     if (!yearMode || !years.length) return;
     const all  = filtersOn();               // any filter → every year
     const show = all ? years : yearsFor(activeYear);
-    document.querySelectorAll('.semester-group').forEach(g =>
+    // University part only — Specials/HS/Upcoming parts ignore the year pills
+    document.querySelectorAll('.arch-part-shown .semester-group').forEach(g =>
       g.classList.toggle('year-hidden', !show.includes(g.dataset.year)));
     yearPills.forEach(p => {
       const on = !all && p.dataset.year === activeYear;
@@ -306,6 +327,8 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
     activeSem = activeUni = activeTopic = activeLevel = 'all';
     document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b.dataset.value === 'all'));
     main.classList.remove('archive-main-todo-only');
+    included.clear();
+    document.querySelectorAll('[data-include]').forEach(cb => { cb.checked = false; cb.closest('.arch-include').classList.remove('active'); });
     const tt = document.getElementById('arch-todo-toggle');
     if (tt) tt.classList.remove('active');
   }
@@ -321,7 +344,8 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
   function countVisible() {
     let n = 0;
     allRows.forEach(r => {
-      if (!r.closest('li').classList.contains('arch-hidden') && !r.closest('.semester-group').classList.contains('year-hidden')) n++;
+      if (!r.closest('li').classList.contains('arch-hidden') && !r.closest('.semester-group').classList.contains('year-hidden') &&
+          !r.closest('.arch-part').classList.contains('inc-off') && !r.closest('.arch-part').classList.contains('part-hidden')) n++;
     });
     const el = document.getElementById('arch-count');
     if (el) el.textContent = n + ' course' + (n !== 1 ? 's' : '');
@@ -329,6 +353,8 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
 
   function applyFilters() {
     applyYear();
+    document.querySelectorAll('.arch-part[data-inc]').forEach(p =>
+      p.classList.toggle('inc-off', !included.has(p.dataset.inc)));
     allRows.forEach(row => {
       const li    = row.closest('li');
       const semOk   = activeSem   === 'all' || row.dataset.sem   === activeSem;
@@ -395,6 +421,15 @@ document.querySelectorAll('a[data-dblclick]').forEach(function(a) {
       if (group === 'uni')   activeUni   = val;
       if (group === 'topic') activeTopic = val;
       if (group === 'level') activeLevel = val;
+      applyFilters();
+    });
+  });
+
+  // "Include" checkboxes — add Specials+HS / Upcoming+Canceled parts to the list
+  document.querySelectorAll('[data-include]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) included.add(cb.dataset.include); else included.delete(cb.dataset.include);
+      cb.closest('.arch-include').classList.toggle('active', cb.checked);
       applyFilters();
     });
   });

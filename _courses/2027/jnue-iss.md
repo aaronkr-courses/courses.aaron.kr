@@ -5,8 +5,8 @@ title: AI Understanding and Application
 subtitle: 인공지능 이해와 활용
 description: TBA • 2027년 1학기 • 전주교육대학교
 uni: jnue
-img: assets/img/books/excel.jpg
-importance: 8
+img: assets/img/books/0-placeholder.jpg
+importance: 9
 category: 2027-1
 data_file: 2027/jnue_iss_lectures
 upcoming: true

@@ -6,7 +6,7 @@ subtitle: 기기분석의 이해
 description: 0000131119 • 2027년 1학기 • 전북대학교
 uni: jbnu
 img: assets/img/books/inst-analysis-morris.jpg
-importance: 7
+importance: 3
 category: 2027-1
 data_file: 2027/jbnu_devs_lectures
 upcoming: true

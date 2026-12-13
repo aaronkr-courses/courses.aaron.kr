@@ -8,6 +8,7 @@ uni: dju
 img: assets/img/books/secure-web.jpg
 importance: 4
 category: 2025-1
+topic: Web, Security
 data_file: 2025/dju_sec_lectures
 
 grading:

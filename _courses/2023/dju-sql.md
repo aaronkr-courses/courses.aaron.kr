@@ -8,6 +8,7 @@ uni: dju
 img: assets/img/books/sql-text.jpg
 importance: 3
 category: 2023
+topic: Data, Security
 data_file: 2023/dju_sql_lectures
 
 grading:
