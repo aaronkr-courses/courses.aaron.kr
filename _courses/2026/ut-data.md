@@ -67,6 +67,9 @@ information:
       "🎨 Miricanvas": https://www.miricanvas.com/ko
       "🎨 Canva": https://www.canva.com/ko_kr/
       "🎨 Gamma": https://gamma.app/ko
+    "6. 보고서":
+      "📝 보고서 작성 안내": https://docs.google.com/document/d/1WnzbuoAZWlUNpGheFJbOZtLz3ZU2_seu/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true
+      "📊 팀프로젝트 보고서 양식": https://drive.google.com/file/d/1XljAJs4T9IUzJm2Ly3iNAsYlXJVZ3m0h/view?usp=sharing
 
 Main-Text:
   - text: "주교재"
