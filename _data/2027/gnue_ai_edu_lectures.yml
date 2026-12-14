@@ -1,104 +1,165 @@
 # _data/2027/gnue_ai_edu_lectures.yml
-# 광주교육대학교 AI융합교육프로젝트 (대학원) — Winter Intensive (계절학기)
-# Jan 4–22, 2027 · 15 daily sessions (M–F, 3 sections) compressed from a 15-week syllabus.
-# `zoom:` / `lms:` are optional per-row links rendered by schedule.html — use whichever
-# applies to that day (real-time Zoom lecture vs. pre-recorded LMS video day).
+# 광주교육대학교 AI 융합교육 프로젝트(1) (대학원) — Winter Intensive (계절학기)
+# Jan 4–22, 2027 · 15 daily sessions (M–F, 3 sections) = the 15 weeks of the syllabus
+# (/assets/pdf/2027/2027-winter-GNUE-AI-project-syllabus.pdf), one week per day.
+#
+# title    = English page (lang-en)
+# title_ko = Korean page (lang-ko): Korean, with the English beneath in <small class="sched-en">
+#
+# Delivery mode (syllabus 기타 column): 대면 = in person · 동영상 = LMS video · 실시간 원격 = live Zoom
+# `zoom:` / `lms:` are optional per-row links rendered by schedule.html.
 # PLACEHOLDER links below — replace with real Zoom/GNUE LMS URLs before publishing.
 
 - date: 1/4
   title: >
-    <strong>Course Orientation & AI in Education Overview</strong>
-  title_ko: "강좌 오리엔테이션 및 교육 분야 AI 개관"
-  zoom: "https://zoom.us/j/0000000001"
-  logistics: "실시간 Zoom 강의 · Live Zoom lecture"
+    <strong>AI in Education & the 2022 Revised Curriculum</strong><br>
+    UNESCO AI Competency Framework for Teachers · AI literacy pre-assessment · team formation
+  title_ko: >
+    <strong>AI가 교육에 미치는 영향 및 사례, 2022 개정 교육과정과 AI 교육</strong><br>
+    UNESCO 교사 AI 역량 프레임워크 / 사전 AI 리터러시 진단, 팀 구성
+    <small class="sched-en">AI's impact on education & case studies; AI education in the 2022 Revised National Curriculum / UNESCO AI Competency Framework for Teachers; AI literacy pre-assessment; team formation</small>
+  logistics: "대면 · <small>In person</small>"
 
 - date: 1/5
   title: >
-    <strong>Foundations of Machine Learning for Educators</strong>
-  title_ko: "교육자를 위한 머신러닝 기초"
-  zoom: "https://zoom.us/j/0000000002"
+    <strong>Data, Learning, Classification & Prediction (Unplugged)</strong><br>
+    Hands-on: Teachable Machine & Entry AI blocks
+  title_ko: >
+    <strong>언플러그드 활동으로 이해하는 데이터·학습·분류·예측</strong><br>
+    Teachable Machine, 엔트리 AI 블록 실습
+    <small class="sched-en">Understanding data, learning, classification & prediction through unplugged activities / Hands-on: Teachable Machine & Entry AI blocks</small>
+  logistics: "대면 · <small>In person</small>"
 
 - date: 1/6
   title: >
-    <strong>Data Literacy & Ethics in Educational AI</strong>
-  title_ko: "교육 AI의 데이터 리터러시와 윤리"
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=3"
-  logistics: "LMS 동영상 시청 · Watch LMS video"
+    <strong>How LLMs Work & Their Limits (Hallucination, Bias)</strong><br>
+    Prompt engineering workshop: drafting & reviewing lesson plans, worksheets, and assessment items
+  title_ko: >
+    <strong>대규모 언어 모델의 원리와 한계 (할루시네이션, 편향)</strong><br>
+    프롬프트 엔지니어링 워크숍: 지도안·학습지·평가문항 초안 생성 및 검토
+    <small class="sched-en">How large language models work & their limits (hallucination, bias) / Prompt engineering workshop: drafting & reviewing lesson plans, worksheets, and assessment items</small>
+  logistics: "대면 · <small>In person</small>"
 
 - date: 1/7
   title: >
-    <strong>Generative AI Tools for Curriculum Design</strong>
-  title_ko: "교육과정 설계를 위한 생성형 AI 도구"
-  zoom: "https://zoom.us/j/0000000004"
+    <strong>Educational Data, Student Privacy, Copyright, Bias & Fairness</strong><br>
+    Classroom case analysis
+  title_ko: >
+    <strong>교육 데이터의 이해, 학생 개인정보 보호, 저작권, 편향과 공정성</strong><br>
+    교실 사례 분석
+    <small class="sched-en">Understanding educational data; student privacy, copyright, bias & fairness / Classroom case analysis</small>
+  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=4"
+  logistics: "동영상 · <small>LMS video</small>"
 
 - date: 1/8
   title: >
-    <strong>Hands-on: Prompt Engineering Workshop</strong>
-  title_ko: "실습: 프롬프트 엔지니어링 워크숍"
+    <strong>Project-Based Learning (PBL) & Backward Design</strong><br>
+    Choosing a cross-curricular topic & writing the project proposal
+  title_ko: >
+    <strong>프로젝트 기반 학습(PBL)과 백워드 설계</strong><br>
+    교과 융합 주제 선정 및 기획서 작성
+    <small class="sched-en">Project-based learning (PBL) & backward design / Choosing a cross-curricular topic & writing the project proposal</small>
   zoom: "https://zoom.us/j/0000000005"
-  readings: "Course packet, Ch. 1–2"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br><strong>과제1 제출</strong> · <small>Assignment 1 due</small>"
 
 - date: 1/11
   title: >
-    <strong>Computer Vision Basics for Classroom Applications</strong>
-  title_ko: "교실 적용을 위한 컴퓨터 비전 기초"
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=6"
-  logistics: "LMS 동영상 시청 · Watch LMS video"
+    <strong>Project Proposal: Goals, Grade & Subject, AI Tools, Plan</strong><br>
+    Revising based on feedback
+  title_ko: >
+    <strong>프로젝트 목표, 대상 학년·교과, AI 도구, 실행 계획</strong><br>
+    피드백을 반영하여 수정
+    <small class="sched-en">Project goals, target grade & subject, AI tools, implementation plan / Revising based on feedback</small>
+  zoom: "https://zoom.us/j/0000000006"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br><strong>기획서 발표</strong> · <small>Proposal presentations</small>"
 
 - date: 1/12
   title: >
-    <strong>Natural Language Processing in Education</strong>
-  title_ko: "교육 분야의 자연어 처리"
-  zoom: "https://zoom.us/j/0000000007"
+    <strong>Image Recognition & Motion Analysis</strong><br>
+    Science, PE & art + AI lesson examples
+  title_ko: >
+    <strong>이미지 인식·모션 분석의 원리</strong><br>
+    과학·체육·미술+AI 수업 사례
+    <small class="sched-en">Principles of image recognition & motion analysis / Science, PE & art + AI lesson examples</small>
+  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=7"
+  logistics: "동영상 · <small>LMS video</small>"
 
 - date: 1/13
   title: >
-    <strong>AI-Assisted Assessment & Feedback Systems</strong>
-  title_ko: "AI 기반 평가 및 피드백 시스템"
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=8"
-  logistics: "LMS 동영상 시청 · Watch LMS video"
+    <strong>Chatbots, Writing Support & Translation</strong><br>
+    Korean, English & social studies + AI lesson examples / Build a classroom chatbot
+  title_ko: >
+    <strong>챗봇, 글쓰기 지원, 번역의 원리</strong><br>
+    국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습
+    <small class="sched-en">How chatbots, writing assistants & translation work / Korean, English & social studies + AI lesson examples / Hands-on: build a classroom chatbot</small>
+  zoom: "https://zoom.us/j/0000000008"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br><strong>과제2 제시</strong> · <small>Assignment 2 assigned</small>"
 
 - date: 1/14
   title: >
-    <strong>Designing an AI-Integrated Lesson Plan (Project Kickoff)</strong>
-  title_ko: "AI 융합 수업 설계 (프로젝트 착수)"
+    <strong>AI-Assisted Feedback & Grading: Possibilities and Limits</strong><br>
+    AI cheating issues & the MOE guidelines on AI use in performance assessments
+  title_ko: >
+    <strong>AI 활용 피드백·채점의 가능성과 한계</strong><br>
+    AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'
+    <small class="sched-en">Possibilities & limits of AI-assisted feedback and grading / AI cheating issues & the Ministry of Education's "Guidelines for Managing AI Use in Performance Assessments"</small>
   zoom: "https://zoom.us/j/0000000009"
+  logistics: "실시간 원격 · <small>Live Zoom</small>"
 
 - date: 1/15
   title: >
-    <strong>Project Work Session I (Individual Consulting)</strong>
-  title_ko: "프로젝트 실습 I (개별 상담)"
-  zoom: "https://zoom.us/j/0000000010"
+    <strong>LMS & Classroom Platform Integration</strong><br>
+    Cautions for AI in teachers' work / Math + AI data-analysis examples
+  title_ko: >
+    <strong>학습관리시스템(LMS)·클래스룸 연동</strong><br>
+    교사 업무 활용 시 유의점 / 수학+AI 데이터 분석 사례
+    <small class="sched-en">Integrating AI with LMS & classroom platforms / Cautions when using AI for teachers' work / Math + AI data-analysis examples</small>
+  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=10"
+  logistics: "동영상 · <small>LMS video</small><br><strong>과제2 제출</strong> · <small>Assignment 2 due</small>"
 
 - date: 1/18
   title: >
-    <strong>Ethical & Legal Considerations (Student Data Privacy)</strong>
-  title_ko: "윤리적·법적 고려사항 (학생 데이터 프라이버시)"
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=11"
-  logistics: "LMS 동영상 시청 · Watch LMS video"
+    <strong>Project Development I: Individual & Team Consulting</strong>
+  title_ko: >
+    <strong>프로젝트 개발 Ⅰ: 개별·팀 컨설팅</strong>
+    <small class="sched-en">Project development I: individual & team consulting</small>
+  zoom: "https://zoom.us/j/0000000011"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br><strong>중간 보고서 제출</strong> · <small>Interim report due</small>"
 
 - date: 1/19
   title: >
-    <strong>Project Work Session II (Peer Review)</strong>
-  title_ko: "프로젝트 실습 II (동료 피드백)"
+    <strong>Microteaching Preparation</strong>
+  title_ko: >
+    <strong>마이크로티칭 준비</strong>
+    <small class="sched-en">Microteaching preparation</small>
   zoom: "https://zoom.us/j/0000000012"
+  logistics: "실시간 원격 · <small>Live Zoom</small>"
 
 - date: 1/20
   title: >
-    <strong>Integrating AI Tools into LMS Platforms</strong>
-  title_ko: "LMS 플랫폼과 AI 도구 통합"
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=13"
-  logistics: "LMS 동영상 시청 · Watch LMS video"
+    <strong>Elective Lab: Physical Computing & Maker Activities</strong>
+  title_ko: >
+    <strong>선택 실습: 피지컬 컴퓨팅·메이커 활동</strong>
+    <small class="sched-en">Elective lab: physical computing & maker activities</small>
+  zoom: "https://zoom.us/j/0000000013"
+  logistics: "실시간 원격 · <small>Live Zoom</small>"
 
 - date: 1/21
+  exam: false   # "Final presentation" would otherwise trigger exam-row styling
   title: >
-    <strong>Project Work Session III (Presentation Prep)</strong>
-  title_ko: "프로젝트 실습 III (발표 준비)"
-  zoom: "https://zoom.us/j/0000000014"
+    <strong>Completed Project Presentations</strong><br>
+    Demos & peer feedback
+  title_ko: >
+    <strong>완성된 프로젝트 발표</strong><br>
+    시연 및 동료 피드백
+    <small class="sched-en">Completed project presentations / Demos & peer feedback</small>
+  logistics: "대면 · <small>In person</small><br><strong>최종발표1</strong> · <small>Final presentation 1</small>"
 
 - date: 1/22
+  exam: false
   title: >
-    <strong>Project Presentations & Course Wrap-up</strong>
-  title_ko: "프로젝트 발표 및 강좌 마무리"
-  zoom: "https://zoom.us/j/0000000015"
-  logistics: "실시간 Zoom 발표 · Live Zoom presentations"
+    <strong>Classroom Implementation Plan for PBL AI-Convergence Lessons</strong>
+  title_ko: >
+    <strong>프로젝트 기반 AI 융합 수업 현장 적용 계획</strong>
+    <small class="sched-en">Plan for implementing project-based AI-convergence lessons in the classroom</small>
+  logistics: "대면 · <small>In person</small><br><strong>최종발표2</strong> · <small>Final presentation 2</small>"

@@ -107,6 +107,8 @@ td.sched-thumb-cell {
 .sched-info { }
 .sched-week { font-family: 'IBM Plex Mono', monospace; font-size: .6rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; display: block; }
 .sched-title { font-size: .88rem; font-weight: 500; color: var(--text); line-height: 1.35; margin-top: 2px; }
+// English gloss under a Korean title (title_ko: "...<small class="sched-en">English</small>")
+.sched-title .sched-en { display: block; margin-top: 3px; font-size: .74rem; font-weight: 300; color: var(--muted); line-height: 1.4; }
 .sched-readings { font-size: .78rem; color: var(--sub); margin-top: 4px; line-height: 1.5; }
 
 // ── Column 4: Logistics (links, HW, notes) ───────────────────────────────────

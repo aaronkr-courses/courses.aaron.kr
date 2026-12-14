@@ -8,7 +8,7 @@ uni: kjnu
 img: assets/img/books/0-placeholder.jpg
 importance: 8
 category: 2027-1
-topic: Security, BioMed
+topic: BioMed, BioMed
 data_file: 2027/kongju_bio_data_lectures
 upcoming: true
 
