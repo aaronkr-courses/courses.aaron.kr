@@ -40,7 +40,7 @@ grading_items:
 
 information:
   - section: 818728
-    time: 매일 14:00–17:00 | Daily 2pm–5pm
+    time: 1/12까지 18:00–21:00, 1/13부터 14:00–17:00 | 6–9pm through Jan 12, 2–5pm from Jan 13
     location: AI융합교육실 333호
     kakaotalk:
     syllabus: /assets/pdf/2027/2027-winter-GNUE-AI-project-syllabus.pdf
@@ -79,8 +79,8 @@ Supplementary:
     publisher: "Viking | 2024"
 ---
 
-광주교육대학교 대학원 계절학기 집중 강좌입니다. 15주 분량의 과정을 15일(3시간/일) 일정으로 압축하여 진행하며, 실시간 Zoom 강의와 LMS 동영상 강의를 병행합니다.
+광주교육대학교 대학원 계절학기 집중 강좌입니다. 15주 분량의 과정을 15일(3시간/일) 일정으로 압축하여 진행하며, 대면 수업 5회(1/13, 14, 15, 20, 21), 실시간 Zoom 수업 7회, LMS 동영상 강의 3회(1/7, 8, 12)로 운영합니다.
 
-This is a graduate-level winter intensive (계절학기) course at Gwangju National University of Education, compressing a 15-week syllabus into 15 daily 3-hour sessions, mixing live Zoom lectures with pre-recorded LMS video days.
+This is a graduate-level winter intensive (계절학기) course at Gwangju National University of Education, compressing a 15-week syllabus into 15 daily 3-hour sessions, with 5 in-person classes (Jan 13, 14, 15, 20, 21), 7 live Zoom classes, and 3 pre-recorded LMS video days (Jan 7, 8, 12).
 
 > **Note (scaffold course):** This file is the working example used to build the site's graduate-course and winter-intensive-session features. Set `now: Yes` for local dev preview only — remove it before publishing. Real section/time/textbook details are TBD placeholders.

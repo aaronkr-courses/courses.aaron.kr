@@ -2,6 +2,8 @@
 # 광주교육대학교 AI 융합교육 프로젝트(1) (대학원) — Winter Intensive (계절학기)
 # Jan 4–22, 2027 · 15 daily sessions (M–F, 3 sections) = the 15 weeks of the syllabus
 # (/assets/pdf/2027/2027-winter-GNUE-AI-project-syllabus.pdf), one week per day.
+# Order adjusted Dec 2026 around students' 졸업식 / school calendars (the PDF table matches).
+# Required: exactly 5 대면 and at most 3 동영상. Zoom is 18:00-21:00 through 1/12; all classes 14:00-17:00 from 1/13.
 #
 # title    = English page, with the Korean beneath in <small class="sched-alt">
 # title_ko = Korean page, with the English beneath in <small class="sched-alt">
@@ -19,20 +21,10 @@
     <strong>AI가 교육에 미치는 영향 및 사례, 2022 개정 교육과정과 AI 교육</strong><br>
     UNESCO 교사 AI 역량 프레임워크 / 사전 AI 리터러시 진단, 팀 구성
     <small class="sched-alt">AI's impact on education & case studies; AI education in the 2022 Revised National Curriculum / UNESCO AI Competency Framework for Teachers; AI literacy pre-assessment; team formation</small>
-  logistics: "대면 · <small>In person</small>"
+  zoom: "https://zoom.us/j/0000000001"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00"
 
 - date: 1/5
-  title: >
-    <strong>Data, Learning, Classification & Prediction (Unplugged)</strong><br>
-    Hands-on: Teachable Machine & Entry AI blocks
-    <small class="sched-alt">언플러그드 활동으로 이해하는 데이터·학습·분류·예측 / Teachable Machine, 엔트리 AI 블록 실습</small>
-  title_ko: >
-    <strong>언플러그드 활동으로 이해하는 데이터·학습·분류·예측</strong><br>
-    Teachable Machine, 엔트리 AI 블록 실습
-    <small class="sched-alt">Understanding data, learning, classification & prediction through unplugged activities / Hands-on: Teachable Machine & Entry AI blocks</small>
-  logistics: "대면 · <small>In person</small>"
-
-- date: 1/6
   title: >
     <strong>How LLMs Work & Their Limits (Hallucination, Bias)</strong><br>
     Prompt engineering workshop: drafting & reviewing lesson plans, worksheets, and assessment items
@@ -41,7 +33,20 @@
     <strong>대규모 언어 모델의 원리와 한계 (할루시네이션, 편향)</strong><br>
     프롬프트 엔지니어링 워크숍: 지도안·학습지·평가문항 초안 생성 및 검토
     <small class="sched-alt">How large language models work & their limits (hallucination, bias) / Prompt engineering workshop: drafting & reviewing lesson plans, worksheets, and assessment items</small>
-  logistics: "대면 · <small>In person</small>"
+  zoom: "https://zoom.us/j/0000000002"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00"
+
+- date: 1/6
+  title: >
+    <strong>Project-Based Learning (PBL) & Backward Design</strong><br>
+    Choosing a cross-curricular topic & writing the project proposal
+    <small class="sched-alt">프로젝트 기반 학습(PBL)과 백워드 설계 / 교과 융합 주제 선정 및 기획서 작성</small>
+  title_ko: >
+    <strong>프로젝트 기반 학습(PBL)과 백워드 설계</strong><br>
+    교과 융합 주제 선정 및 기획서 작성
+    <small class="sched-alt">Project-based learning (PBL) & backward design / Choosing a cross-curricular topic & writing the project proposal</small>
+  zoom: "https://zoom.us/j/0000000003"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00"
 
 - date: 1/7
   title: >
@@ -57,15 +62,15 @@
 
 - date: 1/8
   title: >
-    <strong>Project-Based Learning (PBL) & Backward Design</strong><br>
-    Choosing a cross-curricular topic & writing the project proposal
-    <small class="sched-alt">프로젝트 기반 학습(PBL)과 백워드 설계 / 교과 융합 주제 선정 및 기획서 작성</small>
+    <strong>Image Recognition & Motion Analysis</strong><br>
+    Science, PE & art + AI lesson examples
+    <small class="sched-alt">이미지 인식·모션 분석의 원리 / 과학·체육·미술+AI 수업 사례</small>
   title_ko: >
-    <strong>프로젝트 기반 학습(PBL)과 백워드 설계</strong><br>
-    교과 융합 주제 선정 및 기획서 작성
-    <small class="sched-alt">Project-based learning (PBL) & backward design / Choosing a cross-curricular topic & writing the project proposal</small>
-  zoom: "https://zoom.us/j/0000000005"
-  logistics: "실시간 원격 · <small>Live Zoom</small><br><strong>과제1 제출</strong> · <small>Assignment 1 due</small>"
+    <strong>이미지 인식·모션 분석의 원리</strong><br>
+    과학·체육·미술+AI 수업 사례
+    <small class="sched-alt">Principles of image recognition & motion analysis / Science, PE & art + AI lesson examples</small>
+  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=5"
+  logistics: "동영상 · <small>LMS video</small>"
 
 - date: 1/11
   title: >
@@ -77,45 +82,9 @@
     피드백을 반영하여 수정
     <small class="sched-alt">Project goals, target grade & subject, AI tools, implementation plan / Revising based on feedback</small>
   zoom: "https://zoom.us/j/0000000006"
-  logistics: "실시간 원격 · <small>Live Zoom</small><br><strong>기획서 발표</strong> · <small>Proposal presentations</small>"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00<br><strong>과제1 제출 · 기획서 발표</strong> · <small>Assignment 1 due · proposal presentations</small>"
 
 - date: 1/12
-  title: >
-    <strong>Image Recognition & Motion Analysis</strong><br>
-    Science, PE & art + AI lesson examples
-    <small class="sched-alt">이미지 인식·모션 분석의 원리 / 과학·체육·미술+AI 수업 사례</small>
-  title_ko: >
-    <strong>이미지 인식·모션 분석의 원리</strong><br>
-    과학·체육·미술+AI 수업 사례
-    <small class="sched-alt">Principles of image recognition & motion analysis / Science, PE & art + AI lesson examples</small>
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=7"
-  logistics: "동영상 · <small>LMS video</small>"
-
-- date: 1/13
-  title: >
-    <strong>Chatbots, Writing Support & Translation</strong><br>
-    Korean, English & social studies + AI lesson examples / Build a classroom chatbot
-    <small class="sched-alt">챗봇, 글쓰기 지원, 번역의 원리 / 국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습</small>
-  title_ko: >
-    <strong>챗봇, 글쓰기 지원, 번역의 원리</strong><br>
-    국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습
-    <small class="sched-alt">How chatbots, writing assistants & translation work / Korean, English & social studies + AI lesson examples / Hands-on: build a classroom chatbot</small>
-  zoom: "https://zoom.us/j/0000000008"
-  logistics: "실시간 원격 · <small>Live Zoom</small><br><strong>과제2 제시</strong> · <small>Assignment 2 assigned</small>"
-
-- date: 1/14
-  title: >
-    <strong>AI-Assisted Feedback & Grading: Possibilities and Limits</strong><br>
-    AI cheating issues & the MOE guidelines on AI use in performance assessments
-    <small class="sched-alt">AI 활용 피드백·채점의 가능성과 한계 / AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'</small>
-  title_ko: >
-    <strong>AI 활용 피드백·채점의 가능성과 한계</strong><br>
-    AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'
-    <small class="sched-alt">Possibilities & limits of AI-assisted feedback and grading / AI cheating issues & the Ministry of Education's "Guidelines for Managing AI Use in Performance Assessments"</small>
-  zoom: "https://zoom.us/j/0000000009"
-  logistics: "실시간 원격 · <small>Live Zoom</small>"
-
-- date: 1/15
   title: >
     <strong>LMS & Classroom Platform Integration</strong><br>
     Cautions for AI in teachers' work / Math + AI data-analysis examples
@@ -124,38 +93,70 @@
     <strong>학습관리시스템(LMS)·클래스룸 연동</strong><br>
     교사 업무 활용 시 유의점 / 수학+AI 데이터 분석 사례
     <small class="sched-alt">Integrating AI with LMS & classroom platforms / Cautions when using AI for teachers' work / Math + AI data-analysis examples</small>
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=10"
-  logistics: "동영상 · <small>LMS video</small><br><strong>과제2 제출</strong> · <small>Assignment 2 due</small>"
+  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=7"
+  logistics: "동영상 · <small>LMS video</small>"
 
-- date: 1/18
+- date: 1/13
   title: >
-    <strong>Project Development I: Individual & Team Consulting</strong>
-    <small class="sched-alt">프로젝트 개발 Ⅰ: 개별·팀 컨설팅</small>
+    <strong>Data, Learning, Classification & Prediction (Unplugged)</strong><br>
+    Hands-on: Teachable Machine & Entry AI blocks
+    <small class="sched-alt">언플러그드 활동으로 이해하는 데이터·학습·분류·예측 / Teachable Machine, 엔트리 AI 블록 실습</small>
   title_ko: >
-    <strong>프로젝트 개발 Ⅰ: 개별·팀 컨설팅</strong>
-    <small class="sched-alt">Project development I: individual & team consulting</small>
-  zoom: "https://zoom.us/j/0000000011"
-  logistics: "실시간 원격 · <small>Live Zoom</small><br><strong>중간 보고서 제출</strong> · <small>Interim report due</small>"
+    <strong>언플러그드 활동으로 이해하는 데이터·학습·분류·예측</strong><br>
+    Teachable Machine, 엔트리 AI 블록 실습
+    <small class="sched-alt">Understanding data, learning, classification & prediction through unplugged activities / Hands-on: Teachable Machine & Entry AI blocks</small>
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00"
 
-- date: 1/19
+- date: 1/14
   title: >
-    <strong>Microteaching Preparation</strong>
-    <small class="sched-alt">마이크로티칭 준비</small>
+    <strong>Chatbots, Writing Support & Translation</strong><br>
+    Korean, English & social studies + AI lesson examples / Build a classroom chatbot
+    <small class="sched-alt">챗봇, 글쓰기 지원, 번역의 원리 / 국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습</small>
   title_ko: >
-    <strong>마이크로티칭 준비</strong>
-    <small class="sched-alt">Microteaching preparation</small>
-  zoom: "https://zoom.us/j/0000000012"
-  logistics: "실시간 원격 · <small>Live Zoom</small>"
+    <strong>챗봇, 글쓰기 지원, 번역의 원리</strong><br>
+    국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습
+    <small class="sched-alt">How chatbots, writing assistants & translation work / Korean, English & social studies + AI lesson examples / Hands-on: build a classroom chatbot</small>
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00<br><strong>과제2 제시</strong> · <small>Assignment 2 assigned</small>"
 
-- date: 1/20
+- date: 1/15
   title: >
     <strong>Elective Lab: Physical Computing & Maker Activities</strong>
     <small class="sched-alt">선택 실습: 피지컬 컴퓨팅·메이커 활동</small>
   title_ko: >
     <strong>선택 실습: 피지컬 컴퓨팅·메이커 활동</strong>
     <small class="sched-alt">Elective lab: physical computing & maker activities</small>
-  zoom: "https://zoom.us/j/0000000013"
-  logistics: "실시간 원격 · <small>Live Zoom</small>"
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00"
+
+- date: 1/18
+  title: >
+    <strong>AI-Assisted Feedback & Grading: Possibilities and Limits</strong><br>
+    AI cheating issues & the MOE guidelines on AI use in performance assessments
+    <small class="sched-alt">AI 활용 피드백·채점의 가능성과 한계 / AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'</small>
+  title_ko: >
+    <strong>AI 활용 피드백·채점의 가능성과 한계</strong><br>
+    AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'
+    <small class="sched-alt">Possibilities & limits of AI-assisted feedback and grading / AI cheating issues & the Ministry of Education's "Guidelines for Managing AI Use in Performance Assessments"</small>
+  zoom: "https://zoom.us/j/0000000011"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00"
+
+- date: 1/19
+  title: >
+    <strong>Project Development I: Individual & Team Consulting</strong>
+    <small class="sched-alt">프로젝트 개발 Ⅰ: 개별·팀 컨설팅</small>
+  title_ko: >
+    <strong>프로젝트 개발 Ⅰ: 개별·팀 컨설팅</strong>
+    <small class="sched-alt">Project development I: individual & team consulting</small>
+  zoom: "https://zoom.us/j/0000000012"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00<br><strong>과제2 · 중간 보고서 제출</strong> · <small>Assignment 2 & interim report due</small>"
+
+- date: 1/20
+  title: >
+    <strong>Microteaching Preparation</strong>
+    <small class="sched-alt">마이크로티칭 준비</small>
+  title_ko: >
+    <strong>마이크로티칭 준비</strong>
+    <small class="sched-alt">Microteaching preparation</small>
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00"
 
 - date: 1/21
   exam: false   # "Final presentation" would otherwise trigger exam-row styling
@@ -167,7 +168,7 @@
     <strong>완성된 프로젝트 발표</strong><br>
     시연 및 동료 피드백
     <small class="sched-alt">Completed project presentations / Demos & peer feedback</small>
-  logistics: "대면 · <small>In person</small><br><strong>최종발표1</strong> · <small>Final presentation 1</small>"
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00<br><strong>최종발표1</strong> · <small>Final presentation 1</small>"
 
 - date: 1/22
   exam: false
@@ -177,4 +178,5 @@
   title_ko: >
     <strong>프로젝트 기반 AI 융합 수업 현장 적용 계획</strong>
     <small class="sched-alt">Plan for implementing project-based AI-convergence lessons in the classroom</small>
-  logistics: "대면 · <small>In person</small><br><strong>최종발표2</strong> · <small>Final presentation 2</small>"
+  zoom: "https://zoom.us/j/0000000015"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00<br><strong>최종발표2</strong> · <small>Final presentation 2</small>"

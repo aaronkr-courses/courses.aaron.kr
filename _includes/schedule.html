@@ -15,7 +15,8 @@
   default HW text) — otherwise the default is "HW" on the English page and
   "과제" on the Korean page (site-wide via .lang-en/.lang-ko, not hardcoded Korean).
   `intensive: true` (pass from page.intensive on winter-session courses) swaps the
-  "Week N" label for "Day N" and renders zoom/lms as small mode links per row.
+  "Week N" label for "Day N", shows the weekday under each date (Mon / 월), and
+  gives the first row of each new calendar week a `week-break` class (heavier top border).
 
   Past/current-week highlighting:
     - Only applied to courses whose data_file year matches the current calendar year.
@@ -66,6 +67,8 @@
 {%- endif -%}
 
 {%- assign skip_count = 0 -%}
+{%- assign _prev_wday = -1 -%}
+{%- assign _wd_ko = "일,월,화,수,목,금,토" | split: "," -%}
 {%- assign _unit_en = 'Week' -%}
 {%- assign _unit_ko = '주차' -%}
 {%- if include.intensive -%}
@@ -150,11 +153,22 @@
     {%- assign display_week = forloop.index | minus: skip_count -%}
     {%- if item.week_no -%}{%- assign display_week = item.week_no -%}{%- endif -%}
 
-  <tr class="sched-row {{ row_class }}">
+    {%- comment -%} Intensive courses: weekday label + heavier border where a new week starts {%- endcomment -%}
+    {%- assign _wk_class = '' -%}
+    {%- if include.intensive -%}
+      {%- assign _wday = item_ts | date: '%w' | plus: 0 -%}
+      {%- if _prev_wday >= 0 and _wday <= _prev_wday -%}{%- assign _wk_class = ' week-break' -%}{%- endif -%}
+      {%- assign _prev_wday = _wday -%}
+    {%- endif -%}
+
+  <tr class="sched-row {{ row_class }}{{ _wk_class }}">
 
     {%- comment -%} ── Column 1: Date ────────────────────────────────── {%- endcomment -%}
     <td class="sched-date{%- if row_type == 'noclass' %} holiday{%- elsif row_type == 'test' %} test-date{%- endif -%}">
       <span class="date-day">{{ item.date }}</span>
+      {%- if include.intensive -%}
+      <span class="date-wday"><span class="lang-en">{{ item_ts | date: '%a' }}</span><span class="lang-ko">{{ _wd_ko[_wday] }}</span></span>
+      {%- endif -%}
       {%- if row_type == 'noclass' -%}
       <span class="holiday-note">🔴 <span class="lang-en">No Class</span><span class="lang-ko">휴강</span></span>
       {%- elsif row_type == 'test' -%}

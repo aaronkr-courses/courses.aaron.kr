@@ -40,6 +40,9 @@ td.sched-date {
   &.holiday .date-day   { color: var(--error); font-weight: 500; }
   &.test-date .date-day { color: var(--warn);  font-weight: 500; }
 }
+.date-wday    { display: block; font-size: .6rem; color: var(--sub); }
+// Intensive courses: heavier line between Friday and the next Monday
+tr.sched-row.week-break > td { border-top: 2px solid var(--sub); }
 .holiday-note { font-size: .54rem; color: var(--error); letter-spacing: .06em; text-transform: uppercase; display: block; }
 .test-note    { font-size: .54rem; color: var(--warn);  letter-spacing: .06em; text-transform: uppercase; display: block; }
 
