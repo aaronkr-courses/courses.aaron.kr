@@ -1,0 +1,274 @@
+# _data/2027/cbnu_data_lectures.yml
+# 충북대학교 자료구조 (Data Structures) — 2027년 1학기, Tuesdays (화 123)
+# Textbook: Data Structures and Algorithms in JavaScript (Kereki, No Starch Press)
+# Chapters 1–9 before the midterm, 10–18 before the final.
+# Source: "2027-1 course plans: three 15-week schedules" (Dec 21, 2026 draft).
+# 16 Tuesdays, 3/2–6/15 (no Tuesday holidays in spring 2027), so the PDF's 15 weeks gained one:
+# the "Trees and Forests; Heaps" week is split in two.
+#
+# title    = English page, Korean beneath in <small class="sched-alt">
+# title_ko = Korean page, English beneath in <small class="sched-alt">
+# logistics = programming practice for the week
+# slides2  = 2024 JBNU Data Structures deck to reuse (new 2027 decks go in slides:/img:)
+
+
+- date: 3/2
+  week: 1
+  title: >
+    <strong>Course Intro; Using JavaScript</strong>
+    <small class="sched-alt">수업 소개; 자바스크립트 기초</small>
+  title_ko: >
+    <strong>수업 소개; 자바스크립트 기초</strong>
+    <small class="sched-alt">Course intro; Using JavaScript</small>
+  readings: Ch. 1
+  hw:
+  slides:
+  img:
+  logistics: >
+    Set up VS Code and Node.js. Homework: online JavaScript tutorial
+
+- date: 3/9
+  week: 2
+  title: >
+    <strong>Classes and Modules; Functional Programming</strong>
+    <small class="sched-alt">클래스와 모듈; 함수형 프로그래밍</small>
+  title_ko: >
+    <strong>클래스와 모듈; 함수형 프로그래밍</strong>
+    <small class="sched-alt">Classes and modules; Functional Programming</small>
+  readings: Ch. 1–2
+  hw:
+  slides:
+  img:
+  logistics: >
+    Rewrite loops with map, filter and reduce
+
+- date: 3/16
+  week: 3
+  title: >
+    <strong>Abstract Data Types; Analyzing Algorithms</strong>
+    <small class="sched-alt">추상 자료형; 알고리즘 분석</small>
+  title_ko: >
+    <strong>추상 자료형; 알고리즘 분석</strong>
+    <small class="sched-alt">Abstract Data Types; Analyzing Algorithms</small>
+  readings: Ch. 3–4
+  hw:
+  slides:
+  img:
+  logistics: >
+    Build one ADT as a class; time two solutions
+
+- date: 3/23
+  week: 4
+  title: >
+    <strong>Designing Algorithms</strong><br>
+    Recursion, dynamic programming, greedy
+    <small class="sched-alt">알고리즘 설계: 재귀, 동적 프로그래밍, 탐욕 알고리즘</small>
+  title_ko: >
+    <strong>알고리즘 설계</strong><br>
+    재귀, 동적 프로그래밍, 탐욕 알고리즘
+    <small class="sched-alt">Designing Algorithms: recursion, dynamic programming, greedy</small>
+  readings: Ch. 5
+  hw:
+  slides:
+  img:
+  logistics: >
+    Fibonacci three ways; making change
+
+- date: 3/30
+  week: 5
+  title: >
+    <strong>Sorting</strong>
+    <small class="sched-alt">정렬</small>
+  title_ko: >
+    <strong>정렬</strong>
+    <small class="sched-alt">Sorting</small>
+  readings: Ch. 6
+  hw:
+  slides:
+  img:
+  logistics: >
+    Quicksort and merge sort; draw the steps in the browser
+
+- date: 4/6
+  week: 6
+  title: >
+    <strong>Selecting; Shuffling and Sampling</strong>
+    <small class="sched-alt">선택; 셔플과 표본 추출</small>
+  title_ko: >
+    <strong>선택; 셔플과 표본 추출</strong>
+    <small class="sched-alt">Selecting; Shuffling and Sampling</small>
+  readings: Ch. 7–8
+  hw:
+  slides:
+  img:
+  logistics: >
+    Quickselect; a fair card shuffle
+
+- date: 4/13
+  week: 7
+  title: >
+    <strong>Searching</strong><br>
+    Midterm review
+    <small class="sched-alt">탐색; 중간고사 복습</small>
+  title_ko: >
+    <strong>탐색</strong><br>
+    중간고사 복습
+    <small class="sched-alt">Searching; midterm review</small>
+  readings: Ch. 9
+  exam: false
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1BO2dLHfmBJQ4sD3mnGiKysUhkwNwiEZPJGqXw1mjlL8/edit?usp=sharing"
+  slides2_title: "2024: Binary Search"
+  logistics: >
+    Linear vs. binary search on large arrays
+
+- date: 4/20
+  week: 8
+  title: >
+    <strong>Midterm Test</strong> (Ch. 1–9)
+    <small class="sched-alt">중간고사</small>
+  title_ko: >
+    <strong>중간고사</strong> (1–9장)
+    <small class="sched-alt">Midterm Test</small>
+
+- date: 4/27
+  week: 9
+  title: >
+    <strong>Lists</strong><br>
+    Linked lists, stacks, queues
+    <small class="sched-alt">리스트: 연결 리스트, 스택, 큐</small>
+  title_ko: >
+    <strong>리스트</strong><br>
+    연결 리스트, 스택, 큐
+    <small class="sched-alt">Lists: linked lists, stacks, queues</small>
+  readings: Ch. 10
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1ihwnNMEvwgi2pY3jvcrVJbx8Tj3riywgc322TqCAJuM/edit?usp=sharing"
+  slides2_title: "2024: Stacks and Queues"
+  logistics: >
+    Linked list, then a stack and queue on top of it
+
+- date: 5/4
+  week: 10
+  title: >
+    <strong>Bags, Sets, and Maps</strong><br>
+    Hashing
+    <small class="sched-alt">백, 집합, 맵: 해싱</small>
+  title_ko: >
+    <strong>백, 집합, 맵</strong><br>
+    해싱
+    <small class="sched-alt">Bags, Sets, and Maps: hashing</small>
+  readings: Ch. 11
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1eQVoapljmpDWewLXqM8YmKy7ApHDTdzIxO6PeIXJ6G4/edit?usp=sharing"
+  slides2_title: "2024: Hash Tables"
+  logistics: >
+    Hash table with chaining
+
+- date: 5/11
+  week: 11
+  title: >
+    <strong>Binary Trees</strong><br>
+    Search trees, balancing
+    <small class="sched-alt">이진 트리: 탐색 트리, 균형</small>
+  title_ko: >
+    <strong>이진 트리</strong><br>
+    탐색 트리, 균형
+    <small class="sched-alt">Binary Trees: search trees, balancing</small>
+  readings: Ch. 12
+  hw:
+  slides:
+  img:
+  logistics: >
+    Binary search tree: add, find, remove
+
+- date: 5/18
+  week: 12
+  title: >
+    <strong>Trees and Forests</strong><br>
+    General trees, traversals, B-trees
+    <small class="sched-alt">트리와 포리스트: 일반 트리, 순회, B-트리</small>
+  title_ko: >
+    <strong>트리와 포리스트</strong><br>
+    일반 트리, 순회, B-트리
+    <small class="sched-alt">Trees and Forests: general trees, traversals, B-trees</small>
+  readings: Ch. 13
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1iymx32ZJCCrFt9xf5ATqGpMRTjIC8d9H7LByhQ73-9s/edit?usp=sharing"
+  slides2_title: "2024: B-Trees"
+  logistics: >
+    Tree traversals (pre-, in-, post-order, level-order)
+
+- date: 5/25
+  week: 13
+  title: >
+    <strong>Heaps</strong><br>
+    Binary heaps, priority queues, heapsort
+    <small class="sched-alt">힙: 이진 힙, 우선순위 큐, 힙 정렬</small>
+  title_ko: >
+    <strong>힙</strong><br>
+    이진 힙, 우선순위 큐, 힙 정렬
+    <small class="sched-alt">Heaps: binary heaps, priority queues, heapsort</small>
+  readings: Ch. 14
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1EOs4NeYpEHOYdW4_5iLYc11W96cQGh-Rzv8bZgTuRAk/edit?usp=sharing"
+  slides2_title: "2024: Heaps"
+  logistics: >
+    Priority queue with a heap
+
+- date: 6/1
+  week: 14
+  title: >
+    <strong>Extended Heaps</strong> (overview only)<strong>; Digital Search Trees</strong>
+    <small class="sched-alt">확장 힙 (개요); 트라이</small>
+  title_ko: >
+    <strong>확장 힙</strong> (개요)<strong>; 트라이</strong>
+    <small class="sched-alt">Extended Heaps (overview only); Digital Search Trees</small>
+  readings: Ch. 15–16
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1EOs4NeYpEHOYdW4_5iLYc11W96cQGh-Rzv8bZgTuRAk/edit?usp=sharing"
+  slides2_title: "2024: Tries"
+  logistics: >
+    Autocomplete search box with a trie
+
+- date: 6/8
+  week: 15
+  title: >
+    <strong>Graphs; Immutability</strong> (overview only)<br>
+    Final review
+    <small class="sched-alt">그래프; 불변성 (개요); 기말고사 복습</small>
+  title_ko: >
+    <strong>그래프; 불변성</strong> (개요)<br>
+    기말고사 복습
+    <small class="sched-alt">Graphs; Immutability (overview only); final review</small>
+  readings: Ch. 17–18
+  exam: false
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1TLSbANOBsZ5QMhhFPGj96vqxycCP0KbyjEwtXeSNuC8/edit?usp=sharing"
+  slides2_title: "2024: Graphs"
+  logistics: >
+    Shortest path with Dijkstra<br>
+    <small>2024 slides: <a href="https://docs.google.com/presentation/d/1o0NmqEqo4fOQ3O_Fc7hNt6O6AHG5wZlOeRy8V71YYEI/edit?usp=sharing" target="_blank">BFS and DFS</a></small>
+
+- date: 6/15
+  week: 16
+  title: >
+    <strong>Final Test</strong> (Ch. 10–18)
+    <small class="sched-alt">기말고사</small>
+  title_ko: >
+    <strong>기말고사</strong> (10–18장)
+    <small class="sched-alt">Final Test</small>

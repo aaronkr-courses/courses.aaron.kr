@@ -1,0 +1,262 @@
+# _data/2027/cbnu_arch_lectures.yml
+# 충북대학교 컴퓨터구조 (Computer Architecture) — 2027년 1학기, Tuesdays (화 456)
+# Textbook: Computer Architecture (Charles Fox, No Starch Press; Korean ed. 제이펍 2025)
+# Chapters 1–8 before the midterm, 9–16 before the final.
+# Source: "2027-1 course plans: three 15-week schedules" (Dec 21, 2026 draft).
+# 16 Tuesdays, 3/2–6/15 (no Tuesday holidays in spring 2027), so the PDF's 15 weeks gained one:
+# the "Parallel Architectures; Future Architectures" week is split in two.
+# Heaviest weeks: Ch. 4–5 and Ch. 15–16 — if time runs short, cut Ch. 11 and 16 first.
+#
+# title    = English page, Korean beneath in <small class="sched-alt">
+# title_ko = Korean page, English beneath in <small class="sched-alt">
+# logistics = lab or practice for the week
+
+
+- date: 3/2
+  week: 1
+  title: >
+    <strong>Course Intro; Historical Architectures</strong>
+    <small class="sched-alt">수업 소개; 역사적 아키텍처들</small>
+  title_ko: >
+    <strong>수업 소개; 역사적 아키텍처들</strong>
+    <small class="sched-alt">Course intro; Historical Architectures</small>
+  readings: Ch. 1
+  hw:
+  slides:
+  img:
+  logistics: >
+    Install LogiSim
+
+- date: 3/9
+  week: 2
+  title: >
+    <strong>Data Representation</strong>
+    <small class="sched-alt">데이터 표현</small>
+  title_ko: >
+    <strong>데이터 표현</strong>
+    <small class="sched-alt">Data Representation</small>
+  readings: Ch. 2
+  hw:
+  slides:
+  img:
+  logistics: >
+    Binary, hexadecimal and floating-point problems by hand
+
+- date: 3/16
+  week: 3
+  title: >
+    <strong>Basic CPU-Based Architecture</strong>
+    <small class="sched-alt">기초적인 CPU 기반 아키텍처</small>
+  title_ko: >
+    <strong>기초적인 CPU 기반 아키텍처</strong>
+    <small class="sched-alt">Basic CPU-Based Architecture</small>
+  readings: Ch. 3
+  hw:
+  slides:
+  img:
+  logistics: >
+    Trace a short program step by step
+
+- date: 3/23
+  week: 4
+  title: >
+    <strong>Switches; Digital Logic</strong>
+    <small class="sched-alt">스위치; 디지털 논리</small>
+  title_ko: >
+    <strong>스위치; 디지털 논리</strong>
+    <small class="sched-alt">Switches; Digital Logic</small>
+  readings: Ch. 4–5
+  hw:
+  slides:
+  img:
+  logistics: >
+    Build logic gates in LogiSim
+
+- date: 3/30
+  week: 5
+  title: >
+    <strong>Simple Machines</strong><br>
+    Adders, flip-flops, counters
+    <small class="sched-alt">단순 기계: 가산기, 플립플롭, 카운터</small>
+  title_ko: >
+    <strong>단순 기계</strong><br>
+    가산기, 플립플롭, 카운터
+    <small class="sched-alt">Simple Machines: adders, flip-flops, counters</small>
+  readings: Ch. 6
+  hw:
+  slides:
+  img:
+  logistics: >
+    Build an adder and a counter in LogiSim
+
+- date: 4/6
+  week: 6
+  title: >
+    <strong>Digital CPU Design</strong><br>
+    Fetch, decode, execute
+    <small class="sched-alt">디지털 CPU 설계: 인출, 해독, 실행</small>
+  title_ko: >
+    <strong>디지털 CPU 설계</strong><br>
+    인출, 해독, 실행
+    <small class="sched-alt">Digital CPU Design: fetch, decode, execute</small>
+  readings: Ch. 7
+  hw:
+  slides:
+  img:
+  logistics: >
+    Run the Manchester Baby CPU in LogiSim
+
+- date: 4/13
+  week: 7
+  title: >
+    <strong>Advanced CPU Design</strong><br>
+    Pipelining, hazards; midterm review
+    <small class="sched-alt">고급 CPU 설계: 파이프라이닝, 해저드; 중간고사 복습</small>
+  title_ko: >
+    <strong>고급 CPU 설계</strong><br>
+    파이프라이닝, 해저드; 중간고사 복습
+    <small class="sched-alt">Advanced CPU Design: pipelining, hazards; midterm review</small>
+  readings: Ch. 8
+  exam: false
+  hw:
+  slides:
+  img:
+  logistics: >
+    Draw pipeline diagrams and mark the hazards
+
+- date: 4/20
+  week: 8
+  title: >
+    <strong>Midterm Test</strong> (Ch. 1–8)
+    <small class="sched-alt">중간고사</small>
+  title_ko: >
+    <strong>중간고사</strong> (1–8장)
+    <small class="sched-alt">Midterm Test</small>
+
+- date: 4/27
+  week: 9
+  title: >
+    <strong>Input/Output</strong><br>
+    Buses, interrupts, DMA
+    <small class="sched-alt">입출력: 버스, 인터럽트, DMA</small>
+  title_ko: >
+    <strong>입출력</strong><br>
+    버스, 인터럽트, DMA
+    <small class="sched-alt">Input/Output: buses, interrupts, DMA</small>
+  readings: Ch. 9
+  hw:
+  slides:
+  img:
+  logistics: >
+    Compare polling and interrupts
+
+- date: 5/4
+  week: 10
+  title: >
+    <strong>Memory</strong><br>
+    Hierarchy, caches
+    <small class="sched-alt">메모리: 계층 구조, 캐시</small>
+  title_ko: >
+    <strong>메모리</strong><br>
+    계층 구조, 캐시
+    <small class="sched-alt">Memory: hierarchy, caches</small>
+  readings: Ch. 10
+  hw:
+  slides:
+  img:
+  logistics: >
+    Work out cache hits and misses by hand
+
+- date: 5/11
+  week: 11
+  title: >
+    <strong>Retro Architectures</strong> (overview only)<strong>; Embedded Architectures</strong>
+    <small class="sched-alt">레트로 아키텍처 (개요); 임베디드 아키텍처</small>
+  title_ko: >
+    <strong>레트로 아키텍처</strong> (개요)<strong>; 임베디드 아키텍처</strong>
+    <small class="sched-alt">Retro Architectures (overview only); Embedded Architectures</small>
+  readings: Ch. 11–12
+  hw:
+  slides:
+  img:
+  logistics: >
+    Arduino: read a sensor, control an LED<br>
+    <small>Needs Arduino boards, or an online simulator</small>
+
+- date: 5/18
+  week: 12
+  title: >
+    <strong>Desktop Architectures</strong><br>
+    CISC, x86
+    <small class="sched-alt">데스크톱 아키텍처: CISC, x86</small>
+  title_ko: >
+    <strong>데스크톱 아키텍처</strong><br>
+    CISC, x86
+    <small class="sched-alt">Desktop Architectures: CISC, x86</small>
+  readings: Ch. 13
+  hw:
+  slides:
+  img:
+  logistics: >
+    Short x86 assembly program
+
+- date: 5/25
+  week: 13
+  title: >
+    <strong>Smart Architectures</strong><br>
+    RISC, RISC-V
+    <small class="sched-alt">스마트 아키텍처: RISC, RISC-V</small>
+  title_ko: >
+    <strong>스마트 아키텍처</strong><br>
+    RISC, RISC-V
+    <small class="sched-alt">Smart Architectures: RISC, RISC-V</small>
+  readings: Ch. 14
+  hw:
+  slides:
+  img:
+  logistics: >
+    The same program in RISC-V, compared with x86
+
+- date: 6/1
+  week: 14
+  title: >
+    <strong>Parallel Architectures</strong><br>
+    Multicore, SIMD, GPUs
+    <small class="sched-alt">병렬 아키텍처: 멀티코어, SIMD, GPU</small>
+  title_ko: >
+    <strong>병렬 아키텍처</strong><br>
+    멀티코어, SIMD, GPU
+    <small class="sched-alt">Parallel Architectures: multicore, SIMD, GPUs</small>
+  readings: Ch. 15
+  hw:
+  slides:
+  img:
+  logistics: >
+    Compare CPU and GPU speed on one task
+
+- date: 6/8
+  week: 15
+  title: >
+    <strong>Future Architectures</strong> (overview only)<br>
+    Final review
+    <small class="sched-alt">미래의 아키텍처 (개요); 기말고사 복습</small>
+  title_ko: >
+    <strong>미래의 아키텍처</strong> (개요)<br>
+    기말고사 복습
+    <small class="sched-alt">Future Architectures (overview only); final review</small>
+  readings: Ch. 16
+  exam: false
+  hw:
+  slides:
+  img:
+  logistics: >
+    Review problem set: number formats, logic, pipelines, caches
+
+- date: 6/15
+  week: 16
+  title: >
+    <strong>Final Test</strong> (Ch. 9–16)
+    <small class="sched-alt">기말고사</small>
+  title_ko: >
+    <strong>기말고사</strong> (9–16장)
+    <small class="sched-alt">Final Test</small>

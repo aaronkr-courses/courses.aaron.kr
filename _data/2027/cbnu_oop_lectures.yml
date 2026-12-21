@@ -1,0 +1,254 @@
+# _data/2027/cbnu_oop_lectures.yml
+# 충북대학교 객체지향프로그래밍 (Object-Oriented Programming) — 2027년 1학기, Tuesdays (화 789)
+# Textbook: Object-Oriented Python (Irv Kalb, No Starch Press)
+# Chapters 1–10 before the midterm (encapsulation, polymorphism, inheritance together), 11–17 before the final.
+# Source: "2027-1 course plans: three 15-week schedules" (Dec 21, 2026 draft).
+# 16 Tuesdays, 3/2–6/15 (no Tuesday holidays in spring 2027), so the PDF's 15 weeks gained one:
+# the "Design Patterns and Wrap-Up" week is split in two.
+# Pygame opens its own window, so students need Python installed locally (Colab won't work well).
+#
+# title    = English page, Korean beneath in <small class="sched-alt">
+# title_ko = Korean page, English beneath in <small class="sched-alt">
+# logistics = programming practice for the week
+# slides2  = 2024 DJU Java deck to adapt (new 2027 decks go in slides:/img:)
+
+
+- date: 3/2
+  week: 1
+  title: >
+    <strong>Course Intro; Procedural Python Examples</strong>
+    <small class="sched-alt">수업 소개; 절차적 파이썬</small>
+  title_ko: >
+    <strong>수업 소개; 절차적 파이썬</strong>
+    <small class="sched-alt">Course intro; Procedural Python Examples</small>
+  readings: Ch. 1
+  hw:
+  slides:
+  img:
+  logistics: >
+    Higher or Lower card game. Homework: online Python tutorial
+
+- date: 3/9
+  week: 2
+  title: >
+    <strong>Modeling Physical Objects with OOP</strong>
+    <small class="sched-alt">OOP로 물체 모델링하기</small>
+  title_ko: >
+    <strong>OOP로 물체 모델링하기</strong>
+    <small class="sched-alt">Modeling Physical Objects with OOP</small>
+  readings: Ch. 2
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/17ZmGeRP__tAfu7BdWCj68FjFxHnwLXwZgWMNvy4PqG4/edit?usp=sharing"
+  slides2_title: "2024 Java: Classes"
+  logistics: >
+    Write a first class
+
+- date: 3/16
+  week: 3
+  title: >
+    <strong>Mental Models and "self"; Managing Multiple Objects</strong>
+    <small class="sched-alt">객체의 멘털 모델과 self; 여러 객체 관리</small>
+  title_ko: >
+    <strong>객체의 멘털 모델과 self; 여러 객체 관리</strong>
+    <small class="sched-alt">Mental Models and "self"; Managing Multiple Objects</small>
+  readings: Ch. 3–4
+  hw:
+  slides:
+  img:
+  logistics: >
+    Manage a list of bank account objects
+
+- date: 3/23
+  week: 4
+  title: >
+    <strong>Introduction to Pygame</strong>
+    <small class="sched-alt">파이게임 시작하기</small>
+  title_ko: >
+    <strong>파이게임 시작하기</strong>
+    <small class="sched-alt">Introduction to Pygame</small>
+  readings: Ch. 5
+  hw:
+  slides:
+  img:
+  logistics: >
+    Open a window and move an image
+
+- date: 3/30
+  week: 5
+  title: >
+    <strong>Object-Oriented Pygame; Pygame GUI Widgets</strong>
+    <small class="sched-alt">객체지향 파이게임; GUI 위젯</small>
+  title_ko: >
+    <strong>객체지향 파이게임; GUI 위젯</strong>
+    <small class="sched-alt">Object-Oriented Pygame; Pygame GUI Widgets</small>
+  readings: Ch. 6–7
+  hw:
+  slides:
+  img:
+  logistics: >
+    Turn week 4's code into classes; add buttons
+
+- date: 4/6
+  week: 6
+  title: >
+    <strong>Encapsulation; Polymorphism</strong>
+    <small class="sched-alt">캡슐화; 다형성</small>
+  title_ko: >
+    <strong>캡슐화; 다형성</strong>
+    <small class="sched-alt">Encapsulation; Polymorphism</small>
+  readings: Ch. 8–9
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1outoGybJxMa8NNPeYWkAllqQQFrAOjCJOsp8QezN2TI/edit?usp=sharing"
+  slides2_title: "2024 Java: Inheritance & Polymorphism"
+  logistics: >
+    Draw different shapes through one shared method
+
+- date: 4/13
+  week: 7
+  title: >
+    <strong>Inheritance</strong><br>
+    Midterm review
+    <small class="sched-alt">상속; 중간고사 복습</small>
+  title_ko: >
+    <strong>상속</strong><br>
+    중간고사 복습
+    <small class="sched-alt">Inheritance; midterm review</small>
+  readings: Ch. 10
+  exam: false
+  hw:
+  slides:
+  img:
+  slides2: "https://docs.google.com/presentation/d/1eFESPO9ahi1L3natQo5MbVveKdfUHNYfnyMbZ8Zz0go/edit?usp=sharing"
+  slides2_title: "2024 Java: Abstract Classes & Interfaces"
+  logistics: >
+    Extend a base class; use an abstract class
+
+- date: 4/20
+  week: 8
+  title: >
+    <strong>Midterm Test</strong> (Ch. 1–10)
+    <small class="sched-alt">중간고사</small>
+  title_ko: >
+    <strong>중간고사</strong> (1–10장)
+    <small class="sched-alt">Midterm Test</small>
+
+- date: 4/27
+  week: 9
+  title: >
+    <strong>Managing Memory Used by Objects</strong>
+    <small class="sched-alt">객체가 사용하는 메모리 관리</small>
+  title_ko: >
+    <strong>객체가 사용하는 메모리 관리</strong>
+    <small class="sched-alt">Managing Memory Used by Objects</small>
+  readings: Ch. 11
+  hw:
+  slides:
+  img:
+  logistics: >
+    Create and remove many objects. Project proposal
+
+- date: 5/4
+  week: 10
+  title: >
+    <strong>Card Games</strong>
+    <small class="sched-alt">카드 게임</small>
+  title_ko: >
+    <strong>카드 게임</strong>
+    <small class="sched-alt">Card Games</small>
+  readings: Ch. 12
+  hw:
+  slides:
+  img:
+  logistics: >
+    Card and Deck classes
+
+- date: 5/11
+  week: 11
+  title: >
+    <strong>Timers; Animation</strong>
+    <small class="sched-alt">타이머; 애니메이션</small>
+  title_ko: >
+    <strong>타이머; 애니메이션</strong>
+    <small class="sched-alt">Timers; Animation</small>
+  readings: Ch. 13–14
+  hw:
+  slides:
+  img:
+  logistics: >
+    Countdown timer; animated sprite
+
+- date: 5/18
+  week: 12
+  title: >
+    <strong>Scenes</strong>
+    <small class="sched-alt">장면</small>
+  title_ko: >
+    <strong>장면</strong>
+    <small class="sched-alt">Scenes</small>
+  readings: Ch. 15
+  hw:
+  slides:
+  img:
+  logistics: >
+    Start, play and end screens. Project check-in
+
+- date: 5/25
+  week: 13
+  title: >
+    <strong>Full Game: Dodger</strong>
+    <small class="sched-alt">완전한 게임 '다저' 만들기</small>
+  title_ko: >
+    <strong>완전한 게임 '다저' 만들기</strong>
+    <small class="sched-alt">Full Game: Dodger</small>
+  readings: Ch. 16
+  hw:
+  slides:
+  img:
+  logistics: >
+    Build Dodger, then add one feature
+
+- date: 6/1
+  week: 14
+  title: >
+    <strong>Design Patterns and Wrap-Up</strong>
+    <small class="sched-alt">디자인 패턴과 마무리</small>
+  title_ko: >
+    <strong>디자인 패턴과 마무리</strong>
+    <small class="sched-alt">Design Patterns and Wrap-Up</small>
+  readings: Ch. 17
+  hw:
+  slides:
+  img:
+  logistics: >
+    Refactor one part of your project with a pattern. Project polish
+
+- date: 6/8
+  week: 15
+  title: >
+    <strong>Project Presentations</strong><br>
+    Final review
+    <small class="sched-alt">프로젝트 발표; 기말고사 복습</small>
+  title_ko: >
+    <strong>프로젝트 발표</strong><br>
+    기말고사 복습
+    <small class="sched-alt">Project presentations; final review</small>
+  readings:
+  exam: false
+  hw:
+  slides:
+  img:
+  logistics: >
+    Demo your game + short code walkthrough
+
+- date: 6/15
+  week: 16
+  title: >
+    <strong>Final Test</strong> (Ch. 11–17)
+    <small class="sched-alt">기말고사</small>
+  title_ko: >
+    <strong>기말고사</strong> (11–17장)
+    <small class="sched-alt">Final Test</small>

@@ -1,17 +1,20 @@
 ---
 layout: course
 init: CBNU
-title: ??? 2 (Graduate)
-subtitle: ??? 2 (대학원)
-description: ??? • 2027년 1학기 • 충북대학교
+title: Object-Oriented Programming
+subtitle: 객체지향프로그래밍
+description: TBD • 2027년 1학기 • 충북대학교
 uni: cbnu
 img: assets/img/books/0-placeholder.jpg
-importance: 5
+importance: 6
 category: 2027-1
+topic: Programming
 now: No
-grad: true
-data_file: 2027/cbnu_grad_1_lectures
+data_file: 2027/cbnu_oop_lectures
 upcoming: true
+todo:
+  - "add Kalb cover image"
+  - "add Korean edition link"
 
 grading:
   attendance: 10
@@ -21,8 +24,8 @@ grading:
   final: 10
 
 information:
-  - section: ???
-    time: 수 456 | Wed 12pm-3pm
+  - section: TBD
+    time: 수 789 | Wed 3pm-6pm
     location: N5-305
     kakaotalk: 
     github: 
@@ -31,22 +34,11 @@ information:
 
 Main-Text:
   - text: "주교재"
-    author: ""
-    title: ""
-    publisher: ""
-    link: ""
-    image: books/eng-soft-prod.jpg
-
-Supplementary:
-  - text: "부교재"
-    author: ""
-    title: >
-      <strong></strong>
-    publisher: ""
-    link: ""
-    ebook: ""
+    author: "Irv Kalb"
+    title: "<strong>Object-Oriented Python:</strong> Master OOP by Building Games and GUIs"
+    publisher: "No Starch Press | 2021년 12월"
+    link: "https://nostarch.com/object-oriented-python"
     image: 
-
 ---
 
 <img style="float: left; width: 150px; margin: 0 10px 10px 0;" src="/assets/img/books/" alt="" />
