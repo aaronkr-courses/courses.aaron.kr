@@ -51,7 +51,7 @@ Also updated `index.md` title from `Courses` (generic) to `Teaching & Courses` (
 
 ### 2. `<meta name="description">` — FIXED
 
-**Before:** No `description:` front matter on any `_pages` file. All 9 pages (`archive`, `office-hours`, `policies`, `policy-ai`, `policy-attendance`, `policy-assignments`, `policy-collaboration`, `policy-late`, `policy-tests`) fell back to `site.description` ("Courses taught by Prof. Aaron Snowberger at five Korean universities.") — same text on every page.
+**Before:** No `description:` front matter on any `_pages` file. All 9 pages (`archive`, `contact`, `policies`, `policy-ai`, `policy-attendance`, `policy-assignments`, `policy-collaboration`, `policy-late`, `policy-tests`) fell back to `site.description` ("Courses taught by Prof. Aaron Snowberger at five Korean universities.") — same text on every page.
 
 For course pages, `page.description` held the structured display string `CODE • SEMESTER • UNIVERSITY` (e.g. `INFO2118 • 2026년 1학기 • 한밭대학교`) — not suitable as a meta description.
 
@@ -201,7 +201,7 @@ Nav links expose both `lang-en` and `lang-ko` spans — both are in the DOM and 
 | `robots.txt` | Added `Disallow: /attend/` |
 | `index.md` | Updated title to `Teaching & Courses`; added `description:` front matter |
 | `_pages/archive.md` | Added `description:` front matter |
-| `_pages/office-hours.md` | Added `description:` front matter |
+| `_pages/contact.md` | Added `description:` front matter |
 | `_pages/policies.md` | Added `description:` front matter |
 | `_pages/policy-ai.md` | Added `description:` front matter |
 | `_pages/policy-attendance.md` | Added `description:` front matter |

@@ -81,9 +81,9 @@ Each entry supports these fields:
 The section is hidden automatically when the file is empty.
 
 ### 5 · Office Hours / Today Pill — `_data/office_hours.yml`
-- [ ] **Only if your weekday↔university assignment changed** (which university you teach on which day), update the `schedule:` list in `_data/office_hours.yml`. This one file drives the Office Hours week-grid, the Today Pill (homepage + office-hours page), and the homepage's university-group day labels — do not edit those pages directly.
+- [ ] **Only if your weekday↔university assignment changed** (which university you teach on which day), update the `schedule:` list in `_data/office_hours.yml`. This one file drives the Office Hours week-grid, the Today Pill (homepage + contact page), and the homepage's university-group day labels — do not edit those pages directly.
 - [ ] If a campus/room name changed, update `campus`/`campus_en` on that university's entry in `_data/universities.yml` (not `office_hours.yml`)
-- [ ] Update KakaoTalk / contact links in `_pages/office-hours.md` if changed
+- [ ] Update KakaoTalk / contact links in `_pages/contact.md` if changed
 - [ ] Add a new `vacation:` window entry (start/end MM-DD + label/body copy) at the start of any break — see "Office Hours & Today Pill Data" below
 
 ### 6 · Index page — `index.md`
@@ -109,7 +109,7 @@ The section is hidden automatically when the file is empty.
 | `/archive/upcoming/` | `_pages/archive-upcoming.md` | Owner-only: `upcoming: true` + `canceled: true` courses (hidden 🟢🔴 button) |
 | `/courses/gpa/2015-2-computer-b/` | `_courses/gpa/*.md` | Global Prodigy Academy (high school) courses, 2013–2019 |
 | `/policies/` | `_pages/policies.md` | Shared academic policies |
-| `/office-hours/` | `_pages/office-hours.md` | Campus schedule + contact |
+| `/contact/` | `_pages/contact.md` | Campus schedule + contact |
 | `/resources/how-to-get-an-a/` | `_pages/how-to-get-an-a.md` | Study advice + Cal Newport book summary, sticky sidebar TOC |
 | `/courses/2026/ut-iot/` | `_courses/2026/ut-iot.md` | IoT course (UT) |
 | `/courses/2026/...` | `_courses/2026/*.md` | (2026 courses) |
@@ -191,7 +191,7 @@ Main-Text:
 > - **Links shared by all sections:** add an entry with `links: <group label>` instead of `section:` (e.g. `- links: EDA 템플릿`), then the link keys. It shows as its own labeled button group under the section links, with no extra section in the header strip.
 > - `now: Yes` in YAML is a boolean `true`. The site uses `where_exp: "c", "c.now"` — never `where: "now", "Yes"` (which matches nothing).
 > - `uni:` must match an `abbr:` in `_data/universities.yml`. For non-university courses (online, high school), use `logo: https://...` directly instead.
-> - **`description:` must contain the university's exact `name_ko` string, or the course silently vanishes from the homepage.** The homepage (`index.md`) does NOT group courses by `uni:` — it does a substring match, `where_exp: "c", "c.description contains uni"`, where `uni` is `_data/universities.yml`'s `name_ko` for that school (e.g. UT's `name_ko` is `한국교통대학교`, not `교통대학교`). If your `description:` uses a shortened/informal Korean name that doesn't contain the exact `name_ko` substring, the course still shows up correctly on `/archive/` (matches by `category:`) and `/office-hours/` (matches by `uni:` abbr) — only the homepage silently drops it, with no build error or warning. **Always copy the exact `name_ko` value from `_data/universities.yml` into your new course's `description:` field**, or copy the `description:` line from another course at the same university verbatim and just swap the section code/semester.
+> - **`description:` must contain the university's exact `name_ko` string, or the course silently vanishes from the homepage.** The homepage (`index.md`) does NOT group courses by `uni:` — it does a substring match, `where_exp: "c", "c.description contains uni"`, where `uni` is `_data/universities.yml`'s `name_ko` for that school (e.g. UT's `name_ko` is `한국교통대학교`, not `교통대학교`). If your `description:` uses a shortened/informal Korean name that doesn't contain the exact `name_ko` substring, the course still shows up correctly on `/archive/` (matches by `category:`) and `/contact/` (matches by `uni:` abbr) — only the homepage silently drops it, with no build error or warning. **Always copy the exact `name_ko` value from `_data/universities.yml` into your new course's `description:` field**, or copy the `description:` line from another course at the same university verbatim and just swap the section code/semester.
 
 ---
 
@@ -318,7 +318,7 @@ Each row in `_data/YYYY/school_subject_lectures.yml`:
 
 ## Office Hours & Today Pill Data
 
-The Office Hours week-grid, the Today Pill (shown on the homepage and the office-hours page), and the homepage's university-group day labels are **all driven by one file**: `_data/office_hours.yml`. Never hardcode a weekday→university mapping, room/campus name, or vacation date range directly in `_pages/office-hours.md`, `_includes/today_pill_js.html`, or `index.md` — edit the data files instead.
+The Office Hours week-grid, the Today Pill (shown on the homepage and the contact page), and the homepage's university-group day labels are **all driven by one file**: `_data/office_hours.yml`. Never hardcode a weekday→university mapping, room/campus name, or vacation date range directly in `_pages/contact.md`, `_includes/today_pill_js.html`, or `index.md` — edit the data files instead.
 
 ```yaml
 schedule:

@@ -52,9 +52,9 @@
   url: "/archive"
   url_prefix: true
 
-- title_en: "Office Hours"
-  title_ko: "상담 시간"
-  url: "/office-hours"
+- title_en: "Contact"
+  title_ko: "연락처"
+  url: "/contact"
   url_prefix: true
 
 - title_en: "Resources"

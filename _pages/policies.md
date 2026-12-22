@@ -136,10 +136,10 @@ permalink: /policies/
         </div>
         <div class="pl-meta"><span class="pl-date">Aug 2024</span><span class="pl-arrow">→</span></div>
       </a></li>
-      <li><a class="pol-list-item" href="{{ '/office-hours' | relative_url }}">
+      <li><a class="pol-list-item" href="{{ '/contact' | relative_url }}">
         <span class="pl-num">07</span>
         <div class="pl-content">
-          <div class="pl-title"><span class="lang-en">Office Hours &amp; Communication</span><span class="lang-ko">상담 시간 및 소통</span></div>
+          <div class="pl-title"><span class="lang-en">Contact &amp; Office Hours</span><span class="lang-ko">연락처 및 상담 시간</span></div>
           <div class="pl-desc"><span class="lang-en">OH schedule, email policy, grade discussion rules.</span><span class="lang-ko">상담 시간, 이메일 정책, 성적 논의 규정.</span></div>
         </div>
         <div class="pl-meta"><span class="pl-date">Jan 2025</span><span class="pl-arrow">→</span></div>

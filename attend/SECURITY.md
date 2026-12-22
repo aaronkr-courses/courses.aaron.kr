@@ -129,7 +129,7 @@ The QR token is `Math.floor(Date.now() / (120 * 1000)).toString(36) + Math.rando
 | Value | Why it's okay to be public |
 |-------|---------------------------|
 | Firebase `apiKey`, `projectId`, `appId`, etc. | Firebase web SDK requires these in client-side code. Google explicitly says they are not secrets. Security is in Firestore rules + Auth, not the key itself. See [Firebase docs](https://firebase.google.com/docs/projects/api-keys). |
-| `_config.yml` email (`aaronkr.trainer@gmail.com`) | This is the professor's public contact email — already listed on calendly, office-hours page, etc. It's intentional for a public courses site. |
+| `_config.yml` email (`aaronkr.trainer@gmail.com`) | This is the professor's public contact email — already listed on calendly, contact page, etc. It's intentional for a public courses site. |
 | `SCHOOLS` and `CLASSES` data in `classes.js` | Course names, schedules, and student counts are not sensitive. Student data is never stored in this file. |
 
 ---

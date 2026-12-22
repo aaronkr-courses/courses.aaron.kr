@@ -163,7 +163,7 @@ body::before {
   75%       { transform: translateY(-20px) skewY(.08deg) skewX(.08deg); }
 }
 
-// ── Cascading waves (index + office-hours only, via data-waves attribute) ────
+// ── Cascading waves (index + contact only, via data-waves attribute) ────
 // Only elements with data-waves get a canvas. .course-hero and all other
 // .page-header instances are unaffected.
 // .hero-wave-ctrl excluded from z-index rule so it stays position:absolute.

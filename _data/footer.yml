@@ -15,9 +15,9 @@ teaching:
     - title_en: "Academic Policies"
       title_ko: "학사 규정"
       url: "/policies"
-    - title_en: "Office Hours"
-      title_ko: "상담 시간"
-      url: "/office-hours"
+    - title_en: "Contact"
+      title_ko: "연락처"
+      url: "/contact"
 
 connect:
   heading_en: "Connect"
