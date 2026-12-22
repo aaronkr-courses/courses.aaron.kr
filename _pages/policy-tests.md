@@ -8,8 +8,8 @@ pol_title_en: "Tests &amp;<br><em>Exams</em>"
 pol_title_ko: "시험 &amp;<br><em>시험 정책</em>"
 pol_effective_en: "September 2023"
 pol_effective_ko: "2023년 9월"
-pol_updated_en: "April 2026"
-pol_updated_ko: "2026년 4월"
+pol_updated_en: "December 2026"
+pol_updated_ko: "2026년 12월"
 pol_applies_en: "All courses"
 pol_applies_ko: "모든 강좌"
 sections:
@@ -25,6 +25,12 @@ related:
     ko_title: "AI 사용 정책"
     en_desc: "Permitted and prohibited AI use."
     ko_desc: "허용 및 금지 AI 사용."
+  - code: "POL — 11"
+    href: /policies/exam-rules
+    en_title: "Exam Room Rules"
+    ko_title: "시험장 규칙"
+    en_desc: "Desk, bags, devices; official JBNU rules."
+    ko_desc: "책상·가방·기기, 전북대 공식 규정."
   - code: "POL — 05"
     href: /policies/collaboration
     en_title: "Collaboration"
@@ -114,6 +120,10 @@ related:
     <li>
       <span class="pol-rule-num">04</span>
       <span><span class="lang-en">Arrive on time. Students arriving late may not receive extra time to finish.</span><span class="lang-ko">제시간에 도착하세요. 늦게 도착한 학생은 추가 시간을 받지 못할 수 있습니다.</span></span>
+    </li>
+    <li>
+      <span class="pol-rule-num">05</span>
+      <span><span class="lang-en">Bags, coats and every device go to the front; only a pen, pencil, eraser and approved calculator on the desk. Full list, including the official JBNU rules: <a href="{{ '/policies/exam-rules' | relative_url }}">Exam Room Rules</a>.</span><span class="lang-ko">가방, 외투, 모든 기기는 교실 앞에 두고, 책상 위에는 펜, 연필, 지우개, 허용된 계산기만 둡니다. 전북대 공식 규정을 포함한 전체 목록: <a href="{{ '/policies/exam-rules' | relative_url }}">시험장 규칙</a>.</span></span>
     </li>
   </ul>
 </div>

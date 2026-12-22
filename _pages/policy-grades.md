@@ -8,8 +8,8 @@ pol_title_en: "Grade Changes<br>&amp; <em>Appeals</em>"
 pol_title_ko: "성적 변경<br>&amp; <em>이의 제기</em>"
 pol_effective_en: "June 2026"
 pol_effective_ko: "2026년 6월"
-pol_updated_en: "June 2026"
-pol_updated_ko: "2026년 6월"
+pol_updated_en: "December 2026"
+pol_updated_ko: "2026년 12월"
 pol_applies_en: "All courses"
 pol_applies_ko: "모든 강좌"
 sections:
@@ -17,6 +17,7 @@ sections:
   - { id: basis,      en: "How Grades Are Calculated",  ko: "성적 산정 방법" }
   - { id: relative,   en: "상대평가 (Korean Courses)",   ko: "상대평가" }
   - { id: absolute,   en: "절대평가 (International)",    ko: "절대평가" }
+  - { id: daily,      en: "Daily Quizzes (2027-1)",     ko: "매 수업 퀴즈 (2027-1)" }
   - { id: appeals,    en: "Grade Changes",              ko: "성적 변경" }
 related:
   - code: "POL &mdash; 02"
@@ -134,6 +135,28 @@ related:
     <span class="lang-en">Even under absolute grading, your score reflects your attendance, your submitted homework, and your exam results. Being polite or visiting office hours does not contribute to your score — your submitted work does.</span>
     <span class="lang-ko">절대평가에서도 점수는 출석, 제출한 과제, 시험 결과를 반영합니다. 정중한 태도나 상담 시간 방문이 점수에 기여하지 않습니다 — 제출한 과제물이 점수를 결정합니다.</span>
   </p>
+</div>
+
+<div class="pol-content-section" id="daily">
+  <h2><span class="lang-en">Review Quizzes &amp; Exit Tickets (International Classes, Planned for 2027-1)</span><span class="lang-ko">복습 퀴즈 &amp; 출구 티켓 (국제 학생 강좌, 2027-1 도입 예정)</span></h2>
+  <p>
+    <span class="lang-en">In classes with many international students, every class will start with a short <strong>review quiz</strong> and end with an <strong>exit ticket</strong> (one or two questions on that day's lesson). They reward coming on time, staying to the end and keeping up every week, rather than everything resting on two tests.</span>
+    <span class="lang-ko">국제 학생이 많은 강좌에서는 매 수업 시작 시 짧은 <strong>복습 퀴즈</strong>, 수업 종료 시 <strong>출구 티켓</strong>(그날 수업에 관한 1–2문항)을 실시합니다. 두 번의 시험에만 의존하지 않고, 정시 출석과 끝까지 참여, 매주 꾸준한 학습을 반영하기 위함입니다.</span>
+  </p>
+  <ul class="pol-rule-list">
+    <li>
+      <span class="pol-rule-num">01</span>
+      <span><span class="lang-en">Arrive late: <strong>no review-quiz score</strong> for that day. Leave early: <strong>no exit-ticket score</strong>. There are no makeups.</span><span class="lang-ko">지각하면 그날 <strong>복습 퀴즈 점수 없음</strong>, 조퇴하면 <strong>출구 티켓 점수 없음</strong>. 재응시는 없습니다.</span></span>
+    </li>
+    <li>
+      <span class="pol-rule-num">02</span>
+      <span><span class="lang-en">Planned weights: attendance 20%, review quizzes + exit tickets 10–20%, homework 20–30%, midterm 10–20%, final 10–20%. Each course's syllabus gives the exact numbers.</span><span class="lang-ko">예정 비중: 출석 20%, 복습 퀴즈 + 출구 티켓 10–20%, 과제 20–30%, 중간고사 10–20%, 기말고사 10–20%. 정확한 비중은 각 강좌 강의계획서에 명시합니다.</span></span>
+    </li>
+    <li>
+      <span class="pol-rule-num">03</span>
+      <span><span class="lang-en">Quizzes and exit tickets are done in class on paper or on the class form, with the same device rules as tests when I say so.</span><span class="lang-ko">퀴즈와 출구 티켓은 수업 중 종이 또는 수업 폼으로 실시하며, 안내 시 시험과 같은 기기 규정을 적용합니다.</span></span>
+    </li>
+  </ul>
 </div>
 
 <div class="pol-content-section" id="appeals">

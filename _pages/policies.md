@@ -118,7 +118,7 @@ permalink: /policies/
           <div class="pl-title"><span class="lang-en">Tests &amp; Exams</span><span class="lang-ko">시험</span></div>
           <div class="pl-desc"><span class="lang-en">Midterm and final exam rules, makeups, regrading.</span><span class="lang-ko">중간·기말고사 규정, 보충 시험, 재평가.</span></div>
         </div>
-        <div class="pl-meta"><span class="pl-date">Aug 2024</span><span class="pl-arrow">→</span></div>
+        <div class="pl-meta"><span class="pl-date">Dec 2026</span><span class="pl-arrow">→</span></div>
       </a></li>
       <li><a class="pol-list-item" href="{{ '/policies/collaboration' | relative_url }}">
         <span class="pl-num">05</span>
@@ -165,6 +165,14 @@ permalink: /policies/
         <div class="pl-content">
           <div class="pl-title"><span class="lang-en">Repository Structure</span><span class="lang-ko">저장소 구조</span></div>
           <div class="pl-desc"><span class="lang-en">The same folders in every GitHub repo: code, exercises, reports, midterm, final.</span><span class="lang-ko">모든 GitHub 저장소에 같은 폴더: code, exercises, reports, midterm, final.</span></div>
+        </div>
+        <div class="pl-meta"><span class="pl-date">Dec 2026</span><span class="pl-arrow">→</span></div>
+      </a></li>
+      <li><a class="pol-list-item" href="{{ '/policies/exam-rules' | relative_url }}">
+        <span class="pl-num">11</span>
+        <div class="pl-content">
+          <div class="pl-title"><span class="lang-en">Exam Room Rules</span><span class="lang-ko">시험장 규칙</span></div>
+          <div class="pl-desc"><span class="lang-en">Only pen, pencil, eraser, calculator on the desk; bags, coats and devices at the front. Official JBNU rules (KO/EN).</span><span class="lang-ko">책상 위에는 펜·연필·지우개·계산기만, 가방·외투·기기는 앞에. 전북대 공식 규정(한/영).</span></div>
         </div>
         <div class="pl-meta"><span class="pl-date">Dec 2026</span><span class="pl-arrow">→</span></div>
       </a></li>
