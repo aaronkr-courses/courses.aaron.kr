@@ -71,6 +71,10 @@ related:
       <span class="pol-rule-num">03</span>
       <span><span class="lang-en">Late submissions follow the <a href="{{ '/policies/late' | relative_url }}">Late Policy (POL&nbsp;06)</a>.</span><span class="lang-ko">지각 제출은 <a href="{{ '/policies/late' | relative_url }}">지각 제출 정책(POL&nbsp;06)</a>을 따릅니다.</span></span>
     </li>
+    <li>
+      <span class="pol-rule-num">04</span>
+      <span><span class="lang-en">Name every file <code>StudentNumber_Name_Assignment</code> (e.g. <code>202612345_홍길동_HW03.pdf</code>) and write your number and name inside it, as in the <a href="{{ '/policies/files' | relative_url }}">File Naming Policy (POL&nbsp;09)</a>.</span><span class="lang-ko">모든 파일 이름은 <code>학번_이름_과제</code>(예: <code>202612345_홍길동_HW03.pdf</code>)로 짓고, 파일 안에도 학번과 이름을 적습니다. <a href="{{ '/policies/files' | relative_url }}">파일 이름 규칙(POL&nbsp;09)</a>을 참고하세요.</span></span>
+    </li>
   </ul>
 </div>
 

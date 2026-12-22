@@ -152,6 +152,14 @@ permalink: /policies/
         </div>
         <div class="pl-meta"><span class="pl-date">Jun 2026</span><span class="pl-arrow">→</span></div>
       </a></li>
+      <li><a class="pol-list-item" href="{{ '/policies/files' | relative_url }}">
+        <span class="pl-num">09</span>
+        <div class="pl-content">
+          <div class="pl-title"><span class="lang-en">File Naming</span><span class="lang-ko">파일 이름 규칙</span></div>
+          <div class="pl-desc"><span class="lang-en">Name every submitted file StudentNumber_Name_Assignment, and put your name inside it too.</span><span class="lang-ko">제출하는 모든 파일은 학번_이름_과제로 이름을 짓고, 파일 안에도 학번과 이름을 적습니다.</span></div>
+        </div>
+        <div class="pl-meta"><span class="pl-date">Dec 2026</span><span class="pl-arrow">→</span></div>
+      </a></li>
     </ul>
   </div><!-- .list-section -->
 
