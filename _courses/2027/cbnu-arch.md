@@ -5,25 +5,23 @@ title: Computer Architecture
 subtitle: 컴퓨터구조
 description: TBD • 2027년 1학기 • 충북대학교
 uni: cbnu
-img: assets/img/books/0-placeholder.jpg
+img: assets/img/books/comp-arch.jpg
 importance: 5
 category: 2027-1
 topic: Systems
 now: No
 data_file: 2027/cbnu_arch_lectures
 upcoming: true
-todo: "add Fox cover image"
 
 grading:
   attendance: 10
-  homework: 25
-  project: 35
-  midterm: 20
-  final: 10
+  homework: 30
+  midterm: 30
+  final: 30
 
 information:
   - section: TBD
-    time: 수 456 | Wed 12pm-3pm
+    time: 화 456 | Tue 12pm-3pm
     location: N5-305
     kakaotalk: 
     github: 
@@ -36,7 +34,7 @@ Main-Text:
     title: "<strong>Computer Architecture:</strong> From the Stone Age to the Quantum Age"
     publisher: "No Starch Press | 2024년"
     link: "https://www.oreilly.com/library/view/computer-architecture/9781098182175/"
-    image: 
+    image: books/comp-arch.jpg
 
 Supplementary:
   - text: "부교재 (한국어판)"
@@ -44,35 +42,26 @@ Supplementary:
     title: >
       <strong>컴퓨터 아키텍처</strong>
     publisher: "제이펍 | 2025년 11월 06일"
-    link: "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012318498"
-    image: 
+    link: "https://www.yes24.com/product/goods/161959219"
+    image: books/comp-arch-ko.jpg
 
   - text: "참고 도서"
     author: "Jonathan E. Steinhart"
     title: >
       <strong>The Secret Life of Programs</strong> (Korean ed. 2021)
     publisher: "No Starch Press | 2019년"
-    link: ""
-    image: 
+    link: "https://www.yes24.com/product/goods/70886796"
+    image: books/secret-life.jpg
 ---
 
-<img style="float: left; width: 150px; margin: 0 10px 10px 0;" src="/assets/img/books/" alt="" />
+<img style="float: left; width: 150px; margin: 0 10px 10px 0;" src="/assets/img/books/comp-arch.jpg" alt="Computer Architecture Book" />
 
-**교육목표:** 
-**주요내용:** 
-**교수법·평가:** 
+**교육목표:** 스위치와 논리 게이트에서 CPU, 메모리, 입출력, 병렬 하드웨어에 이르기까지 컴퓨터가 계층적으로 어떻게 설계되는지 이해하고, 소프트웨어가 하드웨어 위에서 실제로 실행되는 원리를 설명할 수 있는 능력을 기름
+**주요내용:** 컴퓨터의 역사와 데이터 표현(2진수·16진수·부동소수점), 디지털 논리와 단순 기계(가산기·플립플롭·카운터), CPU 설계(인출·해독·실행), 파이프라이닝과 해저드, 입출력(버스·인터럽트·DMA), 메모리 계층과 캐시, 임베디드 시스템, CISC(x86)와 RISC(RISC-V) 비교, 병렬 아키텍처(멀티코어·GPU)와 미래의 아키텍처
+**교수법·평가:** 개념 강의와 LogiSim 회로 실습, 손으로 푸는 문제(진법 변환, 캐시 적중·실패, 파이프라인 다이어그램), Arduino와 x86·RISC-V 어셈블리 실습, 주간 실습 과제와 중간·기말고사
 
-**Course Objectives:** 
-**Key Topics:** 
-**Course Methodology and Assessment:** 
+**Course Objectives:** To understand how a computer is built in layers, from switches and logic gates up through the CPU, memory, I/O and parallel hardware, and to be able to explain how software actually runs on that hardware.
+**Key Topics:** History of computing and data representation (binary, hexadecimal, floating point), digital logic and simple machines (adders, flip-flops, counters), CPU design (fetch, decode, execute), pipelining and hazards, input/output (buses, interrupts, DMA), the memory hierarchy and caches, embedded systems, CISC (x86) vs. RISC (RISC-V), and parallel (multicore, GPU) and future architectures.
+**Course Methodology and Assessment:** Lectures are paired with LogiSim circuit labs, paper-and-pencil problems (number conversion, cache hits and misses, pipeline diagrams), and short Arduino and x86/RISC-V assembly exercises. Assessment is based on weekly lab assignments plus midterm and final exams.
 
 ---
-
-### Grading:
-
-| Attendance | 10% |
-| Weekly Build Log & Labs | 20% |
-| Semester Project (before/after report + presentation + code walkthrough) | 40% |
-| Midterm | 20% |
-| Final Exam | 10% |
-

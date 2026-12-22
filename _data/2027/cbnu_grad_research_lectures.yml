@@ -23,11 +23,11 @@
   title: From Topics to Questions to a Problem
   supp:
   readings:
-  hw: "https://classroom50.org/aaronkr-2027-1/cbnu-research/assignments/research-files/accept"
-  hw_label: "GitHub Repo"
-  slides: "https://docs.google.com/presentation/d/1KpG0-hS_89TjbaYUlw_nNGHpfnaCRDleiYcjHCM_IKw/edit?usp=sharing"
+  hw_: "https://classroom50.org/aaronkr-2027-1/cbnu-research/assignments/research-files/accept"
+  hw_label_: "GitHub Repo"
+  slides_: "https://docs.google.com/presentation/d/1KpG0-hS_89TjbaYUlw_nNGHpfnaCRDleiYcjHCM_IKw/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/2-topics.jpg
+  img_: 2026/cbnu-grad-research/2-topics.jpg
   logistics: >
     Craft Part I; PAI U1 — students select a topic (their SE project is a valid option)
 
@@ -37,11 +37,11 @@
   title: Finding & Evaluating Sources
   supp:
   readings:
-  hw: "https://github.com/aaronkr-2027-1/cbnu-research-research-files-jekkilekki/blob/main/hw/3-sources.md"
-  hw_label: "Finding Sources - Upload to GitHub"
-  slides: "https://docs.google.com/presentation/d/1JBEn-vrzI3LML8FJlpIUFgD7zIDkEJuwL8e3het4bfM/edit?usp=sharing"
+  hw_: "https://github.com/aaronkr-2027-1/cbnu-research-research-files-jekkilekki/blob/main/hw/3-sources.md"
+  hw_label_: "Finding Sources - Upload to GitHub"
+  slides_: "https://docs.google.com/presentation/d/1JBEn-vrzI3LML8FJlpIUFgD7zIDkEJuwL8e3het4bfM/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/3-sources.jpg
+  img_: 2026/cbnu-grad-research/3-sources.jpg
   logistics: >
     Craft Part II; PAI U2; WCS ch. on doing research/literature
 
@@ -52,9 +52,9 @@
   supp:
   readings:
   hw:
-  slides: "https://docs.google.com/presentation/d/1eeUGUi9O8MrIC3nLNaObh2ZMPFaczcfSdJjP_kXzug8/edit?usp=sharing"
+  slides_: "https://docs.google.com/presentation/d/1eeUGUi9O8MrIC3nLNaObh2ZMPFaczcfSdJjP_kXzug8/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/4-ethics.jpg
+  img_: 2026/cbnu-grad-research/4-ethics.jpg
   logistics: >
     Craft Part V; PAI U9, U10
 
@@ -64,13 +64,13 @@
   title: Engaging Sources / Literature Review
   supp:
   readings:
-  hw: "https://docs.google.com/document/d/17-BaNC1jGPIa5ENJyO5FYts_uMhe99Xk/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true"
-  hw_label: "IEEE Paper Template"
-  hw2: "https://docs.google.com/spreadsheets/d/1A7IoObsh7_ln-mFgHpAREJwDpMMftPrMBwMswKDCwmE/edit?usp=sharing"
-  hw2_label: "Excel Template"
-  slides: "https://docs.google.com/presentation/d/1jr0EbN0mZAs-pvnPY1_24OzJeEjD8CzH6E7Jn9nHkMo/edit?usp=sharing"
+  hw_: "https://docs.google.com/document/d/17-BaNC1jGPIa5ENJyO5FYts_uMhe99Xk/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true"
+  hw_label_: "IEEE Paper Template"
+  hw2_: "https://docs.google.com/spreadsheets/d/1A7IoObsh7_ln-mFgHpAREJwDpMMftPrMBwMswKDCwmE/edit?usp=sharing"
+  hw2_label_: "Excel Template"
+  slides_: "https://docs.google.com/presentation/d/1jr0EbN0mZAs-pvnPY1_24OzJeEjD8CzH6E7Jn9nHkMo/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/5-lit-review.jpg
+  img_: 2026/cbnu-grad-research/5-lit-review.jpg
   logistics: >
     Craft Part II cont'd; WCS ch. on literature review; PAI U3
 
@@ -81,9 +81,9 @@
   supp:
   readings:
   hw:
-  slides: "https://docs.google.com/presentation/d/1bsNrt3yyxkW7ltUHtfs2KSZXYd9_FNRQSWYgG4H_r4o/edit?usp=sharing"
+  slides_: "https://docs.google.com/presentation/d/1bsNrt3yyxkW7ltUHtfs2KSZXYd9_FNRQSWYgG4H_r4o/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/6-rdesign.jpg
+  img_: 2026/cbnu-grad-research/6-rdesign.jpg
   logistics: >
     PAI U3; WCS ch. on experimentation
 
@@ -94,7 +94,7 @@
   supp:
   readings:
   hw:
-  slides:
+  slides_:
   slides2:
   logistics: >
     New week in 2027 (no Tuesday holiday this spring): bring your literature review draft and proposal outline for feedback
@@ -103,7 +103,7 @@
   week: 8
   title: >
     <strong>Midterm Test</strong><br>
-    <a href="https://docs.google.com/presentation/d/1jpuKzm3BMjnl7o8hKcHwfeL-AGgaAJQZ7UYNxDbwKmU/edit?usp=sharing">Study Guide</a>
+    <a style="display: none" href="https://docs.google.com/presentation/d/1jpuKzm3BMjnl7o8hKcHwfeL-AGgaAJQZ7UYNxDbwKmU/edit?usp=sharing">Study Guide</a>
     <div style="display: none">
       Proposal defense
       <br><a href="">중간 퀴즈</a>
@@ -116,9 +116,10 @@
   supp:
   readings: 
   hw:
-  slides: "https://docs.google.com/presentation/d/1cZSKrBMKEh7veHr4zsaR6FLlYhXFAtHqkfMgSJo6fxE/edit?usp=sharing"
+  hw_label:
+  slides_: "https://docs.google.com/presentation/d/1cZSKrBMKEh7veHr4zsaR6FLlYhXFAtHqkfMgSJo6fxE/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/9-claims.jpg
+  img_: 2026/cbnu-grad-research/9-claims.jpg
   logistics: >
     Craft Part III
 
@@ -129,9 +130,10 @@
   supp:
   readings:
   hw:
-  slides: "https://docs.google.com/presentation/d/1tG0tH7JWrftqk65iPq39tQj34Vg9EzoSpYQ3WOaSMm8/edit?usp=sharing"
+  hw_label:
+  slides_: "https://docs.google.com/presentation/d/1tG0tH7JWrftqk65iPq39tQj34Vg9EzoSpYQ3WOaSMm8/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/10-warrants.jpg
+  img_: 2026/cbnu-grad-research/10-warrants.jpg
   logistics: >
     Craft Part III cont'd
 
@@ -142,9 +144,10 @@
   supp:
   readings:
   hw:
-  slides: "https://docs.google.com/presentation/d/1RmffN9iTHSOpc43ccpQGg2GaMYmO2VNfESyM6M_kAkY/edit?usp=sharing"
+  hw_label:
+  slides_: "https://docs.google.com/presentation/d/1RmffN9iTHSOpc43ccpQGg2GaMYmO2VNfESyM6M_kAkY/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/11-imrad.jpg
+  img_: 2026/cbnu-grad-research/11-imrad.jpg
   logistics: >
     PAI U4; WCS ch. on writing up
 
@@ -156,9 +159,9 @@
   readings:
   hw: "https://raw.githubusercontent.com/aaronkr-2026-2/software-project/refs/heads/main/repo_stats.py"
   hw_label: "repo_stats.py"
-  slides: "https://docs.google.com/presentation/d/13KIB0u7U11dSY4bsixdq0HuId0rNt9CIQU-2deSEVAA/edit?usp=sharing"
+  slides_: "https://docs.google.com/presentation/d/13KIB0u7U11dSY4bsixdq0HuId0rNt9CIQU-2deSEVAA/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/12-drafting.jpg
+  img_: 2026/cbnu-grad-research/12-drafting.jpg
   logistics: >
     Craft Part IV
 
@@ -169,9 +172,10 @@
   supp:
   readings: 
   hw:
-  slides: "https://docs.google.com/presentation/d/1jFGjPXaZCxfD1_43XTRZTRWoCE1a1H1S3tdZXDweCaE/edit?usp=sharing"
+  hw_label:
+  slides_: "https://docs.google.com/presentation/d/1jFGjPXaZCxfD1_43XTRZTRWoCE1a1H1S3tdZXDweCaE/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/13-style.jpg
+  img_: 2026/cbnu-grad-research/13-style.jpg
   logistics: >
     Craft Part IV cont'd; WCS style chapters
 
@@ -182,10 +186,11 @@
   supp:
   readings:
   hw:
-  slides: "https://docs.google.com/presentation/d/1e9faFNex2u3PhI-xBme7v7vj2rJacl8IiV2xtxvRN-4/edit?usp=sharing"
+  hw_label:
+  slides_: "https://docs.google.com/presentation/d/1e9faFNex2u3PhI-xBme7v7vj2rJacl8IiV2xtxvRN-4/edit?usp=sharing"
   slides2: "https://www.aaron.kr/talks/become-a-better-presenter"
   slides2_title: "Become a Better Presenter"
-  img: 2026/cbnu-grad-research/14-talks.jpg
+  img_: 2026/cbnu-grad-research/14-talks.jpg
   logistics: >
     PAI U5; Craft's new presentations chapter; WCS
 
@@ -196,9 +201,10 @@
   supp:
   readings:
   hw:
-  slides: "https://docs.google.com/presentation/d/1QTc742KHZzr7OfMBYBlB0Noephq8LI83IqJ2ttxlB5s/edit?usp=sharing"
+  hw_label:
+  slides_: "https://docs.google.com/presentation/d/1QTc742KHZzr7OfMBYBlB0Noephq8LI83IqJ2ttxlB5s/edit?usp=sharing"
   slides2:
-  img: 2026/cbnu-grad-research/15-publishing.jpg
+  img_: 2026/cbnu-grad-research/15-publishing.jpg
   logistics: >
     PAI U6, U8; WCS ch. on refereeing
 
