@@ -1,0 +1,213 @@
+# _data/2027/cbnu_grad_research_lectures.yml
+# 충북대학교 대학원 연구방법론 (Research Methodology) — 2027년 1학기, Tuesdays (화 123)
+# Reuses the 2026-2 course (_data/2026/cbnu_grad_research_lectures.yml): same slides and images.
+# 16 Tuesdays, 3/2–6/15, no holidays, so one week was added before the midterm (week 7).
+# Class links point to the aaronkr-2027-1 GitHub org: create the repos/assignments before 3/2.
+
+- date: 3/2
+  week: 1
+  title: What Is Research? Understanding Your Audience
+  supp:
+  readings: 
+  hw: "https://github.com/aaronkr-2027-1/research-methods-course/discussions"
+  hw_label: "Discussions"
+  slides: "https://docs.google.com/presentation/d/1LoaPdYRuN2OwBqldeamjKn6mUb4xBwaoX5k2Gw9Mohs/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/1-intro.jpg
+  logistics: >
+    Craft Intro; PAI U1 — course overview, introduce sci.aaron.kr as the semester's literature stream, name the KSPAI summer conference as the target venue
+
+
+- date: 3/9
+  week: 2
+  title: From Topics to Questions to a Problem
+  supp:
+  readings:
+  hw: "https://classroom50.org/aaronkr-2027-1/cbnu-research/assignments/research-files/accept"
+  hw_label: "GitHub Repo"
+  slides: "https://docs.google.com/presentation/d/1KpG0-hS_89TjbaYUlw_nNGHpfnaCRDleiYcjHCM_IKw/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/2-topics.jpg
+  logistics: >
+    Craft Part I; PAI U1 — students select a topic (their SE project is a valid option)
+
+
+- date: 3/16
+  week: 3
+  title: Finding & Evaluating Sources
+  supp:
+  readings:
+  hw: "https://github.com/aaronkr-2027-1/cbnu-research-research-files-jekkilekki/blob/main/hw/3-sources.md"
+  hw_label: "Finding Sources - Upload to GitHub"
+  slides: "https://docs.google.com/presentation/d/1JBEn-vrzI3LML8FJlpIUFgD7zIDkEJuwL8e3het4bfM/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/3-sources.jpg
+  logistics: >
+    Craft Part II; PAI U2; WCS ch. on doing research/literature
+
+
+- date: 3/23
+  week: 4
+  title: Research Ethics & AI Use in Research
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1eeUGUi9O8MrIC3nLNaObh2ZMPFaczcfSdJjP_kXzug8/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/4-ethics.jpg
+  logistics: >
+    Craft Part V; PAI U9, U10
+
+
+- date: 3/30
+  week: 5
+  title: Engaging Sources / Literature Review
+  supp:
+  readings:
+  hw: "https://docs.google.com/document/d/17-BaNC1jGPIa5ENJyO5FYts_uMhe99Xk/edit?usp=sharing&ouid=111221545203304105756&rtpof=true&sd=true"
+  hw_label: "IEEE Paper Template"
+  hw2: "https://docs.google.com/spreadsheets/d/1A7IoObsh7_ln-mFgHpAREJwDpMMftPrMBwMswKDCwmE/edit?usp=sharing"
+  hw2_label: "Excel Template"
+  slides: "https://docs.google.com/presentation/d/1jr0EbN0mZAs-pvnPY1_24OzJeEjD8CzH6E7Jn9nHkMo/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/5-lit-review.jpg
+  logistics: >
+    Craft Part II cont'd; WCS ch. on literature review; PAI U3
+
+
+- date: 4/6
+  week: 6
+  title: Research Design & Data Collection in CS
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1bsNrt3yyxkW7ltUHtfs2KSZXYd9_FNRQSWYgG4H_r4o/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/6-rdesign.jpg
+  logistics: >
+    PAI U3; WCS ch. on experimentation
+
+
+- date: 4/13
+  week: 7
+  title: Research Proposal Workshop & Midterm Review
+  supp:
+  readings:
+  hw:
+  slides:
+  slides2:
+  logistics: >
+    New week in 2027 (no Tuesday holiday this spring): bring your literature review draft and proposal outline for feedback
+
+- date: 4/20
+  week: 8
+  title: >
+    <strong>Midterm Test</strong><br>
+    <a href="https://docs.google.com/presentation/d/1jpuKzm3BMjnl7o8hKcHwfeL-AGgaAJQZ7UYNxDbwKmU/edit?usp=sharing">Study Guide</a>
+    <div style="display: none">
+      Proposal defense
+      <br><a href="">중간 퀴즈</a>
+    </div>
+
+
+- date: 4/27
+  week: 9
+  title: Making Claims, Reasons & Evidence
+  supp:
+  readings: 
+  hw:
+  slides: "https://docs.google.com/presentation/d/1cZSKrBMKEh7veHr4zsaR6FLlYhXFAtHqkfMgSJo6fxE/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/9-claims.jpg
+  logistics: >
+    Craft Part III
+
+
+- date: 5/4
+  week: 10
+  title: Warrants & Anticipating Objections
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1tG0tH7JWrftqk65iPq39tQj34Vg9EzoSpYQ3WOaSMm8/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/10-warrants.jpg
+  logistics: >
+    Craft Part III cont'd
+
+
+- date: 5/11
+  week: 11
+  title: Writing the Paper I - IMRaD
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1RmffN9iTHSOpc43ccpQGg2GaMYmO2VNfESyM6M_kAkY/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/11-imrad.jpg
+  logistics: >
+    PAI U4; WCS ch. on writing up
+
+
+- date: 5/18
+  week: 12
+  title: Writing the Paper II - Organizing, Sources, Visuals
+  supp:
+  readings:
+  hw: "https://raw.githubusercontent.com/aaronkr-2026-2/software-project/refs/heads/main/repo_stats.py"
+  hw_label: "repo_stats.py"
+  slides: "https://docs.google.com/presentation/d/13KIB0u7U11dSY4bsixdq0HuId0rNt9CIQU-2deSEVAA/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/12-drafting.jpg
+  logistics: >
+    Craft Part IV
+
+
+- date: 5/25
+  week: 13
+  title: Style & Revision
+  supp:
+  readings: 
+  hw:
+  slides: "https://docs.google.com/presentation/d/1jFGjPXaZCxfD1_43XTRZTRWoCE1a1H1S3tdZXDweCaE/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/13-style.jpg
+  logistics: >
+    Craft Part IV cont'd; WCS style chapters
+
+
+- date: 6/1
+  week: 14
+  title: Presenting Research
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1e9faFNex2u3PhI-xBme7v7vj2rJacl8IiV2xtxvRN-4/edit?usp=sharing"
+  slides2: "https://www.aaron.kr/talks/become-a-better-presenter"
+  slides2_title: "Become a Better Presenter"
+  img: 2026/cbnu-grad-research/14-talks.jpg
+  logistics: >
+    PAI U5; Craft's new presentations chapter; WCS
+
+
+- date: 6/8
+  week: 15
+  title: Getting Published & Common Mistakes
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1QTc742KHZzr7OfMBYBlB0Noephq8LI83IqJ2ttxlB5s/edit?usp=sharing"
+  slides2:
+  img: 2026/cbnu-grad-research/15-publishing.jpg
+  logistics: >
+    PAI U6, U8; WCS ch. on refereeing
+
+
+- date: 6/15
+  week: 16
+  title: >
+    <strong>Final Presentations</strong><br>
+    <div style="display: none">
+      Capstone presentations + paper due
+      <a href="">기말 퀴즈</a>
+    </div>
