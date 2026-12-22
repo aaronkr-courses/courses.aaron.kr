@@ -152,11 +152,19 @@ permalink: /policies/
         </div>
         <div class="pl-meta"><span class="pl-date">Jun 2026</span><span class="pl-arrow">→</span></div>
       </a></li>
-      <li><a class="pol-list-item" href="{{ '/policies/files' | relative_url }}">
+      <li><a class="pol-list-item" href="{{ '/policies/naming' | relative_url }}">
         <span class="pl-num">09</span>
         <div class="pl-content">
-          <div class="pl-title"><span class="lang-en">File Naming</span><span class="lang-ko">파일 이름 규칙</span></div>
-          <div class="pl-desc"><span class="lang-en">Name every submitted file StudentNumber_Name_Assignment, and put your name inside it too.</span><span class="lang-ko">제출하는 모든 파일은 학번_이름_과제로 이름을 짓고, 파일 안에도 학번과 이름을 적습니다.</span></div>
+          <div class="pl-title"><span class="lang-en">Naming</span><span class="lang-ko">이름 규칙</span></div>
+          <div class="pl-desc"><span class="lang-en">Files as StudentNumber_Name_Assignment; real names on Google Classroom, GitHub and KakaoTalk.</span><span class="lang-ko">파일은 학번_이름_과제로, 구글 클래스룸·GitHub·카카오톡에는 실명으로.</span></div>
+        </div>
+        <div class="pl-meta"><span class="pl-date">Dec 2026</span><span class="pl-arrow">→</span></div>
+      </a></li>
+      <li><a class="pol-list-item" href="{{ '/policies/repos' | relative_url }}">
+        <span class="pl-num">10</span>
+        <div class="pl-content">
+          <div class="pl-title"><span class="lang-en">Repository Structure</span><span class="lang-ko">저장소 구조</span></div>
+          <div class="pl-desc"><span class="lang-en">The same folders in every GitHub repo: code, exercises, reports, midterm, final.</span><span class="lang-ko">모든 GitHub 저장소에 같은 폴더: code, exercises, reports, midterm, final.</span></div>
         </div>
         <div class="pl-meta"><span class="pl-date">Dec 2026</span><span class="pl-arrow">→</span></div>
       </a></li>

@@ -1,11 +1,11 @@
 ---
 layout: policy
-title: File Naming Policy
-description: How to name every file you submit in Prof. Aaron Snowberger's courses (student number, name, assignment), and how to put your name inside the file, so that each submission can be matched to you.
-permalink: /policies/files/
+title: Naming Policy
+description: How to name submitted files (student number, name, assignment) and your Google Classroom, GitHub and KakaoTalk accounts in Prof. Aaron Snowberger's courses, so every submission and message can be matched to you.
+permalink: /policies/naming/
 pol_num: "09"
-pol_title_en: "File<br><em>Naming</em>"
-pol_title_ko: "파일 이름<br><em>규칙</em>"
+pol_title_en: "Naming<br><em>Policy</em>"
+pol_title_ko: "이름<br><em>규칙</em>"
 pol_effective_en: "March 2027"
 pol_effective_ko: "2027년 3월"
 pol_updated_en: "December 2026"
@@ -17,6 +17,7 @@ sections:
   - { id: format,   en: The Format,         ko: 이름 형식 }
   - { id: examples, en: Examples,           ko: 예시 }
   - { id: inside,   en: Inside the File,    ko: 파일 안에도 }
+  - { id: accounts, en: Accounts & Messages, ko: 계정과 메시지 }
   - { id: why,      en: Why,                ko: 이유 }
 related:
   - code: "POL — 03"
@@ -25,25 +26,25 @@ related:
     ko_title: "과제 및 실습"
     en_desc: "Submission rules and grading."
     ko_desc: "제출 규정 및 채점."
+  - code: "POL — 10"
+    href: /policies/repos
+    en_title: "Repository Structure"
+    ko_title: "저장소 구조"
+    en_desc: "Standard folders for every GitHub repo."
+    ko_desc: "모든 GitHub 저장소의 기본 폴더."
   - code: "POL — 06"
     href: /policies/late
     en_title: "Late Policy"
     ko_title: "지각 제출 정책"
     en_desc: "Late days and penalty schedule."
     ko_desc: "지각 유예 일수 및 감점 일정."
-  - code: "POL — 01"
-    href: /policies/ai
-    en_title: "AI &amp; ChatGPT Use"
-    ko_title: "AI 사용 정책"
-    en_desc: "Permitted and prohibited AI use."
-    ko_desc: "허용 및 금지 AI 사용."
 ---
 
 <div class="pol-content-section" id="overview">
   <h2><span class="lang-en">Overview</span><span class="lang-ko">개요</span></h2>
   <p>
-    <span class="lang-en">Submitted files are downloaded together for grading. Once downloaded, a file called <code>IMG_2041.jpg</code> or <code>homework.ipynb</code> no longer says whose it is. Name every file the same way, so your work is matched to you, and graded, without delay.</span>
-    <span class="lang-ko">제출된 파일은 채점을 위해 한꺼번에 내려받습니다. 내려받은 뒤에는 <code>IMG_2041.jpg</code>나 <code>homework.ipynb</code> 같은 파일이 누구의 것인지 알 수 없습니다. 모든 파일의 이름을 같은 형식으로 지어 주세요. 그래야 과제가 여러분의 것으로 확인되고 늦지 않게 채점됩니다.</span>
+    <span class="lang-en">Your work and messages reach me through several systems: the LMS, Google Classroom, GitHub, KakaoTalk and email. Each shows a different name, and none of them shows your student number. Naming files and accounts the same way lets me match everything to you. Submitted files are downloaded together for grading. Once downloaded, a file called <code>IMG_2041.jpg</code> or <code>homework.ipynb</code> no longer says whose it is. Name every file the same way, so your work is matched to you, and graded, without delay.</span>
+    <span class="lang-ko">과제와 메시지는 LMS, 구글 클래스룸, GitHub, 카카오톡, 이메일 등 여러 경로로 들어옵니다. 경로마다 보이는 이름이 다르고, 학번은 어디에도 보이지 않습니다. 파일과 계정 이름을 같은 방식으로 정하면 모두 여러분의 것으로 확인할 수 있습니다. 제출된 파일은 채점을 위해 한꺼번에 내려받습니다. 내려받은 뒤에는 <code>IMG_2041.jpg</code>나 <code>homework.ipynb</code> 같은 파일이 누구의 것인지 알 수 없습니다. 모든 파일의 이름을 같은 형식으로 지어 주세요. 그래야 과제가 여러분의 것으로 확인되고 늦지 않게 채점됩니다.</span>
   </p>
   <div class="pol-highlight">
     <strong><span class="lang-en">Bottom line:</span><span class="lang-ko">핵심:</span></strong>
@@ -118,6 +119,32 @@ related:
     <li>
       <span class="pol-rule-num">03</span>
       <span><span class="lang-en"><strong>Documents and slides:</strong> on the first page or title slide.</span><span class="lang-ko"><strong>문서와 슬라이드:</strong> 첫 쪽이나 표지 슬라이드에 적습니다.</span></span>
+    </li>
+  </ul>
+</div>
+
+<div class="pol-content-section" id="accounts">
+  <h2><span class="lang-en">Accounts &amp; Messages</span><span class="lang-ko">계정과 메시지</span></h2>
+  <ul class="pol-rule-list">
+    <li>
+      <span class="pol-rule-num">01</span>
+      <span><span class="lang-en"><strong>Google Classroom:</strong> join with your <em>school</em> Google account if your university has one. If you use a personal Gmail, its profile name must be your real name as on the class roster (Korean or Latin letters), not a nickname, a character, or a different language's spelling.</span><span class="lang-ko"><strong>구글 클래스룸:</strong> 학교 구글 계정이 있으면 그 계정으로 참여합니다. 개인 Gmail을 쓴다면 프로필 이름을 수강 명단과 같은 실명(한글 또는 영문)으로 바꿉니다. 별명, 캐릭터 이름, 다른 언어 표기는 안 됩니다.</span></span>
+    </li>
+    <li>
+      <span class="pol-rule-num">02</span>
+      <span><span class="lang-en"><strong>GitHub:</strong> use one GitHub account for the whole course, and do not rename it during the semester. When GitHub Classroom asks, link it to your own name on the roster. Put your real name in your GitHub profile.</span><span class="lang-ko"><strong>GitHub:</strong> 한 학기 동안 GitHub 계정 하나만 쓰고, 학기 중에 아이디를 바꾸지 않습니다. GitHub Classroom이 물어볼 때 명단에서 자기 이름을 선택해 연결합니다. GitHub 프로필에 실명을 적습니다.</span></span>
+    </li>
+    <li>
+      <span class="pol-rule-num">03</span>
+      <span><span class="lang-en"><strong>KakaoTalk open chat:</strong> set your profile name in the class chat to <code>StudentNumber Name</code>, e.g. <code>202612345 홍길동</code>. Open-chat nicknames are otherwise anonymous.</span><span class="lang-ko"><strong>카카오톡 오픈채팅:</strong> 수업 오픈채팅방 프로필 이름을 <code>학번 이름</code>으로 정합니다. 예: <code>202612345 홍길동</code>. 그렇지 않으면 누구인지 알 수 없습니다.</span></span>
+    </li>
+    <li>
+      <span class="pol-rule-num">04</span>
+      <span><span class="lang-en"><strong>Email:</strong> subject <code>[Course] StudentNumber Name: topic</code>, e.g. <code>[DC Circuits] 202612345 홍길동: absence on 10/14</code>. Send from your school address when you can.</span><span class="lang-ko"><strong>이메일:</strong> 제목은 <code>[과목명] 학번 이름: 용건</code>. 예: <code>[회로이론] 202612345 홍길동: 10/14 결석</code>. 가능하면 학교 메일 주소로 보냅니다.</span></span>
+    </li>
+    <li>
+      <span class="pol-rule-num">05</span>
+      <span><span class="lang-en"><strong>Google Forms quizzes:</strong> type your student number in the student-number box, digits only, and your name in the name box. A mistyped number can leave your quiz uncounted.</span><span class="lang-ko"><strong>구글 설문 퀴즈:</strong> 학번 칸에는 학번 숫자만, 이름 칸에는 이름을 적습니다. 학번을 잘못 적으면 제출이 인정되지 않을 수 있습니다.</span></span>
     </li>
   </ul>
 </div>
