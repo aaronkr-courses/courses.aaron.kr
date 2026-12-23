@@ -16,7 +16,15 @@
 <script src="live-common.js"></script>
 <style>
 :root{--bg:#F5F5F2;--surface:#FFF;--text:#2C2C2A;--muted:#888780;--border:#D3D1C7;--teal:#0F6E56;--teal-lt:#E1F5EE;
-  --red:#993C1D;--red-lt:#FAECE7;--amber:#854F0B;--amber-lt:#FAEEDA;--r:12px;--rs:8px}
+  --red:#993C1D;--red-lt:#FAECE7;--amber:#854F0B;--amber-lt:#FAEEDA;--r:12px;--rs:8px;--late:#FFF3C4;--absent:#FFD9D2}
+/* Same dark palette as attend/admin.html and feedback/admin.html; the switch is localStorage 'attend-theme'
+   (the /admin/ hub sets it; admin/embed.js follows changes while framed). */
+body.dark{--border:#3a3a38;--bg:#1a1a18;--surface:#242422;--text:#e8e6e0;--muted:#888780;
+  --teal:#3fbf95;--teal-lt:#0a2e26;--amber:#e0a84a;--amber-lt:#2e1f00;--red:#e8835f;--red-lt:#2e1008;--late:#3a3110;--absent:#3d1a12}
+body.dark .btn{color:#0d1a16}body.dark .btn.warn{color:#fff}body.dark .btn.ghost{color:var(--teal)}
+body.dark .set-list button.on{color:#0d1a16}
+.ans4 input[type=text]{color:#222}
+.theme-btn{border:1px solid var(--border);background:none;color:var(--text);border-radius:var(--rs);padding:5px 10px;cursor:pointer;font-size:15px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);font-size:14px}
 .topbar{height:52px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 1.25rem;position:sticky;top:0;z-index:5}
@@ -55,8 +63,8 @@ th,td{border-bottom:1px solid var(--border);padding:5px 7px;text-align:left;vert
 th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:52px;background:var(--surface)}
 td.m{text-align:center;font-family:monospace;font-size:15px;cursor:pointer;user-select:none;width:52px}
 td.m.over{text-decoration:underline dotted}
-tr.att-late td.att,tr.att-left td.att,tr.att-late\+left td.att{background:#FFF3C4}
-tr.att-absent td.att{background:#FFD9D2}
+tr.att-late td.att,tr.att-left td.att,tr.att-late\+left td.att{background:var(--late)}
+tr.att-absent td.att{background:var(--absent)}
 td.att{cursor:pointer;white-space:nowrap}
 .flag{display:inline-block;background:var(--amber-lt);color:var(--amber);border-radius:6px;font-size:11px;padding:0 6px;margin-left:4px}
 details summary{cursor:pointer;color:var(--teal);font-size:12px}
@@ -109,6 +117,15 @@ details summary{cursor:pointer;color:var(--teal);font-size:12px}
 </style>
 </head>
 <body>
+<script>
+if (localStorage.getItem('attend-theme') === 'dark') document.body.classList.add('dark');
+function toggleTheme() {
+  const d = document.body.classList.toggle('dark');
+  localStorage.setItem('attend-theme', d ? 'dark' : 'light');
+  document.getElementById('theme-toggle').textContent = d ? '☀️' : '🌙';
+}
+addEventListener('DOMContentLoaded', () => { const b = document.getElementById('theme-toggle'); if (b && document.body.classList.contains('dark')) b.textContent = '☀️'; });
+</script>
 
 <div id="auth">
   <h2 style="margin-bottom:.4rem">Live · Admin</h2>
@@ -128,6 +145,7 @@ details summary{cursor:pointer;color:var(--teal);font-size:12px}
   <div class="sp"></div>
   <select id="cls" onchange="classChanged()"></select>
   <span class="who" id="who"></span>
+  <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
   <button class="btn ghost" onclick="auth.signOut()">Sign out</button>
 </div>
 

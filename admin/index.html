@@ -10,9 +10,6 @@ sitemap: false
 <meta name="robots" content="noindex, nofollow"/>
 <title>Admin · Aaron Snowberger</title>
 <link rel="icon" href="{{ site.icon | relative_url }}"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
 <!-- The one professor page (decisions #56, #58). Front matter is only there so Jekyll can put the
      public school links (_data/schools.yml) and the course list into this page. Notes and checklist
      ticks live in Firestore (admin_notes), readable only by PROFESSOR_EMAIL (see attend/firestore.rules):
@@ -26,114 +23,123 @@ sitemap: false
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <script src="session.js"></script>
 <style>
-/* Palette = the site's (_sass/_variables.scss). Light values here, dark below; dark is the default. */
-:root{--accent:#7c3aff;--accent2:#2256d8;--accent3:#066d7c;--warn:#9f5504;--error:#c0182e;
-  --bg:#f2f2f8;--surface:#fff;--border:#e0e0f0;--text:#111128;--sub:#3a3a62;--muted:#6060a0;--tag:#ebebf8;
-  --accent-lt:#ece4ff;--warn-lt:#fdf2dc;--error-lt:#fde8ec;--r:10px;
-  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;--serif:'DM Serif Display',Georgia,serif}
-body.dark{--accent:#9b65ff;--accent2:#7eb8f7;--accent3:#6dccdd;--warn:#fbbf24;--error:#fb6f84;
-  --bg:#090910;--surface:#12121e;--border:#22223a;--text:#eeeeff;--sub:#b8b8d8;--muted:#7777a0;--tag:#181828;
-  --accent-lt:#1f1838;--warn-lt:#2a2210;--error-lt:#2e1219}
+/* Same look as attend/admin.html, feedback/admin.html and live/admin.html (decision #58): one palette, one
+   light/dark switch (localStorage 'attend-theme'), title bars like theirs. */
+:root{--teal:#0F6E56;--teal-lt:#E1F5EE;--teal-md:#1D9E75;--red:#993C1D;--red-lt:#FAECE7;--amber:#854F0B;--amber-lt:#FAEEDA;
+  --blue:#185FA5;--blue-lt:#E6F1FB;--gray:#5F5E5A;--gray-lt:#F1EFE8;
+  --border:#D3D1C7;--bg:#F5F5F2;--surface:#FFF;--text:#2C2C2A;--muted:#888780;--r:10px;--rs:6px}
+body.dark{--border:#3a3a38;--bg:#1a1a18;--surface:#242422;--text:#e8e6e0;--muted:#888780;--gray-lt:#2a2a28;
+  --teal:#3fbf95;--teal-lt:#0a2e26;--amber:#e0a84a;--amber-lt:#2e1f00;--blue:#7eb3e8;--blue-lt:#0a1e35;--red:#e8835f;--red-lt:#2e1008}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;background:var(--bg);color:var(--text)}
-a{color:var(--accent2)}
+body{font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;font-size:14px;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--teal)}
 #auth-screen{display:flex;align-items:center;justify-content:center;min-height:100vh}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
-.auth-card{max-width:380px;text-align:center}
-.auth-card img{width:56px;height:56px;border-radius:50%;margin-bottom:10px}
-.auth-card h1{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}.auth-card p{color:var(--muted);font-size:13px;margin-bottom:1rem}
-button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:6px 12px}
-button:hover{border-color:var(--accent)}
-button.primary{background:#7c3aff;border-color:#7c3aff;color:#fff}
-button.danger{color:var(--error)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem}
+.card-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.auth-card{width:340px;text-align:center;padding:2.5rem 2rem}
+.auth-card img{width:52px;height:52px;border-radius:50%;margin-bottom:.75rem}
+.auth-card h1{font-size:20px;font-weight:600;margin-bottom:6px}.auth-card p{color:var(--muted);font-size:13px;margin-bottom:1rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--rs);padding:6px 12px}
+button:hover{background:var(--gray-lt)}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+body.dark button.primary{color:#0d1a16}
+button.danger{color:var(--red)}
 #main{display:none}
-/* one header for everything */
-.hub{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:0 1rem;height:52px;background:var(--surface);border-bottom:1px solid var(--border)}
-.brand{display:flex;align-items:center;gap:8px;margin-right:14px;font-family:var(--mono);font-size:13px;color:var(--text);text-decoration:none;white-space:nowrap}
-.brand img{width:26px;height:26px;border-radius:50%}
-.brand b{font-weight:500}.brand span{color:var(--accent)}
-.hub .app{border:none;background:none;border-radius:6px;padding:7px 11px;color:var(--muted);font-size:14px;font-weight:500}
-.hub .app:hover{color:var(--text)}
-.hub .app.on{background:var(--accent-lt);color:var(--accent)}
-.hub .sp{flex:1}.hub small{color:var(--muted);font-family:var(--mono);font-size:11px;margin-right:4px}
-.hub .home{text-decoration:none;font-family:var(--mono);font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:6px 11px;margin-left:4px;white-space:nowrap}
-.hub .home:hover{background:var(--accent);color:#fff}
+/* hub header */
+.hub{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:0 1.25rem;height:50px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:8px;margin-right:12px;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand img{width:26px;height:26px;border-radius:50%}.brand b{font-size:15px;font-weight:600}
+.hub .app{border:none;background:none;border-radius:var(--rs);padding:8px 13px;color:var(--muted)}
+.hub .app:hover{color:var(--text);background:none}
+.hub .app.on{background:var(--teal-lt);color:var(--teal);font-weight:600}
+.hub .sp{flex:1}.hub small{color:var(--muted);font-size:12px;margin-right:4px}
+.hub .home{font-size:13px;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:var(--rs);padding:5px 10px;margin-left:4px;white-space:nowrap}
+.hub .home:hover{background:var(--gray-lt)}
 @media(max-width:900px){.hub{overflow-x:auto}.hub small{display:none}.brand b{display:none}}
-
 .app-pane{display:none}.app-pane.on{display:block}
-iframe.app-frame{width:100%;height:calc(100vh - 52px);border:0;display:block;background:var(--bg)}
-.wrap{max-width:1100px;margin:0 auto;padding:1rem}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:12px}
-.tab{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--muted)}
-.tab.on{color:var(--text);border-bottom-color:var(--accent);font-weight:500}
+iframe.app-frame{width:100%;height:calc(100vh - 50px);border:0;display:block;background:var(--bg)}
+/* title bar inside Schools / Notes, like the apps' own .topbar */
+.pbar{position:sticky;top:50px;z-index:10;display:flex;align-items:center;gap:10px;height:50px;padding:0 1.25rem;background:var(--surface);border-bottom:1px solid var(--border)}
+.pbar .ico{font-size:20px}.pbar h2{font-size:15px;font-weight:600;white-space:nowrap}
+.pbar .note{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar code{font-size:11.5px;background:var(--gray-lt);padding:1px 5px;border-radius:4px}
+.page{max-width:1120px;margin:0 auto;padding:1.25rem}.page.wide{max-width:1400px}
+/* notes */
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:1.25rem}
+.tab{padding:8px 15px;border:none;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted)}
+.tab:hover{background:none;color:var(--text)}
+.tab.on{color:var(--text);font-weight:600;border-bottom-color:var(--teal-md)}
 .tab.planned{opacity:.55;font-style:italic}
 .layout{display:grid;grid-template-columns:300px 1fr;gap:12px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}}
 .list{display:flex;flex-direction:column;gap:6px}
 .item{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer;position:relative}
-.item.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.item.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
 .item.archived{opacity:.6}
-.item b{display:block;font-size:13px;font-weight:500;padding-right:76px}.item span.meta{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.item b{display:block;font-size:13px;padding-right:76px}.item span.meta{font-size:11px;color:var(--muted)}
 .item .acts{position:absolute;top:5px;right:5px;display:flex;gap:2px;opacity:.35;transition:opacity .15s}
 .item:hover .acts,.item.on .acts{opacity:1}
 .item .acts button{border:none;background:none;padding:2px 5px;font-size:13px;border-radius:5px}
 .item .acts button:hover{background:var(--bg)}
 .item .tag{display:inline-block;font-size:10px;border:1px solid var(--border);border-radius:4px;padding:0 4px;margin-left:4px}
 .row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
-input,select,textarea{font:inherit;border:1px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--surface);color:var(--text)}
-input.title{flex:1;min-width:200px;font-weight:500}
-textarea{width:100%;min-height:55vh;font-family:var(--mono);font-size:13px;line-height:1.5}
+input,select,textarea{font:inherit;border:1px solid var(--border);border-radius:var(--rs);padding:6px 8px;background:var(--surface);color:var(--text)}
+input.title{flex:1;min-width:200px;font-weight:600}
+textarea{width:100%;min-height:55vh;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5}
 .muted{color:var(--muted);font-size:12px}
 .view{line-height:1.6}
-.view h1{font-family:var(--serif);font-weight:400;font-size:24px;margin:.2em 0 .5em}.view h2{font-size:17px;font-weight:500;margin:1.2em 0 .4em;border-bottom:1px solid var(--border);padding-bottom:3px}
-.view h3{font-size:15px;font-weight:500;margin:1em 0 .3em}.view p,.view ul,.view ol,.view table{margin:.4em 0 .8em}.view ul,.view ol{padding-left:1.4em}
+.view h1{font-size:22px;margin:.2em 0 .5em}.view h2{font-size:17px;margin:1.2em 0 .4em;border-bottom:1px solid var(--border);padding-bottom:3px}
+.view h3{font-size:15px;margin:1em 0 .3em}.view p,.view ul,.view ol,.view table{margin:.4em 0 .8em}.view ul,.view ol{padding-left:1.4em}
 .view table{border-collapse:collapse;font-size:13px}.view th,.view td{border:1px solid var(--border);padding:4px 8px;vertical-align:top}
-.view th{background:var(--accent-lt)}.view blockquote{border-left:3px solid var(--warn);background:var(--warn-lt);padding:6px 10px;margin:.6em 0}
-.view code{background:var(--tag);padding:1px 4px;border-radius:4px;font-family:var(--mono);font-size:.92em}
+.view th{background:var(--teal-lt)}.view blockquote{border-left:3px solid var(--amber);background:var(--amber-lt);padding:6px 10px;margin:.6em 0}
+.view code{background:var(--gray-lt);padding:1px 4px;border-radius:4px}
 .empty{color:var(--muted);padding:2rem;text-align:center}
 .planned-box ul{padding-left:1.2em;line-height:1.7}
 .show-arch{font-size:12px;color:var(--muted);margin:8px 0 4px;display:flex;gap:6px;align-items:center}
-#auth-err{font-size:12px;color:var(--error);margin-top:10px;display:none}
-
-/* ── Schools ── */
-.sc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:.3rem 0 1rem}
-.sc-head h2{font-family:var(--serif);font-weight:400;font-size:26px}
-.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:12px}
+#auth-err{font-size:12px;color:var(--red);margin-top:10px;display:none}
+/* schools */
+.sc-layout{display:grid;grid-template-columns:320px 1fr;gap:1rem;align-items:start}
+.sc-side{position:sticky;top:116px;max-height:calc(100vh - 130px);overflow:auto}
+@media(max-width:900px){.sc-layout{grid-template-columns:1fr}.sc-side{position:static;max-height:none}}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:1rem}
 @media(max-width:560px){.sc-grid{grid-template-columns:1fr}}
-.sc{display:flex;flex-direction:column;gap:9px;border-top:3px solid var(--uc,var(--accent3))}
-.sc.inactive{opacity:.45;filter:grayscale(1);border-top-color:var(--border)}
-.sc.inactive:hover{opacity:.85;filter:none}
+.sc{margin:0;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--uc,var(--teal))}
+.sc.inactive{opacity:.5;filter:grayscale(1);border-top-color:var(--border)}
+.sc.inactive:hover{opacity:.9;filter:none}
 .sc-top{display:flex;align-items:center;gap:10px}
-.sc-top img{width:34px;height:34px;object-fit:contain;border-radius:6px;background:#fff;padding:2px}
-.sc-top h3{font-size:16px;font-weight:500;line-height:1.2}.sc-top h3 small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.chip{margin-left:auto;font-family:var(--mono);font-size:11px;border:1px solid var(--border);border-radius:99px;padding:2px 9px;white-space:nowrap;color:var(--muted)}
-.chip.now{border-color:var(--accent3);color:var(--accent3)}
-.chip.next{border-color:var(--accent2);color:var(--accent2)}
+.sc-top img{width:34px;height:34px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;border:1px solid var(--border)}
+.sc-top h3{font-size:15px;font-weight:600;line-height:1.25}.sc-top h3 small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.chip{margin-left:auto;font-size:11px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap;background:var(--gray-lt);color:var(--muted)}
+.chip.now{background:var(--teal-lt);color:var(--teal)}
+.chip.next{background:var(--blue-lt);color:var(--blue)}
 .links{display:flex;flex-wrap:wrap;gap:5px}
-.links a{font-family:var(--mono);font-size:11.5px;text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--accent2);background:var(--tag)}
-.links a:hover{border-color:var(--accent2)}
-.links a.k{color:var(--accent)}
-.chk{color:var(--warn);font-size:10px;margin-left:2px;cursor:help}
-.facts{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:12.5px;color:var(--sub);line-height:1.45}
-.facts dt{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:1px}
-.season{display:inline-block;font-family:var(--mono);font-size:10.5px;border-radius:4px;padding:0 6px;margin-left:4px;background:var(--warn-lt);color:var(--warn)}
-.cl{border-top:1px dashed var(--border);padding-top:8px}
-.cl h4{font-size:12px;font-weight:500;font-family:var(--mono);color:var(--muted);margin-bottom:5px;display:flex;gap:8px;align-items:center}
-.cl label{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:2px 0;cursor:pointer}
-.cl label input{margin-top:3px;accent-color:#7c3aff}
+.links a{font-size:12.5px;text-decoration:none;border:1px solid var(--border);border-radius:var(--rs);padding:3px 9px;color:var(--text);background:var(--surface)}
+.links a:hover{background:var(--gray-lt)}
+.links a.k{border-color:var(--teal-md);color:var(--teal)}
+.links a.play{border-style:dashed;border-color:var(--teal-md);background:var(--teal-lt);color:var(--teal);border-radius:99px}
+.links a.play::before{content:'▶ ';font-size:10px}
+.chk{color:var(--amber);font-size:10px;font-weight:700;margin-left:1px;cursor:help}
+.facts{display:grid;grid-template-columns:90px 1fr;gap:5px 10px;font-size:13px;line-height:1.45}
+.facts dt{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+.season{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:0 6px;margin-left:4px;background:var(--amber-lt);color:var(--amber)}
+details.acc{border-top:1px solid var(--border);padding-top:8px}
+details.acc summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:center;list-style:none}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::before{content:'▸';font-size:11px;transition:transform .15s}
+details.acc[open] summary::before{transform:rotate(90deg)}
+details.acc > div{margin-top:8px}
+.cl label{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:3px 0;cursor:pointer}
+.cl label input{margin-top:3px;accent-color:var(--teal-md)}
 .cl label.done span.t{text-decoration:line-through;color:var(--muted)}
-.cl .when{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap;margin-left:auto;padding-left:8px}
-.cl .note{display:block;font-size:11.5px;color:var(--muted)}
-.cl .note a{font-size:11.5px}
-.bar{height:4px;flex:1;max-width:120px;background:var(--tag);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent3)}
-.pn{border-top:1px dashed var(--border);padding-top:8px}
-.pn textarea{min-height:140px;font-size:12.5px}
+.cl .when{font-size:11px;color:var(--muted);white-space:nowrap;margin-left:auto;padding-left:8px}
+.cl .note{display:block;font-size:12px;color:var(--muted)}
+.bar{height:5px;flex:0 0 70px;background:var(--gray-lt);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal-md)}
+.pn textarea{min-height:150px;font-size:12.5px}
 .pn .view{font-size:13px}
 .pn-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.pn-h b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted)}
-.pn-h button{padding:2px 8px;font-size:12px}
-.gen{margin-bottom:14px}
-details.old{margin-top:14px}details.old summary{cursor:pointer;color:var(--muted);font-family:var(--mono);font-size:12px;margin-bottom:10px}
+.pn-h button{padding:2px 9px;font-size:12px}
+.cl .note.w{display:none}.sc-side .cl .when{display:none}.sc-side .cl .note.w{display:block}
+details.old{margin-top:1rem}details.old > summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -151,7 +157,7 @@ details.old{margin-top:14px}details.old summary{cursor:pointer;color:var(--muted
 
 <div id="main">
   <div class="hub">
-    <a class="brand" href="{{ '/' | relative_url }}" title="courses.aaron.kr"><img src="{{ site.icon | relative_url }}" alt=""/><b>courses.aaron.kr</b><span>/admin</span></a>
+    <a class="brand" href="{{ '/' | relative_url }}" title="courses.aaron.kr"><img src="{{ site.icon | relative_url }}" alt=""/><b>Admin</b></a>
     <button class="app" data-app="attend" onclick="openApp('attend')">Attendance</button>
     <button class="app" data-app="feedback" onclick="openApp('feedback')">Talk feedback</button>
     <button class="app" data-app="live" onclick="openApp('live')">Live</button>
@@ -161,17 +167,20 @@ details.old{margin-top:14px}details.old summary{cursor:pointer;color:var(--muted
     <small id="user-email"></small>
     <button onclick="toggleTheme()" id="theme-btn" aria-label="Toggle dark mode" title="Light / dark">◐</button>
     <button onclick="signOutAll()">Sign out</button>
-    <a class="home" href="{{ '/' | relative_url }}">Home →</a>
+    <a class="home" href="{{ '/' | relative_url }}">← Courses home</a>
   </div>
 
   <div class="app-pane" id="pane-attend"><iframe class="app-frame" data-src="../attend/admin.html" title="Attendance" allow="fullscreen; clipboard-write"></iframe></div>
   <div class="app-pane" id="pane-feedback"><iframe class="app-frame" data-src="../feedback/admin.html" title="Talk feedback" allow="fullscreen; clipboard-write"></iframe></div>
   <div class="app-pane" id="pane-live"><iframe class="app-frame" data-src="../live/admin.html" title="Live" allow="fullscreen; clipboard-write"></iframe></div>
-  <div class="app-pane" id="pane-schools"><div class="wrap" id="schools"></div></div>
-  <div class="app-pane" id="pane-notes"><div class="wrap">
-    <div class="tabs" id="tabs"></div>
-    <div id="panel"></div>
-  </div></div>
+  <div class="app-pane" id="pane-schools">
+    <div class="pbar"><span class="ico">🏫</span><h2>Schools</h2>
+      <span class="note">Links and procedures: <code>_data/schools.yml</code> (public repo) · ticks and private notes: your account only · grayed = no course in over a year</span></div>
+    <div class="page wide" id="schools"></div></div>
+  <div class="app-pane" id="pane-notes">
+    <div class="pbar"><span class="ico">📝</span><h2>Notes</h2>
+      <span class="note">Course notes, CQIs, Claude feedback and paperwork · private (Firestore)</span></div>
+    <div class="page"><div class="tabs" id="tabs"></div><div id="panel"></div></div></div>
 </div>
 
 <script>
@@ -229,8 +238,7 @@ let app = p0.app, tab = p0.tab || 'course';
 let notes = [], cur = null, editing = false, saveTimer = null, unsub = null, showArchived = false;
 let schoolEdit = null, schoolTimer = null;
 
-// Dark by default, like the site. The app frames read the same key, so set it once before they load.
-if (!localStorage.getItem('attend-theme')) localStorage.setItem('attend-theme', 'dark');
+// One light/dark switch for every admin page (the framed apps read the same key).
 if (localStorage.getItem('attend-theme') === 'dark') document.body.classList.add('dark');
 function toggleTheme() {
   const d = document.body.classList.toggle('dark');
@@ -437,20 +445,30 @@ function schoolStatus(abbr, today) {
 function sdoc(id) { return notes.find(n => n.id === id) || {}; }
 function linkA(href, label, opts) {
   if (!href) return '';
-  return `<a href="${attr(href)}" target="_blank" rel="noopener" class="${opts && opts.k ? 'k' : ''}">${esc(label)}</a>` +
+  const cls = opts && opts.play ? 'play' : opts && opts.k ? 'k' : '';
+  return `<a href="${attr(href)}" target="_blank" rel="noopener" class="${cls}"${opts && opts.play ? ' title="Android app (Google Play)"' : ''}>${esc(label)}</a>` +
     (opts && opts.check ? '<span class="chk" title="Found by pattern, not confirmed. Click once; if it works remove check: true in _data/schools.yml.">?</span>' : '');
 }
 function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
 const CERT = { korus: 'KORUS', portal: 'School portal', certpia: 'Certpia', contact: 'E-mail / call' };
 
-function checklist(docId, key, items, title) {
+// Accordions keep their open/closed state across redraws (Firestore updates redraw the tab).
+const openAcc = new Set();
+function accToggle(el) { if (el.open) openAcc.add(el.dataset.acc); else openAcc.delete(el.dataset.acc); }
+function acc(id, summary, inner, forceOpen) {
+  return `<details class="acc" data-acc="${id}" ${openAcc.has(id) || forceOpen ? 'open' : ''} ontoggle="accToggle(this)"><summary>${summary}</summary><div>${inner}</div></details>`;
+}
+function clCount(docId, key, items) {
   const done = ((sdoc(docId).checks || {})[key]) || {};
-  const n = items.filter(i => done[i.id]).length;
-  return `<div class="cl"><h4>${esc(title)} <span class="bar"><i style="width:${items.length ? Math.round(100 * n / items.length) : 0}%"></i></span> ${n}/${items.length}</h4>` +
-    items.map(i => `<label class="${done[i.id] ? 'done' : ''}"><input type="checkbox" ${done[i.id] ? 'checked' : ''}
+  return [items.filter(i => done[i.id]).length, items.length, done];
+}
+function clBar(n, t) { return `<span class="bar"><i style="width:${t ? Math.round(100 * n / t) : 0}%"></i></span> ${n}/${t}`; }
+function checklistItems(docId, key, items) {
+  const done = clCount(docId, key, items)[2];
+  return '<div class="cl">' + items.map(i => `<label class="${done[i.id] ? 'done' : ''}"><input type="checkbox" ${done[i.id] ? 'checked' : ''}
         onchange="tick('${docId}','${key}','${i.id}',this.checked)">
-      <span><span class="t">${esc(i.label)}</span>${i.url ? ' ' + linkA(i.url, 'open', { check: i.check }) : ''}${i.alt ? ' ' + linkA(i.alt, i.alt_label || 'alt') : ''}
-      ${i.note ? `<span class="note">${esc(i.note)}</span>` : ''}</span><span class="when">${esc(i.when || '')}</span></label>`).join('') + '</div>';
+      <span><span class="t">${esc(i.label)}</span>${i.url ? ' ' + linkA(i.url, 'open', { check: i.check, bare: 1 }) : ''}${i.alt ? ' · ' + linkA(i.alt, i.alt_label || 'alt', { bare: 1 }) : ''}
+      ${i.note ? `<span class="note">${esc(i.note)}</span>` : ''}${i.when ? `<span class="note w">${esc(i.when)}</span>` : ''}</span><span class="when">${esc(i.when || '')}</span></label>`).join('') + '</div>';
 }
 async function tick(docId, key, item, on) {
   try {
@@ -461,13 +479,17 @@ async function tick(docId, key, item, on) {
 const NOTE_HINT = '조교 / 학과사무실: name, phone, e-mail\n교무처 / 인사팀: phone, e-mail, fax\nRoom, parking, Wi-Fi\nPay day (강사료), grade-entry deadline\n…';
 function privNotes(docId) {
   const body = sdoc(docId).body || '';
-  if (schoolEdit === docId) return `<div class="pn"><div class="pn-h"><b>Private notes</b><span class="muted" id="sv-${docId}">Saved</span><span style="flex:1"></span>
+  if (schoolEdit === docId) return `<div class="pn"><div class="pn-h"><span class="muted" id="sv-${docId}">Saved</span><span style="flex:1"></span>
       <button onclick="schoolDone('${docId}')">Done</button></div>
     <textarea id="ta-${docId}" placeholder="${attr(NOTE_HINT)}" oninput="schoolType('${docId}')">${esc(body)}</textarea></div>`;
-  return `<div class="pn"><div class="pn-h"><b>Private notes</b><span style="flex:1"></span><button onclick="schoolEditOpen('${docId}')">✎</button></div>
+  return `<div class="pn"><div class="pn-h"><span style="flex:1"></span><button onclick="schoolEditOpen('${docId}')">✎ Edit</button></div>
     ${body.trim() ? `<div class="view">${DOMPurify.sanitize(marked.parse(body))}</div>` : `<span class="muted">조교 names, office phones, room, parking, Wi-Fi… (saved privately)</span>`}</div>`;
 }
-function schoolEditOpen(id) { if (schoolEdit) schoolSave(schoolEdit); schoolEdit = id; renderSchools(); const t = document.getElementById('ta-' + id); if (t) t.focus(); }
+function notesSummary(docId) {
+  const b = (sdoc(docId).body || '').trim();
+  return 'Private notes' + (b ? ` <span style="font-weight:400">· ${b.split(/\n/).filter(Boolean).length} lines</span>` : '');
+}
+function schoolEditOpen(id) { if (schoolEdit) schoolSave(schoolEdit); schoolEdit = id; openAcc.add('pn-' + id); renderSchools(); const t = document.getElementById('ta-' + id); if (t) t.focus(); }
 function schoolType(id) { const s = document.getElementById('sv-' + id); if (s) s.textContent = 'Typing…'; clearTimeout(schoolTimer); schoolTimer = setTimeout(() => schoolSave(id), 1500); }
 async function schoolSave(id) {
   clearTimeout(schoolTimer);
@@ -492,6 +514,7 @@ function schoolCard(u, st, month) {
     linkA(s.attendance, 'Attendance', { k: 1, check: s.check && s.attendance && !/attend\./.test(s.attendance) }),
     linkA(s.lms, 'LMS', { check: s.check }), linkA(s.onestop, 'One-stop'),
     linkA(s.korus, 'KORUS', { k: 1, check: s.check }), linkA(s.cert_url, 'Certificates'),
+    ...(s.apps || []).map(a => linkA('https://play.google.com/store/apps/details?id=' + a.id, a.name, { play: 1 })),
   ].filter(Boolean).join('');
   const facts = [];
   if (s.attendance_note) facts.push(['Attendance', esc(s.attendance_note)]);
@@ -504,13 +527,14 @@ function schoolCard(u, st, month) {
     (s.korus ? ` · <a href="${attr(s.korus)}" target="_blank" rel="noopener">KORUS 채용</a>` : '')]);
   const showTerm = st.teachingNow || st.teachingNext;
   const termK = st.teachingNow ? st.now : st.nxt;
-  const docId = 'school_' + u.abbr;
+  const docId = 'school_' + u.abbr, items = SCH.term || [];
+  const [n, t] = clCount(docId, termK, items);
   return `<div class="card sc ${st.inactive ? 'inactive' : ''}" style="--uc:${attr(u.color || '')}">
     <div class="sc-top">${u.logo ? `<img src="${attr(u.logo)}" alt="">` : ''}<h3>${esc(u.name)}<small>${esc(u.name_ko || '')}${u.campus ? ' · ' + esc(u.campus) : ''}</small></h3>${chip}</div>
     <div class="links">${links}</div>
     <dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>
-    ${showTerm ? checklist(docId, termK, SCH.term || [], 'This term · ' + termLabel(termK)) : ''}
-    ${privNotes(docId)}
+    ${showTerm ? acc('cl-' + docId + '-' + termK, `Checklist · ${esc(termLabel(termK))} ${clBar(n, t)}`, checklistItems(docId, termK, items)) : ''}
+    ${acc('pn-' + docId, notesSummary(docId), privNotes(docId), schoolEdit === docId)}
   </div>`;
 }
 
@@ -521,14 +545,17 @@ function renderSchools() {
   const rank = x => x.st.teachingNow ? 0 : x.st.teachingNext ? 1 : x.st.inactive ? 3 : 2;
   const active = list.filter(x => !x.st.inactive).sort((a, b) => rank(a) - rank(b));
   const old = list.filter(x => x.st.inactive);
-  el.innerHTML = `<div class="sc-head"><h2>Schools</h2>
-      <span class="muted">Links and procedures: <code>_data/schools.yml</code> (public). Ticks and private notes: saved to your account only.
-      Grayed = no course in more than a year (from the course pages).</span></div>
-    <div class="card gen">${checklist('school__general', year, SCH.yearly || [], 'Every year, all schools · ' + year)}
-      ${privNotes('school__general')}</div>
-    <div class="sc-grid">${active.map(x => schoolCard(x.u, x.st, month)).join('')}</div>
-    ${old.length ? `<details class="old" ${old.length && !active.length ? 'open' : ''}><summary>Not taught in over a year (${old.length})</summary>
-      <div class="sc-grid">${old.map(x => schoolCard(x.u, x.st, month)).join('')}</div></details>` : ''}`;
+  const Y = SCH.yearly || [], [yn, yt] = clCount('school__general', year, Y);
+  el.innerHTML = `<div class="sc-layout">
+    <aside class="sc-side"><div class="card">
+      <div class="card-label">Every year · all schools · ${year} ${clBar(yn, yt)}</div>
+      ${checklistItems('school__general', year, Y)}
+      ${acc('pn-school__general', notesSummary('school__general'), privNotes('school__general'), schoolEdit === 'school__general')}
+    </div></aside>
+    <div><div class="sc-grid">${active.map(x => schoolCard(x.u, x.st, month)).join('')}</div>
+    ${old.length ? `<details class="old" data-acc="old" ${openAcc.has('old') || !active.length ? 'open' : ''} ontoggle="accToggle(this)"><summary>Not taught in over a year (${old.length})</summary>
+      <div class="sc-grid">${old.map(x => schoolCard(x.u, x.st, month)).join('')}</div></details>` : ''}</div>
+  </div>`;
 }
 
 function fmt(ts) { const d = ts && ts.toDate ? ts.toDate() : null; return d ? d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'just now'; }

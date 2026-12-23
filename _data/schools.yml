@@ -9,6 +9,8 @@
 # 365 days is grayed out automatically (computed from the courses' categories).
 #
 # check: true  = link found by pattern or memory, not confirmed — click once and fix.
+# apps: Android apps on Google Play ({ name, id } — id is the ?id= part of the Play link).
+# None found for wku, jnue, dju, gnue, cbnu (Dec 2026).
 # ─────────────────────────────────────────────────────────────────────────────
 
 defaults:
@@ -91,6 +93,8 @@ term:
 
 schools:
   ut:
+    apps:
+      - { name: 교통대 스마트모바일, id: kr.ac.ut.mobile }
     attendance: "https://portal.ut.ac.kr/"
     attendance_note: "전자출결 is inside the portal."
     check: true
@@ -105,6 +109,9 @@ schools:
     hr: "교무처 (강사 담당)"
 
   jbnu:
+    apps:
+      - { name: 전북대 전자출결, id: com.jbnu.jbnu_abookn }
+      - { name: 전북대 JUMP, id: kr.ac.jbnu.jump }
     attendance_note: "\"전북대학교 전자출결\" app — log in with the 오아시스 portal password."
     lms: "https://ieilms.jbnu.ac.kr/"
     check: true
@@ -113,6 +120,9 @@ schools:
     hr: "교무처 교무과"
 
   hb:
+    apps:
+      - { name: 한밭대 스마트캠퍼스, id: kr.ac.hanbat.mobileid }
+      - { name: 한밭대학교, id: kr.ac.hanbat.smartelec }
     korus: "https://hanbat.korus.kr/"
     check: true
     cert: korus
@@ -129,6 +139,8 @@ schools:
     cert_note: "No online access any more. E-mail first (it leaves a written record and they can attach a PDF): 교무처 교원인사 담당, with your name, birth date, the semesters/courses you taught, and where to send it. If no answer in 3 working days, call. Fax or post is the fallback."
 
   jj:
+    apps:
+      - { name: 전주대 출결관리, id: com.jju.jju_abookn }
     cert: contact
     cert_note: "Private school — usually 교무처 by e-mail/phone. Some private schools issue staff certificates on Certpia; check the school list there."
     cert_url: "https://www.certpia.com/"
@@ -148,6 +160,8 @@ schools:
     portal_note: "개신누리 (eis.cbnu.ac.kr) — 정보화본부 043-261-2117 if the login breaks."
 
   kjnu:
+    apps:
+      - { name: 공주대 전자출결, id: com.knu.knu_abookn }
     attendance: "https://attend.kongju.ac.kr/kongju/online"
     attendance_note: "Keep the /kongju/online path — the bare domain does not open the class list."
     korus: "https://kongju.korus.kr/"
