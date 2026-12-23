@@ -97,7 +97,7 @@ Supplementary:
 | Weekly Build Log & Labs | 25% |
 | Semester Project (before/after report + presentation + code walkthrough) | 35% |
 | Midterm | 20% |
-| Final Exam | 10% |
+| Final Presentation (talk score) | 10% |
 
 **Software Engineering at Google** ([free online](https://abseil.io/resources/swe-book)) slots in well as optional companion reading for Weeks 9–14 — its chapters on code review, testing culture, and technical debt map closely onto what students will be discovering in their own project by then.
 
