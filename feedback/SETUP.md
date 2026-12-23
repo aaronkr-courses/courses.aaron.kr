@@ -101,3 +101,10 @@ ratings.
 - The audience page updates live through a Firestore listener instead of polling every 5 s.
 - The CSV has an extra `team` column.
 - Classroom raters are counted by student ID, so a student who rates from two devices counts once (latest response wins).
+
+## Admin notes page (`/admin/`)
+
+1. Firebase console → Firestore → Rules: paste the whole `attend/firestore.rules` again (it now has an `admin_notes` block) and **Publish**.
+2. Open `/admin/`, sign in with the professor Google account.
+3. Tabs are note categories. **+ New** to type (autosaves), **Import .md** for a file Claude gives you (front matter `title`, `course`, `cat: course|cqi|feedback|admin`).
+4. All three admin pages (`/admin/`, `/attend/admin.html`, `/feedback/admin.html`) share one sign-in while the window is open, and sign out after 30 minutes without activity (never during a live attendance session). Closing the window signs out.

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Admin · Aaron Snowberger</title>
+<!-- Same Firebase project and sign-in as /attend/ and /feedback/. Notes live in Firestore (admin_notes),
+     readable only by PROFESSOR_EMAIL (see attend/firestore.rules) — nothing private is in this file. -->
+<script src="../attend/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="session.js"></script>
+<style>
+:root{--teal:#0F6E56;--teal-lt:#E1F5EE;--red:#993C1D;--red-lt:#FAECE7;--amber:#854F0B;--amber-lt:#FAEEDA;
+  --border:#D3D1C7;--bg:#F5F5F2;--surface:#FFF;--text:#2C2C2A;--muted:#888780;--r:10px}
+body.dark{--bg:#17171a;--surface:#222226;--text:#e8e6df;--muted:#9a988f;--border:#3a3a40;--teal-lt:#123a30;--amber-lt:#3a2c12;--red-lt:#3a1d14}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',sans-serif;font-size:14px;background:var(--bg);color:var(--text)}
+#auth-screen{display:flex;align-items:center;justify-content:center;min-height:100vh}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
+.auth-card{max-width:360px;text-align:center}
+.auth-card h1{font-size:20px;margin-bottom:6px}.auth-card p{color:var(--muted);font-size:13px;margin-bottom:1rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:6px 12px}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+button.danger{color:var(--red)}
+#main{display:none;max-width:1100px;margin:0 auto;padding:1rem}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+header h1{font-size:18px;flex:1}
+header small{color:var(--muted)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:12px}
+.tab{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--muted)}
+.tab.on{color:var(--text);border-bottom-color:var(--teal);font-weight:600}
+.tab.planned{opacity:.55;font-style:italic}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:6px}
+.item{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer}
+.item.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.item b{display:block;font-size:13px}.item span{font-size:11px;color:var(--muted)}
+.row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;border:1px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--surface);color:var(--text)}
+input.title{flex:1;min-width:200px;font-weight:600}
+textarea{width:100%;min-height:55vh;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5}
+.muted{color:var(--muted);font-size:12px}
+.view{line-height:1.6}
+.view h1{font-size:22px;margin:.2em 0 .5em}.view h2{font-size:17px;margin:1.2em 0 .4em;border-bottom:1px solid var(--border);padding-bottom:3px}
+.view h3{font-size:15px;margin:1em 0 .3em}.view p,.view ul,.view ol,.view table{margin:.4em 0 .8em}.view ul,.view ol{padding-left:1.4em}
+.view table{border-collapse:collapse;font-size:13px}.view th,.view td{border:1px solid var(--border);padding:4px 8px;vertical-align:top}
+.view th{background:var(--teal-lt)}.view blockquote{border-left:3px solid var(--amber);background:var(--amber-lt);padding:6px 10px;margin:.6em 0}
+.view code{background:var(--bg);padding:1px 4px;border-radius:4px}
+.empty{color:var(--muted);padding:2rem;text-align:center}
+.planned-box ul{padding-left:1.2em;line-height:1.7}
+#auth-err{font-size:12px;color:var(--red);margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div id="auth-screen">
+  <div class="card auth-card">
+    <h1>Admin</h1>
+    <p>Notes, CQIs and feedback. Professor account only.</p>
+    <button class="primary" onclick="signIn()">Sign in with Google</button>
+    <div id="auth-err"></div>
+    <p class="muted" style="margin-top:12px">Stays signed in while this window is open; signs out after 30 minutes without activity.</p>
+  </div>
+</div>
+
+<div id="main">
+  <header>
+    <h1>Admin</h1>
+    <a href="../attend/admin.html">Attendance</a> · <a href="../feedback/admin.html">Talk feedback</a>
+    <small id="user-email"></small>
+    <button onclick="toggleTheme()" id="theme-btn">🌙</button>
+    <button onclick="auth.signOut()">Sign out</button>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div id="panel"></div>
+</div>
+
+<script>
+// ── Tabs: each "notes" tab is a category in the admin_notes collection. "planned" tabs are placeholders.
+const TABS = [
+  { id: 'course',   label: 'Course notes',      kind: 'notes', hint: 'Per-course notes, ideas, things to change next time. Fine to type during class.' },
+  { id: 'cqi',      label: 'CQIs',              kind: 'notes', hint: 'Continuous Quality Improvement reports per course and semester.' },
+  { id: 'feedback', label: 'Feedback (Claude)', kind: 'notes', hint: 'Reviews and suggestions Claude writes when asked. Import the .md file it gives you.' },
+  { id: 'admin',    label: 'Pay & deadlines',   kind: 'notes', hint: 'Pay schedules, grade-entry deadlines, school paperwork.' },
+  { id: 'planned',  label: 'Later…',            kind: 'planned' },
+];
+const PLANNED = [
+  'Course note books: long notes laid out like a course page (cover image, chapters) instead of one long note.',
+  'Calendar view of the Pay & deadlines tab (dates pulled from the notes).',
+  'Links per course to its FINAL grading workbook, Classroom and GitHub org (no grades stored here).',
+  'Search across all notes.',
+  'One sign-in for every admin page already works: /attend/admin.html and /feedback/admin.html use the same session rules.',
+];
+
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const db = firebase.firestore();
+AdminSession.apply(auth, { idleMinutes: 30 });
+const COL = db.collection('admin_notes');
+
+let tab = location.hash.slice(1) || 'course', notes = [], cur = null, editing = false, saveTimer = null, unsub = null;
+
+if (localStorage.getItem('attend-theme') === 'dark') document.body.classList.add('dark');
+function toggleTheme() {
+  const d = document.body.classList.toggle('dark');
+  localStorage.setItem('attend-theme', d ? 'dark' : 'light');
+  document.getElementById('theme-btn').textContent = d ? '☀️' : '🌙';
+}
+
+auth.onAuthStateChanged(user => {
+  if (user && user.isAnonymous) { auth.signOut(); return; }
+  if (user && user.email === PROFESSOR_EMAIL) {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('main').style.display = 'block';
+    document.getElementById('user-email').textContent = user.email;
+    listen(); renderTabs(); render();
+  } else {
+    if (user) { auth.signOut(); authErr('Only ' + PROFESSOR_EMAIL + ' can use this page.'); }
+    if (unsub) { unsub(); unsub = null; }
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('main').style.display = 'none';
+  }
+});
+function signIn() {
+  const p = new firebase.auth.GoogleAuthProvider();
+  p.setCustomParameters({ login_hint: PROFESSOR_EMAIL });
+  auth.signInWithPopup(p).catch(e => authErr(e.message));
+}
+function authErr(m) { const el = document.getElementById('auth-err'); el.textContent = m; el.style.display = ''; }
+
+function listen() {
+  if (unsub) return;
+  unsub = COL.orderBy('updated', 'desc').onSnapshot(s => {
+    notes = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (cur && !editing) cur = notes.find(n => n.id === cur.id) || null;
+    render();
+  }, e => { document.getElementById('panel').innerHTML = '<div class="empty">Could not read notes: ' + esc(e.message) +
+    '<br>Publish the admin_notes rule from attend/firestore.rules in the Firebase console.</div>'; });
+}
+
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = TABS.map(t =>
+    `<button class="tab ${t.id === tab ? 'on' : ''} ${t.kind === 'planned' ? 'planned' : ''}" onclick="go('${t.id}')">${t.label}` +
+    (t.kind === 'notes' ? ` <span class="muted">${notes.filter(n => n.cat === t.id).length || ''}</span>` : '') + '</button>').join('');
+}
+function go(id) { if (editing) flush(); tab = id; cur = null; editing = false; location.hash = id; renderTabs(); render(); }
+
+function render() {
+  renderTabs();
+  const t = TABS.find(x => x.id === tab) || TABS[0], P = document.getElementById('panel');
+  if (t.kind === 'planned') {
+    P.innerHTML = '<div class="card planned-box"><h3>Tabs that could come later</h3><p class="muted">Kept simple on purpose. Ask Claude to build any of these if this page earns its keep.</p><ul>' +
+      PLANNED.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+    return;
+  }
+  const mine = notes.filter(n => n.cat === t.id);
+  const list = mine.map(n => `<div class="item ${cur && cur.id === n.id ? 'on' : ''}" onclick="openNote('${n.id}')">
+      <b>${esc(n.title || 'Untitled')}</b><span>${esc(n.course || '')}${n.course ? ' · ' : ''}${fmt(n.updated)}</span></div>`).join('');
+  P.innerHTML = `<div class="layout">
+    <div><div class="row"><button class="primary" onclick="newNote()">+ New</button>
+      <label class="muted"><input type="file" accept=".md,.txt" onchange="importFile(this)" style="display:none">
+      <button onclick="this.previousElementSibling.click()">Import .md</button></label></div>
+      <p class="muted" style="margin-bottom:8px">${esc(t.hint)}</p>
+      <div class="list">${list || '<div class="empty">Nothing here yet.</div>'}</div></div>
+    <div id="note">${noteView()}</div></div>`;
+}
+
+function noteView() {
+  if (!cur) return '<div class="card empty">Pick a note, or make a new one.</div>';
+  if (editing) return `<div class="card">
+    <div class="row"><input class="title" id="f-title" value="${attr(cur.title || '')}" placeholder="Title" oninput="dirty()">
+      <input id="f-course" value="${attr(cur.course || '')}" placeholder="Course (e.g. CBNU Research 2026-2)" oninput="dirty()" style="width:230px">
+      <select id="f-cat" onchange="dirty()">${TABS.filter(x => x.kind === 'notes').map(x => `<option value="${x.id}" ${x.id === cur.cat ? 'selected' : ''}>${x.label}</option>`).join('')}</select></div>
+    <textarea id="f-body" oninput="dirty()" placeholder="Markdown: # headings, - lists, | tables |">${esc(cur.body || '')}</textarea>
+    <div class="row" style="margin-top:8px"><button class="primary" onclick="flush(true)">Save & view</button>
+      <span class="muted" id="save-state">${cur.id ? 'Saved' : 'Not saved yet'}</span><span style="flex:1"></span>
+      ${cur.id ? '<button class="danger" onclick="del()">Delete</button>' : ''}</div></div>`;
+  return `<div class="card"><div class="row"><span class="muted" style="flex:1">${esc(cur.course || '')} · updated ${fmt(cur.updated)}</span>
+    <button onclick="editing=true;render()">Edit</button></div>
+    <div class="view">${DOMPurify.sanitize(marked.parse(cur.body || ''))}</div></div>`;
+}
+
+function openNote(id) { if (editing) flush(); cur = notes.find(n => n.id === id); editing = false; render(); }
+function newNote() { if (editing) flush(); cur = { cat: tab, title: '', course: '', body: '' }; editing = true; render(); document.getElementById('f-title').focus(); }
+function dirty() { const s = document.getElementById('save-state'); if (s) s.textContent = 'Typing…'; clearTimeout(saveTimer); saveTimer = setTimeout(() => flush(), 2500); }
+
+async function flush(thenView) {
+  clearTimeout(saveTimer);
+  const T = id => document.getElementById(id);
+  if (!cur || !T('f-body')) return;
+  const data = { title: T('f-title').value.trim(), course: T('f-course').value.trim(), cat: T('f-cat').value, body: T('f-body').value,
+                 updated: firebase.firestore.FieldValue.serverTimestamp() };
+  if (!data.title && !data.body.trim()) return;
+  try {
+    if (cur.id) await COL.doc(cur.id).set(data, { merge: true });
+    else { data.created = firebase.firestore.FieldValue.serverTimestamp(); const r = await COL.add(data); cur.id = r.id; }
+    Object.assign(cur, data);
+    const s = T('save-state'); if (s) s.textContent = 'Saved ' + new Date().toLocaleTimeString();
+    if (thenView) { editing = false; tab = data.cat; render(); }
+  } catch (e) { const s = T('save-state'); if (s) s.textContent = 'NOT saved: ' + e.message; }
+}
+async function del() { if (cur.id && confirm('Delete "' + (cur.title || 'Untitled') + '"?')) { await COL.doc(cur.id).delete(); cur = null; editing = false; render(); } }
+
+// A .md file with optional front matter:  ---\ntitle: …\ncourse: …\ncat: feedback\n---\n(body)
+function importFile(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = async () => {
+    let txt = String(rd.result).replace(/^﻿/, ''), meta = {};
+    const m = txt.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+    if (m) { m[1].split(/\r?\n/).forEach(l => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].replace(/^["']|["']$/g, ''); }); txt = txt.slice(m[0].length); }
+    const cat = TABS.some(t => t.id === meta.cat && t.kind === 'notes') ? meta.cat : tab;
+    const r = await COL.add({ title: meta.title || f.name.replace(/\.\w+$/, ''), course: meta.course || '', cat, body: txt,
+      created: firebase.firestore.FieldValue.serverTimestamp(), updated: firebase.firestore.FieldValue.serverTimestamp() });
+    tab = cat; location.hash = cat; cur = { id: r.id }; editing = false; inp.value = '';
+  };
+  rd.readAsText(f, 'utf-8');
+}
+
+function fmt(ts) { const d = ts && ts.toDate ? ts.toDate() : null; return d ? d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'just now'; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function attr(s) { return esc(s).replace(/'/g, '&#39;'); }
+addEventListener('beforeunload', () => { if (editing) flush(); });
+</script>
+</body>
+</html>

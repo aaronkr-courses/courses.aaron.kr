@@ -3,5 +3,7 @@
 User-agent: *
 Allow: /
 Disallow: /attend/
+Disallow: /admin/
+Disallow: /feedback/admin.html
 
 Sitemap: {{ site.url }}/sitemap.xml

@@ -34,6 +34,12 @@ service cloud.firestore {
       allow read, write: if isProf();
     }
 
+    // ── Admin notes (/admin/) ───────────────────────────────────
+    // Private course notes, CQIs, feedback, pay & deadlines. Professor only.
+    match /admin_notes/{id} {
+      allow read, write: if isProf();
+    }
+
     // ── Attendance logs ─────────────────────────────────────────
     match /logs/{id} {
 

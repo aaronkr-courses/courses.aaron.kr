@@ -11,6 +11,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../admin/session.js"></script>
 <style>
 :root {
   --teal:#0F6E56;--teal-lt:#E1F5EE;--teal-md:#1D9E75;
@@ -541,6 +542,8 @@ let clearedAt     = null;  // ADD near top of <script> with other state vars
 let selectedClass = null;
 let sessionActive = false;
 let sessionId     = null;
+// Shared admin sign-in: tab-only session + 30 min idle sign-out, never during a live session.
+AdminSession.apply(auth, { idleMinutes: 30, keepAlive: () => sessionActive });
 let currentToken  = null;
 let tokenSetAt    = null;  // client-epoch ms when currentToken was issued — anchors the countdown
 let cdInterval    = null;

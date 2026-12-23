@@ -221,6 +221,10 @@ defaults:
     values:
       sitemap: false
   - scope:
+      path: "admin"
+    values:
+      sitemap: false
+  - scope:
       path: "assets/pdf"
     values:
       sitemap: false
