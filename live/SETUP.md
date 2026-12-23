@@ -4,7 +4,7 @@ Three QR scans per class: no paper to collect, and three o / ~ / \ marks per cla
 
 | Page | Who | What |
 |---|---|---|
-| `/live/admin.html` | professor (Google sign-in, same account as /attend/) | question sets, running the class on the projector, results + exports |
+| `/admin/#live` (or `/live/admin.html`) | professor (Google sign-in, same account as /attend/) | question sets, running the class on the projector, results + exports |
 | `/live/?t=…` | students (from the QR) | check in, answer, review |
 
 Same Firebase project and config as `/attend/` and `/feedback/` (`../attend/firebase-config.js`, `../attend/classes.js`, `../admin/session.js`). Collections start with `lv_`. The rules live in `attend/firestore.rules` (one rules file for the whole project).
