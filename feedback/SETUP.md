@@ -107,4 +107,4 @@ ratings.
 1. Firebase console → Firestore → Rules: paste the whole `attend/firestore.rules` again (it now has an `admin_notes` block) and **Publish**.
 2. Open `/admin/`, sign in with the professor Google account.
 3. Tabs are note categories. **+ New** to type (autosaves), **Import .md** for a file Claude gives you (front matter `title`, `course`, `cat: course|cqi|feedback|admin`).
-4. All three admin pages (`/admin/`, `/attend/admin.html`, `/feedback/admin.html`) share one sign-in while the window is open, and sign out after 30 minutes without activity (never during a live attendance session). Closing the window signs out.
+4. **`/admin/` is the one place to sign in**: its header tabs open Notes, Attendance (`#attend`), Talk feedback (`#feedback`) and Live (`#live`); the app pages load inside it with one sign-in. The old addresses (`/attend/admin.html`, `/feedback/admin.html`, `/live/admin.html`) still work on their own. Signed in while the window is open; signed out after 30 minutes without activity (never during a live class session). Closing the window signs out.
