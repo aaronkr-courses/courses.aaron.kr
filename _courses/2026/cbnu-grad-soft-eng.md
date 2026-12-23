@@ -94,8 +94,8 @@ Supplementary:
 ### Grading:
 
 | Attendance | 10% |
-| Weekly Build Log & Labs | 20% |
-| Semester Project (before/after report + presentation + code walkthrough) | 40% |
+| Weekly Build Log & Labs | 25% |
+| Semester Project (before/after report + presentation + code walkthrough) | 35% |
 | Midterm | 20% |
 | Final Exam | 10% |
 
