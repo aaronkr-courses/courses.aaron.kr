@@ -1,0 +1,157 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# School admin links + checklists, shown ONLY on /admin/ → Schools (decision #58).
+# This repo is public: put only public URLs and procedures here. People's names
+# (조교, HR staff), phone numbers you got privately, and anything personal go in the
+# "Private notes" box on that page (saved to Firestore admin_notes, professor-only).
+#
+# Keyed by the abbr in _data/universities.yml, which already has name / url / portal /
+# logo / color. Every field is optional. A school with no courses taught in the last
+# 365 days is grayed out automatically (computed from the courses' categories).
+#
+# check: true  = link found by pattern or memory, not confirmed — click once and fix.
+# ─────────────────────────────────────────────────────────────────────────────
+
+defaults:
+  # Months (1-12) when lecturer hiring notices (강사 공개채용) usually appear.
+  # 1학기 hiring: Dec–Feb; 2학기 hiring: Jun–Aug. Overridden per school below.
+  hiring_months: [12, 1, 2, 6, 7]
+  # Search words for the per-school Google Alert / site search links.
+  hiring_query: "강사 채용"
+
+# Done once a year for ALL schools (one certificate is usually accepted everywhere).
+# Certificates run Jan 1 – Dec 31, so redo them each January.
+yearly:
+  - id: violence
+    label: 4대 폭력예방교육 (성희롱·성매매·성폭력·가정폭력, 4 h)
+    when: January
+    url: "https://www.neti.go.kr/lh/ms/ac/atnlcAplyListView.do?pageIndex=1&menuId=1000006045"
+    note: "Last time only neti.go.kr was accepted by 교통대. Print the 이수증 (PDF) and send it to every school that asks."
+  - id: disability
+    label: 장애인 인식개선교육 (1 h)
+    when: January
+    url: "https://www.neti.go.kr/"
+    alt: "https://edu.kead.or.kr/"
+    alt_label: KEAD 장애인식개선 portal
+    check: true
+  - id: integrity
+    label: 청렴교육 (부패방지)
+    when: January
+    url: "https://www.neti.go.kr/"
+    note: "Only some schools ask for it."
+    check: true
+  - id: privacy
+    label: 개인정보보호 교육
+    when: January
+    url: "https://www.neti.go.kr/"
+    note: "Mostly asked of staff who handle grades/student records."
+    check: true
+  - id: tax-slip
+    label: 원천징수영수증 / 연말정산 papers from every school
+    when: Jan – Feb
+    note: "Each school pays you separately → several 근로소득. Collect every 원천징수영수증 (or 근로소득 지급명세서) for 종합소득세."
+  - id: income-tax
+    label: 종합소득세 신고 (홈택스)
+    when: May 1 – 31
+    url: "https://www.hometax.go.kr/"
+    note: "Needed when you had more than one employer in the year and they were not combined in one 연말정산."
+  - id: job-boards
+    label: Check job boards (하이브레인넷 · 나라일터)
+    when: Dec – Feb, Jun – Aug
+    url: "https://www.hibrain.net/"
+    alt: "https://www.gojobs.go.kr/"
+    alt_label: 나라일터
+
+# Done every semester at EACH school you teach at that term.
+term:
+  - id: syllabus
+    label: Upload the syllabus (강의계획서)
+    when: 2–3 weeks before 개강
+  - id: training-certs
+    label: Send this year's training certificates (if asked)
+    when: Start of term
+  - id: roster
+    label: Week-1 roster form + class GitHub / Classroom set up
+    when: Week 1
+  - id: attendance-sys
+    label: Attendance system works (portal / app login checked)
+    when: Week 1
+  - id: midterm
+    label: Midterm grades / attendance warnings entered
+    when: Week 8–9
+  - id: grades
+    label: Final grades entered (성적 입력) before the deadline
+    when: Week 16–17
+  - id: eval
+    label: Read 강의평가 (course evaluations) when they open
+    when: After grades
+  - id: career-cert
+    label: Download / request 경력증명서
+    when: Final-exam week (while portal access works)
+    note: "If you no longer work there, call or e-mail 교무처 / 인사팀 and ask for a PDF by e-mail or fax."
+
+schools:
+  ut:
+    attendance: "https://portal.ut.ac.kr/"
+    attendance_note: "전자출결 is inside the portal."
+    check: true
+    korus: "https://ut.korus.kr/"
+    cert: korus
+    cert_note: "KORUS → 인사관리 → 증명서 발급 (works after you leave, as long as your KORUS login works)."
+    hr: "교무처 교무과 (강사 담당)"
+
+  wku:
+    cert: contact
+    cert_note: "No online issue for lecturers: e-mail or call 교무처, or ask at the office when on campus. Ask for a PDF by e-mail."
+    hr: "교무처 (강사 담당)"
+
+  jbnu:
+    attendance_note: "\"전북대학교 전자출결\" app — log in with the 오아시스 portal password."
+    lms: "https://ieilms.jbnu.ac.kr/"
+    check: true
+    cert: portal
+    cert_note: "오아시스 → 증명서 (교원). If it fails after you leave, e-mail 교무처 교무과."
+    hr: "교무처 교무과"
+
+  hb:
+    korus: "https://hanbat.korus.kr/"
+    check: true
+    cert: korus
+    cert_note: "KORUS → 인사관리 → 증명서."
+
+  jnue:
+    korus: "https://jnue.korus.kr/"
+    check: true
+    cert: korus
+    cert_note: "KORUS → 인사관리 → 증명서."
+
+  dju:
+    cert: contact
+    cert_note: "No online access any more. E-mail first (it leaves a written record and they can attach a PDF): 교무처 교원인사 담당, with your name, birth date, the semesters/courses you taught, and where to send it. If no answer in 3 working days, call. Fax or post is the fallback."
+
+  jj:
+    cert: contact
+    cert_note: "Private school — usually 교무처 by e-mail/phone. Some private schools issue staff certificates on Certpia; check the school list there."
+    cert_url: "https://www.certpia.com/"
+
+  gnue:
+    korus: "https://gnue.korus.kr/"
+    check: true
+    cert: korus
+    cert_note: "National university → KORUS 인사관리 → 증명서 (check after the winter session)."
+
+  cbnu:
+    korus: "https://chungbuk.korus.kr/"
+    hiring_months: [12, 1, 6, 7]
+    cert: korus
+    cert_note: "KORUS → 인사관리 → 증명서. The 개신누리 portal (eis.cbnu.ac.kr) also has 증명발급."
+    cert_url: "https://certi.cbnu.ac.kr/"
+    portal_note: "개신누리 (eis.cbnu.ac.kr) — 정보화본부 043-261-2117 if the login breaks."
+
+  kjnu:
+    attendance: "https://attend.kongju.ac.kr/kongju/online"
+    attendance_note: "Keep the /kongju/online path — the bare domain does not open the class list."
+    korus: "https://kongju.korus.kr/"
+    hiring_months: [12, 1, 2, 6, 7]
+    cert: korus
+    cert_note: "KORUS → 인사관리 → 증명서."
+    onestop: "https://onestop.kongju.ac.kr/onestop/17910/subview.do"

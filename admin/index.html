@@ -1,3 +1,7 @@
+---
+layout: null
+sitemap: false
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,9 +9,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/>
 <title>Admin · Aaron Snowberger</title>
-<!-- The one professor page. Notes live in Firestore (admin_notes), readable only by PROFESSOR_EMAIL
-     (see attend/firestore.rules) — nothing private is in this file. The Attendance, Talk feedback and Live
-     tabs show those apps' own admin pages inside this one (same sign-in; see admin/embed.js). -->
+<link rel="icon" href="{{ site.icon | relative_url }}"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<!-- The one professor page (decisions #56, #58). Front matter is only there so Jekyll can put the
+     public school links (_data/schools.yml) and the course list into this page. Notes and checklist
+     ticks live in Firestore (admin_notes), readable only by PROFESSOR_EMAIL (see attend/firestore.rules):
+     nothing private is in this file. The Attendance, Talk feedback and Live tabs show those apps' own
+     admin pages inside this one (same sign-in; see admin/embed.js). -->
 <script src="../attend/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -16,41 +26,54 @@
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <script src="session.js"></script>
 <style>
-:root{--teal:#0F6E56;--teal-lt:#E1F5EE;--red:#993C1D;--red-lt:#FAECE7;--amber:#854F0B;--amber-lt:#FAEEDA;
-  --border:#D3D1C7;--bg:#F5F5F2;--surface:#FFF;--text:#2C2C2A;--muted:#888780;--r:10px}
-body.dark{--bg:#17171a;--surface:#222226;--text:#e8e6df;--muted:#9a988f;--border:#3a3a40;--teal-lt:#123a30;--amber-lt:#3a2c12;--red-lt:#3a1d14}
+/* Palette = the site's (_sass/_variables.scss). Light values here, dark below; dark is the default. */
+:root{--accent:#7c3aff;--accent2:#2256d8;--accent3:#066d7c;--warn:#9f5504;--error:#c0182e;
+  --bg:#f2f2f8;--surface:#fff;--border:#e0e0f0;--text:#111128;--sub:#3a3a62;--muted:#6060a0;--tag:#ebebf8;
+  --accent-lt:#ece4ff;--warn-lt:#fdf2dc;--error-lt:#fde8ec;--r:10px;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;--serif:'DM Serif Display',Georgia,serif}
+body.dark{--accent:#9b65ff;--accent2:#7eb8f7;--accent3:#6dccdd;--warn:#fbbf24;--error:#fb6f84;
+  --bg:#090910;--surface:#12121e;--border:#22223a;--text:#eeeeff;--sub:#b8b8d8;--muted:#7777a0;--tag:#181828;
+  --accent-lt:#1f1838;--warn-lt:#2a2210;--error-lt:#2e1219}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,'Segoe UI',sans-serif;font-size:14px;background:var(--bg);color:var(--text)}
+body{font-family:'DM Sans',-apple-system,'Segoe UI',sans-serif;font-size:14px;background:var(--bg);color:var(--text)}
+a{color:var(--accent2)}
 #auth-screen{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
-.auth-card{max-width:360px;text-align:center}
-.auth-card h1{font-size:20px;margin-bottom:6px}.auth-card p{color:var(--muted);font-size:13px;margin-bottom:1rem}
+.auth-card{max-width:380px;text-align:center}
+.auth-card img{width:56px;height:56px;border-radius:50%;margin-bottom:10px}
+.auth-card h1{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}.auth-card p{color:var(--muted);font-size:13px;margin-bottom:1rem}
 button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:6px 12px}
-button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
-button.danger{color:var(--red)}
+button:hover{border-color:var(--accent)}
+button.primary{background:#7c3aff;border-color:#7c3aff;color:#fff}
+button.danger{color:var(--error)}
 #main{display:none}
 /* one header for everything */
-.hub{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:0 1rem;height:50px;background:var(--surface);border-bottom:1px solid var(--border)}
-.hub h1{font-size:16px;margin-right:10px}
-.hub .app{border:none;background:none;border-radius:8px;padding:7px 12px;color:var(--muted);font-size:14px}
-.hub .app.on{background:var(--teal-lt);color:var(--teal);font-weight:600}
-body.dark .hub .app.on{color:#7fd6b8}
-.hub .sp{flex:1}.hub small{color:var(--muted)}
+.hub{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:0 1rem;height:52px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:8px;margin-right:14px;font-family:var(--mono);font-size:13px;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand img{width:26px;height:26px;border-radius:50%}
+.brand b{font-weight:500}.brand span{color:var(--accent)}
+.hub .app{border:none;background:none;border-radius:6px;padding:7px 11px;color:var(--muted);font-size:14px;font-weight:500}
+.hub .app:hover{color:var(--text)}
+.hub .app.on{background:var(--accent-lt);color:var(--accent)}
+.hub .sp{flex:1}.hub small{color:var(--muted);font-family:var(--mono);font-size:11px;margin-right:4px}
+.hub .home{text-decoration:none;font-family:var(--mono);font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:6px 11px;margin-left:4px;white-space:nowrap}
+.hub .home:hover{background:var(--accent);color:#fff}
+@media(max-width:900px){.hub{overflow-x:auto}.hub small{display:none}.brand b{display:none}}
 
 .app-pane{display:none}.app-pane.on{display:block}
-iframe.app-frame{width:100%;height:calc(100vh - 50px);border:0;display:block;background:var(--bg)}
-#notes-wrap{max-width:1100px;margin:0 auto;padding:1rem}
+iframe.app-frame{width:100%;height:calc(100vh - 52px);border:0;display:block;background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:1rem}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:12px}
-.tab{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--muted)}
-.tab.on{color:var(--text);border-bottom-color:var(--teal);font-weight:600}
+.tab{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--muted)}
+.tab.on{color:var(--text);border-bottom-color:var(--accent);font-weight:500}
 .tab.planned{opacity:.55;font-style:italic}
 .layout{display:grid;grid-template-columns:300px 1fr;gap:12px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}}
 .list{display:flex;flex-direction:column;gap:6px}
 .item{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer;position:relative}
-.item.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.item.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .item.archived{opacity:.6}
-.item b{display:block;font-size:13px;padding-right:76px}.item span.meta{font-size:11px;color:var(--muted)}
+.item b{display:block;font-size:13px;font-weight:500;padding-right:76px}.item span.meta{font-size:11px;color:var(--muted);font-family:var(--mono)}
 .item .acts{position:absolute;top:5px;right:5px;display:flex;gap:2px;opacity:.35;transition:opacity .15s}
 .item:hover .acts,.item.on .acts{opacity:1}
 .item .acts button{border:none;background:none;padding:2px 5px;font-size:13px;border-radius:5px}
@@ -58,60 +81,118 @@ iframe.app-frame{width:100%;height:calc(100vh - 50px);border:0;display:block;bac
 .item .tag{display:inline-block;font-size:10px;border:1px solid var(--border);border-radius:4px;padding:0 4px;margin-left:4px}
 .row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
 input,select,textarea{font:inherit;border:1px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--surface);color:var(--text)}
-input.title{flex:1;min-width:200px;font-weight:600}
-textarea{width:100%;min-height:55vh;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5}
+input.title{flex:1;min-width:200px;font-weight:500}
+textarea{width:100%;min-height:55vh;font-family:var(--mono);font-size:13px;line-height:1.5}
 .muted{color:var(--muted);font-size:12px}
 .view{line-height:1.6}
-.view h1{font-size:22px;margin:.2em 0 .5em}.view h2{font-size:17px;margin:1.2em 0 .4em;border-bottom:1px solid var(--border);padding-bottom:3px}
-.view h3{font-size:15px;margin:1em 0 .3em}.view p,.view ul,.view ol,.view table{margin:.4em 0 .8em}.view ul,.view ol{padding-left:1.4em}
+.view h1{font-family:var(--serif);font-weight:400;font-size:24px;margin:.2em 0 .5em}.view h2{font-size:17px;font-weight:500;margin:1.2em 0 .4em;border-bottom:1px solid var(--border);padding-bottom:3px}
+.view h3{font-size:15px;font-weight:500;margin:1em 0 .3em}.view p,.view ul,.view ol,.view table{margin:.4em 0 .8em}.view ul,.view ol{padding-left:1.4em}
 .view table{border-collapse:collapse;font-size:13px}.view th,.view td{border:1px solid var(--border);padding:4px 8px;vertical-align:top}
-.view th{background:var(--teal-lt)}.view blockquote{border-left:3px solid var(--amber);background:var(--amber-lt);padding:6px 10px;margin:.6em 0}
-.view code{background:var(--bg);padding:1px 4px;border-radius:4px}
+.view th{background:var(--accent-lt)}.view blockquote{border-left:3px solid var(--warn);background:var(--warn-lt);padding:6px 10px;margin:.6em 0}
+.view code{background:var(--tag);padding:1px 4px;border-radius:4px;font-family:var(--mono);font-size:.92em}
 .empty{color:var(--muted);padding:2rem;text-align:center}
 .planned-box ul{padding-left:1.2em;line-height:1.7}
 .show-arch{font-size:12px;color:var(--muted);margin:8px 0 4px;display:flex;gap:6px;align-items:center}
-#auth-err{font-size:12px;color:var(--red);margin-top:10px;display:none}
+#auth-err{font-size:12px;color:var(--error);margin-top:10px;display:none}
+
+/* ── Schools ── */
+.sc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:.3rem 0 1rem}
+.sc-head h2{font-family:var(--serif);font-weight:400;font-size:26px}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:12px}
+@media(max-width:560px){.sc-grid{grid-template-columns:1fr}}
+.sc{display:flex;flex-direction:column;gap:9px;border-top:3px solid var(--uc,var(--accent3))}
+.sc.inactive{opacity:.45;filter:grayscale(1);border-top-color:var(--border)}
+.sc.inactive:hover{opacity:.85;filter:none}
+.sc-top{display:flex;align-items:center;gap:10px}
+.sc-top img{width:34px;height:34px;object-fit:contain;border-radius:6px;background:#fff;padding:2px}
+.sc-top h3{font-size:16px;font-weight:500;line-height:1.2}.sc-top h3 small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.chip{margin-left:auto;font-family:var(--mono);font-size:11px;border:1px solid var(--border);border-radius:99px;padding:2px 9px;white-space:nowrap;color:var(--muted)}
+.chip.now{border-color:var(--accent3);color:var(--accent3)}
+.chip.next{border-color:var(--accent2);color:var(--accent2)}
+.links{display:flex;flex-wrap:wrap;gap:5px}
+.links a{font-family:var(--mono);font-size:11.5px;text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--accent2);background:var(--tag)}
+.links a:hover{border-color:var(--accent2)}
+.links a.k{color:var(--accent)}
+.chk{color:var(--warn);font-size:10px;margin-left:2px;cursor:help}
+.facts{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:12.5px;color:var(--sub);line-height:1.45}
+.facts dt{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:1px}
+.season{display:inline-block;font-family:var(--mono);font-size:10.5px;border-radius:4px;padding:0 6px;margin-left:4px;background:var(--warn-lt);color:var(--warn)}
+.cl{border-top:1px dashed var(--border);padding-top:8px}
+.cl h4{font-size:12px;font-weight:500;font-family:var(--mono);color:var(--muted);margin-bottom:5px;display:flex;gap:8px;align-items:center}
+.cl label{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:2px 0;cursor:pointer}
+.cl label input{margin-top:3px;accent-color:#7c3aff}
+.cl label.done span.t{text-decoration:line-through;color:var(--muted)}
+.cl .when{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap;margin-left:auto;padding-left:8px}
+.cl .note{display:block;font-size:11.5px;color:var(--muted)}
+.cl .note a{font-size:11.5px}
+.bar{height:4px;flex:1;max-width:120px;background:var(--tag);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent3)}
+.pn{border-top:1px dashed var(--border);padding-top:8px}
+.pn textarea{min-height:140px;font-size:12.5px}
+.pn .view{font-size:13px}
+.pn-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.pn-h b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted)}
+.pn-h button{padding:2px 8px;font-size:12px}
+.gen{margin-bottom:14px}
+details.old{margin-top:14px}details.old summary{cursor:pointer;color:var(--muted);font-family:var(--mono);font-size:12px;margin-bottom:10px}
 </style>
 </head>
 <body>
 <div id="auth-screen">
   <div class="card auth-card">
+    <img src="{{ site.icon | relative_url }}" alt=""/>
     <h1>Admin</h1>
-    <p>Notes, attendance, talk feedback and live check-ins. Professor account only.</p>
+    <p>Attendance, talk feedback, live check-ins, school links and notes. Professor account only.</p>
     <button class="primary" onclick="signIn()">Sign in with Google</button>
     <div id="auth-err"></div>
     <p class="muted" style="margin-top:12px">Stays signed in while this window is open; signs out after 30 minutes without activity (never during a live class session).</p>
+    <p style="margin-top:12px"><a href="{{ '/' | relative_url }}">← courses.aaron.kr</a></p>
   </div>
 </div>
 
 <div id="main">
   <div class="hub">
-    <h1>Admin</h1>
-    <button class="app" data-app="notes" onclick="openApp('notes')">📝 Notes</button>
-    <button class="app" data-app="attend" onclick="openApp('attend')">🎓 Attendance</button>
-    <button class="app" data-app="feedback" onclick="openApp('feedback')">🎤 Talk feedback</button>
-    <button class="app" data-app="live" onclick="openApp('live')">📡 Live</button>
+    <a class="brand" href="{{ '/' | relative_url }}" title="courses.aaron.kr"><img src="{{ site.icon | relative_url }}" alt=""/><b>courses.aaron.kr</b><span>/admin</span></a>
+    <button class="app" data-app="attend" onclick="openApp('attend')">Attendance</button>
+    <button class="app" data-app="feedback" onclick="openApp('feedback')">Talk feedback</button>
+    <button class="app" data-app="live" onclick="openApp('live')">Live</button>
+    <button class="app" data-app="schools" onclick="openApp('schools')">Schools</button>
+    <button class="app" data-app="notes" onclick="openApp('notes')">Notes</button>
     <span class="sp"></span>
     <small id="user-email"></small>
-    <button onclick="toggleTheme()" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+    <button onclick="toggleTheme()" id="theme-btn" aria-label="Toggle dark mode" title="Light / dark">◐</button>
     <button onclick="signOutAll()">Sign out</button>
+    <a class="home" href="{{ '/' | relative_url }}">Home →</a>
   </div>
 
-  <div class="app-pane" id="pane-notes"><div id="notes-wrap">
-    <div class="tabs" id="tabs"></div>
-    <div id="panel"></div>
-  </div></div>
   <div class="app-pane" id="pane-attend"><iframe class="app-frame" data-src="../attend/admin.html" title="Attendance" allow="fullscreen; clipboard-write"></iframe></div>
   <div class="app-pane" id="pane-feedback"><iframe class="app-frame" data-src="../feedback/admin.html" title="Talk feedback" allow="fullscreen; clipboard-write"></iframe></div>
   <div class="app-pane" id="pane-live"><iframe class="app-frame" data-src="../live/admin.html" title="Live" allow="fullscreen; clipboard-write"></iframe></div>
+  <div class="app-pane" id="pane-schools"><div class="wrap" id="schools"></div></div>
+  <div class="app-pane" id="pane-notes"><div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <div id="panel"></div>
+  </div></div>
 </div>
 
 <script>
-// ── Apps in the header. Notes are here; the others are their own pages shown in a frame, loaded the first
-// time you open the tab and then kept running (switching to Notes never stops a live session).
-const APPS = ['notes', 'attend', 'feedback', 'live'];
+// ── Built by Jekyll: public links (_data/schools.yml), school names/logos (_data/universities.yml) and
+// one [uni, category, upcoming, session_end] row per course, for "last taught" and graying out.
+const UNIS = {{ site.data.universities | jsonify }};
+const SCH = {{ site.data.schools | jsonify }};
+const TAUGHT = [
+{%- for c in site.courses -%}{%- if c.uni and c.canceled != true -%}
+["{{ c.uni }}","{{ c.category }}",{% if c.upcoming %}1{% else %}0{% endif %},"{{ c.session_end }}"],
+{%- endif -%}{%- endfor -%}
+];
+
+// ── Apps in the header, in this order. Attendance / Talk feedback / Live are their own pages shown in a
+// frame, loaded the first time you open the tab and then kept running (switching away never stops a live
+// session). Schools and Notes are drawn here.
+const APPS = ['attend', 'feedback', 'live', 'schools', 'notes'];
+const FRAMED = ['attend', 'feedback', 'live'];
 
 // ── Notes tabs: each is a category in the admin_notes collection. "planned" is a placeholder.
+// Their hash is #notes/<id>, so a category can share a name with an app (feedback!) without clashing.
 const TABS = [
   { id: 'course',   label: 'Course notes',      kind: 'notes', hint: 'Per-course notes, ideas, things to change next time. Fine to type during class.' },
   { id: 'cqi',      label: 'CQIs',              kind: 'notes', hint: 'Continuous Quality Improvement reports per course and semester.' },
@@ -125,6 +206,7 @@ const PLANNED = [
   'Links per course to its FINAL grading workbook, Classroom and GitHub org (no grades stored here).',
   'Search across all notes.',
 ];
+const SCHOOL_CAT = '_school';   // admin_notes docs school_<abbr> / school__general hold the Schools tab's ticks + notes
 
 firebase.initializeApp(FIREBASE_CONFIG);
 const auth = firebase.auth();
@@ -132,17 +214,27 @@ const db = firebase.firestore();
 AdminSession.apply(auth, { idleMinutes: 30 });
 const COL = db.collection('admin_notes');
 
-// hash: #attend / #feedback / #live = that app; anything else = a Notes category (old links keep working)
-const h0 = location.hash.slice(1);
-let app = APPS.includes(h0) ? h0 : 'notes';
-let tab = !APPS.includes(h0) && TABS.some(t => t.id === h0) ? h0 : 'course';
+// hash: #attend #feedback #live #schools = that tab; #notes/<cat> = a Notes category.
+// Old links #course #cqi #admin #planned still open their Notes category (#feedback is the app now).
+function parseHash(h) {
+  h = decodeURIComponent(String(h || '').replace(/^#/, ''));
+  if (h === 'notes') return { app: 'notes' };
+  if (h.startsWith('notes/')) { const c = h.slice(6); return { app: 'notes', tab: TABS.some(t => t.id === c) ? c : 'course' }; }
+  if (APPS.includes(h)) return { app: h };
+  if (TABS.some(t => t.id === h)) return { app: 'notes', tab: h };
+  return null;
+}
+const p0 = parseHash(location.hash) || { app: 'notes' };
+let app = p0.app, tab = p0.tab || 'course';
 let notes = [], cur = null, editing = false, saveTimer = null, unsub = null, showArchived = false;
+let schoolEdit = null, schoolTimer = null;
 
-if (localStorage.getItem('attend-theme') === 'dark') { document.body.classList.add('dark'); document.getElementById('theme-btn').textContent = '☀️'; }
+// Dark by default, like the site. The app frames read the same key, so set it once before they load.
+if (!localStorage.getItem('attend-theme')) localStorage.setItem('attend-theme', 'dark');
+if (localStorage.getItem('attend-theme') === 'dark') document.body.classList.add('dark');
 function toggleTheme() {
   const d = document.body.classList.toggle('dark');
   localStorage.setItem('attend-theme', d ? 'dark' : 'light');           // the app frames follow via a storage event
-  document.getElementById('theme-btn').textContent = d ? '☀️' : '🌙';
 }
 
 auth.onAuthStateChanged(user => {
@@ -175,20 +267,25 @@ function signOutAll() {
   unloadFrames(); auth.signOut();
 }
 
-function openApp(id, first) {
+function setHash(h) { if (location.hash !== '#' + h) location.hash = h; }
+function openApp(id) {
   if (app === 'notes' && id !== 'notes' && editing) flush();
   app = id;
   document.querySelectorAll('.hub .app').forEach(b => b.classList.toggle('on', b.dataset.app === id));
   APPS.forEach(a => document.getElementById('pane-' + a).classList.toggle('on', a === id));
-  if (id === 'notes') { location.hash = tab; render(); return; }
-  location.hash = id;
+  if (id === 'notes') { setHash('notes/' + tab); render(); return; }
+  setHash(id);
+  if (id === 'schools') { renderSchools(); return; }
   const f = document.querySelector('#pane-' + id + ' iframe');
   if (!f.getAttribute('src')) f.setAttribute('src', f.dataset.src);
 }
 addEventListener('hashchange', () => {
-  const h = location.hash.slice(1);
-  if (APPS.includes(h) && h !== app) openApp(h);
-  else if (!APPS.includes(h) && TABS.some(t => t.id === h) && (app !== 'notes' || h !== tab)) { tab = h; openApp('notes'); }
+  const p = parseHash(location.hash); if (!p) return;
+  if (p.app !== 'notes') { if (p.app !== app) openApp(p.app); return; }
+  const t = p.tab || tab;
+  if (app === 'notes' && t === tab) return;
+  if (t !== tab) { if (editing) flush(); cur = null; editing = false; tab = t; }
+  openApp('notes');
 });
 
 // ═════════ Notes ═════════
@@ -198,6 +295,8 @@ function listen() {
     notes = s.docs.map(d => ({ id: d.id, ...d.data() }));
     if (cur && cur.id && !editing) cur = notes.find(n => n.id === cur.id) || null;
     if (app === 'notes') render();
+    // don't redraw the Schools tab under the cursor while a private note is being typed
+    if (app === 'schools' && !schoolEdit) renderSchools();
   }, e => { document.getElementById('panel').innerHTML = '<div class="empty">Could not read notes: ' + esc(e.message) +
     '<br>Publish the admin_notes rule from attend/firestore.rules in the Firebase console.</div>'; });
 }
@@ -207,7 +306,7 @@ function renderTabs() {
     `<button class="tab ${t.id === tab ? 'on' : ''} ${t.kind === 'planned' ? 'planned' : ''}" onclick="go('${t.id}')">${t.label}` +
     (t.kind === 'notes' ? ` <span class="muted">${notes.filter(n => n.cat === t.id && !n.archived).length || ''}</span>` : '') + '</button>').join('');
 }
-function go(id) { if (editing) flush(); tab = id; cur = null; editing = false; location.hash = id; render(); }
+function go(id) { if (editing) flush(); tab = id; cur = null; editing = false; setHash('notes/' + id); render(); }
 
 function itemHtml(n) {
   return `<div class="item ${cur && cur.id === n.id ? 'on' : ''} ${n.archived ? 'archived' : ''}" onclick="openNote('${n.id}')">
@@ -273,7 +372,7 @@ async function flush(thenView) {
     else { data.created = firebase.firestore.FieldValue.serverTimestamp(); const r = await COL.add(data); cur.id = r.id; }
     Object.assign(cur, data);
     const s = T('save-state'); if (s) s.textContent = 'Saved ' + new Date().toLocaleTimeString();
-    if (thenView) { editing = false; tab = data.cat; render(); }
+    if (thenView) { editing = false; tab = data.cat; setHash('notes/' + tab); render(); }
   } catch (e) { const s = T('save-state'); if (s) s.textContent = 'NOT saved: ' + e.message; }
 }
 // Archiving keeps the note (and its date) and only hides it from the list.
@@ -300,15 +399,142 @@ function importFile(inp) {
     const cat = TABS.some(t => t.id === meta.cat && t.kind === 'notes') ? meta.cat : tab;
     const r = await COL.add({ title: meta.title || f.name.replace(/\.\w+$/, ''), course: meta.course || '', cat, body: txt,
       created: firebase.firestore.FieldValue.serverTimestamp(), updated: firebase.firestore.FieldValue.serverTimestamp() });
-    tab = cat; location.hash = cat; cur = { id: r.id }; editing = false; inp.value = '';
+    // stay in Notes: #notes/feedback, never #feedback (that is the Talk feedback app)
+    tab = cat; cur = { id: r.id }; editing = false; inp.value = ''; setHash('notes/' + cat); render();
   };
   rd.readAsText(f, 'utf-8');
+}
+
+// ═════════ Schools ═════════
+// Links + procedures come from _data/schools.yml (public). Ticks and private notes (조교, office phone,
+// room, parking, Wi-Fi…) are admin_notes docs school_<abbr> / school__general with cat '_school', so the
+// existing professor-only rule covers them and the Notes tabs never list them.
+const DAY = 86400000;
+function termEnd(cat, sessionEnd) {
+  if (sessionEnd) { const d = new Date(sessionEnd); if (!isNaN(d)) return d; }
+  const m = String(cat).match(/^(\d{4})(?:-(1|2|summer|winter))?$/); if (!m) return null;
+  const y = +m[1];
+  return { '1': new Date(y, 5, 30), summer: new Date(y, 7, 31), '2': new Date(y + 1, 0, 31), winter: new Date(y + 1, 1, 28) }[m[2] || '2'];
+}
+function termKey(d) {   // the semester whose paperwork is happening now: Feb–Jul = 1학기, Aug–Jan = 2학기
+  const m = d.getMonth() + 1, y = d.getFullYear();
+  return m >= 2 && m <= 7 ? y + '-1' : (m === 1 ? (y - 1) + '-2' : y + '-2');
+}
+function nextTerm(k) { const [y, s] = k.split('-'); return s === '1' ? y + '-2' : (+y + 1) + '-1'; }
+function termLabel(k) { const [y, s] = k.split('-'); return y + '-' + s + ' (' + y + '년 ' + s + '학기)'; }
+function schoolStatus(abbr, today) {
+  const rows = TAUGHT.filter(t => t[0] === abbr);
+  const now = termKey(today), nxt = nextTerm(now);
+  const cats = new Set(rows.map(r => r[1]));
+  const upcoming = rows.some(r => r[2]);
+  let last = null, lastCat = '';
+  rows.forEach(r => { const e = termEnd(r[1], r[3]); if (e && (!last || e > last)) { last = e; lastCat = r[1]; } });
+  const teachingNow = cats.has(now) || rows.some(r => /winter|summer/.test(r[1]) && termEnd(r[1], r[3]) >= today && r[1].startsWith(now.slice(0, 4)));
+  const teachingNext = cats.has(nxt) || upcoming;
+  const inactive = !teachingNow && !teachingNext && (!last || today - last > 365 * DAY);
+  return { now, nxt, teachingNow, teachingNext, inactive, lastCat, any: rows.length > 0 };
+}
+function sdoc(id) { return notes.find(n => n.id === id) || {}; }
+function linkA(href, label, opts) {
+  if (!href) return '';
+  return `<a href="${attr(href)}" target="_blank" rel="noopener" class="${opts && opts.k ? 'k' : ''}">${esc(label)}</a>` +
+    (opts && opts.check ? '<span class="chk" title="Found by pattern, not confirmed. Click once; if it works remove check: true in _data/schools.yml.">?</span>' : '');
+}
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+const CERT = { korus: 'KORUS', portal: 'School portal', certpia: 'Certpia', contact: 'E-mail / call' };
+
+function checklist(docId, key, items, title) {
+  const done = ((sdoc(docId).checks || {})[key]) || {};
+  const n = items.filter(i => done[i.id]).length;
+  return `<div class="cl"><h4>${esc(title)} <span class="bar"><i style="width:${items.length ? Math.round(100 * n / items.length) : 0}%"></i></span> ${n}/${items.length}</h4>` +
+    items.map(i => `<label class="${done[i.id] ? 'done' : ''}"><input type="checkbox" ${done[i.id] ? 'checked' : ''}
+        onchange="tick('${docId}','${key}','${i.id}',this.checked)">
+      <span><span class="t">${esc(i.label)}</span>${i.url ? ' ' + linkA(i.url, 'open', { check: i.check }) : ''}${i.alt ? ' ' + linkA(i.alt, i.alt_label || 'alt') : ''}
+      ${i.note ? `<span class="note">${esc(i.note)}</span>` : ''}</span><span class="when">${esc(i.when || '')}</span></label>`).join('') + '</div>';
+}
+async function tick(docId, key, item, on) {
+  try {
+    await COL.doc(docId).set({ cat: SCHOOL_CAT, title: docId, checks: { [key]: { [item]: on } },
+      updated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  } catch (e) { alert('Not saved: ' + e.message); }
+}
+const NOTE_HINT = '조교 / 학과사무실: name, phone, e-mail\n교무처 / 인사팀: phone, e-mail, fax\nRoom, parking, Wi-Fi\nPay day (강사료), grade-entry deadline\n…';
+function privNotes(docId) {
+  const body = sdoc(docId).body || '';
+  if (schoolEdit === docId) return `<div class="pn"><div class="pn-h"><b>Private notes</b><span class="muted" id="sv-${docId}">Saved</span><span style="flex:1"></span>
+      <button onclick="schoolDone('${docId}')">Done</button></div>
+    <textarea id="ta-${docId}" placeholder="${attr(NOTE_HINT)}" oninput="schoolType('${docId}')">${esc(body)}</textarea></div>`;
+  return `<div class="pn"><div class="pn-h"><b>Private notes</b><span style="flex:1"></span><button onclick="schoolEditOpen('${docId}')">✎</button></div>
+    ${body.trim() ? `<div class="view">${DOMPurify.sanitize(marked.parse(body))}</div>` : `<span class="muted">조교 names, office phones, room, parking, Wi-Fi… (saved privately)</span>`}</div>`;
+}
+function schoolEditOpen(id) { if (schoolEdit) schoolSave(schoolEdit); schoolEdit = id; renderSchools(); const t = document.getElementById('ta-' + id); if (t) t.focus(); }
+function schoolType(id) { const s = document.getElementById('sv-' + id); if (s) s.textContent = 'Typing…'; clearTimeout(schoolTimer); schoolTimer = setTimeout(() => schoolSave(id), 1500); }
+async function schoolSave(id) {
+  clearTimeout(schoolTimer);
+  const t = document.getElementById('ta-' + id); if (!t) return;
+  try {
+    await COL.doc(id).set({ cat: SCHOOL_CAT, title: id, body: t.value, updated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    const s = document.getElementById('sv-' + id); if (s) s.textContent = 'Saved ' + new Date().toLocaleTimeString();
+  } catch (e) { const s = document.getElementById('sv-' + id); if (s) s.textContent = 'NOT saved: ' + e.message; }
+}
+async function schoolDone(id) { await schoolSave(id); schoolEdit = null; renderSchools(); }
+
+function schoolCard(u, st, month) {
+  const s = (SCH.schools || {})[u.abbr] || {}, d = SCH.defaults || {};
+  const hm = s.hiring_months || d.hiring_months || [], inSeason = hm.includes(month);
+  const q = d.hiring_query || '강사 채용', host = hostOf(u.url);
+  const alertQ = `"${u.name_ko}" ${q}`;
+  const chip = st.teachingNow ? `<span class="chip now">teaching ${esc(st.now)}</span>`
+    : st.teachingNext ? `<span class="chip next">next: ${esc(st.nxt)}</span>`
+    : st.lastCat ? `<span class="chip">last ${esc(st.lastCat)}</span>` : '<span class="chip">no courses</span>';
+  const links = [
+    linkA(u.url, 'Homepage'), linkA(u.portal, 'Portal'),
+    linkA(s.attendance, 'Attendance', { k: 1, check: s.check && s.attendance && !/attend\./.test(s.attendance) }),
+    linkA(s.lms, 'LMS', { check: s.check }), linkA(s.onestop, 'One-stop'),
+    linkA(s.korus, 'KORUS', { k: 1, check: s.check }), linkA(s.cert_url, 'Certificates'),
+  ].filter(Boolean).join('');
+  const facts = [];
+  if (s.attendance_note) facts.push(['Attendance', esc(s.attendance_note)]);
+  if (s.portal_note) facts.push(['Portal', esc(s.portal_note)]);
+  if (s.cert || s.cert_note) facts.push(['경력증명서', `<b>${esc(CERT[s.cert] || s.cert || '')}</b>${s.cert ? ' — ' : ''}${esc(s.cert_note || '')}`]);
+  if (s.hr) facts.push(['Office', esc(s.hr)]);
+  facts.push(['Hiring', `usually ${hm.map(m => m + '월').join(' · ') || '?'}${inSeason ? '<span class="season">check now</span>' : ''}<br>` +
+    `<a href="https://www.google.com/alerts?q=${encodeURIComponent(alertQ)}" target="_blank" rel="noopener">Google Alert</a> · ` +
+    `<a href="https://www.google.com/search?q=${encodeURIComponent((host ? 'site:' + host + ' ' : '') + q)}&tbs=qdr:m" target="_blank" rel="noopener">site search (past month)</a>` +
+    (s.korus ? ` · <a href="${attr(s.korus)}" target="_blank" rel="noopener">KORUS 채용</a>` : '')]);
+  const showTerm = st.teachingNow || st.teachingNext;
+  const termK = st.teachingNow ? st.now : st.nxt;
+  const docId = 'school_' + u.abbr;
+  return `<div class="card sc ${st.inactive ? 'inactive' : ''}" style="--uc:${attr(u.color || '')}">
+    <div class="sc-top">${u.logo ? `<img src="${attr(u.logo)}" alt="">` : ''}<h3>${esc(u.name)}<small>${esc(u.name_ko || '')}${u.campus ? ' · ' + esc(u.campus) : ''}</small></h3>${chip}</div>
+    <div class="links">${links}</div>
+    <dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>
+    ${showTerm ? checklist(docId, termK, SCH.term || [], 'This term · ' + termLabel(termK)) : ''}
+    ${privNotes(docId)}
+  </div>`;
+}
+
+function renderSchools() {
+  const el = document.getElementById('schools'); if (!el) return;
+  const today = new Date(), month = today.getMonth() + 1, year = String(today.getFullYear());
+  const list = UNIS.map(u => ({ u, st: schoolStatus(u.abbr, today) }));
+  const rank = x => x.st.teachingNow ? 0 : x.st.teachingNext ? 1 : x.st.inactive ? 3 : 2;
+  const active = list.filter(x => !x.st.inactive).sort((a, b) => rank(a) - rank(b));
+  const old = list.filter(x => x.st.inactive);
+  el.innerHTML = `<div class="sc-head"><h2>Schools</h2>
+      <span class="muted">Links and procedures: <code>_data/schools.yml</code> (public). Ticks and private notes: saved to your account only.
+      Grayed = no course in more than a year (from the course pages).</span></div>
+    <div class="card gen">${checklist('school__general', year, SCH.yearly || [], 'Every year, all schools · ' + year)}
+      ${privNotes('school__general')}</div>
+    <div class="sc-grid">${active.map(x => schoolCard(x.u, x.st, month)).join('')}</div>
+    ${old.length ? `<details class="old" ${old.length && !active.length ? 'open' : ''}><summary>Not taught in over a year (${old.length})</summary>
+      <div class="sc-grid">${old.map(x => schoolCard(x.u, x.st, month)).join('')}</div></details>` : ''}`;
 }
 
 function fmt(ts) { const d = ts && ts.toDate ? ts.toDate() : null; return d ? d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'just now'; }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function attr(s) { return esc(s).replace(/'/g, '&#39;'); }
-addEventListener('beforeunload', () => { if (editing) flush(); });
+addEventListener('beforeunload', () => { if (editing) flush(); if (schoolEdit) schoolSave(schoolEdit); });
 </script>
 </body>
 </html>
