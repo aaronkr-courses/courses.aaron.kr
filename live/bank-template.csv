@@ -1,0 +1,15 @@
+class,week,part,seconds,text,a,b,c,d,correct,image
+,3,set,30,Week 3 review - Ohm's law,,,,,,
+,3,quiz,,"A 10 Ω resistor carries 2 A. What is the voltage across it?",5 V,12 V,20 V,0.2 V,C,
+,3,quiz,45,"Two 6 Ω resistors in parallel. Equivalent resistance?",12 Ω,3 Ω,6 Ω,36 Ω,B,
+,3,quiz,,"Which quantity is measured in watts?",Charge,Current,Power,Resistance,C,
+,3,quiz,,"KCL is about…",Voltages around a loop,Currents at a node,Power in a resistor,Energy in a capacitor,B,
+,3,quiz,,"If R doubles and V stays the same, the current…",Doubles,Halves,Stays the same,Becomes zero,B,
+,3,hw_evidence,150,"Practice set 2, problem 3: what was the total resistance?",4 Ω,8 Ω,12 Ω,16 Ω,C,
+,3,hw_link,,,,,,,,
+,3,hw_preview,,"• Practice set 3, problems 1-6, by hand
+• One PDF (all photos in one file) on Classroom
+• Due Monday 23:59",,,,,,
+,3,hw_check,,"How do you hand in practice set 3?",A GitHub link,One PDF on Classroom,Paper in class,Email,B,
+,3,exit,180,"In your own words: one idea from today you could explain to a friend. 오늘 배운 것 중 친구에게 설명할 수 있는 것 하나를 내 말로.",,,,,,
+,3,exit,,"What is still fuzzy, and why? 아직 헷갈리는 것은 무엇이고, 왜 그런가요?",,,,,,

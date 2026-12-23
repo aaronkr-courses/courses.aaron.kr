@@ -1,7 +1,9 @@
 // Firestore rules for the WHOLE aaronkr-courses Firebase project:
 //   • /attend/    — QR attendance   (sessions, session_history, logs)
 //   • /feedback/  — talk ratings     (fb_events, fb_sessions, fb_talks, fb_raters, fb_ratings, fb_reports)
-// A Firebase project has only one rules file, so both apps live here.
+//   • /live/      — entrance quiz · homework check · exit ticket (lv_live, lv_sets, lv_images, lv_runs, lv_scans, lv_answers, lv_results)
+//   • /admin/     — private notes (admin_notes)
+// A Firebase project has only one rules file, so every app lives here.
 //
 // Paste into: Firebase Console → Firestore Database → Rules tab → Publish
 // Replace YOUR_EMAIL with your actual professor Google account email (ONE place: isProf()).
@@ -147,6 +149,113 @@ service cloud.firestore {
           && d.comment is string && d.comment.size() <= 1000
           && d.comment.size() >= s.commentMin
           && d.updatedAt == request.time;
+    }
+
+    // ════════════════════════════════════════════════════════════
+    //  LIVE  (/live/)  — entrance quiz · homework check · exit ticket
+    //  Phones use ANONYMOUS auth (like /feedback/). lv_live/current says
+    //  what is open right now; every student write is checked against it,
+    //  so the time windows and the late cut-off hold even on a tampered phone.
+    // ════════════════════════════════════════════════════════════
+    function liveNow() {
+      return get(/databases/$(database)/documents/lv_live/current).data;
+    }
+
+    // What is open now. Holds NO answer key: the correct answer only
+    // appears in `reveal` after the question's time is up.
+    match /lv_live/{id} {
+      allow get:         if true;
+      allow list, write: if isProf();
+    }
+    // Question sets, uploaded images, class days: professor only.
+    match /lv_sets/{id}   { allow read, write: if isProf(); }
+    match /lv_images/{id} { allow read, write: if isProf(); }
+    match /lv_runs/{id}   { allow read, write: if isProf(); }
+
+    // ── Scans: doc id = <runId>_<step>_<uid> → one per phone per step ──
+    // Created when the student checks in (QR token must be current or the
+    // one before it — it rotates every 60 s), then for homework / exit
+    // tickets updated ONCE with the answers, before the timer (+20 s) ends.
+    match /lv_scans/{scanId} {
+      allow get: if isProf()
+                 || (request.auth != null && (resource == null || resource.data.uid == request.auth.uid));
+      allow list, delete: if isProf();
+
+      allow create: if request.auth != null
+                    && validJoin(scanId, request.resource.data, liveNow());
+
+      allow update: if isProf()
+                    || (request.auth != null
+                        && validFinish(request.resource.data, resource.data, liveNow()));
+    }
+
+    function validJoin(scanId, d, L) {
+      return scanId == d.runId + '_' + d.step + '_' + request.auth.uid
+          && d.keys().hasOnly(['runId', 'step', 'uid', 'studentId', 'name', 'color', 'token', 'done', 'at'])
+          && d.uid == request.auth.uid
+          && d.runId == L.runId && d.step == L.step
+          && L.open == true
+          && (d.token == L.token || (L.prevToken != '' && d.token == L.prevToken))
+          && (L.step == 'entrance' || request.time < L.openedAt + duration.value(L.sec, 's'))
+          && d.studentId is string && d.studentId.size() >= 4 && d.studentId.size() <= 20
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 40
+          && d.color is string && d.color.size() <= 10
+          && d.done == false
+          && d.at == request.time;
+    }
+
+    function validFinish(d, old, L) {
+      return old.uid == request.auth.uid
+          && old.done == false && d.done == true
+          && old.step != 'entrance'
+          && L.runId == old.runId && L.step == old.step
+          && request.time < L.openedAt + duration.value(L.sec + 20, 's')
+          && d.diff(old).affectedKeys().hasOnly(['done', 'data', 'doneAt'])
+          && d.doneAt == request.time
+          && d.data is map
+          && d.data.keys().hasOnly(['sub', 'ev', 'link', 'pv', 'a0', 'a1', 'a2'])
+          && (!('sub'  in d.data) || d.data.sub in ['yes', 'part', 'no'])
+          && (!('ev'   in d.data) || (d.data.ev   is string && d.data.ev.size()   <= 1000))
+          && (!('link' in d.data) || (d.data.link is string && d.data.link.size() <= 300))
+          && (!('pv'   in d.data) || (d.data.pv   is string && d.data.pv.size()   <= 300))
+          && (!('a0'   in d.data) || (d.data.a0   is string && d.data.a0.size()   <= 2000))
+          && (!('a1'   in d.data) || (d.data.a1   is string && d.data.a1.size()   <= 2000))
+          && (!('a2'   in d.data) || (d.data.a2   is string && d.data.a2.size()   <= 2000));
+    }
+
+    // ── Quiz answers: doc id = <runId>_<question>_<uid> → one tap, final ──
+    // Only for the question that is open, only inside its time (+2 s for
+    // slow phones), only by a phone that checked in before joining closed.
+    match /lv_answers/{ansId} {
+      allow get: if isProf()
+                 || (request.auth != null && (resource == null || resource.data.uid == request.auth.uid));
+      allow list, delete: if isProf();
+      allow update: if false;
+      allow create: if request.auth != null
+                    && validAnswer(ansId, request.resource.data, liveNow());
+    }
+
+    function validAnswer(ansId, d, L) {
+      return ansId == d.runId + '_' + string(d.idx) + '_' + request.auth.uid
+          && d.keys().hasOnly(['runId', 'idx', 'uid', 'choice', 'at'])
+          && d.uid == request.auth.uid
+          && d.runId == L.runId && L.step == 'entrance' && L.phase == 'question'
+          && d.idx == L.q.idx
+          && request.time < L.q.openedAt + duration.value(L.q.sec + 2, 's')
+          && d.choice is int && d.choice >= 0 && d.choice <= 3
+          && d.at == request.time
+          && exists(/databases/$(database)/documents/lv_scans/$(d.runId + '_entrance_' + request.auth.uid));
+    }
+
+    // ── Personal review: doc id = <runId>_<uid>, written by the professor
+    // when the quiz ends. A student reads only their own (also as a list
+    // for "My past reviews", which must filter on uid).
+    match /lv_results/{id} {
+      allow get:   if isProf()
+                   || (request.auth != null && (resource == null || resource.data.uid == request.auth.uid));
+      allow list:  if isProf()
+                   || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow write: if isProf();
     }
 
     // ── Team reports: doc id = long random token ────────────────

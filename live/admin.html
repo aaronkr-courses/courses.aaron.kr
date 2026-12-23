@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Live · Admin</title>
+<script src="../attend/firebase-config.js"></script>
+<script src="../attend/classes.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../admin/session.js"></script>
+<script src="live-common.js"></script>
+<style>
+:root{--bg:#F5F5F2;--surface:#FFF;--text:#2C2C2A;--muted:#888780;--border:#D3D1C7;--teal:#0F6E56;--teal-lt:#E1F5EE;
+  --red:#993C1D;--red-lt:#FAECE7;--amber:#854F0B;--amber-lt:#FAEEDA;--r:12px;--rs:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+.topbar{height:52px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 1.25rem;position:sticky;top:0;z-index:5}
+.topbar h1{font-size:16px}.tabs{display:flex;gap:4px;margin-left:12px}
+.tabs button{border:none;background:none;padding:8px 14px;border-radius:var(--rs);cursor:pointer;font-size:14px;color:var(--muted);font-family:inherit}
+.tabs button.on{background:var(--teal-lt);color:var(--teal);font-weight:600}
+.topbar .sp{flex:1}.who{font-size:12px;color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:1.25rem}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:1rem}
+.card h2{font-size:15px;margin-bottom:.7rem}.card h3{font-size:14px;margin:.9rem 0 .4rem}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.l{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+input[type=text],input[type=number],input[type=url],select,textarea{padding:8px 10px;border:1px solid var(--border);border-radius:var(--rs);font-size:14px;font-family:inherit;background:var(--surface);color:var(--text)}
+textarea{width:100%;resize:vertical;line-height:1.45}
+.btn{padding:9px 16px;border:none;border-radius:var(--rs);background:var(--teal);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.big{padding:14px 20px;font-size:15px}.btn.ghost{background:none;color:var(--teal);border:1px solid var(--border)}
+.btn.warn{background:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.muted{color:var(--muted)}.small{font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:.8rem}
+.steps .btn{width:100%}.steps .done{outline:3px solid var(--teal-lt)}
+/* set editor */
+.qcard{border:1px solid var(--border);border-radius:var(--rs);padding:.8rem;margin-bottom:.8rem}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.qhead b{font-size:13px}.qhead .row input{width:70px}
+.ans4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.ans4 div{display:flex;align-items:center;border-radius:var(--rs);padding:4px 6px;gap:4px}
+.ans4 input[type=text]{flex:1;min-width:0;border:none;background:rgba(255,255,255,.92)}
+.ans4 input[type=radio]{accent-color:#fff;width:18px;height:18px}
+.ans4 .sym{color:#fff;font-size:15px;width:16px;text-align:center}
+.set-list{display:flex;flex-wrap:wrap;gap:6px}
+.set-list button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-family:inherit;font-size:13px}
+.set-list button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--border);padding:5px 7px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:52px;background:var(--surface)}
+td.m{text-align:center;font-family:monospace;font-size:15px;cursor:pointer;user-select:none;width:52px}
+td.m.over{text-decoration:underline dotted}
+tr.att-late td.att,tr.att-left td.att,tr.att-late\+left td.att{background:#FFF3C4}
+tr.att-absent td.att{background:#FFD9D2}
+td.att{cursor:pointer;white-space:nowrap}
+.flag{display:inline-block;background:var(--amber-lt);color:var(--amber);border-radius:6px;font-size:11px;padding:0 6px;margin-left:4px}
+details summary{cursor:pointer;color:var(--teal);font-size:12px}
+.ex-ans{white-space:pre-wrap;font-size:12px;color:var(--text);margin:3px 0 6px;border-left:3px solid var(--border);padding-left:8px}
+#auth{max-width:380px;margin:12vh auto;text-align:center}
+#auth-err{color:var(--red);margin-top:.8rem;font-size:13px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2C2C2A;color:#fff;padding:9px 16px;border-radius:var(--rs);font-size:13px;display:none;z-index:99}
+
+/* ═════ STAGE (projector, single screen) ═════ */
+#stage{position:fixed;inset:0;background:#15151b;color:#f3f3f0;z-index:50;display:none;flex-direction:column}
+#stage.on{display:flex}
+.st-body{flex:1;display:flex;min-height:0;position:relative;padding:3vh 3vw 1vh}
+.st-bar{display:flex;gap:10px;align-items:center;padding:10px 3vw;background:rgba(255,255,255,.04);opacity:.35;transition:opacity .2s}
+.st-bar:hover{opacity:1}
+.st-bar button{background:#2b2b33;color:#f3f3f0;border:1px solid #3c3c46;border-radius:8px;padding:9px 16px;font-size:15px;cursor:pointer;font-family:inherit}
+.st-bar button.primary{background:#1D9E75;border-color:#1D9E75;font-weight:700}
+.st-bar .sp{flex:1}.st-bar .info{font-size:14px;color:#b9b9b2}
+.join{display:flex;gap:3vw;width:100%}
+.join .qr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;flex:0 0 auto}
+.join .qr .qrbox{background:#fff;padding:18px;border-radius:14px}
+.join .qr .t{font-size:3.2vh;font-weight:700}.join .qr .u{font-size:2vh;color:#b9b9b2;font-family:monospace}
+.join .people{flex:1;display:flex;flex-direction:column;min-width:0}
+.join .count{font-size:7vh;font-weight:800;line-height:1}.join .count span{font-size:3.5vh;color:#b9b9b2;font-weight:500}
+.join .sub{font-size:2.4vh;color:#b9b9b2;margin:.6vh 0 1.6vh}
+.bubbles{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;overflow:hidden}
+.bubbles span{color:#fff;border-radius:999px;padding:3px 10px;font-family:monospace;font-weight:700;font-size:var(--bf,15px);border:2px solid transparent}
+.bubbles span.ghost{background:transparent!important;border-color:currentColor;opacity:.75}
+.bubbles span.late{outline:2px dashed #ffd257;outline-offset:1px}
+.timer-big{font-size:9vh;font-weight:800;font-family:monospace}
+.q-wrap{display:flex;flex-direction:column;width:100%;min-height:0}
+.q-top{display:flex;justify-content:space-between;align-items:center;font-size:2.6vh;color:#b9b9b2}
+.q-top .timer-big{font-size:7vh;color:#fff}
+.q-text{font-size:5vh;font-weight:700;line-height:1.25;margin:1vh 0 2vh;white-space:pre-wrap}
+.q-mid{flex:1;display:flex;gap:2vw;min-height:0}
+.q-img{flex:0 0 auto;max-width:42%;display:flex;align-items:center;justify-content:center}
+.q-img img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
+.q-ans{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1.6vh;min-height:0}
+.q-ans div{border-radius:14px;display:flex;align-items:center;gap:1.4vw;padding:1.5vh 1.6vw;font-size:3.8vh;font-weight:700;color:#fff;position:relative;transition:opacity .3s,transform .3s}
+.q-ans .sym{font-size:4.6vh}
+.q-ans div.dim{opacity:.22}.q-ans div.right{transform:scale(1.02);box-shadow:0 0 0 6px #fff}
+.q-ans .cnt{position:absolute;right:1.2vw;bottom:.8vh;font-size:2.4vh;opacity:.9}
+.review{width:100%;overflow:auto}
+.review h2{font-size:5vh;margin-bottom:1vh}.review p{font-size:2.4vh;color:#b9b9b2;margin-bottom:2vh}
+.rq{display:flex;align-items:center;gap:1.4vw;margin-bottom:1.3vh;font-size:2.4vh}
+.rq .bar{flex:0 0 30vw;height:2.6vh;background:#2b2b33;border-radius:6px;overflow:hidden}
+.rq .bar i{display:block;height:100%;background:#1D9E75}
+.rq .bar i.low{background:#D85A30}.rq .pct{width:7vw;font-family:monospace}
+.rq .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form-pane .title{font-size:5vh;font-weight:800}
+</style>
+</head>
+<body>
+
+<div id="auth">
+  <h2 style="margin-bottom:.4rem">Live · Admin</h2>
+  <p class="muted small" style="margin-bottom:1rem">Entrance quiz · Homework check · Exit ticket</p>
+  <button class="btn big" onclick="signIn()">Sign in with Google</button>
+  <div id="auth-err"></div>
+</div>
+
+<div id="app" style="display:none">
+<div class="topbar">
+  <h1>📡 Live</h1>
+  <div class="tabs">
+    <button data-t="run" class="on" onclick="tab('run')">Run class</button>
+    <button data-t="sets" onclick="tab('sets')">Question sets</button>
+    <button data-t="results" onclick="tab('results')">Results</button>
+  </div>
+  <div class="sp"></div>
+  <select id="cls" onchange="classChanged()"></select>
+  <span class="who" id="who"></span>
+  <button class="btn ghost" onclick="auth.signOut()">Sign out</button>
+</div>
+
+<main>
+<!-- ═════ RUN ═════ -->
+<section class="pane on" id="p-run">
+  <div class="card">
+    <h2>Today</h2>
+    <div class="row">
+      <div><label class="l">Question set</label><select id="run-set"></select></div>
+      <div><label class="l">Reveal (sec)</label><input type="number" id="reveal-sec" value="5" min="2" max="30" style="width:70px"></div>
+      <label class="row small" style="gap:5px"><input type="checkbox" id="auto-next" checked> Auto-advance after reveal</label>
+      <label class="row small" style="gap:5px"><input type="checkbox" id="phone-text" checked> Phones show answer text (off = colors only)</label>
+    </div>
+    <div class="steps">
+      <button class="btn big" id="b-ent" onclick="openEntrance()">① Entrance quiz</button>
+      <button class="btn big" id="b-hw" onclick="openForm('hw')">② Homework check</button>
+      <button class="btn big" id="b-exit" onclick="openForm('exit')">③ Exit ticket</button>
+      <button class="btn big warn" onclick="endClass()">■ End class &amp; save marks</button>
+    </div>
+    <p class="small muted" style="margin-top:.8rem" id="run-status">No class running.</p>
+  </div>
+  <div class="card small muted">
+    <b>How a class runs.</b> ① shows the QR + student bubbles; press <b>Start quiz</b> when everyone is in (joining closes, so late students can't take it). Each question: timer → correct answer → next.
+    ② and ③ show a QR with a timer. <b>End class</b> computes o / ~ / \ marks and attendance into the Results tab.
+    Keyboard on the projector screen: <b>Space</b> = main button, <b>Esc</b> = back to this page (the class keeps running).
+  </div>
+</section>
+
+<!-- ═════ SETS ═════ -->
+<section class="pane" id="p-sets">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Question sets <span class="muted small" id="sets-cls"></span></h2>
+      <div class="row"><button class="btn ghost" onclick="newSet()">+ New</button><button class="btn ghost" onclick="exportSets()">Export CSV</button></div>
+    </div>
+    <div class="set-list" id="set-list" style="margin-top:.7rem"></div>
+  </div>
+
+  <div class="card" id="editor">
+    <div class="row">
+      <div><label class="l">Week</label><input type="number" id="e-week" min="0" max="20" style="width:70px"></div>
+      <div style="flex:1"><label class="l">Title (for you)</label><input type="text" id="e-title" style="width:100%"></div>
+      <div><label class="l">Seconds per question</label><input type="number" id="e-sec" value="30" min="5" max="300" style="width:90px"></div>
+    </div>
+    <h3>① Entrance quiz <span class="muted small">— up to 5; blank questions are skipped. Click the circle on the right answer.</span></h3>
+    <div id="e-quiz"></div>
+    <h3>② Homework check</h3>
+    <div class="qcard">
+      <div class="qhead"><b>Last week — evidence question</b>
+        <div class="row small"><select id="e-evtype" onchange="evType()"><option value="mcq">Multiple choice</option><option value="text">Typed answer</option></select>
+          <label class="row" style="gap:4px"><input type="checkbox" id="e-evlink"> also ask for the GitHub / Classroom link</label>
+          <span>sec</span><input type="number" id="e-hwsec" value="150" min="30" max="900" style="width:70px"></div></div>
+      <textarea id="e-evq" rows="2" placeholder="Something only someone who did it can answer, e.g. 'What value did you get for I₂ in problem 3?'"></textarea>
+      <div class="ans4" id="e-evans"></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><b>This week — preview (shown on phones; no links, so nobody starts early)</b></div>
+      <textarea id="e-preview" rows="3" placeholder="e.g.&#10;• Practice problems 4–6, by hand, one photo PDF&#10;• Due Monday 23:59 on Classroom"></textarea>
+      <div class="qhead" style="margin-top:8px"><b>Check question about the preview</b>
+        <select id="e-pvtype" onchange="pvType()" class="small"><option value="mcq">Multiple choice</option><option value="none">No question</option></select></div>
+      <textarea id="e-pvq" rows="1" placeholder="e.g. 'How do you hand it in?'"></textarea>
+      <div class="ans4" id="e-pvans"></div>
+    </div>
+    <h3>③ Exit ticket <span class="muted small">— 1 to 3 prompts; blank ones are skipped</span></h3>
+    <div class="qcard">
+      <div class="qhead"><b>Prompts</b><div class="row small"><span>sec</span><input type="number" id="e-exsec" value="180" min="30" max="900" style="width:70px"></div></div>
+      <input type="text" id="e-ex0" style="width:100%;margin-bottom:6px">
+      <input type="text" id="e-ex1" style="width:100%;margin-bottom:6px">
+      <input type="text" id="e-ex2" style="width:100%">
+    </div>
+    <div class="row" style="margin-top:.6rem">
+      <button class="btn" onclick="saveSet()">Save</button>
+      <button class="btn ghost" onclick="copyToNextWeek()">Copy to next week</button>
+      <span class="sp" style="flex:1"></span>
+      <button class="btn ghost" onclick="deleteSet()" style="color:var(--red)">Delete</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Import from your question bank</h2>
+    <p class="small muted" style="margin-bottom:.6rem">Paste rows copied from your Google Sheet (or a CSV). Header row:
+      <code>class, week, part, seconds, text, a, b, c, d, correct, image</code> — part is <code>quiz</code>, <code>hw_evidence</code>, <code>hw_link</code>, <code>hw_preview</code>, <code>hw_check</code>, <code>exit</code> or <code>set</code> (title + default seconds).
+      Blank class = the class selected at the top. See <code>live/SETUP.md</code>.</p>
+    <textarea id="imp-text" rows="6" placeholder="class	week	part	seconds	text	a	b	c	d	correct	image"></textarea>
+    <div class="row" style="margin-top:.5rem"><input type="file" id="imp-file" accept=".csv,.tsv,.txt" onchange="impFile(this)">
+      <button class="btn" onclick="doImport()">Import</button><span class="small muted" id="imp-msg"></span></div>
+  </div>
+</section>
+
+<!-- ═════ RESULTS ═════ -->
+<section class="pane" id="p-results">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Class days <span class="muted small" id="res-cls"></span></h2>
+      <div class="row">
+        <button class="btn ghost" onclick="exportHw()">Homework CSV (o ~ \)</button>
+        <button class="btn ghost" onclick="exportAtt()">Attendance CSV</button>
+        <button class="btn ghost" onclick="exportScores()">Quiz scores CSV</button>
+      </div>
+    </div>
+    <div class="set-list" id="run-list" style="margin-top:.7rem"></div>
+  </div>
+  <div class="card" id="res-card" style="display:none">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0" id="res-title"></h2>
+      <div class="row"><button class="btn ghost" onclick="recompute()">Recompute from scans</button>
+        <button class="btn ghost" onclick="exportExit()">Exit answers CSV</button></div>
+    </div>
+    <p class="small muted" style="margin:.4rem 0 .8rem">Click a mark to change it (o → ~ → \). Click attendance to cycle it. Yellow = late / left early, red = absent — fix these in the school system.
+      Students missing from this day but seen on other days are listed as absent.</p>
+    <div id="res-table"></div>
+  </div>
+</section>
+</main>
+</div>
+
+<!-- ═════ STAGE ═════ -->
+<div id="stage">
+  <div class="st-body" id="st-body"></div>
+  <div class="st-bar" id="st-bar"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth(), db = firebase.firestore();
+const TS = () => firebase.firestore.FieldValue.serverTimestamp();
+const LIVE_REF = db.collection('lv_live').doc('current');
+const STUDENT_URL = new URL('./', location.href).href;    // …/live/
+const TOKEN_SEC = 60;
+
+let running = false;              // keeps the admin session alive during a class
+AdminSession.apply(auth, { idleMinutes: 30, keepAlive: () => running });
+
+const $ = id => document.getElementById(id);
+const esc = LIVE.esc;
+function toast(m, ms = 2600){ const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms); }
+const rnd = (n = 8) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const mmdd = iso => iso ? iso.slice(5).replace('-', '/') : '';
+function download(name, rows) {
+  const csv = '﻿' + rows.map(r => r.map(v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name; a.click();
+}
+
+// ── auth ─────────────────────────────────────────────────────
+auth.onAuthStateChanged(u => {
+  if (u && u.email === PROFESSOR_EMAIL) { $('auth').style.display = 'none'; $('app').style.display = ''; $('who').textContent = u.email; boot(); }
+  else if (u) { $('auth-err').textContent = 'Only ' + PROFESSOR_EMAIL + ' can use this page.'; auth.signOut(); }
+  else { $('auth').style.display = ''; $('app').style.display = 'none'; }
+});
+function signIn(){ const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ login_hint: PROFESSOR_EMAIL }); auth.signInWithPopup(p).catch(e => $('auth-err').textContent = e.message); }
+
+function tab(t){ document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t)); if (t === 'results') loadRuns(); }
+
+// ── classes ──────────────────────────────────────────────────
+let booted = false;
+function boot() {
+  if (booted) return; booted = true;
+  $('cls').innerHTML = CLASSES.map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.school)}</option>`).join('');
+  $('cls').value = scheduledClass() || localStorage.getItem('live-cls') || CLASSES[0].id;
+  buildEditor(); classChanged(); resumeIfLive();
+}
+function scheduledClass() {
+  const n = new Date(), hm = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+  const c = CLASSES.find(c => (c.schedule || []).some(s => s.day === n.getDay() && s.start <= hm && hm < s.end));
+  return c && c.id;
+}
+const cls = () => CLASSES.find(c => c.id === $('cls').value) || CLASSES[0];
+async function classChanged() {
+  localStorage.setItem('live-cls', cls().id);
+  $('sets-cls').textContent = $('res-cls').textContent = '· ' + cls().name;
+  await loadSets();
+  if ($('p-results').classList.contains('on')) loadRuns();
+}
+
+// ═════════════════════════════════════════════════════════════
+//  QUESTION SETS
+// ═════════════════════════════════════════════════════════════
+let sets = [], editing = null;
+const blankSet = week => ({ week, title: '', sec: 30, quiz: [], hw: { evQ: '', evChoices: ['', '', '', ''], evCorrect: 0, evLink: false, preview: '', pvQ: '', pvChoices: ['', '', '', ''], pvCorrect: 0, sec: 150 },
+  exit: { prompts: ['In your own words: one idea from today you could explain to a friend. 오늘 배운 것 중 친구에게 설명할 수 있는 것 하나를 내 말로.',
+                     'What is still fuzzy, and why? 아직 헷갈리는 것은 무엇이고, 왜 그런가요?', ''], sec: 180 } });
+
+async function loadSets() {
+  const qs = await db.collection('lv_sets').where('classId', '==', cls().id).get();
+  sets = qs.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.week - b.week);
+  $('set-list').innerHTML = sets.map(s => `<button class="${editing && editing.id === s.id ? 'on' : ''}" onclick="editSet('${s.id}')">W${s.week}${s.title ? ' · ' + esc(s.title) : ''}</button>`).join('') || '<span class="muted small">No sets yet — make one below or import.</span>';
+  $('run-set').innerHTML = sets.map(s => `<option value="${s.id}">Week ${s.week}${s.title ? ' · ' + esc(s.title) : ''} (${(s.quiz||[]).length} Q)</option>`).join('') || '<option value="">— no sets for this class —</option>';
+  if (sets.length) $('run-set').value = sets[sets.length - 1].id;
+  if (!editing || editing.classId !== cls().id) { editing = null; fillEditor(blankSet((sets.at(-1)?.week || 0) + 1)); }
+}
+function ans4Html(prefix) {
+  return LIVE.ANSWERS.map((a, i) => `<div style="background:${a.color}"><span class="sym">${a.sym}</span><input type="text" id="${prefix}${i}" placeholder="${'ABCD'[i]}"><input type="radio" name="${prefix}c" value="${i}" title="correct answer"></div>`).join('');
+}
+function buildEditor() {
+  $('e-quiz').innerHTML = [0,1,2,3,4].map(q => `<div class="qcard"><div class="qhead"><b>Q${q+1}</b><div class="row small">
+      <span>image</span><input type="text" id="q${q}img" placeholder="URL or upload →" style="width:220px"><input type="file" accept="image/*" onchange="upImg(${q}, this)" style="width:180px">
+      <span>sec</span><input type="number" id="q${q}sec" placeholder="default" min="5" max="300"></div></div>
+    <textarea id="q${q}text" rows="2" placeholder="Question (shown big on the screen, never on phones)"></textarea>
+    <div class="ans4">${ans4Html('q' + q + 'a')}</div></div>`).join('');
+  $('e-evans').innerHTML = ans4Html('ev'); $('e-pvans').innerHTML = ans4Html('pv');
+}
+const setRadio = (name, v) => document.querySelectorAll(`input[name="${name}"]`).forEach(r => r.checked = +r.value === v);
+const getRadio = name => { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? +r.value : -1; };
+function evType(){ $('e-evans').style.display = $('e-evtype').value === 'mcq' ? '' : 'none'; }
+function pvType(){ const on = $('e-pvtype').value === 'mcq'; $('e-pvans').style.display = $('e-pvq').style.display = on ? '' : 'none'; }
+function fillEditor(s) {
+  $('e-week').value = s.week; $('e-title').value = s.title || ''; $('e-sec').value = s.sec || 30;
+  for (let q = 0; q < 5; q++) {
+    const it = (s.quiz || [])[q] || { text: '', choices: ['', '', '', ''], correct: 0, sec: null, img: '' };
+    $('q'+q+'text').value = it.text; $('q'+q+'sec').value = it.sec || ''; $('q'+q+'img').value = it.img || '';
+    for (let i = 0; i < 4; i++) $('q'+q+'a'+i).value = it.choices[i] || '';
+    setRadio('q'+q+'ac', it.correct);
+  }
+  const h = s.hw || blankSet(0).hw;
+  $('e-evq').value = h.evQ || ''; $('e-evtype').value = h.evChoices ? 'mcq' : 'text'; $('e-evlink').checked = !!h.evLink; $('e-hwsec').value = h.sec || 150;
+  for (let i = 0; i < 4; i++) { $('ev'+i).value = (h.evChoices || [])[i] || ''; $('pv'+i).value = (h.pvChoices || [])[i] || ''; }
+  setRadio('evc', h.evCorrect || 0); setRadio('pvc', h.pvCorrect || 0);
+  $('e-preview').value = h.preview || ''; $('e-pvq').value = h.pvQ || ''; $('e-pvtype').value = h.pvQ || !h.preview ? 'mcq' : 'none';
+  const x = s.exit || blankSet(0).exit;
+  for (let i = 0; i < 3; i++) $('e-ex'+i).value = (x.prompts || [])[i] || '';
+  $('e-exsec').value = x.sec || 180;
+  evType(); pvType();
+}
+function readEditor() {
+  const quiz = [];
+  for (let q = 0; q < 5; q++) {
+    const text = $('q'+q+'text').value.trim(); if (!text) continue;
+    const choices = [0,1,2,3].map(i => $('q'+q+'a'+i).value.trim());
+    const correct = getRadio('q'+q+'ac');
+    if (choices.filter(Boolean).length < 2) throw new Error(`Q${q+1}: give at least two answers.`);
+    if (correct < 0 || !choices[correct]) throw new Error(`Q${q+1}: click the circle on the correct answer.`);
+    quiz.push({ text, choices, correct, sec: +$('q'+q+'sec').value || null, img: $('q'+q+'img').value.trim() });
+  }
+  const mcqEv = $('e-evtype').value === 'mcq', mcqPv = $('e-pvtype').value === 'mcq';
+  const evChoices = [0,1,2,3].map(i => $('ev'+i).value.trim()), pvChoices = [0,1,2,3].map(i => $('pv'+i).value.trim());
+  const hw = { evQ: $('e-evq').value.trim(), evChoices: mcqEv ? evChoices : null, evCorrect: getRadio('evc'), evLink: $('e-evlink').checked,
+               preview: $('e-preview').value.trim(), pvQ: mcqPv ? $('e-pvq').value.trim() : '', pvChoices: mcqPv ? pvChoices : null, pvCorrect: getRadio('pvc'), sec: +$('e-hwsec').value || 150 };
+  if (hw.evQ && mcqEv && (hw.evCorrect < 0 || !evChoices[hw.evCorrect])) throw new Error('Homework evidence: mark the correct answer (or switch to "Typed answer").');
+  if (hw.pvQ && (hw.pvCorrect < 0 || !pvChoices[hw.pvCorrect])) throw new Error('Preview check: mark the correct answer (or choose "No question").');
+  const exit = { prompts: [0,1,2].map(i => $('e-ex'+i).value.trim()).filter(Boolean), sec: +$('e-exsec').value || 180 };
+  return { classId: cls().id, week: +$('e-week').value || 0, title: $('e-title').value.trim(), sec: +$('e-sec').value || 30, quiz, hw, exit };
+}
+function editSet(id){ editing = sets.find(s => s.id === id); fillEditor(editing); loadSets(); $('editor').scrollIntoView({ behavior: 'smooth' }); }
+function newSet(){ editing = null; fillEditor(blankSet((sets.at(-1)?.week || 0) + 1)); loadSets(); }
+async function saveSet() {
+  let s; try { s = readEditor(); } catch (e) { toast(e.message, 4000); return; }
+  const id = s.classId + '_w' + s.week;
+  if (editing && editing.id !== id) { if (!confirm(`Move this set to week ${s.week}? (week ${editing.week} will be removed)`)) return; await db.collection('lv_sets').doc(editing.id).delete(); }
+  else if (!editing && sets.some(x => x.id === id) && !confirm(`Week ${s.week} already has a set. Replace it?`)) return;
+  await db.collection('lv_sets').doc(id).set({ ...s, updated: TS() });
+  editing = { id, ...s }; toast('Saved · week ' + s.week); loadSets();
+}
+function copyToNextWeek(){ let s; try { s = readEditor(); } catch (e) { toast(e.message, 4000); return; } editing = null; s.week += 1; s.quiz = []; s.title = ''; s.hw.evQ = ''; s.hw.preview = ''; s.hw.pvQ = ''; fillEditor(s); toast('Exit prompts and timings copied to week ' + s.week + ' — not saved yet'); }
+async function deleteSet(){ if (!editing || !confirm('Delete week ' + editing.week + '?')) return; await db.collection('lv_sets').doc(editing.id).delete(); editing = null; toast('Deleted'); loadSets(); }
+
+// images: resized in the browser, stored as a small JPEG in lv_images
+async function upImg(q, input) {
+  const f = input.files[0]; if (!f) return;
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(f); });
+  const k = Math.min(1, 1100 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  let data = c.toDataURL('image/jpeg', .82); if (data.length > 900000) data = c.toDataURL('image/jpeg', .6);
+  const id = rnd(12); await db.collection('lv_images').doc(id).set({ data, classId: cls().id, created: TS() });
+  $('q'+q+'img').value = 'lv:' + id; input.value = ''; toast('Image uploaded — press Save');
+}
+const imgCache = {};
+async function imgSrc(ref) {
+  if (!ref) return '';
+  if (!ref.startsWith('lv:')) return ref;
+  if (!imgCache[ref]) { const d = await db.collection('lv_images').doc(ref.slice(3)).get(); imgCache[ref] = d.exists ? d.data().data : ''; }
+  return imgCache[ref];
+}
+
+// ── import / export (the question bank lives in your Google Sheet) ─
+function parseTable(text) {
+  const sep = text.split('\n')[0].includes('\t') ? '\t' : ',', rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += ch; continue; }
+    if (ch === '"' && f === '') q = true;
+    else if (ch === sep) { row.push(f); f = ''; }
+    else if (ch === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (ch !== '\r') f += ch;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+function impFile(input){ const f = input.files[0]; if (!f) return; f.text().then(t => $('imp-text').value = t.replace(/^﻿/, '')); }
+async function doImport() {
+  const rows = parseTable($('imp-text').value.replace(/^﻿/, ''));
+  if (rows.length < 2) { $('imp-msg').textContent = 'Need a header row and at least one row.'; return; }
+  const H = rows[0].map(h => h.trim().toLowerCase()), col = n => H.indexOf(n);
+  for (const need of ['week', 'part', 'text']) if (col(need) < 0) { $('imp-msg').textContent = 'Missing column: ' + need; return; }
+  const g = (r, n) => col(n) < 0 ? '' : (r[col(n)] || '').trim();
+  const byId = {}, problems = [];
+  rows.slice(1).forEach((r, n) => {
+    const cname = g(r, 'class'), c = cname ? CLASSES.find(x => x.id === cname || x.name.toLowerCase() === cname.toLowerCase()) : cls();
+    if (!c) { problems.push(`row ${n+2}: unknown class "${cname}"`); return; }
+    const week = parseInt(g(r, 'week'), 10); if (isNaN(week)) { problems.push(`row ${n+2}: no week`); return; }
+    const id = c.id + '_w' + week;
+    const s = byId[id] || (byId[id] = { ...(sets.find(x => x.id === id) || blankSet(week)), classId: c.id, week, _parts: new Set() });
+    const part = g(r, 'part').toLowerCase(), text = g(r, 'text').replace(/\\n/g, '\n'), sec = parseInt(g(r, 'seconds'), 10) || null;
+    const choices = ['a','b','c','d'].map(k => g(r, k)), corr = 'ABCD'.indexOf(g(r, 'correct').toUpperCase().slice(0, 1));
+    const reset = p => { if (!s._parts.has(p)) { s._parts.add(p); return true; } return false; };
+    if (part === 'set') { s.title = text; if (sec) s.sec = sec; }
+    else if (part === 'quiz') { if (reset('quiz')) s.quiz = []; if (corr < 0 || !choices[corr]) problems.push(`row ${n+2}: correct must be A–D`); else s.quiz.push({ text, choices, correct: corr, sec, img: g(r, 'image') }); }
+    else if (part === 'hw_evidence') { s.hw = { ...s.hw, evQ: text, evChoices: choices.some(Boolean) ? choices : null, evCorrect: corr, sec: sec || s.hw.sec }; }
+    else if (part === 'hw_link') { s.hw = { ...s.hw, evLink: true }; }
+    else if (part === 'hw_preview') { s.hw = { ...s.hw, preview: text }; }
+    else if (part === 'hw_check') { s.hw = { ...s.hw, pvQ: text, pvChoices: choices.some(Boolean) ? choices : null, pvCorrect: corr }; }
+    else if (part === 'exit') { if (reset('exit')) s.exit = { prompts: [], sec: s.exit.sec }; s.exit.prompts.push(text); if (sec) s.exit.sec = sec; }
+    else problems.push(`row ${n+2}: unknown part "${part}"`);
+  });
+  const list = Object.entries(byId);
+  for (const [id, s] of list) { if (s.quiz.length > 5) problems.push(`${id}: ${s.quiz.length} quiz questions — only the first 5 are used`); s.quiz = s.quiz.slice(0, 5); s.exit.prompts = s.exit.prompts.slice(0, 3); }
+  if (problems.length && !confirm('Import anyway?\n\n' + problems.slice(0, 12).join('\n'))) return;
+  const b = db.batch(); list.forEach(([id, s]) => { const { _parts, id: _i, ...doc } = s; b.set(db.collection('lv_sets').doc(id), { ...doc, updated: TS() }); }); await b.commit();
+  $('imp-msg').textContent = `Imported ${list.length} set(s): ` + list.map(([, s]) => 'W' + s.week).join(', ');
+  loadSets();
+}
+function exportSets() {
+  const out = [['class', 'week', 'part', 'seconds', 'text', 'a', 'b', 'c', 'd', 'correct', 'image']];
+  const L4 = a => a ? [0,1,2,3].map(i => a[i] || '') : ['', '', '', ''];
+  sets.forEach(s => {
+    out.push([s.classId, s.week, 'set', s.sec, s.title, '', '', '', '', '', '']);
+    (s.quiz || []).forEach(q => out.push([s.classId, s.week, 'quiz', q.sec || '', q.text, ...L4(q.choices), 'ABCD'[q.correct], q.img && !q.img.startsWith('lv:') ? q.img : '']));
+    const h = s.hw || {};
+    if (h.evQ) out.push([s.classId, s.week, 'hw_evidence', h.sec, h.evQ, ...L4(h.evChoices), h.evChoices ? 'ABCD'[h.evCorrect] || '' : '', '']);
+    if (h.evLink) out.push([s.classId, s.week, 'hw_link', '', '', '', '', '', '', '', '']);
+    if (h.preview) out.push([s.classId, s.week, 'hw_preview', '', h.preview, '', '', '', '', '', '']);
+    if (h.pvQ) out.push([s.classId, s.week, 'hw_check', '', h.pvQ, ...L4(h.pvChoices), h.pvChoices ? 'ABCD'[h.pvCorrect] || '' : '', '']);
+    ((s.exit || {}).prompts || []).forEach((p, i) => out.push([s.classId, s.week, 'exit', i ? '' : s.exit.sec, p, '', '', '', '', '', '']));
+  });
+  download(`live-bank_${cls().id}.csv`, out);
+}
+
+// ═════════════════════════════════════════════════════════════
+//  RUN A CLASS
+// ═════════════════════════════════════════════════════════════
+let run = null, set = null, live = null;      // run = lv_runs doc, set = question set, live = mirror of lv_live/current
+let unsubScans = null, unsubAns = null, scans = {}, answers = {};
+let tokenTimer = null, tickTimer = null, nextTimer = null, deadline = 0;
+
+async function ensureRun() {
+  const setId = $('run-set').value; if (!setId) { toast('Make a question set for this class first.'); return false; }
+  set = sets.find(s => s.id === setId);
+  const runId = cls().id + '_' + today().replace(/-/g, '');
+  const ref = db.collection('lv_runs').doc(runId), snap = await ref.get();
+  if (!snap.exists) await ref.set({ classId: cls().id, className: cls().name, date: today(), setId, week: set.week, ran: {}, created: TS() });
+  else if (snap.data().setId !== setId) await ref.update({ setId, week: set.week });
+  run = { id: runId, ...(snap.exists ? snap.data() : { ran: {} }), setId };
+  running = true; return true;
+}
+async function resumeIfLive() {
+  const s = await LIVE_REF.get(); if (!s.exists || !s.data().runId || s.data().step === 'none') return;
+  live = s.data();
+  const r = await db.collection('lv_runs').doc(live.runId).get(); if (!r.exists) return;
+  run = { id: r.id, ...r.data() };
+  if (CLASSES.some(c => c.id === run.classId)) { $('cls').value = run.classId; await classChanged(); }
+  set = sets.find(x => x.id === run.setId) || (await db.collection('lv_sets').doc(run.setId).get()).data();
+  if (set) $('run-set').value = run.setId;
+  running = true; status();
+  if (!set) return;
+  quiz = (set.quiz || []).filter(q => q.text);
+  watch(live.step); rotate(live.open);
+  const ms = t => t && t.toMillis ? t.toMillis() : Date.now();
+  if (live.step === 'entrance' && live.phase !== 'join') {
+    unsubAns = db.collection('lv_answers').where('runId', '==', run.id).onSnapshot(qs => { answers = {}; qs.forEach(d => answers[d.id] = d.data()); renderStage(); });
+    if (live.q) { qi = live.q.idx; quiz[qi]._src = await imgSrc(quiz[qi].img); deadline = ms(live.q.openedAt) + live.q.sec * 1000; }
+    if (live.phase === 'question') tickLoop(() => { if (Date.now() >= deadline) reveal(); });
+  } else if (live.phase === 'form') {
+    deadline = ms(live.openedAt) + live.sec * 1000;
+    tickLoop(() => { if (Date.now() >= deadline && live.open) closeForm(); });
+  }
+  toast(`${run.className}: ${live.step} is still open — press its button to go back to the screen.`, 5000);
+}
+function status() {
+  const ran = (run && run.ran) || {};
+  ['ent:entrance', 'hw:hw', 'exit:exit'].forEach(p => { const [b, k] = p.split(':'); $('b-' + b).classList.toggle('done', !!ran[k]); });
+  $('run-status').textContent = run ? `${run.className} · ${run.date} · week ${run.week} — done so far: ${Object.keys(ran).filter(k => ran[k]).join(', ') || 'nothing'}` : 'No class running.';
+}
+async function setLive(patch, replace = false) {
+  if (replace) { live = patch; await LIVE_REF.set(patch); }
+  else { Object.assign(live, patch); await LIVE_REF.update(patch); }
+}
+function watch(step) {
+  if (unsubScans) unsubScans(); scans = {};
+  unsubScans = db.collection('lv_scans').where('runId', '==', run.id).where('step', '==', step)
+    .onSnapshot(qs => { scans = {}; qs.forEach(d => scans[d.id] = d.data()); renderStage(); });
+}
+function rotate(on) {
+  clearInterval(tokenTimer);
+  if (on) tokenTimer = setInterval(() => { if (live && live.open) setLive({ prevToken: live.token, token: rnd(10) }).then(renderStage); }, TOKEN_SEC * 1000);
+}
+const qrUrl = () => STUDENT_URL + '?t=' + live.token;
+
+// ── ① entrance quiz ─────────────────────────────────────────
+let qi = -1, quiz = [];
+async function openEntrance() {
+  if (live && live.runId === (run && run.id) && live.step === 'entrance') { stageOn(); return; }
+  if (!await ensureRun()) return;
+  quiz = (set.quiz || []).filter(q => q.text);
+  if (!quiz.length) { toast('This set has no quiz questions.'); return; }
+  qi = -1;
+  await setLive({ runId: run.id, classId: run.classId, className: run.className, step: 'entrance', phase: 'join', open: true,
+    token: rnd(10), prevToken: '', phoneText: $('phone-text').checked, q: null, reveal: null, form: null, openedAt: null, sec: 0 }, true);
+  watch('entrance'); rotate(true); stageOn();
+}
+async function startQuiz() {
+  await setLive({ open: false, startedAt: TS() }); rotate(false);
+  await db.collection('lv_runs').doc(run.id).update({ 'ran.entrance': true, startedAt: TS() }); run.ran.entrance = true; status();
+  if (unsubAns) unsubAns(); answers = {};
+  unsubAns = db.collection('lv_answers').where('runId', '==', run.id).onSnapshot(qs => { answers = {}; qs.forEach(d => answers[d.id] = d.data()); renderStage(); });
+  ask(0);
+}
+async function ask(i) {
+  clearTimeout(nextTimer); qi = i;
+  const q = quiz[i], sec = q.sec || set.sec || 30;
+  deadline = Date.now() + sec * 1000;
+  await setLive({ phase: 'question', reveal: null, q: { idx: i, n: quiz.length, choices: q.choices, sec, openedAt: TS() } });
+  q._src = await imgSrc(q.img);
+  tickLoop(() => { if (Date.now() >= deadline) reveal(); });
+}
+async function addTime(s) {
+  if (live.phase === 'question') { deadline += s * 1000; live.q.sec += s; await LIVE_REF.update({ 'q.sec': live.q.sec }); }
+  else if (live.phase === 'form') { deadline += s * 1000; await setLive({ sec: live.sec + s }); }
+  renderStage();
+}
+async function reveal() {
+  clearInterval(tickTimer);
+  if (live.phase !== 'question') return;
+  await setLive({ phase: 'reveal', reveal: { idx: qi, correct: quiz[qi].correct } });
+  renderStage();
+  if ($('auto-next').checked) nextTimer = setTimeout(next, (+$('reveal-sec').value || 5) * 1000);
+}
+function holdOrNext() { if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; renderStage(); } else next(); }
+function next() { clearTimeout(nextTimer); nextTimer = null; if (qi + 1 < quiz.length) ask(qi + 1); else finishQuiz(); }
+async function finishQuiz() {
+  // Each student's own review → lv_results/<runId>_<uid> (they read only theirs)
+  const ents = Object.values(scans), b = db.batch();
+  ents.forEach(s => {
+    const items = quiz.map((q, i) => { const a = answers[`${run.id}_${i}_${s.uid}`]; return { text: q.text, choices: q.choices, correct: q.correct, mine: a ? a.choice : null }; });
+    b.set(db.collection('lv_results').doc(run.id + '_' + s.uid), { uid: s.uid, runId: run.id, date: run.date, className: run.className, items });
+  });
+  await b.commit();
+  await setLive({ phase: 'review', open: false });
+  renderStage();
+}
+async function toggleLateJoin() { await setLive({ open: !live.open }); rotate(live.open); renderStage(); }
+
+// ── ② homework check · ③ exit ticket ─────────────────────────
+async function openForm(step) {
+  if (live && live.runId === (run && run.id) && live.step === step && live.phase === 'form') { stageOn(); return; }
+  if (!await ensureRun()) return;
+  if (live && live.step === 'entrance' && live.phase !== 'review' && live.phase !== 'join' && !confirm('The entrance quiz is still running. Leave it?')) return;
+  let form, sec;
+  if (step === 'hw') {
+    const h = set.hw || {};
+    if (!h.evQ && !h.preview) { toast('This set has no homework check.'); return; }
+    form = { evQ: h.evQ || '', evChoices: h.evChoices || null, evLink: !!h.evLink, preview: h.preview || '', pvQ: h.pvQ || '', pvChoices: h.pvQ ? (h.pvChoices || null) : null };
+    sec = h.sec || 150;
+  } else {
+    const p = ((set.exit || {}).prompts || []).filter(Boolean);
+    if (!p.length) { toast('This set has no exit-ticket prompts.'); return; }
+    form = { prompts: p }; sec = set.exit.sec || 180;
+  }
+  deadline = Date.now() + sec * 1000;
+  await setLive({ runId: run.id, classId: run.classId, className: run.className, step, phase: 'form', open: true,
+    token: rnd(10), prevToken: '', form, openedAt: TS(), sec, q: null, reveal: null }, true);
+  await db.collection('lv_runs').doc(run.id).update({ ['ran.' + step]: true }); run.ran[step] = true; status();
+  watch(step); rotate(true); stageOn();
+  tickLoop(() => { if (Date.now() >= deadline && live.open) closeForm(); });
+}
+async function closeForm(now) {
+  rotate(false);
+  const patch = { open: false };
+  if (now) { patch.sec = Math.max(1, Math.round((Date.now() - (deadline - live.sec * 1000)) / 1000)); deadline = Date.now(); }
+  await setLive(patch); renderStage();
+}
+
+// ── end of class: compute marks ──────────────────────────────
+async function endClass() {
+  if (!run) { const r = await db.collection('lv_runs').doc(cls().id + '_' + today().replace(/-/g, '')).get(); if (!r.exists) { toast('Nothing ran today for this class.'); return; } run = { id: r.id, ...r.data() }; }
+  if (!confirm(`End ${run.className} for today and save marks?`)) return;
+  clearInterval(tickTimer); clearTimeout(nextTimer); rotate(false);
+  if (unsubScans) unsubScans(); if (unsubAns) unsubAns(); unsubScans = unsubAns = null;
+  await setLive({ runId: null, step: 'none', phase: 'closed', open: false }, true);
+  await computeRun(run.id);
+  toast('Saved — see Results.'); stageOff(); running = false; run = null; live = null; status();
+  tab('results');
+}
+async function computeRun(runId) {
+  const r = (await db.collection('lv_runs').doc(runId).get()).data();
+  const s = (await db.collection('lv_sets').doc(r.setId).get()).data() || { quiz: [], hw: {}, exit: { prompts: [] } };
+  const qz = (s.quiz || []).filter(q => q.text), nEx = ((s.exit || {}).prompts || []).filter(Boolean).length;
+  const [sc, an] = await Promise.all([db.collection('lv_scans').where('runId', '==', runId).get(), db.collection('lv_answers').where('runId', '==', runId).get()]);
+  const A = {}; an.forEach(d => A[d.id] = d.data());
+  const startMs = r.startedAt ? r.startedAt.toMillis() : Infinity, rows = {}, uidsBy = {};
+  sc.forEach(d => {
+    const x = d.data(), row = rows[x.studentId] || (rows[x.studentId] = { name: x.name, flags: [] });
+    const k = x.step + ':' + x.studentId; (uidsBy[k] = uidsBy[k] || new Set()).add(x.uid);
+    if (x.step === 'entrance') {
+      row.ent = true; row.entLate = x.at && x.at.toMillis() > startMs;
+      let n = 0, right = 0; qz.forEach((q, i) => { const a = A[`${runId}_${i}_${x.uid}`]; if (a) { n++; if (a.choice === q.correct) right++; } });
+      if (row.entN == null || n > row.entN) { row.entN = n; row.score = right; }
+    } else if (x.step === 'hw') { row.hw = true; if (!row.hwScan || x.done) row.hwScan = x; }
+    else if (x.step === 'exit') { row.exit = true; if (!row.exitScan || x.done) row.exitScan = x; }
+  });
+  Object.entries(uidsBy).forEach(([k, set]) => { if (set.size > 1) rows[k.split(':')[1]].flags.push(k.split(':')[0] + ': ' + set.size + ' phones'); });
+  const ran = r.ran || {}, out = {};
+  Object.entries(rows).forEach(([sid, x]) => {
+    out[sid] = { name: x.name, flags: x.flags,
+      ent: ran.entrance ? (x.ent ? LIVE.markEntrance(x.entN, qz.length) : '\\') : '',
+      score: x.ent ? x.score : null, n: qz.length, late: !!x.entLate,
+      hw: ran.hw ? LIVE.markHw(x.hwScan, s.hw) : '', hwData: x.hwScan && x.hwScan.data || null,
+      exit: ran.exit ? LIVE.markExit(x.exitScan, nEx) : '', exitAns: x.exitScan && x.exitScan.data || null,
+      att: LIVE.attendance(x, ran) };
+  });
+  const perQ = qz.map((q, i) => { const g = Object.values(A).filter(a => a.idx === i); return { text: q.text, answered: g.length, right: g.filter(a => a.choice === q.correct).length }; });
+  await db.collection('lv_runs').doc(runId).update({ summary: { rows: out, perQ, prompts: (s.exit || {}).prompts || [], at: TS() } });
+}
+
+// ── stage rendering ──────────────────────────────────────────
+function stageOn(){ $('stage').classList.add('on'); document.documentElement.requestFullscreen?.().catch(() => {}); renderStage(); }
+function stageOff(){ $('stage').classList.remove('on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function tickLoop(onTick){ clearInterval(tickTimer); tickTimer = setInterval(() => { onTick(); renderTimer(); }, 250); renderStage(); }
+function left() { return Math.max(0, Math.ceil((deadline - Date.now()) / 1000)); }
+function renderTimer(){ const t = $('st-timer'); if (t) { const s = left(); t.textContent = live.phase === 'form' ? Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') : s; } }
+function bar(btns, info = '') {
+  $('st-bar').innerHTML = btns.map(([label, fn, primary]) => `<button class="${primary ? 'primary' : ''}" onclick="${fn}">${label}</button>`).join('')
+    + `<span class="sp"></span><span class="info">${info}</span><button onclick="stageOff()">⤶ Dashboard (Esc)</button>`;
+}
+function bubbles(list, total) {
+  const f = total > 70 ? 11 : total > 45 ? 13 : 16;
+  return `<div class="bubbles" style="--bf:${f}px">` + list.map(s => `<span class="${s.cls || ''}" style="background:${s.color || '#555'};color:${s.cls && s.cls.includes('ghost') ? s.color : '#fff'}">${esc(s.studentId)}</span>`).join('') + '</div>';
+}
+let qrDrawn = '';
+function drawQR() {
+  const box = $('qrbox'); if (!box) return;
+  const url = qrUrl(); if (qrDrawn === url && box.firstChild) return; qrDrawn = url;
+  box.innerHTML = ''; const size = box.dataset.small ? window.innerHeight * .2 : Math.min(window.innerHeight * .55, window.innerWidth * .36);
+  new QRCode(box, { text: url, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
+}
+function renderStage() {
+  if (!$('stage').classList.contains('on') || !live) return;
+  const body = $('st-body'), list = Object.values(scans).sort((a, b) => (a.at?.toMillis?.() || 0) - (b.at?.toMillis?.() || 0));
+  const total = cls().students || list.length;
+  const startMs = live.startedAt && live.startedAt.toMillis ? live.startedAt.toMillis() : Infinity;
+  if (live.step === 'entrance' && live.phase === 'join') {
+    qrDrawn = '';
+    body.innerHTML = `<div class="join"><div class="qr"><div class="t">입장 퀴즈 · Entrance check-in</div><div class="qrbox" id="qrbox"></div><div class="u">${esc(STUDENT_URL.replace(/^https?:\/\//, ''))}</div></div>
+      <div class="people"><div class="count">${list.length} <span>/ ${total}</span></div><div class="sub">Find your ID · 내 학번을 찾으세요</div>${bubbles(list, total)}</div></div>`;
+    drawQR(); bar([['▶ Start quiz', 'startQuiz()', true]], `QR changes every ${TOKEN_SEC}s`);
+  } else if (live.step === 'entrance' && (live.phase === 'question' || live.phase === 'reveal')) {
+    const q = quiz[live.q.idx], rv = live.phase === 'reveal', got = Object.values(answers).filter(a => a.idx === live.q.idx);
+    const cnt = [0,1,2,3].map(i => got.filter(a => a.choice === i).length);
+    body.innerHTML = `<div class="q-wrap"><div class="q-top"><span>Q${live.q.idx + 1} / ${live.q.n}</span><span>${got.length} / ${list.length} answered</span><span class="timer-big" id="st-timer">${rv ? '✓' : left()}</span></div>
+      ${live.open ? '<div style="position:absolute;right:3vw;top:12vh;text-align:center;font-size:1.8vh;color:#b9b9b2"><div class="qrbox" id="qrbox" data-small="1" style="background:#fff;padding:8px;border-radius:8px"></div>late check-in</div>' : ''}
+      <div class="q-text">${esc(q.text)}</div>
+      <div class="q-mid">${q._src ? `<div class="q-img"><img src="${esc(q._src)}" alt=""></div>` : ''}<div class="q-ans">${q.choices.map((c, i) => c === '' ? '' :
+        `<div style="background:${LIVE.ANSWERS[i].color}" class="${rv ? (i === q.correct ? 'right' : 'dim') : ''}"><span class="sym">${LIVE.ANSWERS[i].sym}</span><span>${esc(c)}</span>${rv ? `<span class="cnt">${cnt[i]}</span>` : ''}</div>`).join('')}</div></div></div>`;
+    bar(rv ? [[nextTimer ? '⏸ Hold' : (live.q.idx + 1 < live.q.n ? 'Next ▶' : 'Finish ▶'), 'holdOrNext()', true]]
+           : [['+10s', 'addTime(10)'], ['Time up now ▶', 'deadline=Date.now()', true]],
+        `<button onclick="toggleLateJoin()" style="margin-right:6px">${live.open ? '🔒 Close late joining' : 'Let a late student in'}</button>`);
+    if (live.open) { qrDrawn = ''; drawQR(); }
+  } else if (live.step === 'entrance' && live.phase === 'review') {
+    const per = quiz.map((q, i) => { const g = Object.values(answers).filter(a => a.idx === i); return { q, n: g.length, r: g.filter(a => a.choice === q.correct).length }; });
+    body.innerHTML = `<div class="review"><h2>Done · 끝!</h2><p>Check your phone for your own review · 휴대폰에서 내 복습을 확인하세요</p>${per.map((x, i) => {
+      const pct = x.n ? Math.round(100 * x.r / x.n) : 0;
+      return `<div class="rq"><span>Q${i+1}</span><span class="bar"><i class="${pct < 50 ? 'low' : ''}" style="width:${pct}%"></i></span><span class="pct">${pct}%</span><span class="txt">${esc(x.q.text)}</span></div>`; }).join('')}</div>`;
+    bar([['② Homework check', "openForm('hw')", true], ['③ Exit ticket', "openForm('exit')"]], 'Red bars = re-teach next week');
+  } else if (live.phase === 'form') {
+    const hw = live.step === 'hw', done = list.filter(s => s.done).length;
+    qrDrawn = '';
+    body.innerHTML = `<div class="join"><div class="qr"><div class="t">${hw ? '과제 체크 · Homework check' : '나가기 전에 · Exit ticket'}</div>${live.open ? '<div class="qrbox" id="qrbox"></div>' : '<div class="t" style="font-size:5vh">Closed · 마감</div>'}
+      <div class="u">${esc(STUDENT_URL.replace(/^https?:\/\//, ''))}</div></div>
+      <div class="people form-pane"><div class="row" style="justify-content:space-between;align-items:baseline"><div class="count">${done} <span>submitted · ${list.length} scanned / ${total}</span></div><div class="timer-big" id="st-timer"></div></div>
+      <div class="sub">${hw ? 'Last week + this week — on your phone · 휴대폰에서' : 'No right answers — your own words · 정답 없음, 내 말로'}</div>
+      ${bubbles(list.map(s => ({ ...s, cls: s.done ? '' : 'ghost' })), total)}</div></div>`;
+    drawQR(); renderTimer();
+    bar(live.open ? [['+30s', 'addTime(30)'], ['Close now', 'closeForm(true)', true]] : [[hw ? '③ Exit ticket' : '■ End class', hw ? "openForm('exit')" : 'endClass()', true]], `QR changes every ${TOKEN_SEC}s`);
+  }
+}
+document.addEventListener('keydown', e => {
+  if (!$('stage').classList.contains('on')) return;
+  if (e.key === 'Escape') stageOff();
+  if (e.key === ' ') { e.preventDefault(); const b = document.querySelector('#st-bar button.primary'); if (b) b.click(); }
+});
+
+// ═════════════════════════════════════════════════════════════
+//  RESULTS
+// ═════════════════════════════════════════════════════════════
+let runs = [], cur = null;
+async function loadRuns() {
+  const qs = await db.collection('lv_runs').where('classId', '==', cls().id).get();
+  runs = qs.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.date.localeCompare(b.date));
+  $('run-list').innerHTML = runs.map(r => `<button class="${cur && cur.id === r.id ? 'on' : ''}" onclick="showRun('${r.id}')">${mmdd(r.date)} · W${r.week}${r.summary ? '' : ' ⚠'}</button>`).join('') || '<span class="muted small">No class days yet.</span>';
+  if (cur) { cur = runs.find(r => r.id === cur.id) || null; if (cur) drawRun(); else $('res-card').style.display = 'none'; }
+}
+function showRun(id){ cur = runs.find(r => r.id === id); loadRuns(); }
+async function recompute(){ if (!cur) return; await computeRun(cur.id); toast('Recomputed (your manual changes are kept)'); loadRuns(); }
+function roster() { const m = {}; runs.forEach(r => Object.entries((r.summary || {}).rows || {}).forEach(([sid, x]) => m[sid] = m[sid] || x.name)); return m; }
+function rowFor(r, sid) {
+  const ran = r.ran || {}, x = ((r.summary || {}).rows || {})[sid], o = (r.over || {})[sid] || {};
+  const base = x || { name: '', ent: ran.entrance ? '\\' : '', hw: ran.hw ? '\\' : '', exit: ran.exit ? '\\' : '', att: 'absent', score: null, n: 0, flags: [] };
+  return { ...base, ent: o.ent ?? base.ent, hw: o.hw ?? base.hw, exit: o.exit ?? base.exit, att: o.att ?? base.att, _over: o };
+}
+function drawRun() {
+  const r = cur; $('res-card').style.display = '';
+  $('res-title').textContent = `${mmdd(r.date)} · week ${r.week}`;
+  if (!r.summary) { $('res-table').innerHTML = '<p class="muted">Not computed yet (class not ended). Press <b>Recompute from scans</b>.</p>'; return; }
+  const ran = r.ran || {}, ros = roster(), prompts = r.summary.prompts || [];
+  const ids = Object.keys(ros).sort();
+  const cols = [ran.entrance && 'ent', ran.hw && 'hw', ran.exit && 'exit'].filter(Boolean), label = { ent: 'Entrance', hw: 'Homework', exit: 'Exit' };
+  const count = {}; ids.forEach(sid => { const a = rowFor(r, sid).att; count[a] = (count[a] || 0) + 1; });
+  $('res-table').innerHTML = `<p class="small" style="margin-bottom:.5rem">${Object.entries(count).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>
+    <table><tr><th>ID</th><th>Name</th>${cols.map(c => `<th>${label[c]}</th>`).join('')}<th>Attendance</th><th>Quiz (you only)</th><th>Details</th></tr>` + ids.map(sid => {
+    const x = rowFor(r, sid);
+    const hd = x.hwData ? `hw: ${esc(x.hwData.sub || '')}${x.hwData.ev != null ? ' · evidence: ' + esc(x.hwData.ev) : ''}${x.hwData.link ? ` · <a href="${esc(x.hwData.link)}" target="_blank" rel="noopener">link</a>` : ''}${x.hwData.pv != null ? ' · preview: ' + esc(x.hwData.pv) : ''}` : '';
+    const ex = x.exitAns ? `<details><summary>exit ticket</summary>${prompts.map((p, i) => x.exitAns['a' + i] ? `<div class="ex-ans">${esc(x.exitAns['a' + i])}</div>` : '').join('')}</details>` : '';
+    return `<tr class="att-${x.att}"><td>${esc(sid)}</td><td>${esc(x.name || ros[sid])}${(x.flags || []).map(f => `<span class="flag">${esc(f)}</span>`).join('')}</td>
+      ${cols.map(c => `<td class="m ${x._over[c] != null ? 'over' : ''}" onclick="cycle('${sid}','${c}')">${esc(x[c])}</td>`).join('')}
+      <td class="att" onclick="cycle('${sid}','att')">${x.att}</td>
+      <td>${x.score != null ? x.score + ' / ' + x.n : ''}</td><td class="small">${hd}${ex}</td></tr>`;
+  }).join('') + '</table>';
+}
+async function cycle(sid, key) {
+  const x = rowFor(cur, sid);
+  const order = key === 'att' ? ['present', 'late', 'left', 'late+left', 'absent'] : ['o', '~', '\\'];
+  const v = order[(order.indexOf(x[key]) + 1) % order.length];
+  await db.collection('lv_runs').doc(cur.id).update({ [`over.${sid}.${key}`]: v });
+  cur.over = cur.over || {}; cur.over[sid] = { ...(cur.over[sid] || {}), [key]: v }; drawRun();
+}
+function exportHw() {
+  const ros = roster(), ids = Object.keys(ros).sort(), head = ['id', 'name'], keys = [];
+  runs.forEach(r => { const ran = r.ran || {}; [['ent', 'entrance', 'quiz'], ['hw', 'hw', 'homework'], ['exit', 'exit', 'exit']].forEach(([k, rk, lab]) => { if (ran[rk] && r.summary) { head.push(`${mmdd(r.date)} ${lab}`); keys.push([r, k]); } }); });
+  download(`live-homework_${cls().id}.csv`, [head, ...ids.map(sid => [sid, ros[sid], ...keys.map(([r, k]) => rowFor(r, sid)[k] || '\\')])]);
+}
+function exportAtt() {
+  // same symbols as /attend/'s gradebook: . present · x late · e left early · / absent
+  const sym = { present: '.', late: 'x', left: 'e', 'late+left': 'x', absent: '/' };
+  const ros = roster(), ids = Object.keys(ros).sort(), rs = runs.filter(r => r.summary);
+  download(`live-attendance_${cls().id}.csv`, [['id', 'name', ...rs.map(r => mmdd(r.date))], ...ids.map(sid => [sid, ros[sid], ...rs.map(r => sym[rowFor(r, sid).att])])]);
+}
+function exportScores() {
+  const ros = roster(), ids = Object.keys(ros).sort(), rs = runs.filter(r => r.summary && (r.ran || {}).entrance);
+  download(`live-quiz-scores_${cls().id}.csv`, [['id', 'name', ...rs.map(r => `${mmdd(r.date)} (of ${((r.summary.perQ) || []).length})`)],
+    ...ids.map(sid => [sid, ros[sid], ...rs.map(r => { const x = (r.summary.rows || {})[sid]; return x && x.score != null ? x.score : ''; })])]);
+}
+function exportExit() {
+  if (!cur || !cur.summary) return;
+  const p = cur.summary.prompts || [], rows = cur.summary.rows || {};
+  download(`live-exit_${cls().id}_${cur.date}.csv`, [['id', 'name', 'mark', ...p], ...Object.keys(rows).sort().filter(sid => rows[sid].exitAns).map(sid => {
+    const x = rowFor(cur, sid); return [sid, x.name, x.exit, ...p.map((_, i) => rows[sid].exitAns['a' + i] || '')]; })]);
+}
+</script>
+</body>
+</html>

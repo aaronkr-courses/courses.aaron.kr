@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>수업 체크 · Live check-in</title>
+<!-- Same Firebase project + config as /attend/ and /feedback/ (generated at build time by deploy.yml) -->
+<script src="../attend/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="live-common.js"></script>
+<style>
+:root{--bg:#F5F5F2;--surface:#FFF;--text:#2C2C2A;--muted:#888780;--border:#D3D1C7;
+  --teal:#0F6E56;--teal-lt:#E1F5EE;--red:#993C1D;--red-lt:#FAECE7;--amber:#854F0B;--amber-lt:#FAEEDA;--r:12px;--rs:8px}
+body.dark{--bg:#1c1c1a;--surface:#262624;--text:#ecebe6;--muted:#a3a29b;--border:#44433f;--teal-lt:#123b31;--red-lt:#3d2219;--amber-lt:#3b2c12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;display:flex;justify-content:center;padding:62px 1rem 1.5rem}
+.topbar{position:fixed;top:0;left:0;right:0;height:48px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 1rem;z-index:5}
+.topbar h2{font-size:15px}.tb-btn{border:1px solid var(--border);background:none;border-radius:var(--rs);padding:4px 9px;font-size:15px;color:var(--text);cursor:pointer}
+.card{width:100%;max-width:480px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem 1.25rem;align-self:flex-start}
+.state{display:none}.state.on{display:block}
+h1{font-size:19px;margin-bottom:4px}.sub{font-size:13px;color:var(--muted);line-height:1.55}
+.box{text-align:center;padding:1.6rem 1rem;background:var(--bg);border-radius:var(--rs)}
+.box .icon{font-size:36px;margin-bottom:.4rem}.box h2{font-size:16px;margin-bottom:5px}.box p{font-size:13px;color:var(--muted);line-height:1.6}
+.box.ok{background:var(--teal-lt)}.box.ok h2,.box.ok p{color:var(--teal)}
+.box.err{background:var(--red-lt)}.box.err h2,.box.err p{color:var(--red)}
+body.dark .box.ok h2,body.dark .box.ok p{color:#7fd6b8}body.dark .box.err h2,body.dark .box.err p{color:#f0a58c}
+.field{margin:.9rem 0}label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+input[type=text],input[type=url],textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--rs);
+  font-size:16px;font-family:inherit;background:var(--surface);color:var(--text)}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+.btn{width:100%;padding:13px;border:none;border-radius:var(--rs);background:var(--teal);color:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:.6rem}
+.btn:disabled{background:var(--muted)}.btn.ghost{background:none;color:var(--teal);border:1px solid var(--border)}
+.colors{display:flex;flex-wrap:wrap;gap:8px}
+.colors button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.colors button.sel{border-color:var(--text);transform:scale(1.08)}
+.me-chip{display:inline-block;padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;font-family:monospace;font-size:15px}
+.timer{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:.8rem}
+.timer b{font-family:monospace;font-size:18px;color:var(--text)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answers button{min-height:110px;border:none;border-radius:var(--r);color:#fff;font-size:17px;font-weight:700;cursor:pointer;
+  padding:10px;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;word-break:break-word}
+.answers button .sym{font-size:26px;line-height:1}.answers button:disabled{opacity:.35}
+.answers button.mine{opacity:1;outline:4px solid var(--text);outline-offset:2px}
+.choice-list button{display:block;width:100%;text-align:left;padding:11px 12px;margin-bottom:7px;border:1px solid var(--border);
+  border-radius:var(--rs);background:var(--surface);color:var(--text);font-size:15px;font-family:inherit;cursor:pointer}
+.choice-list button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px 4px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface);
+  color:var(--text);font-size:14px;font-family:inherit;cursor:pointer}.seg button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.preview{white-space:pre-wrap;background:var(--bg);border-left:4px solid var(--teal);padding:10px 12px;border-radius:var(--rs);font-size:14px;line-height:1.55}
+.section{border-top:1px solid var(--border);margin-top:1.1rem;padding-top:1rem}
+.section h3{font-size:14px;margin-bottom:.4rem}
+.nudge{display:none;background:var(--amber-lt);color:var(--amber);border-radius:var(--rs);padding:10px 12px;font-size:13px;line-height:1.5;margin-top:.6rem}
+body.dark .nudge{color:#f3c77a}
+.err-box{display:none;background:var(--red-lt);color:var(--red);border-radius:var(--rs);padding:9px 12px;font-size:13px;margin-top:.6rem}
+.rv{border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;margin-bottom:8px}
+.rv.right{border-left:5px solid #1D9E75}.rv.wrong{border-left:5px solid #D85A30}.rv.none{border-left:5px solid var(--muted)}
+.rv .q{font-size:14px;font-weight:600;margin-bottom:5px;line-height:1.45;white-space:pre-wrap}
+.rv .a{font-size:13px;line-height:1.55}.rv .a span{color:var(--muted)}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:1rem;line-height:1.5}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="topbar"><h2 id="top-title">수업 체크 · Check-in</h2><button class="tb-btn" id="theme-toggle" onclick="toggleTheme()">🌙</button></div>
+
+<div class="card">
+  <div class="state on" id="s-loading"><div class="box"><div class="icon">⏳</div><h2>연결 중… · Connecting…</h2></div></div>
+
+  <div class="state" id="s-error"><div class="box err"><div class="icon">⚠️</div><h2 id="err-title"></h2><p id="err-text"></p></div>
+    <button class="btn ghost" onclick="location.reload()">다시 시도 · Try again</button></div>
+
+  <div class="state" id="s-closed"><div class="box"><div class="icon">🕒</div><h2 id="closed-title">지금은 열린 체크가 없습니다<br>Nothing is open right now</h2>
+    <p id="closed-text">화면에 QR 코드가 나오면 다시 스캔하세요.<br>Scan again when the QR code is on the screen.</p></div>
+    <p class="small"><a href="?me=1">내 지난 퀴즈 결과 · My past quiz reviews</a></p></div>
+
+  <!-- identity -->
+  <div class="state" id="s-join">
+    <h1 id="join-title"></h1><p class="sub" id="join-sub"></p>
+    <form onsubmit="doJoin(event)">
+      <div class="field"><label for="sid">학번 · Student ID</label><input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="20" required></div>
+      <div class="field"><label for="sname">이름 · Name</label><input type="text" id="sname" autocomplete="name" maxlength="40" required></div>
+      <div class="field" id="color-field"><label>내 색깔 · My color</label><div class="colors" id="colors"></div>
+        <div class="hint">화면에서 내 학번을 찾기 쉽게 · So you can find your ID on the screen</div></div>
+      <div class="err-box" id="join-err"></div>
+      <button class="btn" id="join-btn" type="submit">들어가기 · Check in</button>
+    </form>
+  </div>
+
+  <!-- entrance quiz -->
+  <div class="state" id="s-wait"><div class="box ok"><div class="icon">✅</div><h2>체크인 완료 · You're in</h2>
+    <p>화면을 보세요. 문제는 화면에만 나옵니다.<br>Watch the screen — the questions appear there, not on your phone.</p></div>
+    <p class="small"><span class="me-chip" id="me-chip"></span></p></div>
+
+  <div class="state" id="s-q">
+    <div class="timer"><span id="q-num"></span><b id="q-timer"></b></div>
+    <div class="answers" id="answers"></div>
+    <p class="small">문제는 화면을 보세요 · Read the question on the screen. One tap — no changes.</p>
+  </div>
+
+  <div class="state" id="s-reveal"><div class="box" id="reveal-box"><div class="icon" id="reveal-icon"></div><h2 id="reveal-title"></h2><p id="reveal-text"></p></div></div>
+
+  <div class="state" id="s-review">
+    <h1>오늘의 복습 · Your review</h1>
+    <p class="sub" id="review-sub"></p>
+    <div id="review-list" style="margin-top:1rem"></div>
+    <p class="small">틀린 문제를 다시 공부하세요 — 비슷한 문제가 시험에 나올 수 있습니다.<br>Study the ones you missed — similar questions may be on the test.<br>
+      <a href="?me=1">지난 결과 모두 보기 · All my past reviews</a></p>
+  </div>
+
+  <!-- homework check -->
+  <div class="state" id="s-hw">
+    <div class="timer"><span>과제 체크 · Homework check</span><b id="hw-timer"></b></div>
+    <form onsubmit="doHw(event)">
+      <h3 style="font-size:15px">1 · 지난주 과제 · Last week's homework</h3>
+      <div class="field"><label>제출했나요? · Did you submit it?</label>
+        <div class="seg" id="hw-sub">
+          <button type="button" data-v="yes">예 · Yes</button><button type="button" data-v="part">일부 · Partly</button><button type="button" data-v="no">아니요 · No</button></div></div>
+      <div class="field" id="ev-field"><label id="ev-q"></label><div id="ev-input"></div></div>
+      <div class="field" id="link-field" style="display:none"><label for="hw-link">제출 링크 · Link to your submission <span style="font-weight:400;color:var(--muted)">(GitHub / Classroom)</span></label>
+        <input type="url" id="hw-link" maxlength="300" placeholder="https://"></div>
+      <div class="section" id="pv-section">
+        <h3>2 · 이번 주 과제 · This week</h3>
+        <div class="preview" id="pv-text"></div>
+        <div class="field" id="pv-field"><label id="pv-q"></label><div id="pv-input"></div></div>
+      </div>
+      <div class="err-box" id="hw-err"></div>
+      <button class="btn" id="hw-btn" type="submit">제출 · Submit</button>
+    </form>
+  </div>
+
+  <!-- exit ticket -->
+  <div class="state" id="s-exit">
+    <div class="timer"><span>나가기 전에 · Exit ticket</span><b id="exit-timer"></b></div>
+    <p class="sub" style="margin-bottom:.4rem">정답은 없습니다. 내 생각을 내 말로 쓰세요 — 솔직한 "잘 모르겠어요, 왜냐하면…"도 좋습니다.<br>
+      There are no right answers. Write what <b>you</b> actually think, in your own words — an honest "I'm not sure, because…" is a great answer.</p>
+    <form onsubmit="doExit(event)">
+      <div id="exit-fields"></div>
+      <div class="nudge" id="exit-nudge">한 문장만 더 써 볼까요? 왜 그런지, 또는 예를 하나 들어 보세요.<br>
+        Can you add one more sentence — <b>why</b>, or an example? Then submit again.</div>
+      <div class="err-box" id="exit-err"></div>
+      <button class="btn" id="exit-btn" type="submit">제출 · Submit</button>
+    </form>
+  </div>
+
+  <div class="state" id="s-done"><div class="box ok"><div class="icon">🙌</div><h2 id="done-title">제출 완료 · Submitted</h2><p id="done-text"></p></div></div>
+
+  <div class="state" id="s-past"><h1>내 지난 복습 · My past reviews</h1>
+    <p class="sub">이 휴대폰에서 푼 퀴즈만 보입니다 · Only quizzes taken on this phone.</p>
+    <div id="past-list" style="margin-top:1rem"></div></div>
+</div>
+
+<script>
+function toggleTheme(){const d=document.body.classList.toggle('dark');document.getElementById('theme-toggle').textContent=d?'☀️':'🌙';localStorage.setItem('attend-theme',d?'dark':'light');}
+if(localStorage.getItem('attend-theme')==='dark'){document.body.classList.add('dark');document.getElementById('theme-toggle').textContent='☀️';}
+
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth(), db = firebase.firestore();
+const params = new URLSearchParams(location.search);
+const token = (params.get('t') || '').trim();
+const TS = () => firebase.firestore.FieldValue.serverTimestamp();
+
+let uid = null, L = null, scan = null, scanId = null, tick = null;
+let me = JSON.parse(localStorage.getItem('live-me') || '{}');
+let answered = {};           // `${runId}_${idx}` → choice, for this device
+let hwSub = '', evPick = null, pvPick = null, exitNudged = false, formKey = '';
+
+const show = s => document.querySelectorAll('.state').forEach(el => el.classList.toggle('on', el.id === 's-' + s));
+function fail(t, x){ document.getElementById('err-title').innerHTML = t; document.getElementById('err-text').innerHTML = x; show('error'); }
+function errTxt(step, e){ return LIVE.esc((e && (e.code || e.message)) || String(e)) + `<br><span style="font-size:11px">[${step} · ${(uid||'------').slice(0,6)}]</span>`; }
+async function withRetry(fn){ try { return await fn(); } catch(e){ if(!/permission/i.test((e&&(e.code+' '+e.message))||'')||!auth.currentUser) throw e; await auth.currentUser.getIdToken(true); return await fn(); } }
+const secsLeft = (openedAt, sec) => openedAt ? Math.max(0, Math.ceil((openedAt.toMillis() + sec*1000 - Date.now())/1000)) : sec;
+
+// ── boot ────────────────────────────────────────────────────────
+const stop = auth.onAuthStateChanged(async user => {
+  if (!user) { auth.signInAnonymously().catch(e => fail('로그인 실패 · Sign-in failed', errTxt('auth', e))); return; }
+  stop(); uid = user.uid;
+  try { await user.getIdToken(true); }
+  catch (e) { try { await auth.signOut(); } catch(_){} auth.signInAnonymously().then(() => location.reload()).catch(e2 => fail('로그인 실패 · Sign-in failed', errTxt('token', e2))); return; }
+  if (params.get('me')) { showPast(); return; }
+  db.collection('lv_live').doc('current').onSnapshot(s => { L = s.exists ? s.data() : null; route(); },
+    e => fail('연결 오류 · Connection error', errTxt('live', e)));
+});
+
+// ── state machine: everything follows lv_live/current ───────────
+async function route() {
+  clearInterval(tick);
+  if (!L || !L.runId || L.step === 'none') { show('closed'); return; }
+  document.getElementById('top-title').textContent = L.className || 'Check-in';
+  const id = L.runId + '_' + L.step + '_' + uid;
+  if (scanId !== id) {
+    scanId = id; scan = null;
+    try { const s = await withRetry(() => db.collection('lv_scans').doc(id).get()); if (s.exists) scan = s.data(); }
+    catch (e) { fail('연결 오류 · Connection error', errTxt('scan', e)); return; }
+  }
+  if (!scan) {
+    if (!L.open) { closedMsg(); return; }
+    if (!token) { fail('QR 코드로 접속하세요 · Scan the QR code', '화면의 QR 코드를 스캔하세요.<br>Scan the QR code on the screen.'); return; }
+    showJoin(); return;
+  }
+  if (L.step === 'entrance') return routeQuiz();
+  if (scan.done) { showDone(); return; }
+  if (L.step === 'hw')   return showHw();
+  if (L.step === 'exit') return showExit();
+}
+function closedMsg() {
+  const late = L.step === 'entrance';
+  document.getElementById('closed-title').innerHTML = late ? '체크인이 마감되었습니다<br>Check-in has closed' : '지금은 열린 체크가 없습니다<br>Nothing is open right now';
+  document.getElementById('closed-text').innerHTML = late ? '늦게 왔다면 수업 후 교수님께 말씀하세요.<br>If you arrived late, talk to the professor after class.'
+                                                          : '화면에 QR 코드가 나오면 다시 스캔하세요.<br>Scan again when the QR code is on the screen.';
+  show('closed');
+}
+
+// ── join ────────────────────────────────────────────────────────
+function showJoin() {
+  const titles = { entrance: ['입장 퀴즈 체크인', 'Entrance check-in'], hw: ['과제 체크', 'Homework check'], exit: ['나가기 전 체크', 'Exit ticket'] }[L.step];
+  document.getElementById('join-title').textContent = titles[0] + ' · ' + titles[1];
+  document.getElementById('join-sub').textContent = L.className || '';
+  document.getElementById('sid').value = me.studentId || '';
+  document.getElementById('sname').value = me.name || '';
+  document.getElementById('color-field').style.display = L.step === 'entrance' ? '' : 'none';
+  if (!me.color) me.color = LIVE.BUBBLES[Math.floor(Math.random() * LIVE.BUBBLES.length)];
+  document.getElementById('colors').innerHTML = LIVE.BUBBLES.map(c =>
+    `<button type="button" style="background:${c}" class="${c===me.color?'sel':''}" onclick="pickColor('${c}')" aria-label="color ${c}"></button>`).join('');
+  show('join');
+}
+function pickColor(c){ me.color = c; document.querySelectorAll('#colors button').forEach(b => b.classList.toggle('sel', b.style.background && b.getAttribute('onclick').includes(c))); }
+async function doJoin(e) {
+  e.preventDefault();
+  const sid = document.getElementById('sid').value.trim(), name = document.getElementById('sname').value.trim();
+  const err = document.getElementById('join-err'); err.style.display = 'none';
+  if (!/^[A-Za-z0-9-]{4,20}$/.test(sid)) { err.textContent = '학번을 확인하세요 · Check your student ID'; err.style.display = 'block'; return; }
+  me = { studentId: sid, name, color: me.color }; localStorage.setItem('live-me', JSON.stringify(me));
+  const btn = document.getElementById('join-btn'); btn.disabled = true;
+  const doc = { runId: L.runId, step: L.step, uid, studentId: sid, name, color: me.color || '', token, done: false, at: TS() };
+  try { await withRetry(() => db.collection('lv_scans').doc(scanId).set(doc)); scan = doc; route(); }
+  catch (ex) {
+    err.innerHTML = /permission/i.test(ex.code + ex.message)
+      ? 'QR 코드가 바뀌었거나 마감되었습니다. 화면의 QR을 다시 스캔하세요.<br>The QR code changed or check-in closed — scan the screen again.'
+      : errTxt('join', ex);
+    err.style.display = 'block';
+  } finally { btn.disabled = false; }
+}
+
+// ── entrance quiz ───────────────────────────────────────────────
+function routeQuiz() {
+  const chip = document.getElementById('me-chip'); chip.textContent = scan.studentId; chip.style.background = scan.color || '#555';
+  if (L.phase === 'question' && L.q) return showQuestion();
+  if (L.phase === 'reveal' && L.reveal) return showReveal();
+  if (L.phase === 'review') return showReview();
+  show('wait');
+}
+function showQuestion() {
+  const q = L.q, key = L.runId + '_' + q.idx, mine = answered[key];
+  document.getElementById('q-num').textContent = `${q.idx + 1} / ${q.n}`;
+  document.getElementById('answers').innerHTML = q.choices.map((c, i) => c === '' ? '' :
+    `<button style="background:${LIVE.ANSWERS[i].color}" ${mine != null ? 'disabled' : ''} class="${mine===i?'mine':''}" onclick="answer(${i})">
+       <span class="sym">${LIVE.ANSWERS[i].sym}</span>${L.phoneText === false ? '' : LIVE.esc(c)}</button>`).join('');
+  const t = () => { const s = secsLeft(q.openedAt, q.sec); document.getElementById('q-timer').textContent = s + 's';
+    if (s <= 0) document.querySelectorAll('#answers button').forEach(b => b.disabled = true); };
+  t(); tick = setInterval(t, 250);
+  show('q');
+}
+async function answer(i) {
+  const q = L.q, key = L.runId + '_' + q.idx;
+  if (answered[key] != null) return;
+  answered[key] = i; showQuestion();
+  try {
+    await withRetry(() => db.collection('lv_answers').doc(key + '_' + uid).set({ runId: L.runId, idx: q.idx, uid, choice: i, at: TS() }));
+  } catch (e) {
+    answered[key] = 'late';
+    document.getElementById('q-num').textContent = '⏱ 시간 초과 · Too late';
+  }
+}
+function showReveal() {
+  const r = L.reveal, mine = answered[L.runId + '_' + r.idx], box = document.getElementById('reveal-box');
+  const right = mine === r.correct, none = mine == null || mine === 'late';
+  box.className = 'box ' + (none ? '' : right ? 'ok' : 'err');
+  document.getElementById('reveal-icon').textContent = none ? '⏱' : right ? '🎯' : '📝';
+  document.getElementById('reveal-title').innerHTML = none ? '답하지 못했어요 · No answer' : right ? '맞았어요 · Got it' : '아직이에요 · Not yet';
+  document.getElementById('reveal-text').innerHTML = `정답 · Answer: <b style="color:${LIVE.ANSWERS[r.correct].color}">${LIVE.ANSWERS[r.correct].sym} ${LIVE.esc(L.q ? L.q.choices[r.correct] : '')}</b>`;
+  show('reveal');
+}
+async function showReview() {
+  try {
+    const s = await withRetry(() => db.collection('lv_results').doc(L.runId + '_' + uid).get());
+    if (!s.exists) { show('wait'); return; }
+    renderReview(s.data(), 'review-list', 'review-sub'); show('review');
+  } catch (e) { fail('연결 오류 · Connection error', errTxt('review', e)); }
+}
+function renderReview(r, listId, subId) {
+  const right = r.items.filter(it => it.mine === it.correct).length;
+  if (subId) document.getElementById(subId).innerHTML = `${right} / ${r.items.length} — 점수가 아니라 공부할 목록입니다 · not a grade, a study list.`;
+  document.getElementById(listId).innerHTML = r.items.map((it, i) => {
+    const cls = it.mine == null ? 'none' : it.mine === it.correct ? 'right' : 'wrong';
+    const mark = cls === 'right' ? '✅' : cls === 'wrong' ? '❌' : '⏱';
+    return `<div class="rv ${cls}"><div class="q">${mark} ${i + 1}. ${LIVE.esc(it.text)}</div><div class="a">
+      ${it.mine == null ? '<span>답 없음 · no answer</span><br>' : cls === 'wrong' ? `<span>내 답 · mine:</span> ${LIVE.esc(it.choices[it.mine])}<br>` : ''}
+      <span>정답 · answer:</span> <b>${LIVE.esc(it.choices[it.correct])}</b></div></div>`;
+  }).join('');
+}
+async function showPast() {
+  try {
+    const qs = await withRetry(() => db.collection('lv_results').where('uid', '==', uid).get());
+    const rows = qs.docs.map(d => d.data()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    document.getElementById('past-list').innerHTML = rows.length ? rows.map((r, i) =>
+      `<h3 style="font-size:14px;margin:1rem 0 .5rem">${LIVE.esc(r.date || '')} · ${LIVE.esc(r.className || '')}</h3><div id="past-${i}"></div>`).join('')
+      : '<div class="box"><p>아직 없습니다 · Nothing yet.</p></div>';
+    rows.forEach((r, i) => renderReview(r, 'past-' + i));
+    show('past');
+  } catch (e) { fail('연결 오류 · Connection error', errTxt('past', e)); }
+}
+
+// ── homework check ─────────────────────────────────────────────
+function choiceList(id, choices, onPick) {
+  return `<div class="choice-list" id="${id}">` + choices.map((c, i) => c === '' ? '' :
+    `<button type="button" data-i="${i}" onclick="${onPick}(${i})">${LIVE.ANSWERS[i].sym} ${LIVE.esc(c)}</button>`).join('') + '</div>';
+}
+function showHw() {
+  const f = L.form || {}, key = L.runId + '_hw';
+  if (formKey !== key) {
+    formKey = key; hwSub = ''; evPick = null; pvPick = null;
+    document.querySelectorAll('#hw-sub button').forEach(b => { b.classList.remove('sel'); b.onclick = () => { hwSub = b.dataset.v; document.querySelectorAll('#hw-sub button').forEach(x => x.classList.toggle('sel', x === b)); }; });
+    document.getElementById('ev-field').style.display = f.evQ ? '' : 'none';
+    document.getElementById('ev-q').textContent = f.evQ || '';
+    document.getElementById('ev-input').innerHTML = f.evChoices ? choiceList('ev-list', f.evChoices, 'pickEv')
+      : '<textarea id="ev-text" maxlength="1000" placeholder="직접 입력 · type it yourself"></textarea>';
+    noPaste(document.getElementById('ev-text'));
+    document.getElementById('link-field').style.display = f.evLink ? '' : 'none';
+    document.getElementById('pv-section').style.display = (f.preview || f.pvQ) ? '' : 'none';
+    document.getElementById('pv-text').textContent = f.preview || '';
+    document.getElementById('pv-field').style.display = f.pvQ ? '' : 'none';
+    document.getElementById('pv-q').textContent = f.pvQ || '';
+    document.getElementById('pv-input').innerHTML = f.pvQ ? (f.pvChoices ? choiceList('pv-list', f.pvChoices, 'pickPv') : '<input type="text" id="pv-text-in" maxlength="300">') : '';
+  }
+  timer('hw-timer'); show('hw');
+}
+function pickEv(i){ evPick = i; document.querySelectorAll('#ev-list button').forEach(b => b.classList.toggle('sel', +b.dataset.i === i)); }
+function pickPv(i){ pvPick = i; document.querySelectorAll('#pv-list button').forEach(b => b.classList.toggle('sel', +b.dataset.i === i)); }
+async function doHw(e) {
+  e.preventDefault();
+  const f = L.form || {}, err = document.getElementById('hw-err'); err.style.display = 'none';
+  const ev = f.evChoices ? evPick : (document.getElementById('ev-text') || {}).value?.trim() || '';
+  const pv = f.pvChoices ? pvPick : (document.getElementById('pv-text-in') || {}).value?.trim() || '';
+  const miss = !hwSub ? '제출 여부를 고르세요 · Choose Yes / Partly / No'
+    : (f.evQ && (ev === null || ev === '')) ? '1번 질문에 답하세요 · Answer the question about last week'
+    : (f.pvQ && (pv === null || pv === '')) ? '2번 질문에 답하세요 · Answer the question about this week' : '';
+  if (miss) { err.textContent = miss; err.style.display = 'block'; return; }
+  const data = { sub: hwSub };
+  if (f.evQ) data.ev = String(ev);
+  if (f.evLink) data.link = document.getElementById('hw-link').value.trim().slice(0, 300);
+  if (f.pvQ) data.pv = String(pv);
+  await finish(data, 'hw-btn', err);
+}
+
+// ── exit ticket ────────────────────────────────────────────────
+function showExit() {
+  const f = L.form || {}, key = L.runId + '_exit';
+  if (formKey !== key) {
+    formKey = key; exitNudged = false;
+    document.getElementById('exit-nudge').style.display = 'none';
+    document.getElementById('exit-fields').innerHTML = (f.prompts || []).map((p, i) =>
+      `<div class="field"><label for="ex${i}">${LIVE.esc(p)}</label><textarea id="ex${i}" maxlength="2000"></textarea></div>`).join('');
+    (f.prompts || []).forEach((_, i) => noPaste(document.getElementById('ex' + i)));
+  }
+  timer('exit-timer'); show('exit');
+}
+async function doExit(e) {
+  e.preventDefault();
+  const n = ((L.form || {}).prompts || []).length, err = document.getElementById('exit-err'); err.style.display = 'none';
+  const ans = [...Array(n)].map((_, i) => document.getElementById('ex' + i).value.trim());
+  if (ans.some(a => !a)) { err.textContent = '모든 질문에 답하세요 · Answer every question'; err.style.display = 'block'; return; }
+  // One gentle nudge about CONTENT (never a visible count). Second press submits as is.
+  if (!exitNudged && ans.some(a => !LIVE.thoughtful(a))) { exitNudged = true; document.getElementById('exit-nudge').style.display = 'block'; return; }
+  const data = {}; ans.forEach((a, i) => data['a' + i] = a);
+  await finish(data, 'exit-btn', err);
+}
+
+// ── shared ─────────────────────────────────────────────────────
+function noPaste(el) {
+  if (!el) return;
+  const stopIt = ev => { ev.preventDefault(); el.placeholder = '직접 입력하세요 — 그게 핵심입니다 · Type it yourself — that is the point'; };
+  el.addEventListener('paste', stopIt); el.addEventListener('drop', stopIt);
+}
+function timer(id) {
+  const t = () => { const s = secsLeft(L.openedAt, L.sec || 0); document.getElementById(id).textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+  t(); tick = setInterval(t, 500);
+}
+async function finish(data, btnId, err) {
+  const btn = document.getElementById(btnId); btn.disabled = true;
+  try {
+    await withRetry(() => db.collection('lv_scans').doc(scanId).update({ done: true, data, doneAt: TS() }));
+    scan.done = true; showDone();
+  } catch (ex) {
+    err.innerHTML = /permission/i.test(ex.code + ex.message) ? '시간이 끝났습니다 · Time is up — talk to the professor.' : errTxt('submit', ex);
+    err.style.display = 'block';
+  } finally { btn.disabled = false; }
+}
+function showDone() {
+  const hw = L && L.step === 'hw';
+  document.getElementById('done-title').innerHTML = hw ? '과제 체크 완료 · Homework check done' : '제출 완료 · Submitted — thank you';
+  document.getElementById('done-text').innerHTML = hw && L.form && L.form.preview
+    ? '이번 주 과제 · This week:<br><span style="white-space:pre-wrap">' + LIVE.esc(L.form.preview) + '</span>'
+    : '수고했습니다 · See you next class.';
+  show('done');
+}
+</script>
+</body>
+</html>
