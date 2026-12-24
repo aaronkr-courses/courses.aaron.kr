@@ -40,6 +40,12 @@ Everything to update when a new semester starts (e.g. 2027-1):
 - [ ] Update the `logo:` URL for any university that changed its branding
 - [ ] **Teaching at a new university?** Add its entry here (`name`, `name_ko`, `short_ko`, `abbr`, `url`, `logo`, plus `campus`/`campus_en` if it'll appear on Office Hours). That's it — the Archive page's University filter pill appears automatically once you give it a course (see "Course Topic Tags & Archive Filters" below). No edit needed in `_pages/archive.md` or `_includes/archive_filters.html`.
 
+### 1c · `/admin/` → Schedule (private) and `_data/holidays.yml` (public)
+- [ ] **Once a year (Dec–Jan):** add next year's public holidays to `_data/holidays.yml` — one `- { date: "YYYY-MM-DD", label: "…" }` line each, including 대체공휴일 (substitute holidays). The government posts the next year's calendar around June–August. Commit + push; the Month and Semester views update on the next deploy.
+- [ ] **New term:** /admin/#schedule → ⧉ on the last term → new key (`2027-1`, `2027-w`…) → fix its Start / End and blocks.
+- [ ] **During the term:** school-specific dates (보강, 휴강, 개교기념일, exam weeks, grade deadlines) go in **Dates & changes** (or click the day in Month / Semester) — never in the repo.
+- [ ] Optional: Export ▾ → Backup of all terms + dates, kept with your class files.
+
 ### 2 · Course files — `_courses/YYYY/`
 - [ ] Create `_courses/2027/` directory
 - [ ] Create one `.md` per course (copy from previous semester, update front matter)

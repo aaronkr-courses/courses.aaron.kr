@@ -63,14 +63,22 @@ yearly:
     alt: "https://www.gojobs.go.kr/"
     alt_label: 나라일터
 
-# Done every semester at EACH school you teach at that term.
+# Done every semester at EACH school you teach at that term. A school can add its own items
+# with `term:` under schools.<abbr> below (same fields; give each a unique id).
 term:
+  - id: dates
+    label: Put 개강 / 종강, exam weeks and the grade deadline in Schedule → Dates & changes
+    when: As soon as the 학사일정 is posted
   - id: syllabus
     label: Upload the syllabus (강의계획서)
     when: 2–3 weeks before 개강
   - id: training-certs
     label: Send this year's training certificates (if asked)
     when: Start of term
+  - id: training-hours
+    label: Check required training hours (연수 / 교육 시간) and their deadline
+    when: Start of term
+    note: "Some schools add their own online courses on top of the yearly neti.go.kr ones."
   - id: roster
     label: Week-1 roster form + class GitHub / Classroom set up
     when: Week 1
@@ -83,13 +91,14 @@ term:
   - id: grades
     label: Final grades entered (성적 입력) before the deadline
     when: Week 16–17
+    note: "Confirm the deadline once it is posted and add it to Schedule → Dates & changes (Deadline)."
   - id: eval
     label: Read 강의평가 (course evaluations) when they open
     when: After grades
   - id: career-cert
     label: Download / request 경력증명서
     when: Final-exam week (while portal access works)
-    note: "If you no longer work there, call or e-mail 교무처 / 인사팀 and ask for a PDF by e-mail or fax."
+    note: "Get it while the portal still works — 1차 hiring for next term often opens right after the semester ends. If you no longer work there, call or e-mail 교무처 / 인사팀 and ask for a PDF by e-mail or fax."
 
 schools:
   ut:
@@ -104,6 +113,11 @@ schools:
     hr: "교무처 교무과 (강사 담당)"
 
   wku:
+    term:
+      - id: mysql-lab
+        label: Check MySQL installs in the lab before the first DB class
+        when: Week 1
+        note: "MySQL setup fails on Windows PCs with Korean (한글) computer names — the slides should show how to rename the PC first."
     cert: contact
     cert_note: "No online issue for lecturers: e-mail or call 교무처, or ask at the office when on campus. Ask for a PDF by e-mail."
     hr: "교무처 (강사 담당)"
@@ -152,6 +166,11 @@ schools:
     cert_note: "National university → KORUS 인사관리 → 증명서 (check after the winter session)."
 
   cbnu:
+    term:
+      - id: scientia-video
+        label: "Research course: short video on using Scientia + GitHub Discussions"
+        when: Week 1–2
+        note: "Show students where papers, discussions and replies go before the first discussion is due."
     korus: "https://chungbuk.korus.kr/"
     hiring_months: [12, 1, 6, 7]
     cert: korus

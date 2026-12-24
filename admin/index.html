@@ -190,14 +190,32 @@ details.old{margin-top:1rem}details.old > summary{cursor:pointer;color:var(--mut
 .mo .mn{font-size:11px;font-weight:600;color:var(--muted)}
 .mo .mn.sun,.mo .mn.hol{color:var(--red)}.mo .mn.sat{color:var(--blue)}.mo .mn.mk{color:var(--amber)}
 .mo .mn em{font-style:normal;font-weight:400;font-size:9.5px;margin-left:4px}
-.mo .pl{display:block;margin-top:2px;padding:0 4px;border-radius:3px;border-left:2px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;line-height:15px}
-.mo .ev{display:block;margin-top:2px;font-size:10px;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mo .ev.hol{color:var(--red)}.mo .ev.mk{color:var(--amber)}.mo .ev.term{color:var(--teal);font-weight:600}
-dialog#blk-dlg{border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text);padding:1.1rem 1.25rem;width:min(560px,94vw);margin:auto}
-dialog#blk-dlg::backdrop{background:rgba(0,0,0,.35)}
-dialog#blk-dlg h3{font-size:15px;margin-bottom:10px}
-dialog#blk-dlg .row label{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
-dialog#blk-dlg #b-copy label{gap:3px}
+.mo .pl,.sem .pl{display:block;margin-top:2px;padding:0 4px;border-radius:3px;border-left:2px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;line-height:15px}
+.mo .ev,.sem .ev{display:block;margin-top:2px;font-size:10px;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.k-off{color:var(--red)}.ev.k-makeup{color:var(--amber);font-weight:600}.ev.k-exam{color:var(--blue);font-weight:600}.ev.k-deadline{color:var(--red);font-weight:600}
+.ev.k-start,.ev.term{color:var(--teal);font-weight:600}.ev i{font-style:normal;font-size:9px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 3px}
+.mo .ev,.sem .ev{cursor:pointer}.mo .mc,.sem .sc-c{cursor:copy}
+.pl i{font-style:normal;font-weight:700;font-size:9px;opacity:.8}.pl em{font-size:9px;color:var(--red);font-style:normal}
+a.pl{color:var(--text);text-decoration:none}a.pl:hover{filter:brightness(.97);text-decoration:underline}
+.pl.faint{opacity:.55;background:none!important;border-left-style:dashed!important}
+.sem{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.sem .mh{background:var(--gray-lt);text-align:center;font-size:10.5px;font-weight:600;text-transform:uppercase;color:var(--muted);padding:6px 0;letter-spacing:.05em}
+.sem .sw{background:var(--gray-lt);padding:5px 6px;font-size:10px;color:var(--muted);display:flex;flex-direction:column}.sem .sw b{font-size:12px;color:var(--text)}
+.sem .sc-c{background:var(--surface);min-height:58px;padding:3px 5px;font-size:10.5px}
+.sem .sc-c .mn{font-size:10px;font-weight:600;color:var(--muted)}
+.sem .mn.sun,.sem .mn.hol{color:var(--red)}.sem .mn.sat{color:var(--blue)}.sem .mn.mk{color:var(--amber)}
+.sem .past{opacity:.55}.sem .sw.cur,.sem .sc-c.cur{background:var(--teal-lt)}.sem .sc-c.today{box-shadow:inset 0 0 0 2px var(--teal-md)}
+.sem .sc-c.out{background:var(--bg)}
+.dt-row{display:flex;align-items:baseline;gap:6px;font-size:12px;padding:4px 2px;border-bottom:1px solid var(--gray-lt);cursor:pointer}
+.dt-row:hover{background:var(--gray-lt)}.dt-row .d{flex:0 0 62px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.dt-row .k{flex:0 0 34px;font-size:10px;font-weight:700}.dt-row .l{flex:1;min-width:0}
+.dt-row button{border:none;background:none;padding:0 4px;font-size:11px;color:var(--muted);opacity:.4}.dt-row:hover button{opacity:1}
+.k.k-off,.k.k-deadline{color:var(--red)}.k.k-makeup{color:var(--amber)}.k.k-exam{color:var(--blue)}.k.k-start{color:var(--teal)}
+dialog.sdlg{border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text);padding:1.1rem 1.25rem;width:min(560px,94vw);margin:auto}
+dialog.sdlg::backdrop{background:rgba(0,0,0,.35)}
+dialog.sdlg h3{font-size:15px;margin-bottom:10px}
+dialog.sdlg .row label{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+dialog.sdlg #b-copy label{gap:3px}
 @media print{
   @page{size:A4 landscape;margin:8mm}
   body *{visibility:hidden}
@@ -244,7 +262,7 @@ dialog#blk-dlg #b-copy label{gap:3px}
       <span class="note">Weekly blocks per term · private (Firestore) · import / export YAML, JSON, Markdown · save as JPG or PDF</span></div>
     <div class="page wide" id="schedule"></div>
     <input type="file" id="sch-file" accept=".yml,.yaml,.json,.md,.txt" hidden onchange="schedImport(this)">
-    <dialog id="blk-dlg"><form onsubmit="blkSave();return false">
+    <dialog id="blk-dlg" class="sdlg"><form onsubmit="blkSave();return false">
       <h3 id="b-h">Block</h3>
       <label class="fl">Title <input id="b-title" required></label>
       <label class="fl">Detail <input id="b-sub" placeholder="room, train times, what to work on…"></label>
@@ -256,6 +274,14 @@ dialog#blk-dlg #b-copy label{gap:3px}
       <div class="row muted" id="b-copy"></div>
       <div class="row"><button class="primary" type="submit">Save</button><button type="button" onclick="blkClose()">Cancel</button>
         <span style="flex:1"></span><button type="button" class="danger" id="b-del" onclick="blkDel()">Delete</button></div>
+    </form></dialog>
+    <dialog id="dt-dlg" class="sdlg"><form onsubmit="dtSave();return false">
+      <h3 id="d-h">Add a date</h3>
+      <div class="row"><label>Date <input type="date" id="d-from" required></label><label>until <input type="date" id="d-to"></label><span class="muted">(leave "until" empty for one day)</span></div>
+      <div class="row"><label>What <select id="d-kind"></select></label><label>School <select id="d-uni"></select></label></div>
+      <label class="fl">Note <input id="d-label" placeholder="e.g. 보강 for 10/9 · room 214 · 18:00–21:00"></label>
+      <div class="row"><button class="primary" type="submit">Save</button><button type="button" onclick="dtClose()">Cancel</button>
+        <span style="flex:1"></span><button type="button" class="danger" id="d-del" onclick="dtDel()">Delete</button></div>
     </form></dialog></div>
   <div class="app-pane" id="pane-schools">
     <div class="pbar"><span class="ico">🏫</span><h2>Schools</h2>
@@ -390,7 +416,7 @@ function listen() {
     if (app === 'notes') render();
     // don't redraw the Schools tab under the cursor while a private note is being typed
     if (app === 'schools' && !schoolEdit) renderSchools();
-    if (app === 'schedule' && !document.getElementById('blk-dlg').open && !schTyping) renderSched();
+    if (app === 'schedule' && !document.getElementById('blk-dlg').open && !document.getElementById('dt-dlg').open && !schTyping) renderSched();
   }, e => { document.getElementById('panel').innerHTML = '<div class="empty">Could not read notes: ' + esc(e.message) +
     '<br>Publish the admin_notes rule from attend/firestore.rules in the Firebase console.</div>'; });
 }
@@ -613,7 +639,7 @@ function schoolCard(u, st, month) {
     (s.korus ? ` · <a href="${attr(s.korus)}" target="_blank" rel="noopener">KORUS 채용</a>` : '')]);
   const showTerm = st.teachingNow || st.teachingNext;
   const termK = st.teachingNow ? st.now : st.nxt;
-  const docId = 'school_' + u.abbr, items = SCH.term || [];
+  const docId = 'school_' + u.abbr, items = (SCH.term || []).concat(s.term || []);   // shared items + this school's own
   const [n, t] = clCount(docId, termK, items);
   return `<div class="card sc ${st.inactive ? 'inactive' : ''}" style="--uc:${attr(u.color || '')}">
     <div class="sc-top">${u.logo ? `<img src="${attr(u.logo)}" alt="">` : ''}<h3>${esc(u.name)}<small>${esc(u.name_ko || '')}${u.campus ? ' · ' + esc(u.campus) : ''}</small></h3>${chip}</div>
@@ -645,12 +671,25 @@ function renderSchools() {
 }
 
 // ═════════ Schedule ═════════
-// Week blocks + month calendar, ported from life.aaron.kr's Week/Month views. One admin_notes doc per term:
-// schedule_<key> (key like 2026-2, 2027-w), cat '_schedule' — private, covered by the existing professor-only
-// rule, never listed in the Notes tabs. Public Korean holidays come from _data/holidays.yml; school make-up
-// days, exams and deadlines go in each term's own "Dates" box (private).
-const SCHED_CAT = '_schedule';
+// Week blocks, a month calendar and a semester grid, ported from life.aaron.kr's Week/Month/Semester views.
+// Private, all in admin_notes (existing professor-only rule; the Notes tabs never list these):
+//   schedule_<key>   one doc per term (key like 2026-2, 2027-w), cat '_schedule': title, start, end, blocks
+//   schedule__dates  ONE doc, cat '_sdates': items = school dates of every term (보강, 휴강, exams, deadlines…),
+//                    added / edited / deleted in the "Dates & changes" card or by clicking a day in Month / Semester
+// Public Korean holidays: _data/holidays.yml. Lecture titles for the Semester view: the courses' lecture YAML.
+const SCHED_CAT = '_schedule', SDATES_CAT = '_sdates', SDATES_DOC = 'schedule__dates';
 const HOLI = (({{ site.data.holidays | jsonify }}) || {}).holidays || [];
+// ── Built by Jekyll: lecture rows of every course from last year on — [date "M/D", week, title] (skip rows left out)
+const LECT = [
+{%- assign _minY = site.time | date: '%Y' | minus: 1 -%}
+{%- for c in site.courses -%}{%- if c.data_file and c.canceled != true -%}
+{%- assign _p = c.data_file | split: "/" -%}{%- assign _py = _p | first -%}{%- assign _pk = _p | last -%}{%- assign _yn = _py | plus: 0 -%}
+{%- if _yn >= _minY and _p.size == 2 -%}{%- assign _rows = site.data[_py][_pk] -%}{%- if _rows -%}
+{u:{{ c.uni | default: '' | jsonify }},init:{{ c.init | default: '' | jsonify }},t:{{ c.title | strip_html | strip | jsonify }},url:{{ c.url | relative_url | jsonify }},y:{{ _yn }},l:[
+{%- for r in _rows -%}{%- if r.date and r.skip != true -%}[{{ r.date | strip_html | strip | jsonify }},{{ r.week | jsonify }},{{ r.title | strip_html | strip_newlines | strip | truncate: 80 | jsonify }}],{%- endif -%}{%- endfor -%}
+]},
+{%- endif -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+];
 const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const BTYPES = {
@@ -665,21 +704,35 @@ const BTYPES = {
   commute:  { label: 'Commute',       l: '#888780', d: '#9a998f', dash: true },
   nophone:  { label: 'No-phone',      l: '#888780', d: '#9a998f', dash: true },
 };
+// school-date kinds. off = that school's classes are hidden that day (all schools when no school is picked)
+const DKINDS = {
+  off:      { label: '휴강 / no class', short: '휴강' },
+  makeup:   { label: '보강 / make-up class', short: '보강' },
+  exam:     { label: 'Exam', short: 'Exam' },
+  deadline: { label: 'Deadline (grades, paperwork…)', short: 'Due' },
+  start:    { label: '개강 / 종강 (term starts / ends)', short: '' },
+  event:    { label: 'Event / other', short: '' },
+};
 // life.aaron.kr's weekly.yml colors are CSS variable names; map them so an imported file keeps its colors
 const LIFE_COLORS = { '--pink': '#e0607e', '--violet': '#7d6ae0', '--blue': '#3d8fd6', '--red': '#d64560', '--teal': '#2fb5a5',
   '--green': '#3fa66e', '--gold': '#c09440', '--silver': '#8f97ad', '--yellow': '#c9a93a' };
 const SLOT = 22;                                     // px per 30 minutes
-let schSel = localStorage.getItem('sched-sel') || null, schView = 'week', schWeekend = localStorage.getItem('sched-days') !== '5';
-let schMonthOff = 0, schTyping = false, blkCur = null;
+let schSel = localStorage.getItem('sched-sel') || null, schView = localStorage.getItem('sched-view') || 'week';
+let schWeekend = localStorage.getItem('sched-days') !== '5';
+let schMonthOff = 0, schTyping = false, blkCur = null, dtCur = null, dtPast = false;
 
 const toMin = t => { const m = String(t || '').match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : 0; };
 const toHM = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const parseYmd = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const md = k => (+k.slice(5, 7)) + '/' + (+k.slice(8, 10));
 function rgba(hex, a) {
   const h = String(hex).replace('#', ''); if (!/^[0-9a-f]{6}$/i.test(h)) return hex;
   return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
 }
 function uniOf(abbr) { return abbr ? UNIS.find(u => u.abbr === abbr) : null; }
+function uniTag(abbr) { const u = uniOf(abbr); return u ? (u.abbr === 'ut' ? 'KNUT' : u.abbr.toUpperCase()) : ''; }
 function blkColor(b) {
   const dark = document.body.classList.contains('dark');
   if (b.color && /^#[0-9a-f]{6}$/i.test(b.color)) return b.color;
@@ -704,14 +757,57 @@ function guessDates(key) {   // a starting guess for a new term; edit it in the 
            w: [y + '-12-21', (y + 1) + '-02-28'] }[s];
 }
 
-// ── term "Dates" box: one per line — "2026-12-14 KNUT 보강" or "2026-10-19 ~ 2026-10-23 Midterm week".
-// 보강 / make-up → yellow; 휴강 / 휴일 / holiday / no class → red and that day's classes are hidden; anything else = event.
+// ── school dates (one shared list for every term)
+function dateItems() { const d = notes.find(n => n.id === SDATES_DOC); return (d && d.items) || []; }
+// old one-line text format ("2026-12-14 KNUT 보강", "2026-10-19 ~ 2026-10-23 Midterm week") — still read on import
 function parseDates(txt) {
-  return String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
-    const m = l.match(/^(\d{4}-\d{2}-\d{2})(?:\s*[~–-]\s*(\d{4}-\d{2}-\d{2}))?\s+(.*)$/); if (!m) return null;
-    const label = m[3], kind = /보강|make-?up/i.test(label) ? 'mk' : /휴강|휴일|holiday|no class|cancel/i.test(label) ? 'hol' : 'ev';
-    return { from: m[1], to: m[2] || m[1], label, kind };
+  return String(txt || '').split('\n').map(l => l.trim().replace(/^[-*]\s*/, '')).filter(Boolean).map(l => {
+    const m = l.match(/^(\d{4}-\d{2}-\d{2})(?:\s*[~–]\s*(\d{4}-\d{2}-\d{2}))?\s+(.*)$/); if (!m) return null;
+    let label = m[3], kind = /보강|make-?up/i.test(label) ? 'makeup' : /휴강|휴일|holiday|no class|cancel/i.test(label) ? 'off'
+      : /exam|시험|고사|midterm|final/i.test(label) ? 'exam' : /due|deadline|마감/i.test(label) ? 'deadline' : /개강|종강/.test(label) ? 'start' : 'event';
+    const k = label.match(/^\[(\w+)\]\s*/); if (k && DKINDS[k[1]]) { kind = k[1]; label = label.slice(k[0].length); }
+    const u = UNIS.find(x => new RegExp('^' + uniTag(x.abbr) + '\\b', 'i').test(label) || new RegExp('^' + x.abbr + '\\b', 'i').test(label));
+    if (u) label = label.replace(/^\S+\s*/, '') || label;   // the school tag became the School field
+    return { from: m[1], to: m[2] || m[1], kind, uni: u ? u.abbr : '', label };
   }).filter(Boolean);
+}
+function dateLine(e) { return e.from + (e.to && e.to !== e.from ? ' ~ ' + e.to : '') + ' [' + e.kind + '] ' + e.label; }
+function datesOn(k) { return dateItems().filter(e => k >= e.from && k <= (e.to || e.from)); }
+function isOff(k, uni) {          // public holiday, or a 휴강 for this school (or for everyone)
+  if (HOLI.some(h => h.date === k)) return true;
+  return datesOn(k).some(e => e.kind === 'off' && (!e.uni || e.uni === uni));
+}
+function dateChip(e) {
+  const k = DKINDS[e.kind] || DKINDS.event, tag = uniTag(e.uni);
+  return `<span class="ev k-${e.kind}" title="${attr(dateLine(e))}" onclick="event.stopPropagation();dtOpen('${attr(e.id)}')">${k.short ? '<i>' + k.short + '</i> ' : ''}${tag ? tag + ' ' : ''}${esc(e.label)}</span>`;
+}
+function saveDates(items) {
+  const local = notes.find(n => n.id === SDATES_DOC);
+  items.sort((a, b) => a.from.localeCompare(b.from));
+  if (local) local.items = items; else notes.unshift({ id: SDATES_DOC, cat: SDATES_CAT, items, updated: null });
+  renderSched();
+  return COL.doc(SDATES_DOC).set({ cat: SDATES_CAT, title: 'Schedule dates', items, updated: firebase.firestore.FieldValue.serverTimestamp() })
+    .catch(e => alert('Could not save: ' + e.message));
+}
+function addDates(list) {   // merge without duplicates (same from + kind + uni + label)
+  const items = dateItems().slice(), key = e => [e.from, e.to, e.kind, e.uni, e.label].join('|'), have = new Set(items.map(key));
+  let n = 0;
+  list.forEach(e => { if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(e.from)) return; const x = { id: e.id || Math.random().toString(36).slice(2, 10),
+    from: e.from, to: e.to || e.from, kind: DKINDS[e.kind] ? e.kind : 'event', uni: e.uni || '', label: String(e.label || '') };
+    if (!have.has(key(x))) { items.push(x); have.add(key(x)); n++; } });
+  if (n) saveDates(items);
+  return n;
+}
+function datesCard() {
+  const today = ymd(new Date()), all = dateItems();
+  const up = all.filter(e => (e.to || e.from) >= today), past = all.filter(e => (e.to || e.from) < today).reverse();
+  const row = e => `<div class="dt-row" onclick="dtOpen('${attr(e.id)}')"><span class="d">${md(e.from)}${e.to && e.to !== e.from ? '–' + md(e.to) : ''}</span>
+      <span class="k k-${e.kind}">${DKINDS[e.kind] ? (DKINDS[e.kind].short || '·') : '·'}</span><span class="l">${uniTag(e.uni) ? '<b>' + uniTag(e.uni) + '</b> ' : ''}${esc(e.label)}</span>
+      <button title="Delete" onclick="event.stopPropagation();dtDel('${attr(e.id)}')">✕</button></div>`;
+  return `<div class="card"><div class="card-label">Dates &amp; changes<span style="flex:1"></span><button onclick="dtOpen(null)" style="padding:2px 9px;font-size:12px">+ Add</button></div>
+    ${up.length ? up.map(row).join('') : '<p class="muted">Nothing coming up. Add 보강, 휴강, exams and deadlines here — or click a day in Month / Semester.</p>'}
+    ${past.length ? `<div class="show-arch"><label><input type="checkbox" ${dtPast ? 'checked' : ''} onchange="dtPast=this.checked;renderSched()"> Show past (${past.length})</label></div>${dtPast ? past.map(row).join('') : ''}` : ''}
+    <p class="muted" style="margin-top:6px">Public holidays: <code>_data/holidays.yml</code>. A 휴강 hides that school's classes (every school's if none is picked).</p></div>`;
 }
 
 function renderSched() {
@@ -730,30 +826,34 @@ function renderSched() {
     <label class="fl">Title <input value="${attr(s.title || '')}" onfocus="schTyping=true" onblur="schTyping=false;schedField('title',this.value)"></label>
     <div class="row"><label class="fl" style="flex:1">Start <input type="date" value="${attr(s.start || '')}" onchange="schedField('start',this.value)"></label>
       <label class="fl" style="flex:1">End <input type="date" value="${attr(s.end || '')}" onchange="schedField('end',this.value)"></label></div>
-    <label class="fl">Dates (one per line)
-      <textarea placeholder="2026-10-20 ~ 2026-10-24 Midterm week&#10;2026-12-14 KNUT 보강&#10;2026-11-19 휴강 (수능)&#10;2026-12-28 Grades due JBNU" onfocus="schTyping=true" onblur="schTyping=false;schedField('dates',this.value)">${esc(s.dates || '')}</textarea></label>
-    <p class="muted">보강 / make-up = yellow · 휴강 / holiday = red, hides that day's classes · anything else = event. Public holidays come from <code>_data/holidays.yml</code>.</p></div>` : '';
+    <p class="muted">Start / end set which weeks the Semester view shows and which days the Month view fills with classes.</p></div>` : '';
+  const nav = schView === 'week'
+    ? `<span class="seg"><button class="${schWeekend ? '' : 'on'}" onclick="schedWeekend(false)">Mon–Fri</button><button class="${schWeekend ? 'on' : ''}" onclick="schedWeekend(true)">Mon–Sun</button></span>
+       <button onclick="blkOpen(null)">+ Block</button>`
+    : schView === 'month'
+    ? `<span class="seg"><button onclick="schedMonth(-1)" title="Previous month">‹</button><button onclick="schedMonth(0)">Today</button><button onclick="schedMonth(1)" title="Next month">›</button></span>
+       <button onclick="dtOpen(null)">+ Date</button>`
+    : `<span class="seg"><button class="${schWeekend ? '' : 'on'}" onclick="schedWeekend(false)">Mon–Fri</button><button class="${schWeekend ? 'on' : ''}" onclick="schedWeekend(true)">Mon–Sun</button></span>
+       <button onclick="dtOpen(null)">+ Date</button>`;
+  const view = schView === 'week' ? weekHtml(s) : schView === 'month' ? monthHtml() : semHtml(s);
   const main = s ? `<div class="sch-tools">
-      <span class="seg"><button class="${schView === 'week' ? 'on' : ''}" onclick="schedView('week')">Week</button><button class="${schView === 'month' ? 'on' : ''}" onclick="schedView('month')">Month</button></span>
-      ${schView === 'week' ? `<span class="seg"><button class="${schWeekend ? '' : 'on'}" onclick="schedWeekend(false)">Mon–Fri</button><button class="${schWeekend ? 'on' : ''}" onclick="schedWeekend(true)">Mon–Sun</button></span>
-        <button onclick="blkOpen(null)">+ Block</button>`
-      : `<span class="seg"><button onclick="schedMonth(-4)">‹</button><button onclick="schedMonth(0)">Today</button><button onclick="schedMonth(4)">›</button></span>`}
-      <span class="sp"></span>
+      <span class="seg">${['week', 'month', 'semester'].map(v => `<button class="${schView === v ? 'on' : ''}" onclick="schedView('${v}')">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</span>
+      ${nav}<span class="sp"></span>
       <button onclick="document.getElementById('sch-file').click()">Import…</button>
       <details id="sch-exp"><summary>Export ▾</summary><div>
         <button onclick="schedExport('yml')">YAML (.yml, life.aaron.kr format)</button>
         <button onclick="schedExport('json')">JSON (.json)</button>
         <button onclick="schedExport('md')">Markdown (.md)</button>
-        <button onclick="schedImage()">Image (.jpg)</button>
-        <button onclick="schedPrint()">PDF / print</button>
-        <button onclick="schedExport('all')">Backup of all terms (.json)</button></div></details>
+        <button onclick="schedImage()">Image of this view (.jpg)</button>
+        <button onclick="schedPrint()">PDF / print this view</button>
+        <button onclick="schedExport('all')">Backup of all terms + dates (.json)</button></div></details>
     </div>
-    <div id="sch-print">${schView === 'week' ? weekHtml(s) : monthHtml()}</div>`
+    <div id="sch-print">${view}</div>`
     : `<div class="card empty">No weekly schedule yet.<br><br><button class="primary" onclick="schedNew()">+ New term</button>
        <button onclick="document.getElementById('sch-file').click()">Import a file…</button>
        <p class="muted" style="margin-top:10px">life.aaron.kr's <code>_data/weekly.yml</code> imports as is (YAML, JSON or Markdown).</p></div>`;
   el.innerHTML = `<div class="sch-layout"><aside class="sch-side"><div class="card"><div class="card-label">Terms
-      <span style="flex:1"></span><button onclick="schedNew()" style="padding:2px 9px;font-size:12px">+ New</button></div>${side}</div>${settings}</aside>
+      <span style="flex:1"></span><button onclick="schedNew()" style="padding:2px 9px;font-size:12px">+ New</button></div>${side}</div>${settings}${datesCard()}</aside>
     <div>${main}</div></div>`;
 }
 
@@ -794,51 +894,102 @@ function weekHtml(s) {
       ${blocks.some(b => b.uni) ? '<span>· classes in each school\'s logo color</span>' : ''}<span style="margin-left:auto">click an empty slot to add · click a block to edit</span></div>`;
 }
 
+// class + office blocks of the term(s) covering a date, minus 휴강 / holidays for that school
+function classesOn(k, dayKey) {
+  const out = [];
+  scheds().filter(x => x.start && x.end && k >= x.start && k <= x.end).forEach(x => (x.blocks || [])
+    .filter(b => b.day === dayKey && (b.type === 'class' || b.type === 'office') && !isOff(k, b.uni)).forEach(b => out.push(b)));
+  return out.sort((p, q) => toMin(p.start) - toMin(q.start));
+}
+function dayExtras(k) {   // public holiday + school dates + term start/end markers
+  let h = '';
+  scheds().forEach(x => { if (x.start === k) h += `<span class="ev term">▶ ${esc(x.title || x.key)} starts</span>`;
+                          if (x.end === k) h += `<span class="ev term">■ ${esc(x.title || x.key)} ends</span>`; });
+  HOLI.filter(x => x.date === k).forEach(x => { h += `<span class="ev k-off">${esc(x.label)}</span>`; });
+  datesOn(k).forEach(e => { h += dateChip(e); });
+  return h;
+}
+function numClass(k, wd) {
+  const evs = datesOn(k);
+  return HOLI.some(h => h.date === k) || evs.some(e => e.kind === 'off' && !e.uni) ? 'hol'
+    : evs.some(e => e.kind === 'makeup') ? 'mk' : wd === 0 ? 'sun' : wd === 6 ? 'sat' : '';
+}
+
 function monthHtml() {
-  const list = scheds(), today = new Date(); today.setHours(0, 0, 0, 0);
-  // rolling 6 weeks like life.aaron.kr: 2 weeks back, this week, 3 ahead (‹ › move 4 weeks)
-  const start = new Date(today); start.setDate(today.getDate() - today.getDay() - 14 + schMonthOff * 7);
-  const focal = new Date(start); focal.setDate(start.getDate() + 21);
-  const hol = {}; HOLI.forEach(h => { hol[h.date] = h; });
-  const terms = list.map(s => ({ s, ev: parseDates(s.dates) }));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  // ‹ › step one calendar month; the week holding the 1st is always the first row (Sunday first), 6 rows
+  const first = new Date(today.getFullYear(), today.getMonth() + schMonthOff, 1);
+  const start = addDays(first, -first.getDay());
   let cells = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => `<div class="mh ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('');
   for (let i = 0; i < 42; i++) {
-    const d = new Date(start); d.setDate(start.getDate() + i);
-    const k = ymd(d), wd = d.getDay(), dayKey = DAYS[(wd + 6) % 7];
-    const t = terms.find(x => x.s.start && x.s.end && k >= x.s.start && k <= x.s.end);
-    const evs = terms.flatMap(x => x.ev.filter(e => k >= e.from && k <= e.to));
-    const ph = hol[k], off = ph || evs.some(e => e.kind === 'hol'), mk = evs.some(e => e.kind === 'mk');
-    let body = '';
-    terms.forEach(x => { if (x.s.start === k) body += `<span class="ev term">▶ ${esc(x.s.title || x.s.key)} starts</span>`;
-                         if (x.s.end === k) body += `<span class="ev term">■ ${esc(x.s.title || x.s.key)} ends</span>`; });
-    if (ph) body += `<span class="ev hol">${esc(ph.label)}</span>`;
-    evs.forEach(e => { body += `<span class="ev ${e.kind}" title="${attr(e.label)}">${esc(e.label)}</span>`; });
-    if (t && !off) (t.s.blocks || []).filter(b => b.day === dayKey && (b.type === 'class' || b.type === 'office'))
-      .sort((p, q) => toMin(p.start) - toMin(q.start)).forEach(b => {
-        const c = blkColor(b);
-        body += `<span class="pl" style="background:${rgba(c, .14)};border-left-color:${c}" title="${attr(b.start + '–' + b.end + ' ' + b.title)}">${esc(b.start)} ${esc(b.title)}</span>`;
-      });
-    const cls = ['mc', d.getMonth() !== focal.getMonth() ? 'dim' : '', k === ymd(today) ? 'today' : ''].join(' ');
-    const ncls = off ? 'hol' : mk ? 'mk' : wd === 0 ? 'sun' : wd === 6 ? 'sat' : '';
-    cells += `<div class="${cls}"><span class="mn ${ncls}">${d.getDate() === 1 || i === 0 ? d.toLocaleString('en', { month: 'short' }) + ' ' : ''}${d.getDate()}</span>${body}</div>`;
+    const d = addDays(start, i), k = ymd(d), wd = d.getDay(), dayKey = DAYS[(wd + 6) % 7];
+    let body = dayExtras(k);
+    classesOn(k, dayKey).forEach(b => {
+      const c = blkColor(b);
+      body += `<span class="pl" style="background:${rgba(c, .14)};border-left-color:${c}" title="${attr(b.start + '–' + b.end + ' ' + b.title)}">${esc(b.start)} ${esc(b.title)}</span>`;
+    });
+    const cls = ['mc', d.getMonth() !== first.getMonth() ? 'dim' : '', k === ymd(today) ? 'today' : ''].join(' ');
+    cells += `<div class="${cls}" onclick="dtOpen(null,'${k}')" title="Click to add a date"><span class="mn ${numClass(k, wd)}">${d.getDate() === 1 ? d.toLocaleString('en', { month: 'short' }) + ' ' : ''}${d.getDate()}</span>${body}</div>`;
   }
-  const end = new Date(start); end.setDate(start.getDate() + 41);
-  return `<div class="sch-title"><b>${focal.toLocaleString('en', { month: 'long', year: 'numeric' })}</b><span>${ymd(start)} – ${ymd(end)} · classes from every term whose dates cover the day</span></div><div class="mo">${cells}</div>`;
+  return `<div class="sch-title"><b>${first.toLocaleString('en', { month: 'long', year: 'numeric' })}</b><span>classes from every term whose dates cover the day · click a day to add 보강 / 휴강 / a deadline</span></div><div class="mo">${cells}</div>`;
+}
+
+// ── Semester: weekday columns × week rows, each cell = that day's lectures (from the courses' lecture YAML)
+function lecturesIn(from, to) {
+  const out = {};
+  LECT.forEach(c => c.l.forEach(([dt, wk, title]) => {
+    const m = String(dt).match(/(\d{1,2})\/(\d{1,2})/); if (!m) return;
+    const k = c.y + '-' + m[1].padStart(2, '0') + '-' + m[2].padStart(2, '0');
+    if (k < from || k > to) return;
+    (out[k] = out[k] || []).push({ c, wk, title, note: String(dt).replace(m[0], '').replace(/[()]/g, '').trim() });
+  }));
+  return out;
+}
+function semHtml(s) {
+  if (!s.start || !s.end) return `<div class="empty">Give ${esc(s.key)} a start and end date (left) to see its semester grid.</div>`;
+  const days = DAYS.slice(0, schWeekend ? 7 : 5);
+  const s0 = parseYmd(s.start), mon = addDays(s0, -((s0.getDay() + 6) % 7)), last = parseYmd(s.end);
+  const lec = lecturesIn(ymd(mon), ymd(addDays(last, 7)));
+  const unisWithLect = new Set(Object.values(lec).flat().map(x => x.c.u));
+  const today = ymd(new Date());
+  let rows = '', w = 0;
+  for (let wk = mon; wk <= last; wk = addDays(wk, 7)) {
+    w++;
+    const wkEnd = addDays(wk, 6), cur = today >= ymd(wk) && today <= ymd(wkEnd), past = ymd(wkEnd) < today;
+    rows += `<div class="sw ${cur ? 'cur' : ''} ${past ? 'past' : ''}"><b>W${w}</b><span>${md(ymd(wk))}–${md(ymd(addDays(wk, days.length - 1)))}</span></div>`;
+    days.forEach((dk, i) => {
+      const d = addDays(wk, i), k = ymd(d), out = k < s.start || k > s.end;
+      let body = dayExtras(k);
+      (lec[k] || []).forEach(x => {
+        const c = blkColor({ uni: x.c.u, type: 'class' });
+        body += `<a class="pl" href="${attr(x.c.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="background:${rgba(c, .14)};border-left-color:${c}"
+          title="${attr((x.c.init || '') + ' ' + x.c.t + ' · week ' + (x.wk == null ? '?' : x.wk) + ' · ' + x.title + (x.note ? ' (' + x.note + ')' : ''))}"><i>${esc(x.c.init || uniTag(x.c.u))}</i> ${esc(x.title || '—')}${x.note ? ' <em>' + esc(x.note) + '</em>' : ''}</a>`;
+      });
+      // a class in the weekly blocks whose course has no lecture file yet → its block title, faded
+      if (!out) (s.blocks || []).filter(b => b.day === dk && b.type === 'class' && !unisWithLect.has(b.uni) && !isOff(k, b.uni)).forEach(b => {
+        const c = blkColor(b); body += `<span class="pl faint" style="border-left-color:${c}" title="No lecture list for this course yet">${esc(b.title)}</span>`;
+      });
+      rows += `<div class="sc-c ${out ? 'out' : ''} ${cur ? 'cur' : ''} ${past ? 'past' : ''} ${k === today ? 'today' : ''}" onclick="dtOpen(null,'${k}')"><span class="mn ${numClass(k, d.getDay())}">${md(k)}</span>${body}</div>`;
+    });
+  }
+  const head = '<div class="mh"></div>' + days.map(d => `<div class="mh">${DAY_SHORT[DAYS.indexOf(d)]}</div>`).join('');
+  return `<div class="sch-title"><b>${esc(s.title || s.key)} · semester</b><span>${esc(s.start)} – ${esc(s.end)} · lecture titles from each course's lecture list · click a lecture to open its course page, a day to add a date</span></div>
+    <div class="sem" style="grid-template-columns:62px repeat(${days.length},minmax(0,1fr))">${head}${rows}</div>`;
 }
 
 // ── term list actions
 function schedOpen(key) { schSel = key; localStorage.setItem('sched-sel', key); renderSched(); }
-function schedView(v) { schView = v; renderSched(); }
+function schedView(v) { schView = v; localStorage.setItem('sched-view', v); renderSched(); }
 function schedWeekend(on) { schWeekend = on; localStorage.setItem('sched-days', on ? '7' : '5'); renderSched(); }
 function schedMonth(n) { schMonthOff = n ? schMonthOff + n : 0; renderSched(); }
 function schedDoc(key) { return COL.doc('schedule_' + key); }
 function schedWrite(s) {
-  const data = { cat: SCHED_CAT, key: s.key, title: s.title || s.key, start: s.start || '', end: s.end || '', dates: s.dates || '',
+  const data = { cat: SCHED_CAT, key: s.key, title: s.title || s.key, start: s.start || '', end: s.end || '',
     blocks: (s.blocks || []).map(b => { const o = { day: b.day, start: b.start, end: b.end, type: b.type || 'class', title: b.title || '' };
       if (b.sub) o.sub = b.sub; if (b.uni) o.uni = b.uni; if (b.color) o.color = b.color; return o; }),
     updated: firebase.firestore.FieldValue.serverTimestamp() };
   const local = notes.find(n => n.cat === SCHED_CAT && n.key === s.key);
-  if (local) Object.assign(local, data, { updated: null }); else notes.unshift({ id: 'schedule_' + s.key, ...data, updated: null });
+  if (local) { Object.assign(local, data, { updated: null }); delete local.dates; } else notes.unshift({ id: 'schedule_' + s.key, ...data, updated: null });
   renderSched();
   return schedDoc(s.key).set(data).catch(e => alert('Could not save: ' + e.message));
 }
@@ -853,7 +1004,7 @@ function schedNew() {
   if (scheds().some(s => s.key === k)) { schedOpen(k); return; }
   const [st, en] = guessDates(k);
   schSel = k; localStorage.setItem('sched-sel', k);
-  schedWrite({ key: k, title: k, start: st, end: en, blocks: [], dates: '' });
+  schedWrite({ key: k, title: k, start: st, end: en, blocks: [] });
 }
 function schedCopy(from) {
   const src = scheds().find(s => s.key === from); if (!src) return;
@@ -861,26 +1012,23 @@ function schedCopy(from) {
   if (scheds().some(s => s.key === k) && !confirm(k + ' already exists. Replace its blocks?')) return;
   const old = scheds().find(s => s.key === k) || {}, [st, en] = guessDates(k);
   schSel = k; localStorage.setItem('sched-sel', k);
-  schedWrite({ key: k, title: old.title || k, start: old.start || st, end: old.end || en, dates: old.dates || '', blocks: JSON.parse(JSON.stringify(src.blocks || [])) });
+  schedWrite({ key: k, title: old.title || k, start: old.start || st, end: old.end || en, blocks: JSON.parse(JSON.stringify(src.blocks || [])) });
 }
 function schedDel(key) {
   const s = scheds().find(x => x.key === key); if (!s) return;
-  if (!confirm('Delete the term "' + (s.title || key) + '" and its ' + (s.blocks || []).length + ' blocks? (Export it first if you may want it back.)')) return;
+  if (!confirm('Delete the term "' + (s.title || key) + '" and its ' + (s.blocks || []).length + ' blocks? (Export it first if you may want it back. School dates stay.)')) return;
   notes = notes.filter(n => n !== s); if (schSel === key) schSel = null;
   schedDoc(key).delete().catch(e => alert(e.message)); renderSched();
 }
 function schedField(f, v) { const s = curSched(); if (!s || (s[f] || '') === v) return; s[f] = v; schedWrite(s); }
 
 // ── block dialog
-function blkFillSelects() {
-  const sel = (id, opts) => { document.getElementById(id).innerHTML = opts.map(([v, l]) => `<option value="${attr(v)}">${esc(l)}</option>`).join(''); };
-  sel('b-day', DAYS.map((d, i) => [d, DAY_SHORT[i]]));
-  sel('b-type', Object.entries(BTYPES).map(([k, t]) => [k, t.label]));
-  sel('b-uni', [['', '—']].concat(UNIS.map(u => [u.abbr, u.abbr.toUpperCase() + ' · ' + u.name])));
-}
+function optList(id, opts) { document.getElementById(id).innerHTML = opts.map(([v, l]) => `<option value="${attr(v)}">${esc(l)}</option>`).join(''); }
+function uniOpts() { return [['', '— any / none']].concat(UNIS.map(u => [u.abbr, uniTag(u.abbr) + ' · ' + u.name])); }
 function blkOpen(i, preset) {
   const s = curSched(); if (!s) return;
-  blkFillSelects(); blkCur = i;
+  optList('b-day', DAYS.map((d, k) => [d, DAY_SHORT[k]])); optList('b-type', Object.entries(BTYPES).map(([k, t]) => [k, t.label])); optList('b-uni', uniOpts());
+  blkCur = i;
   const b = i === null ? Object.assign({ day: 'monday', start: '09:00', end: '10:00', type: 'class', title: '', sub: '', uni: '' }, preset || {}) : s.blocks[i];
   const $ = id => document.getElementById(id);
   $('b-h').textContent = i === null ? 'New block' : 'Edit block';
@@ -913,17 +1061,50 @@ function blkDel() {
   s.blocks.splice(blkCur, 1); document.getElementById('blk-dlg').close(); blkCur = null; schedWrite(s);
 }
 
+// ── date dialog (보강 / 휴강 / exam / deadline / event)
+function dtOpen(id, day) {
+  optList('d-kind', Object.entries(DKINDS).map(([k, t]) => [k, t.label])); optList('d-uni', uniOpts());
+  const e = id ? dateItems().find(x => x.id === id) : null; dtCur = e ? e.id : null;
+  const $ = x => document.getElementById(x), k = day || ymd(new Date());
+  $('d-h').textContent = e ? 'Edit date' : 'Add a date';
+  $('d-from').value = e ? e.from : k; $('d-to').value = e && e.to !== e.from ? e.to : '';
+  $('d-kind').value = e ? e.kind : 'makeup'; $('d-uni').value = e ? e.uni || '' : ''; $('d-label').value = e ? e.label : '';
+  $('d-del').style.display = e ? '' : 'none';
+  $('dt-dlg').showModal(); $('d-label').focus();
+}
+function dtSave() {
+  const $ = x => document.getElementById(x);
+  const x = { id: dtCur || Math.random().toString(36).slice(2, 10), from: $('d-from').value, to: $('d-to').value || $('d-from').value,
+              kind: $('d-kind').value, uni: $('d-uni').value, label: $('d-label').value.trim() };
+  if (!x.from) return; if (x.to < x.from) { alert('"Until" is before the start date.'); return; }
+  if (!x.label) x.label = DKINDS[x.kind].short || DKINDS[x.kind].label;
+  const items = dateItems().filter(e => e.id !== x.id); items.push(x);
+  $('dt-dlg').close(); dtCur = null; saveDates(items);
+}
+function dtDel(id) {
+  id = id || dtCur; const e = dateItems().find(x => x.id === id); if (!e) return;
+  if (!confirm('Delete "' + dateLine(e) + '"?')) return;
+  document.getElementById('dt-dlg').close(); dtCur = null; saveDates(dateItems().filter(x => x.id !== id));
+}
+function dtClose() { document.getElementById('dt-dlg').close(); dtCur = null; }
+
 // ── import / export
 function normBlock(b) {
   const day = String(b.day || '').toLowerCase(), d = DAYS.find(x => x === day || x.slice(0, 3) === day.slice(0, 3));
-  const pad = t => { const m = toMin(t); return toHM(m); };
   let color = b.color || '';
   if (LIFE_COLORS[color]) color = LIFE_COLORS[color];
   const uni = b.uni || b.university || '';
   if (uni && uniOf(uni)) color = '';            // a school block takes the school's logo color
   if (color && !/^#[0-9a-f]{6}$/i.test(color)) color = '';
   const type = String(b.type || 'class').toLowerCase().replace(/[^a-z]/g, '');
-  return d ? { day: d, start: pad(b.start), end: pad(b.end), type: BTYPES[type] ? type : 'class', title: String(b.title || ''), sub: String(b.sub || ''), uni, color } : null;
+  return d ? { day: d, start: toHM(toMin(b.start)), end: toHM(toMin(b.end)), type: BTYPES[type] ? type : 'class', title: String(b.title || ''), sub: String(b.sub || ''), uni, color } : null;
+}
+function normDates(x) {   // dates in a file: list of { from|date, to, kind, uni, label }, or the old one-per-line text
+  if (!x) return [];
+  if (typeof x === 'string') return parseDates(x);
+  if (Array.isArray(x)) return x.map(e => typeof e === 'string' ? parseDates(e)[0] : e && { from: String(e.from || e.date || ''), to: String(e.to || e.end_date || e.from || e.date || ''),
+    kind: e.kind || (e.makeup ? 'makeup' : 'event'), uni: e.uni || e.university || '', label: e.label || '' }).filter(Boolean);
+  return [];
 }
 function parseMd(txt) {
   const o = { blocks: [] }; let day = null;
@@ -935,7 +1116,7 @@ function parseMd(txt) {
     const h = l.match(/^##\s+(\w+)/); if (h) { day = DAYS.find(d => d.slice(0, 3) === h[1].toLowerCase().slice(0, 3)) || null; return; }
     const c = l.split('|').map(x => x.trim()); if (!day || c.length < 6) return;
     const t = c[1].match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!t) return;
-    o.blocks.push({ day, start: t[1], end: t[2], title: c[2], sub: c[3], type: c[4], uni: (c[5] || '').toLowerCase() });
+    o.blocks.push({ day, start: t[1], end: t[2], title: c[2], sub: c[3], type: c[4], uni: (c[5] || '').toLowerCase().replace('knut', 'ut') });
   });
   return o;
 }
@@ -948,40 +1129,47 @@ async function schedImport(inp) {
     else if (/\.(md|txt)$/i.test(f.name)) o = parseMd(txt);
     else o = jsyaml.load(txt);
   } catch (e) { alert('Could not read ' + f.name + ': ' + e.message); return; }
-  if (o && Array.isArray(o.terms)) {                                     // a full backup
-    if (!confirm('Restore ' + o.terms.length + ' terms from this backup? Terms with the same key are replaced.')) return;
+  o = o || {};
+  if (Array.isArray(o.terms)) {                                     // a full backup
+    if (!confirm('Restore ' + o.terms.length + ' terms (and ' + normDates(o.dates).length + ' dates) from this backup? Terms with the same key are replaced.')) return;
     for (const t of o.terms) if (t.key) await schedWrite({ ...t, blocks: (t.blocks || []).map(normBlock).filter(Boolean) });
+    addDates(normDates(o.dates).concat(...o.terms.map(t => normDates(t.dates))));
     return;
   }
-  const raw = (o && (o.recurring_blocks || o.blocks)) || [];
-  const blocks = raw.map(normBlock).filter(Boolean);
-  if (!blocks.length) { alert('No blocks found in ' + f.name + '. Expected recurring_blocks: (life.aaron.kr weekly.yml), blocks:, or this page\'s Markdown export.'); return; }
+  const blocks = (o.recurring_blocks || o.blocks || []).map(normBlock).filter(Boolean);
+  const dates = normDates(o.dates || o.holidays);
+  if (!blocks.length) {
+    if (dates.length) { alert(addDates(dates) + ' new dates added (' + dates.length + ' in the file).'); return; }
+    alert('No blocks or dates found in ' + f.name + '. Expected recurring_blocks: (life.aaron.kr weekly.yml), blocks:, dates:, or this page\'s Markdown export.'); return;
+  }
   const k = askKey('Import ' + blocks.length + ' blocks into which term?', o.term || o.key || (curSched() || {}).key || ''); if (!k) return;
   const old = scheds().find(s => s.key === k);
   if (old && (old.blocks || []).length && !confirm('Replace the ' + old.blocks.length + ' blocks in ' + k + ' with these ' + blocks.length + '?')) return;
   const [st, en] = guessDates(k);
   schSel = k; localStorage.setItem('sched-sel', k);
-  schedWrite({ key: k, title: o.title || (old && old.title) || k, start: o.start || (old && old.start) || st, end: o.end || (old && old.end) || en,
-               dates: typeof o.dates === 'string' ? o.dates : (old && old.dates) || '', blocks });
+  await schedWrite({ key: k, title: o.title || (old && old.title) || k, start: o.start || (old && old.start) || st, end: o.end || (old && old.end) || en, blocks });
+  if (dates.length) addDates(dates);
 }
 function download(name, text, type) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' }));
   a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function schedPlain(s) {
-  return { term: s.key, title: s.title || s.key, start: s.start || '', end: s.end || '', dates: s.dates || '',
+  const inTerm = e => !s.start || !s.end || ((e.to || e.from) >= s.start && e.from <= s.end);
+  return { term: s.key, title: s.title || s.key, start: s.start || '', end: s.end || '',
+    dates: dateItems().filter(inTerm).map(e => ({ from: e.from, to: e.to || e.from, kind: e.kind, uni: e.uni || '', label: e.label })),
     blocks: (s.blocks || []).slice().sort((p, q) => DAYS.indexOf(p.day) - DAYS.indexOf(q.day) || toMin(p.start) - toMin(q.start)) };
 }
 function schedExport(kind) {
   document.getElementById('sch-exp').open = false;
   const stamp = ymd(new Date());
-  if (kind === 'all') { download('schedules-backup-' + stamp + '.json', JSON.stringify({ exported: stamp, terms: scheds().map(s => ({ key: s.key, ...schedPlain(s) })) }, null, 2), 'application/json'); return; }
+  if (kind === 'all') { download('schedules-backup-' + stamp + '.json', JSON.stringify({ exported: stamp, terms: scheds().map(s => ({ key: s.key, ...schedPlain(s), dates: undefined })), dates: dateItems() }, null, 2), 'application/json'); return; }
   const s = curSched(); if (!s) return; const p = schedPlain(s), q = JSON.stringify;
   if (kind === 'json') { download('schedule-' + s.key + '.json', JSON.stringify(p, null, 2), 'application/json'); return; }
   if (kind === 'yml') {
     // flow-style rows like life.aaron.kr's _data/weekly.yml (recurring_blocks + university), so the file drops in there too
     let out = `# Weekly schedule — ${p.title} (exported from courses.aaron.kr/admin ${stamp})\nterm: ${q(p.term)}\ntitle: ${q(p.title)}\nstart: ${q(p.start)}\nend: ${q(p.end)}\n`;
-    out += p.dates ? 'dates: |\n' + p.dates.split('\n').map(l => '  ' + l).join('\n') + '\n' : 'dates: ""\n';
+    out += p.dates.length ? 'dates:\n' + p.dates.map(e => `  - { from: ${q(e.from)}, to: ${q(e.to)}, kind: ${e.kind}, ${e.uni ? 'uni: ' + e.uni + ', ' : ''}label: ${q(e.label)} }`).join('\n') + '\n' : 'dates: []\n';
     out += 'recurring_blocks:\n';
     let last = '';
     p.blocks.forEach(b => {
@@ -990,16 +1178,16 @@ function schedExport(kind) {
     });
     download('schedule-' + s.key + '.yml', out, 'text/yaml'); return;
   }
-  // markdown: front matter + one table per day (re-imports through Import…)
-  let md = `---\nterm: ${p.term}\ntitle: ${q(p.title)}\nstart: ${p.start}\nend: ${p.end}\n---\n\n# ${p.title}\n\n${p.start ? p.start + ' – ' + p.end + '\n\n' : ''}`;
-  DAYS.forEach((d, i) => {
+  // markdown: front matter + one table per day + dates (re-imports through Import…)
+  let mdo = `---\nterm: ${p.term}\ntitle: ${q(p.title)}\nstart: ${p.start}\nend: ${p.end}\n---\n\n# ${p.title}\n\n${p.start ? p.start + ' – ' + p.end + '\n\n' : ''}`;
+  DAYS.forEach(d => {
     const xs = p.blocks.filter(b => b.day === d); if (!xs.length) return;
-    md += `## ${d[0].toUpperCase() + d.slice(1)}\n\n| Time | Title | Detail | Type | School |\n|---|---|---|---|---|\n`;
-    xs.forEach(b => { md += `| ${b.start}–${b.end} | ${(b.title || '').replace(/\|/g, '/')} | ${(b.sub || '').replace(/\|/g, '/')} | ${b.type} | ${(b.uni || '').toUpperCase()} |\n`; });
-    md += '\n';
+    mdo += `## ${d[0].toUpperCase() + d.slice(1)}\n\n| Time | Title | Detail | Type | School |\n|---|---|---|---|---|\n`;
+    xs.forEach(b => { mdo += `| ${b.start}–${b.end} | ${(b.title || '').replace(/\|/g, '/')} | ${(b.sub || '').replace(/\|/g, '/')} | ${b.type} | ${uniTag(b.uni)} |\n`; });
+    mdo += '\n';
   });
-  if (p.dates) md += '## Dates\n\n' + p.dates.split('\n').map(l => '- ' + l).join('\n') + '\n';
-  download('schedule-' + s.key + '.md', md, 'text/markdown');
+  if (p.dates.length) mdo += '## Dates\n\n' + p.dates.map(e => '- ' + e.from + (e.to !== e.from ? ' ~ ' + e.to : '') + ' [' + e.kind + '] ' + (uniTag(e.uni) ? uniTag(e.uni) + ' ' : '') + e.label).join('\n') + '\n';
+  download('schedule-' + s.key + '.md', mdo, 'text/markdown');
 }
 function loadScript(src) { return new Promise((ok, no) => { const x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); }
 async function schedImage() {
@@ -1009,7 +1197,7 @@ async function schedImage() {
     if (!window.html2canvas) await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
     // school logos are on another host and could taint the canvas, so they're left out of the image (as in life.aaron.kr)
     const c = await html2canvas(el, { scale: 2, backgroundColor: getComputedStyle(el).backgroundColor, ignoreElements: n => n.tagName === 'IMG' });
-    const a = document.createElement('a'); a.download = 'schedule-' + s.key + (schView === 'month' ? '-month' : '') + '.jpg';
+    const a = document.createElement('a'); a.download = 'schedule-' + s.key + (schView === 'week' ? '' : '-' + schView) + '.jpg';
     a.href = c.toDataURL('image/jpeg', 0.92); document.body.appendChild(a); a.click(); a.remove();
   } catch (e) { alert('Could not save the image: ' + (e.message || e)); }
 }

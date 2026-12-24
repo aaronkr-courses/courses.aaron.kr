@@ -1,7 +1,15 @@
-# Korean public holidays for the /admin/ Schedule tab's Month view (red day numbers; classes hidden that day).
-# Public facts only — school-specific make-up days (보강), exams and deadlines go in each term's "Dates" box
-# on the Schedule tab (private, Firestore). 2027 dates from the 2027 government calendar announcement;
-# check new substitute holidays (대체공휴일) once each year's calendar is published.
+# Korean public holidays for the /admin/ Schedule tab (Month + Semester views): red day number, classes hidden.
+# PUBLIC facts only. School-specific dates — 보강, 휴강, 개교기념일, exam weeks, grade deadlines — go in
+# /admin/#schedule → "Dates & changes" (private, Firestore), not here.
+#
+# Each year (Dec–Jan), add the next year's lines: { date: "YYYY-MM-DD", label: "…" }.
+#  • Fixed: 1/1 New Year · 3/1 Independence Movement Day · 5/1 Labor Day · 5/5 Children's Day · 6/6 Memorial Day
+#    · 7/17 Constitution Day · 8/15 Liberation Day · 10/3 National Foundation Day · 10/9 Hangeul Day · 12/25 Christmas
+#  • Lunar (look up): Seollal (3 days) · Buddha's Birthday · Chuseok (3 days)
+#  • 대체공휴일: when one of these falls on a weekend (or Seollal/Chuseok overlap a Sunday) the next weekday is off —
+#    Memorial Day has no substitute. Election days and one-off temporary holidays get added when announced.
+#  • Source: the government's next-year calendar (월력요항, usually published June–August), or any 2028 holiday list.
+# Old years can stay — past dates are only shown when you browse back.
 holidays:
   - { date: "2026-09-24", label: "Chuseok holiday" }
   - { date: "2026-09-25", label: "Chuseok" }
