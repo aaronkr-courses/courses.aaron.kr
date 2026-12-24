@@ -67,6 +67,7 @@ tr.att-late td.att,tr.att-left td.att,tr.att-late\+left td.att{background:var(--
 tr.att-absent td.att{background:var(--absent)}
 td.att{cursor:pointer;white-space:nowrap}
 .flag{display:inline-block;background:var(--amber-lt);color:var(--amber);border-radius:6px;font-size:11px;padding:0 6px;margin-left:4px}
+.flag.bad{background:var(--red-lt);color:var(--red);font-weight:600}
 details summary{cursor:pointer;color:var(--teal);font-size:12px}
 .ex-ans{white-space:pre-wrap;font-size:12px;color:var(--text);margin:3px 0 6px;border-left:3px solid var(--border);padding-left:8px}
 #auth{max-width:380px;margin:12vh auto;text-align:center}
@@ -114,6 +115,18 @@ details summary{cursor:pointer;color:var(--teal);font-size:12px}
 .rq .bar i.low{background:#D85A30}.rq .pct{width:7vw;font-family:monospace}
 .rq .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .form-pane .title{font-size:5vh;font-weight:800}
+.ans-panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3c3c46 transparent;padding-bottom:1vh;min-height:0;display:flex;flex-direction:column;gap:2.2vh;padding-right:1vw}
+.ans-q .ans-t{font-size:2.8vh;font-weight:700;margin-bottom:1vh}.ans-q .ans-t span{color:#b9b9b2;font-weight:400}
+.top-ans{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2vh}
+.top-ans span{background:#2b2b33;border-radius:999px;padding:4px 14px;font-size:2.3vh}.top-ans b{color:#5ee6a3}
+.cloud{line-height:1.25;word-break:keep-all}.cloud span{display:inline-block;margin:0 .7vw;font-weight:700;color:#cfe9ff}
+.cloud span:nth-child(3n+1){color:#5ee6a3}.cloud span:nth-child(3n+2){color:#ffd257}
+.spot{position:absolute;inset:0;background:rgba(10,10,14,.82);display:flex;align-items:center;justify-content:center;z-index:5}
+.spot-card{background:#22222a;border:2px solid #ffd257;border-radius:18px;padding:4vh 5vw;text-align:center;min-width:40vw}
+.spot-k{font-size:2.4vh;color:#ffd257;margin-bottom:1vh}.spot-id{font-size:11vh;font-weight:800;font-family:monospace;line-height:1.1}
+.spot-seat{font-size:4vh;margin-top:1vh}.spot-seat b{color:#5ee6a3}.spot-name{font-size:3.4vh;margin:1.6vh 0;min-height:4.5vh}
+.spot button{background:#2b2b33;color:#f3f3f0;border:1px solid #3c3c46;border-radius:8px;padding:9px 16px;font-size:16px;cursor:pointer;font-family:inherit;margin:0 4px}
+.spot .no{background:#7a2a16;border-color:#7a2a16}.bubbles span small{font-weight:400;opacity:.85}
 </style>
 </head>
 <body>
@@ -159,6 +172,7 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
       <div><label class="l">Reveal (sec)</label><input type="number" id="reveal-sec" value="5" min="2" max="30" style="width:70px"></div>
       <label class="row small" style="gap:5px"><input type="checkbox" id="auto-next" checked> Auto-advance after reveal</label>
       <label class="row small" style="gap:5px"><input type="checkbox" id="phone-text" checked> Phones show answer text (off = colors only)</label>
+      <label class="row small" style="gap:5px" title="Students type the number on their desk at every check-in. Two IDs on one seat, or a seat that changes during class, is flagged."><input type="checkbox" id="ask-seat"> Ask for seat number</label>
     </div>
     <div class="steps">
       <button class="btn big" id="b-ent" onclick="openEntrance()">① Entrance quiz</button>
@@ -171,7 +185,9 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
   <div class="card small muted">
     <b>How a class runs.</b> ① shows the QR + student bubbles; press <b>Start quiz</b> when everyone is in (joining closes, so late students can't take it). Each question: timer → correct answer → next.
     ② and ③ show a QR with a timer. <b>End class</b> computes o / ~ / \ marks and attendance into the Results tab.
-    Keyboard on the projector screen: <b>Space</b> = main button, <b>Esc</b> = back to this page (the class keeps running).
+    Keyboard on the projector screen: <b>Space</b> = main button, <b>R</b> = 🎲 random spot check, <b>A</b> = 📊 answers / people, <b>Esc</b> = back to this page (the class keeps running).<br>
+    <b>Spot check</b> picks a checked-in student not yet picked today; mark ✓ here / ✗ not here (shown in Results). <b>📊 Answers</b> shows the most frequent answers + a word cloud for survey, typed homework and exit-ticket answers (no names).
+    <b>⚠ same-text</b> = two students typed the same (or almost the same) answer or link; <b>⚠ seat shared</b> = two IDs on one seat. Both are reasons to look, not proof.
   </div>
 </section>
 
@@ -191,6 +207,8 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
       <div style="flex:1"><label class="l">Title (for you)</label><input type="text" id="e-title" style="width:100%"></div>
       <div><label class="l">Seconds per question</label><input type="number" id="e-sec" value="30" min="5" max="300" style="width:90px"></div>
     </div>
+    <h3>① Entrance survey <span class="muted small">— optional, up to 3; asked ON the phone at check-in (e.g. the first class). Options blank = free response. A set with a survey and no quiz is a check-in + survey only.</span></h3>
+    <div class="qcard" id="e-survey"></div>
     <h3>① Entrance quiz <span class="muted small">— up to 5; blank questions are skipped. Click the circle on the right answer.</span></h3>
     <div id="e-quiz"></div>
     <h3>② Homework check</h3>
@@ -228,7 +246,7 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
   <div class="card">
     <h2>Import from your question bank</h2>
     <p class="small muted" style="margin-bottom:.6rem">Paste rows copied from your Google Sheet (or a CSV). Header row:
-      <code>class, week, part, seconds, text, a, b, c, d, correct, image</code> — part is <code>quiz</code>, <code>hw_evidence</code>, <code>hw_link</code>, <code>hw_preview</code>, <code>hw_check</code>, <code>exit</code> or <code>set</code> (title + default seconds).
+      <code>class, week, part, seconds, text, a, b, c, d, correct, image</code> — part is <code>quiz</code>, <code>survey</code> (a–d = options, blank = free response), <code>hw_evidence</code>, <code>hw_link</code>, <code>hw_preview</code>, <code>hw_check</code>, <code>exit</code> or <code>set</code> (title + default seconds).
       Blank class = the class selected at the top. See <code>live/SETUP.md</code>.</p>
     <textarea id="imp-text" rows="6" placeholder="class	week	part	seconds	text	a	b	c	d	correct	image"></textarea>
     <div class="row" style="margin-top:.5rem"><input type="file" id="imp-file" accept=".csv,.tsv,.txt" onchange="impFile(this)">
@@ -253,7 +271,8 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0" id="res-title"></h2>
       <div class="row"><button class="btn ghost" onclick="recompute()">Recompute from scans</button>
-        <button class="btn ghost" onclick="exportExit()">Exit answers CSV</button></div>
+        <button class="btn ghost" onclick="exportExit()">Exit answers CSV</button>
+        <button class="btn ghost" onclick="exportSurvey()">Survey CSV</button></div>
     </div>
     <p class="small muted" style="margin:.4rem 0 .8rem">Click a mark to change it (o → ~ → \). Click attendance to cycle it. Yellow = late / left early, red = absent — fix these in the school system.
       Students missing from this day but seen on other days are listed as absent.</p>
@@ -327,7 +346,7 @@ async function classChanged() {
 //  QUESTION SETS
 // ═════════════════════════════════════════════════════════════
 let sets = [], editing = null;
-const blankSet = week => ({ week, title: '', sec: 30, quiz: [], hw: { evQ: '', evChoices: ['', '', '', ''], evCorrect: 0, evLink: false, preview: '', pvQ: '', pvChoices: ['', '', '', ''], pvCorrect: 0, sec: 150 },
+const blankSet = week => ({ week, title: '', sec: 30, quiz: [], survey: [], hw: { evQ: '', evChoices: ['', '', '', ''], evCorrect: 0, evLink: false, preview: '', pvQ: '', pvChoices: ['', '', '', ''], pvCorrect: 0, sec: 150 },
   exit: { prompts: ['In your own words: one idea from today you could explain to a friend. 오늘 배운 것 중 친구에게 설명할 수 있는 것 하나를 내 말로.',
                      'What is still fuzzy, and why? 아직 헷갈리는 것은 무엇이고, 왜 그런가요?', ''], sec: 180 } });
 
@@ -349,6 +368,8 @@ function buildEditor() {
     <textarea id="q${q}text" rows="2" placeholder="Question (shown big on the screen, never on phones)"></textarea>
     <div class="ans4">${ans4Html('q' + q + 'a')}</div></div>`).join('');
   $('e-evans').innerHTML = ans4Html('ev'); $('e-pvans').innerHTML = ans4Html('pv');
+  $('e-survey').innerHTML = [0,1,2].map(i => `<div class="row" style="margin-bottom:6px"><input type="text" id="sv${i}q" placeholder="Survey question ${i+1}" style="flex:2;min-width:220px">
+    <input type="text" id="sv${i}o" placeholder="Options, separated by |  (blank = free response)" style="flex:1.4;min-width:200px"></div>`).join('');
 }
 const setRadio = (name, v) => document.querySelectorAll(`input[name="${name}"]`).forEach(r => r.checked = +r.value === v);
 const getRadio = name => { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? +r.value : -1; };
@@ -367,6 +388,7 @@ function fillEditor(s) {
   for (let i = 0; i < 4; i++) { $('ev'+i).value = (h.evChoices || [])[i] || ''; $('pv'+i).value = (h.pvChoices || [])[i] || ''; }
   setRadio('evc', h.evCorrect || 0); setRadio('pvc', h.pvCorrect || 0);
   $('e-preview').value = h.preview || ''; $('e-pvq').value = h.pvQ || ''; $('e-pvtype').value = h.pvQ || !h.preview ? 'mcq' : 'none';
+  for (let i = 0; i < 3; i++) { const v = (s.survey || [])[i] || {}; $('sv'+i+'q').value = v.text || ''; $('sv'+i+'o').value = (v.choices || []).join(' | '); }
   const x = s.exit || blankSet(0).exit;
   for (let i = 0; i < 3; i++) $('e-ex'+i).value = (x.prompts || [])[i] || '';
   $('e-exsec').value = x.sec || 180;
@@ -389,8 +411,11 @@ function readEditor() {
   if (hw.evQ && mcqEv && (hw.evCorrect < 0 || !evChoices[hw.evCorrect])) throw new Error('Homework evidence: mark the correct answer (or switch to "Typed answer").');
   if (hw.pvQ && (hw.pvCorrect < 0 || !pvChoices[hw.pvCorrect])) throw new Error('Preview check: mark the correct answer (or choose "No question").');
   const exit = { prompts: [0,1,2].map(i => $('e-ex'+i).value.trim()).filter(Boolean), sec: +$('e-exsec').value || 180 };
-  return { classId: cls().id, week: +$('e-week').value || 0, title: $('e-title').value.trim(), sec: +$('e-sec').value || 30, quiz, hw, exit };
+  const survey = [0,1,2].map(i => ({ text: $('sv'+i+'q').value.trim(), choices: surveyChoices($('sv'+i+'o').value) })).filter(v => v.text);
+  return { classId: cls().id, week: +$('e-week').value || 0, title: $('e-title').value.trim(), sec: +$('e-sec').value || 30, quiz, survey, hw, exit };
 }
+// "A | B | C" → ['A','B','C']; fewer than 2 options = free response (null)
+function surveyChoices(t){ const c = String(t || '').split('|').map(x => x.trim()).filter(Boolean).slice(0, 8); return c.length >= 2 ? c : null; }
 function editSet(id){ editing = sets.find(s => s.id === id); fillEditor(editing); loadSets(); $('editor').scrollIntoView({ behavior: 'smooth' }); }
 function newSet(){ editing = null; fillEditor(blankSet((sets.at(-1)?.week || 0) + 1)); loadSets(); }
 async function saveSet() {
@@ -401,7 +426,7 @@ async function saveSet() {
   await db.collection('lv_sets').doc(id).set({ ...s, updated: TS() });
   editing = { id, ...s }; toast('Saved · week ' + s.week); loadSets();
 }
-function copyToNextWeek(){ let s; try { s = readEditor(); } catch (e) { toast(e.message, 4000); return; } editing = null; s.week += 1; s.quiz = []; s.title = ''; s.hw.evQ = ''; s.hw.preview = ''; s.hw.pvQ = ''; fillEditor(s); toast('Exit prompts and timings copied to week ' + s.week + ' — not saved yet'); }
+function copyToNextWeek(){ let s; try { s = readEditor(); } catch (e) { toast(e.message, 4000); return; } editing = null; s.week += 1; s.quiz = []; s.survey = []; s.title = ''; s.hw.evQ = ''; s.hw.preview = ''; s.hw.pvQ = ''; fillEditor(s); toast('Exit prompts and timings copied to week ' + s.week + ' — not saved yet'); }
 async function deleteSet(){ if (!editing || !confirm('Delete week ' + editing.week + '?')) return; await db.collection('lv_sets').doc(editing.id).delete(); editing = null; toast('Deleted'); loadSets(); }
 
 // images: resized in the browser, stored as a small JPEG in lv_images
@@ -455,6 +480,7 @@ async function doImport() {
     const choices = ['a','b','c','d'].map(k => g(r, k)), corr = 'ABCD'.indexOf(g(r, 'correct').toUpperCase().slice(0, 1));
     const reset = p => { if (!s._parts.has(p)) { s._parts.add(p); return true; } return false; };
     if (part === 'set') { s.title = text; if (sec) s.sec = sec; }
+    else if (part === 'survey') { if (reset('survey')) s.survey = []; s.survey.push({ text, choices: surveyChoices(choices.filter(Boolean).join(' | ')) }); }
     else if (part === 'quiz') { if (reset('quiz')) s.quiz = []; if (corr < 0 || !choices[corr]) problems.push(`row ${n+2}: correct must be A–D`); else s.quiz.push({ text, choices, correct: corr, sec, img: g(r, 'image') }); }
     else if (part === 'hw_evidence') { s.hw = { ...s.hw, evQ: text, evChoices: choices.some(Boolean) ? choices : null, evCorrect: corr, sec: sec || s.hw.sec }; }
     else if (part === 'hw_link') { s.hw = { ...s.hw, evLink: true }; }
@@ -464,7 +490,7 @@ async function doImport() {
     else problems.push(`row ${n+2}: unknown part "${part}"`);
   });
   const list = Object.entries(byId);
-  for (const [id, s] of list) { if (s.quiz.length > 5) problems.push(`${id}: ${s.quiz.length} quiz questions — only the first 5 are used`); s.quiz = s.quiz.slice(0, 5); s.exit.prompts = s.exit.prompts.slice(0, 3); }
+  for (const [id, s] of list) { s.survey = (s.survey || []).slice(0, 3); if (s.quiz.length > 5) problems.push(`${id}: ${s.quiz.length} quiz questions — only the first 5 are used`); s.quiz = s.quiz.slice(0, 5); s.exit.prompts = s.exit.prompts.slice(0, 3); }
   if (problems.length && !confirm('Import anyway?\n\n' + problems.slice(0, 12).join('\n'))) return;
   const b = db.batch(); list.forEach(([id, s]) => { const { _parts, id: _i, ...doc } = s; b.set(db.collection('lv_sets').doc(id), { ...doc, updated: TS() }); }); await b.commit();
   $('imp-msg').textContent = `Imported ${list.length} set(s): ` + list.map(([, s]) => 'W' + s.week).join(', ');
@@ -475,6 +501,7 @@ function exportSets() {
   const L4 = a => a ? [0,1,2,3].map(i => a[i] || '') : ['', '', '', ''];
   sets.forEach(s => {
     out.push([s.classId, s.week, 'set', s.sec, s.title, '', '', '', '', '', '']);
+    (s.survey || []).forEach(v => out.push([s.classId, s.week, 'survey', '', v.text, ...(v.choices && v.choices.length > 4 ? [v.choices.join(' | '), '', '', ''] : L4(v.choices)), '', '']));
     (s.quiz || []).forEach(q => out.push([s.classId, s.week, 'quiz', q.sec || '', q.text, ...L4(q.choices), 'ABCD'[q.correct], q.img && !q.img.startsWith('lv:') ? q.img : '']));
     const h = s.hw || {};
     if (h.evQ) out.push([s.classId, s.week, 'hw_evidence', h.sec, h.evQ, ...L4(h.evChoices), h.evChoices ? 'ABCD'[h.evCorrect] || '' : '', '']);
@@ -511,7 +538,7 @@ async function resumeIfLive() {
   if (CLASSES.some(c => c.id === run.classId)) { $('cls').value = run.classId; await classChanged(); }
   set = sets.find(x => x.id === run.setId) || (await db.collection('lv_sets').doc(run.setId).get()).data();
   if (set) $('run-set').value = run.setId;
-  running = true; status();
+  running = true; status(); $('ask-seat').checked = !!live.askSeat;
   if (!set) return;
   quiz = (set.quiz || []).filter(q => q.text);
   watch(live.step); rotate(live.open);
@@ -552,15 +579,18 @@ async function openEntrance() {
   if (live && live.runId === (run && run.id) && live.step === 'entrance') { stageOn(); return; }
   if (!await ensureRun()) return;
   quiz = (set.quiz || []).filter(q => q.text);
-  if (!quiz.length) { toast('This set has no quiz questions.'); return; }
-  qi = -1;
+  const survey = (set.survey || []).filter(v => v.text);
+  if (!quiz.length && !survey.length) { toast('This set has no quiz questions and no survey.'); return; }
+  qi = -1; spotShown = null; panel = 'people';
   await setLive({ runId: run.id, classId: run.classId, className: run.className, step: 'entrance', phase: 'join', open: true,
-    token: rnd(10), prevToken: '', phoneText: $('phone-text').checked, q: null, reveal: null, form: null, openedAt: null, sec: 0 }, true);
+    token: rnd(10), prevToken: '', phoneText: $('phone-text').checked, askSeat: $('ask-seat').checked, survey,
+    q: null, reveal: null, form: null, openedAt: null, sec: 0 }, true);
   watch('entrance'); rotate(true); stageOn();
 }
 async function startQuiz() {
   await setLive({ open: false, startedAt: TS() }); rotate(false);
   await db.collection('lv_runs').doc(run.id).update({ 'ran.entrance': true, startedAt: TS() }); run.ran.entrance = true; status();
+  if (!quiz.length) { await setLive({ phase: 'review' }); renderStage(); return; }    // survey only: check-in closes, answers stay on screen
   if (unsubAns) unsubAns(); answers = {};
   unsubAns = db.collection('lv_answers').where('runId', '==', run.id).onSnapshot(qs => { answers = {}; qs.forEach(d => answers[d.id] = d.data()); renderStage(); });
   ask(0);
@@ -617,8 +647,9 @@ async function openForm(step) {
     form = { prompts: p }; sec = set.exit.sec || 180;
   }
   deadline = Date.now() + sec * 1000;
+  spotShown = null; panel = 'people';
   await setLive({ runId: run.id, classId: run.classId, className: run.className, step, phase: 'form', open: true,
-    token: rnd(10), prevToken: '', form, openedAt: TS(), sec, q: null, reveal: null }, true);
+    token: rnd(10), prevToken: '', askSeat: $('ask-seat').checked, form, openedAt: TS(), sec, q: null, reveal: null }, true);
   await db.collection('lv_runs').doc(run.id).update({ ['ran.' + step]: true }); run.ran[step] = true; status();
   watch(step); rotate(true); stageOn();
   tickLoop(() => { if (Date.now() >= deadline && live.open) closeForm(); });
@@ -648,17 +679,30 @@ async function computeRun(runId) {
   const [sc, an] = await Promise.all([db.collection('lv_scans').where('runId', '==', runId).get(), db.collection('lv_answers').where('runId', '==', runId).get()]);
   const A = {}; an.forEach(d => A[d.id] = d.data());
   const startMs = r.startedAt ? r.startedAt.toMillis() : Infinity, rows = {}, uidsBy = {};
+  const byStep = { entrance: [], hw: [], exit: [] };
   sc.forEach(d => {
-    const x = d.data(), row = rows[x.studentId] || (rows[x.studentId] = { name: x.name, flags: [] });
+    const x = d.data(), row = rows[x.studentId] || (rows[x.studentId] = { name: x.name, flags: [], seats: {} });
     const k = x.step + ':' + x.studentId; (uidsBy[k] = uidsBy[k] || new Set()).add(x.uid);
+    if (byStep[x.step]) byStep[x.step].push(x);
+    if (x.seat) row.seats[x.step] = String(x.seat).trim().toUpperCase();
     if (x.step === 'entrance') {
       row.ent = true; row.entLate = x.at && x.at.toMillis() > startMs;
+      if (x.survey) row.survey = x.survey;
       let n = 0, right = 0; qz.forEach((q, i) => { const a = A[`${runId}_${i}_${x.uid}`]; if (a) { n++; if (a.choice === q.correct) right++; } });
       if (row.entN == null || n > row.entN) { row.entN = n; row.score = right; }
     } else if (x.step === 'hw') { row.hw = true; if (!row.hwScan || x.done) row.hwScan = x; }
     else if (x.step === 'exit') { row.exit = true; if (!row.exitScan || x.done) row.exitScan = x; }
   });
   Object.entries(uidsBy).forEach(([k, set]) => { if (set.size > 1) rows[k.split(':')[1]].flags.push(k.split(':')[0] + ': ' + set.size + ' phones'); });
+  // Seats: one ID on two seats during the class, or two IDs on one seat.
+  Object.values(rows).forEach(x => { const v = [...new Set(Object.values(x.seats))]; x.seat = Object.values(x.seats)[0] || ''; if (v.length > 1) x.flags.push('seat changed: ' + v.join(' → ')); });
+  Object.entries(byStep).forEach(([step, L]) => sharedSeats(L).forEach(({ seat, ids }) =>
+    ids.forEach(id => rows[id].flags.push(`${step}: seat ${seat} also ${ids.filter(o => o !== id).join(', ')}`))));
+  // Identical / near-identical typed answers between different students.
+  const pairs = [].concat(...Object.entries(byStep).map(([step, L]) => LIVE.sameText(textItems(L, step, step === 'exit' ? s.exit : s.hw))));
+  pairs.forEach(p => { rows[p.a].flags.push(`${p.exact ? 'same' : 'almost same'} ${p.field} as ${p.b}`); rows[p.b].flags.push(`${p.exact ? 'same' : 'almost same'} ${p.field} as ${p.a}`); });
+  // Spot checks.
+  (r.spot || []).forEach(p => { const x = rows[p.sid] || (rows[p.sid] = { name: '', flags: [], seats: {} }); x.flags.push(p.here ? '🎲 spot check ✓' : '🎲 NOT HERE at spot check (' + p.step + ')'); });
   const ran = r.ran || {}, out = {};
   Object.entries(rows).forEach(([sid, x]) => {
     out[sid] = { name: x.name, flags: x.flags,
@@ -666,10 +710,11 @@ async function computeRun(runId) {
       score: x.ent ? x.score : null, n: qz.length, late: !!x.entLate,
       hw: ran.hw ? LIVE.markHw(x.hwScan, s.hw) : '', hwData: x.hwScan && x.hwScan.data || null,
       exit: ran.exit ? LIVE.markExit(x.exitScan, nEx) : '', exitAns: x.exitScan && x.exitScan.data || null,
+      seat: x.seat || '', survey: x.survey || null,
       att: LIVE.attendance(x, ran) };
   });
   const perQ = qz.map((q, i) => { const g = Object.values(A).filter(a => a.idx === i); return { text: q.text, answered: g.length, right: g.filter(a => a.choice === q.correct).length }; });
-  await db.collection('lv_runs').doc(runId).update({ summary: { rows: out, perQ, prompts: (s.exit || {}).prompts || [], at: TS() } });
+  await db.collection('lv_runs').doc(runId).update({ summary: { rows: out, perQ, prompts: (s.exit || {}).prompts || [], survey: (s.survey || []).map(v => v.text), at: TS() } });
 }
 
 // ── stage rendering ──────────────────────────────────────────
@@ -684,7 +729,7 @@ function bar(btns, info = '') {
 }
 function bubbles(list, total) {
   const f = total > 70 ? 11 : total > 45 ? 13 : 16;
-  return `<div class="bubbles" style="--bf:${f}px">` + list.map(s => `<span class="${s.cls || ''}" style="background:${s.color || '#555'};color:${s.cls && s.cls.includes('ghost') ? s.color : '#fff'}">${esc(s.studentId)}</span>`).join('') + '</div>';
+  return `<div class="bubbles" style="--bf:${f}px">` + list.map(s => `<span class="${s.cls || ''}" style="background:${s.color || '#555'};color:${s.cls && s.cls.includes('ghost') ? s.color : '#fff'}">${esc(s.studentId)}${s.seat ? `<small> · ${esc(s.seat)}</small>` : ''}</span>`).join('') + '</div>';
 }
 let qrDrawn = '';
 function drawQR() {
@@ -693,16 +738,105 @@ function drawQR() {
   box.innerHTML = ''; const size = box.dataset.small ? window.innerHeight * .2 : Math.min(window.innerHeight * .55, window.innerWidth * .36);
   new QRCode(box, { text: url, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
 }
+// ── stage extras: answer summaries, same-text + seat warnings, spot check ──
+let panel = 'people', spotShown = null;            // panel: 'people' | 'answers'
+// The free-text / choice questions of the open step, with every answer given so far.
+function stageQuestions() {
+  const L = Object.values(scans);
+  if (live.step === 'entrance') return (live.survey || []).map((v, i) => ({ text: v.text, choices: v.choices, answers: L.map(x => (x.survey || {})['s' + i]).filter(Boolean) }));
+  const f = live.form || {}, done = L.filter(x => x.done && x.data);
+  if (live.step === 'exit') return (f.prompts || []).map((p, i) => ({ text: p, answers: done.map(x => x.data['a' + i]).filter(Boolean) }));
+  const q = [];
+  if (f.evQ && !f.evChoices) q.push({ text: f.evQ, answers: done.map(x => x.data.ev).filter(Boolean) });
+  if (f.pvQ && !f.pvChoices) q.push({ text: f.pvQ, answers: done.map(x => x.data.pv).filter(Boolean) });
+  return q;
+}
+// Every typed answer of the open step, for the identical-text check (same fields as computeRun).
+function textItems(list, step, form) {
+  form = form || {};
+  const it = [];
+  list.forEach(x => {
+    if (step === 'entrance') Object.entries(x.survey || {}).forEach(([k, t]) => it.push({ sid: x.studentId, field: 'survey ' + (+k.slice(1) + 1), text: t }));
+    const d = x.done && x.data; if (!d) return;
+    if (step === 'hw') {
+      if (d.ev != null && !form.evChoices) it.push({ sid: x.studentId, field: 'hw evidence', text: d.ev });
+      if (d.pv != null && !form.pvChoices) it.push({ sid: x.studentId, field: 'hw preview', text: d.pv });
+      if (d.link) it.push({ sid: x.studentId, field: 'hw link', text: d.link, link: true });
+    }
+    if (step === 'exit') (form.prompts || [0, 1, 2]).forEach((_, i) => { if (d['a' + i]) it.push({ sid: x.studentId, field: 'exit ' + (i + 1), text: d['a' + i] }); });
+  });
+  return it;
+}
+// Seats claimed by more than one student ID.
+function sharedSeats(list) {
+  const m = {}; list.forEach(x => { if (x.seat) { const k = String(x.seat).trim().toUpperCase(); (m[k] = m[k] || new Set()).add(x.studentId); } });
+  return Object.entries(m).filter(([, ids]) => ids.size > 1).map(([seat, ids]) => ({ seat, ids: [...ids] }));
+}
+function warnings(list) {
+  const w = [], pairs = LIVE.sameText(textItems(list, live.step, live.form)), seats = sharedSeats(list);
+  const who = new Set(pairs.flatMap(p => [p.a, p.b]));
+  if (who.size) w.push(`⚠ same text: ${who.size} students`);
+  if (seats.length) w.push(`⚠ seat ${seats.map(x => esc(x.seat)).join(', ')} shared`);
+  return w.length ? `<span style="color:#ffd257;margin-right:10px" title="Details in Results after End class">${w.join(' · ')}</span>` : '';
+}
+function answersHtml() {
+  const qs = stageQuestions();
+  if (!qs.length) return '<div class="sub">No typed answers for this step.</div>';
+  return `<div class="ans-panel">` + qs.map(q => {
+    let body;
+    if (q.choices) {
+      const n = q.answers.length || 1;
+      body = q.choices.map((c, i) => { const k = q.answers.filter(a => a === c).length, pct = Math.round(100 * k / n);
+        return `<div class="rq"><span class="txt" style="flex:0 0 22vw">${esc(c)}</span><span class="bar"><i style="width:${pct}%;background:${LIVE.ANSWERS[i % 4].color}"></i></span><span class="pct">${k}</span></div>`; }).join('');
+    } else {
+      const top = LIVE.topAnswers(q.answers, 6).filter(x => x.count > 1), words = LIVE.topWords(q.answers, 28), max = words[0] ? words[0].count : 1;
+      body = (top.length ? `<div class="top-ans">${top.map(x => `<span>${esc(x.text.slice(0, 60))} <b>×${x.count}</b></span>`).join('')}</div>` : '')
+        + `<div class="cloud">${words.map(w => `<span style="font-size:${(1.8 + 3.4 * w.count / max).toFixed(1)}vh;opacity:${(.55 + .45 * w.count / max).toFixed(2)}">${esc(w.word)}</span>`).join(' ') || '<span style="font-size:2vh;color:#b9b9b2">waiting for answers…</span>'}</div>`;
+    }
+    return `<div class="ans-q"><div class="ans-t">${esc(q.text)} <span>· ${q.answers.length}</span></div>${body}</div>`;
+  }).join('') + '</div>';
+}
+function togglePanel(){ panel = panel === 'answers' ? 'people' : 'answers'; renderStage(); }
+const panelBtn = () => stageQuestions().length ? [[panel === 'answers' ? '👥 People' : '📊 Answers', 'togglePanel()']] : [];
+// Spot check: a random student from this step who has not been picked today; walk over and see if they are there.
+function spotCheck() {
+  const picked = new Set(((run && run.spot) || []).map(x => x.sid));
+  const all = Object.values(scans), pool = all.filter(x => !picked.has(x.studentId));
+  const from = pool.length ? pool : all;
+  if (!from.length) { toast('Nobody has checked in yet.'); return; }
+  const r = crypto.getRandomValues(new Uint32Array(1))[0] % from.length;
+  spotShown = { ...from[r], nameOn: false }; renderStage();
+}
+async function spotMark(here) {
+  if (here != null) {
+    const rec = { sid: spotShown.studentId, step: live.step, here, at: Date.now() };
+    await db.collection('lv_runs').doc(run.id).update({ spot: firebase.firestore.FieldValue.arrayUnion(rec) });
+    run.spot = [...(run.spot || []), rec];
+    toast(here ? 'Marked: here' : 'Marked: NOT here — flagged in Results');
+  }
+  spotShown = null; renderStage();
+}
+function spotHtml() {
+  if (!spotShown) return '';
+  const x = spotShown;
+  return `<div class="spot"><div class="spot-card"><div class="spot-k">🎲 Spot check · 무작위 확인</div>
+    <div class="spot-id">${esc(x.studentId)}</div>${x.seat ? `<div class="spot-seat">Seat · 좌석 <b>${esc(x.seat)}</b></div>` : ''}
+    <div class="spot-name">${x.nameOn ? esc(x.name) : `<button onclick="spotShown.nameOn=true;renderStage()">Show name</button>`}</div>
+    <div class="spot-btns"><button onclick="spotMark(true)">✓ Here</button><button class="no" onclick="spotMark(false)">✗ Not here</button>
+      <button onclick="spotCheck()">🎲 Another</button><button onclick="spotMark(null)">Close</button></div></div></div>`;
+}
+const spotBtn = [['🎲 Spot check', 'spotCheck()']];
+
 function renderStage() {
   if (!$('stage').classList.contains('on') || !live) return;
   const body = $('st-body'), list = Object.values(scans).sort((a, b) => (a.at?.toMillis?.() || 0) - (b.at?.toMillis?.() || 0));
   const total = cls().students || list.length;
-  const startMs = live.startedAt && live.startedAt.toMillis ? live.startedAt.toMillis() : Infinity;
+  const warn = warnings(list);
   if (live.step === 'entrance' && live.phase === 'join') {
     qrDrawn = '';
-    body.innerHTML = `<div class="join"><div class="qr"><div class="t">입장 퀴즈 · Entrance check-in</div><div class="qrbox" id="qrbox"></div><div class="u">${esc(STUDENT_URL.replace(/^https?:\/\//, ''))}</div></div>
-      <div class="people"><div class="count">${list.length} <span>/ ${total}</span></div><div class="sub">Find your ID · 내 학번을 찾으세요</div>${bubbles(list, total)}</div></div>`;
-    drawQR(); bar([['▶ Start quiz', 'startQuiz()', true]], `QR changes every ${TOKEN_SEC}s`);
+    body.innerHTML = `<div class="join"><div class="qr"><div class="t">입장 · Entrance check-in</div><div class="qrbox" id="qrbox"></div><div class="u">${esc(STUDENT_URL.replace(/^https?:\/\//, ''))}</div></div>
+      <div class="people"><div class="count">${list.length} <span>/ ${total}</span></div>${panel === 'answers' ? answersHtml() : `<div class="sub">Find your ID · 내 학번을 찾으세요</div>${bubbles(list, total)}`}</div></div>`;
+    drawQR(); bar([[quiz.length ? '▶ Start quiz' : '■ Close check-in', 'startQuiz()', true], ...panelBtn(), ...spotBtn], warn + `QR changes every ${TOKEN_SEC}s`);
   } else if (live.step === 'entrance' && (live.phase === 'question' || live.phase === 'reveal')) {
     const q = quiz[live.q.idx], rv = live.phase === 'reveal', got = Object.values(answers).filter(a => a.idx === live.q.idx);
     const cnt = [0,1,2,3].map(i => got.filter(a => a.choice === i).length);
@@ -717,25 +851,31 @@ function renderStage() {
     if (live.open) { qrDrawn = ''; drawQR(); }
   } else if (live.step === 'entrance' && live.phase === 'review') {
     const per = quiz.map((q, i) => { const g = Object.values(answers).filter(a => a.idx === i); return { q, n: g.length, r: g.filter(a => a.choice === q.correct).length }; });
-    body.innerHTML = `<div class="review"><h2>Done · 끝!</h2><p>Check your phone for your own review · 휴대폰에서 내 복습을 확인하세요</p>${per.map((x, i) => {
+    const showAns = panel === 'answers' || !quiz.length;
+    body.innerHTML = showAns ? `<div class="review"><h2>${quiz.length ? 'Survey · 설문' : 'Checked in · 체크인 완료'}</h2><p>${list.length} / ${total}</p>${answersHtml()}</div>`
+      : `<div class="review"><h2>Done · 끝!</h2><p>Check your phone for your own review · 휴대폰에서 내 복습을 확인하세요</p>${per.map((x, i) => {
       const pct = x.n ? Math.round(100 * x.r / x.n) : 0;
       return `<div class="rq"><span>Q${i+1}</span><span class="bar"><i class="${pct < 50 ? 'low' : ''}" style="width:${pct}%"></i></span><span class="pct">${pct}%</span><span class="txt">${esc(x.q.text)}</span></div>`; }).join('')}</div>`;
-    bar([['② Homework check', "openForm('hw')", true], ['③ Exit ticket', "openForm('exit')"]], 'Red bars = re-teach next week');
+    bar([['② Homework check', "openForm('hw')", true], ['③ Exit ticket', "openForm('exit')"], ...(quiz.length ? panelBtn() : []), ...spotBtn], warn + (quiz.length ? 'Red bars = re-teach next week' : ''));
   } else if (live.phase === 'form') {
     const hw = live.step === 'hw', done = list.filter(s => s.done).length;
     qrDrawn = '';
     body.innerHTML = `<div class="join"><div class="qr"><div class="t">${hw ? '과제 체크 · Homework check' : '나가기 전에 · Exit ticket'}</div>${live.open ? '<div class="qrbox" id="qrbox"></div>' : '<div class="t" style="font-size:5vh">Closed · 마감</div>'}
       <div class="u">${esc(STUDENT_URL.replace(/^https?:\/\//, ''))}</div></div>
       <div class="people form-pane"><div class="row" style="justify-content:space-between;align-items:baseline"><div class="count">${done} <span>submitted · ${list.length} scanned / ${total}</span></div><div class="timer-big" id="st-timer"></div></div>
-      <div class="sub">${hw ? 'Last week + this week — on your phone · 휴대폰에서' : 'No right answers — your own words · 정답 없음, 내 말로'}</div>
-      ${bubbles(list.map(s => ({ ...s, cls: s.done ? '' : 'ghost' })), total)}</div></div>`;
+      ${panel === 'answers' ? answersHtml() : `<div class="sub">${hw ? 'Last week + this week — on your phone · 휴대폰에서' : 'No right answers — your own words · 정답 없음, 내 말로'}</div>
+      ${bubbles(list.map(s => ({ ...s, cls: s.done ? '' : 'ghost' })), total)}`}</div></div>`;
     drawQR(); renderTimer();
-    bar(live.open ? [['+30s', 'addTime(30)'], ['Close now', 'closeForm(true)', true]] : [[hw ? '③ Exit ticket' : '■ End class', hw ? "openForm('exit')" : 'endClass()', true]], `QR changes every ${TOKEN_SEC}s`);
+    bar([...(live.open ? [['+30s', 'addTime(30)'], ['Close now', 'closeForm(true)', true]] : [[hw ? '③ Exit ticket' : '■ End class', hw ? "openForm('exit')" : 'endClass()', true]]), ...panelBtn(), ...spotBtn],
+        warn + `QR changes every ${TOKEN_SEC}s`);
   }
+  body.insertAdjacentHTML('beforeend', spotHtml());
 }
 document.addEventListener('keydown', e => {
   if (!$('stage').classList.contains('on')) return;
-  if (e.key === 'Escape') stageOff();
+  if (e.key === 'Escape') { if (spotShown) spotMark(null); else stageOff(); return; }
+  if (e.key === 'r' || e.key === 'R') spotCheck();
+  if (e.key === 'a' || e.key === 'A') { if (stageQuestions().length) togglePanel(); }
   if (e.key === ' ') { e.preventDefault(); const b = document.querySelector('#st-bar button.primary'); if (b) b.click(); }
 });
 
@@ -765,15 +905,17 @@ function drawRun() {
   const ids = Object.keys(ros).sort();
   const cols = [ran.entrance && 'ent', ran.hw && 'hw', ran.exit && 'exit'].filter(Boolean), label = { ent: 'Entrance', hw: 'Homework', exit: 'Exit' };
   const count = {}; ids.forEach(sid => { const a = rowFor(r, sid).att; count[a] = (count[a] || 0) + 1; });
+  const hasSeat = Object.values(r.summary.rows || {}).some(x => x.seat), svq = r.summary.survey || [];
   $('res-table').innerHTML = `<p class="small" style="margin-bottom:.5rem">${Object.entries(count).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>
-    <table><tr><th>ID</th><th>Name</th>${cols.map(c => `<th>${label[c]}</th>`).join('')}<th>Attendance</th><th>Quiz (you only)</th><th>Details</th></tr>` + ids.map(sid => {
+    <table><tr><th>ID</th><th>Name</th>${hasSeat ? '<th>Seat</th>' : ''}${cols.map(c => `<th>${label[c]}</th>`).join('')}<th>Attendance</th><th>Quiz (you only)</th><th>Details</th></tr>` + ids.map(sid => {
     const x = rowFor(r, sid);
     const hd = x.hwData ? `hw: ${esc(x.hwData.sub || '')}${x.hwData.ev != null ? ' · evidence: ' + esc(x.hwData.ev) : ''}${x.hwData.link ? ` · <a href="${esc(x.hwData.link)}" target="_blank" rel="noopener">link</a>` : ''}${x.hwData.pv != null ? ' · preview: ' + esc(x.hwData.pv) : ''}` : '';
+    const sv = x.survey ? `<details><summary>survey</summary>${svq.map((q, i) => x.survey['s' + i] ? `<div class="ex-ans"><b>${esc(q)}</b><br>${esc(x.survey['s' + i])}</div>` : '').join('')}</details>` : '';
     const ex = x.exitAns ? `<details><summary>exit ticket</summary>${prompts.map((p, i) => x.exitAns['a' + i] ? `<div class="ex-ans">${esc(x.exitAns['a' + i])}</div>` : '').join('')}</details>` : '';
-    return `<tr class="att-${x.att}"><td>${esc(sid)}</td><td>${esc(x.name || ros[sid])}${(x.flags || []).map(f => `<span class="flag">${esc(f)}</span>`).join('')}</td>
+    return `<tr class="att-${x.att}"><td>${esc(sid)}</td><td>${esc(x.name || ros[sid])}${(x.flags || []).map(f => `<span class="flag${/NOT HERE/.test(f) ? ' bad' : ''}">${esc(f)}</span>`).join('')}</td>${hasSeat ? `<td>${esc(x.seat || '')}</td>` : ''}
       ${cols.map(c => `<td class="m ${x._over[c] != null ? 'over' : ''}" onclick="cycle('${sid}','${c}')">${esc(x[c])}</td>`).join('')}
       <td class="att" onclick="cycle('${sid}','att')">${x.att}</td>
-      <td>${x.score != null ? x.score + ' / ' + x.n : ''}</td><td class="small">${hd}${ex}</td></tr>`;
+      <td>${x.score != null ? x.score + ' / ' + x.n : ''}</td><td class="small">${hd}${sv}${ex}</td></tr>`;
   }).join('') + '</table>';
 }
 async function cycle(sid, key) {
@@ -798,6 +940,13 @@ function exportScores() {
   const ros = roster(), ids = Object.keys(ros).sort(), rs = runs.filter(r => r.summary && (r.ran || {}).entrance);
   download(`live-quiz-scores_${cls().id}.csv`, [['id', 'name', ...rs.map(r => `${mmdd(r.date)} (of ${((r.summary.perQ) || []).length})`)],
     ...ids.map(sid => [sid, ros[sid], ...rs.map(r => { const x = (r.summary.rows || {})[sid]; return x && x.score != null ? x.score : ''; })])]);
+}
+function exportSurvey() {
+  if (!cur || !cur.summary) return;
+  const q = cur.summary.survey || [], rows = cur.summary.rows || {};
+  if (!q.length) { toast('No survey on this day.'); return; }
+  download(`live-survey_${cls().id}_${cur.date}.csv`, [['id', 'name', 'seat', ...q], ...Object.keys(rows).sort().filter(sid => rows[sid].survey).map(sid =>
+    [sid, rows[sid].name, rows[sid].seat || '', ...q.map((_, i) => rows[sid].survey['s' + i] || '')])]);
 }
 function exportExit() {
   if (!cur || !cur.summary) return;

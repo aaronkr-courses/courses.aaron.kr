@@ -191,7 +191,9 @@ service cloud.firestore {
 
     function validJoin(scanId, d, L) {
       return scanId == d.runId + '_' + d.step + '_' + request.auth.uid
-          && d.keys().hasOnly(['runId', 'step', 'uid', 'studentId', 'name', 'color', 'token', 'done', 'at'])
+          && d.keys().hasOnly(['runId', 'step', 'uid', 'studentId', 'name', 'color', 'token', 'done', 'at', 'seat', 'survey'])
+          && (!('seat' in d) || (d.seat is string && d.seat.size() <= 8))
+          && (!('survey' in d) || (d.step == 'entrance' && validSurvey(d.survey)))
           && d.uid == request.auth.uid
           && d.runId == L.runId && d.step == L.step
           && L.open == true
@@ -202,6 +204,14 @@ service cloud.firestore {
           && d.color is string && d.color.size() <= 10
           && d.done == false
           && d.at == request.time;
+    }
+
+    // Entrance survey answers, sent once with the check-in (s0..s2: free text or the chosen option's text).
+    function validSurvey(s) {
+      return s is map && s.keys().hasOnly(['s0', 's1', 's2'])
+          && (!('s0' in s) || (s.s0 is string && s.s0.size() <= 500))
+          && (!('s1' in s) || (s.s1 is string && s.s1.size() <= 500))
+          && (!('s2' in s) || (s.s2 is string && s.s2.size() <= 500));
     }
 
     function validFinish(d, old, L) {

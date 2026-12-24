@@ -26,7 +26,15 @@ Same Firebase project and config as `/attend/` and `/feedback/` (`../attend/fire
 5. **③ Exit ticket** (last minutes). The phone shows 1–3 prompts. There is no visible minimum. If an answer is too thin (under ~6 words, or "......" / "ㅋㅋㅋ"), the phone asks once: *"Can you add one more sentence — why, or an example?"*, and a second press submits anyway. Pasting into the boxes is blocked.
 6. **■ End class & save marks** computes everything into the Results tab.
 
-Keyboard on the projector: **Space** = the main button, **Esc** = back to the dashboard (the class keeps running). If the page reloads mid-class, it picks up where it was.
+Keyboard on the projector: **Space** = the main button, **R** = 🎲 spot check, **A** = 📊 answers / people, **Esc** = back to the dashboard (the class keeps running). If the page reloads mid-class, it picks up where it was.
+
+### Extras (December 2026)
+
+- **Entrance survey.** Up to 3 questions per set, asked *on the phone* in the check-in form (unlike quiz questions). Options blank = free response; `A | B | C` = one tap. A set with a survey and no quiz is a plain check-in + survey (e.g. the first class): the main button says **Close check-in**, and everyone who joined gets o. Results → **Survey CSV**.
+- **📊 Answers** (projector, PollEverywhere-style, no names): choice questions as bars; free answers as the most frequent answers (×count) plus a word cloud (filler words and common Korean particles removed). Works for the survey, typed homework answers and exit tickets. Off until you press it, so students' exit answers are never shown by accident.
+- **🎲 Spot check.** Picks a random checked-in student of the open step who has not been picked today, shows ID (+ seat; name only after **Show name**). Mark **✓ Here** / **✗ Not here**; Results shows the flag (red for not here).
+- **Same-text check** at every step: two students with identical answers (after case, punctuation and spacing), nearly identical answers (6+ words, 85% shared words), or the same link. Answers under 4 words are ignored. Live count on the projector bar (`⚠ same text: N students`), details as flags in Results. A reason to look, never proof.
+- **Seat number** (Run → *Ask for seat number*): students type the number on their desk at each check-in. Flags: two IDs on one seat, and one ID whose seat changed during class. The seat also appears on the bubbles and in the spot check, so you can walk to it. There is no seat map; any label works (14, B3).
 
 ## Marks (rules are in `live-common.js`, one place)
 
@@ -48,7 +56,7 @@ Keep one long Sheet. Copy rows, including the header, and paste them into **Ques
 |---|---|
 | `class` | class id or name from `classes.js`; blank = the class selected at the top |
 | `week` | week number (one set per class per week) |
-| `part` | `set` (text = title, seconds = default per question) · `quiz` · `hw_evidence` · `hw_link` · `hw_preview` · `hw_check` · `exit` |
+| `part` | `set` (text = title, seconds = default per question) · `survey` (a–d = options, blank = free response; more than 4 options: `A | B | C | D | E` in `a`) · `quiz` · `hw_evidence` · `hw_link` · `hw_preview` · `hw_check` · `exit` |
 | `seconds` | quiz: this question only; `hw_evidence`: the homework check's time; first `exit` row: the exit ticket's time |
 | `text` | question / prompt / preview text (line breaks allowed) |
 | `a`–`d`, `correct` | answers and the right one (`A`–`D`); empty a–d on `hw_evidence` = typed answer |
@@ -62,6 +70,7 @@ Importing a week replaces only the parts present in the import (e.g. only its qu
 - **Attendance CSV**: `.` present · `x` late · `e` left early · `/` absent (the same symbols as /attend/'s gradebook).
 - **Quiz scores CSV**: correct answers per day (reference only).
 - **Exit answers CSV**: one day's exit tickets, to read before the next class.
+- **Survey CSV**: one day's entrance-survey answers (id, name, seat, one column per question).
 
 ## Not done yet
 

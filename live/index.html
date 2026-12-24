@@ -85,6 +85,9 @@ a{color:var(--teal)}
     <form onsubmit="doJoin(event)">
       <div class="field"><label for="sid">학번 · Student ID</label><input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="20" required></div>
       <div class="field"><label for="sname">이름 · Name</label><input type="text" id="sname" autocomplete="name" maxlength="40" required></div>
+      <div class="field" id="seat-field" style="display:none"><label for="seat">좌석 번호 · Seat number</label><input type="text" id="seat" autocomplete="off" maxlength="8" placeholder="예 · e.g. 14, B3">
+        <div class="hint">책상에 적힌 번호 · The number on your desk</div></div>
+      <div id="survey-fields"></div>
       <div class="field" id="color-field"><label>내 색깔 · My color</label><div class="colors" id="colors"></div>
         <div class="hint">화면에서 내 학번을 찾기 쉽게 · So you can find your ID on the screen</div></div>
       <div class="err-box" id="join-err"></div>
@@ -168,7 +171,7 @@ const TS = () => firebase.firestore.FieldValue.serverTimestamp();
 let uid = null, L = null, scan = null, scanId = null, tick = null;
 let me = JSON.parse(localStorage.getItem('live-me') || '{}');
 let answered = {};           // `${runId}_${idx}` → choice, for this device
-let hwSub = '', evPick = null, pvPick = null, exitNudged = false, formKey = '';
+let hwSub = '', evPick = null, pvPick = null, exitNudged = false, formKey = '', svPick = {};
 
 const show = s => document.querySelectorAll('.state').forEach(el => el.classList.toggle('on', el.id === 's-' + s));
 function fail(t, x){ document.getElementById('err-title').innerHTML = t; document.getElementById('err-text').innerHTML = x; show('error'); }
@@ -221,23 +224,46 @@ function showJoin() {
   const titles = { entrance: ['입장 퀴즈 체크인', 'Entrance check-in'], hw: ['과제 체크', 'Homework check'], exit: ['나가기 전 체크', 'Exit ticket'] }[L.step];
   document.getElementById('join-title').textContent = titles[0] + ' · ' + titles[1];
   document.getElementById('join-sub').textContent = L.className || '';
-  document.getElementById('sid').value = me.studentId || '';
-  document.getElementById('sname').value = me.name || '';
   document.getElementById('color-field').style.display = L.step === 'entrance' ? '' : 'none';
+  document.getElementById('seat-field').style.display = L.askSeat ? '' : 'none';
+  // Survey (entrance only): free text, or one tap on an option. Shown on the phone, unlike quiz questions.
+  const sv = L.step === 'entrance' ? (L.survey || []) : [];
+  // Fill the form once per step: lv_live/current changes every 60 s (QR token) and must not wipe what was typed.
+  if (formKey !== L.runId + '_' + L.step + '_join') {
+    formKey = L.runId + '_' + L.step + '_join'; svPick = {};
+    document.getElementById('sid').value = me.studentId || '';
+    document.getElementById('sname').value = me.name || '';
+    document.getElementById('seat').value = me.seatDay === L.runId ? (me.seat || '') : '';
+    document.getElementById('survey-fields').innerHTML = sv.map((q, i) => `<div class="field"><label>${LIVE.esc(q.text)}</label>` +
+      (q.choices ? `<div class="choice-list" id="sv${i}">` + q.choices.map((c, j) => `<button type="button" data-j="${j}" onclick="pickSv(${i},${j})">${LIVE.esc(c)}</button>`).join('') + '</div>'
+                 : `<textarea id="sv${i}t" maxlength="500" style="min-height:70px"></textarea>`) + '</div>').join('');
+    sv.forEach((q, i) => { if (!q.choices) noPaste(document.getElementById('sv' + i + 't')); });
+  }
   if (!me.color) me.color = LIVE.BUBBLES[Math.floor(Math.random() * LIVE.BUBBLES.length)];
   document.getElementById('colors').innerHTML = LIVE.BUBBLES.map(c =>
     `<button type="button" style="background:${c}" class="${c===me.color?'sel':''}" onclick="pickColor('${c}')" aria-label="color ${c}"></button>`).join('');
   show('join');
 }
+function pickSv(i, j){ svPick[i] = j; document.querySelectorAll('#sv' + i + ' button').forEach(b => b.classList.toggle('sel', +b.dataset.j === j)); }
 function pickColor(c){ me.color = c; document.querySelectorAll('#colors button').forEach(b => b.classList.toggle('sel', b.style.background && b.getAttribute('onclick').includes(c))); }
 async function doJoin(e) {
   e.preventDefault();
   const sid = document.getElementById('sid').value.trim(), name = document.getElementById('sname').value.trim();
   const err = document.getElementById('join-err'); err.style.display = 'none';
   if (!/^[A-Za-z0-9-]{4,20}$/.test(sid)) { err.textContent = '학번을 확인하세요 · Check your student ID'; err.style.display = 'block'; return; }
-  me = { studentId: sid, name, color: me.color }; localStorage.setItem('live-me', JSON.stringify(me));
+  const seat = document.getElementById('seat').value.trim().slice(0, 8);
+  if (L.askSeat && !seat) { err.textContent = '좌석 번호를 쓰세요 · Write your seat number'; err.style.display = 'block'; return; }
+  const sv = L.step === 'entrance' ? (L.survey || []) : [], survey = {};
+  for (let i = 0; i < sv.length; i++) {
+    const a = sv[i].choices ? (svPick[i] != null ? sv[i].choices[svPick[i]] : '') : document.getElementById('sv' + i + 't').value.trim();
+    if (!a) { err.textContent = '모든 질문에 답하세요 · Answer every question'; err.style.display = 'block'; return; }
+    survey['s' + i] = a.slice(0, 500);
+  }
+  me = { studentId: sid, name, color: me.color, seat, seatDay: L.runId }; localStorage.setItem('live-me', JSON.stringify(me));
   const btn = document.getElementById('join-btn'); btn.disabled = true;
   const doc = { runId: L.runId, step: L.step, uid, studentId: sid, name, color: me.color || '', token, done: false, at: TS() };
+  if (L.askSeat) doc.seat = seat;
+  if (sv.length) doc.survey = survey;
   try { await withRetry(() => db.collection('lv_scans').doc(scanId).set(doc)); scan = doc; route(); }
   catch (ex) {
     err.innerHTML = /permission/i.test(ex.code + ex.message)
