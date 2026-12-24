@@ -21,6 +21,7 @@ sitemap: false
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script src="session.js"></script>
 <style>
 /* Same look as attend/admin.html, feedback/admin.html and live/admin.html (decision #58): one palette, one
@@ -140,6 +141,70 @@ details.acc > div{margin-top:8px}
 .pn-h button{padding:2px 9px;font-size:12px}
 .cl .note.w{display:none}.sc-side .cl .when{display:none}.sc-side .cl .note.w{display:block}
 details.old{margin-top:1rem}details.old > summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:10px}
+/* schedule — week blocks + month grid, ported from life.aaron.kr (small calendar fonts kept) */
+.sch-layout{display:grid;grid-template-columns:260px 1fr;gap:1rem;align-items:start}
+.sch-side{position:sticky;top:116px;max-height:calc(100vh - 130px);overflow:auto}
+@media(max-width:900px){.sch-layout{grid-template-columns:1fr}.sch-side{position:static;max-height:none}}
+.sch-side .grp{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 4px}
+.sch-side .item b{padding-right:60px}
+.sch-side label.fl,dialog label.fl{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.sch-side textarea{min-height:120px;font-size:12px}
+.sch-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.sch-tools .seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--rs);overflow:hidden}
+.sch-tools .seg button{border:none;border-radius:0;padding:5px 11px}
+.sch-tools .seg button.on{background:var(--teal-lt);color:var(--teal);font-weight:600}
+.sch-tools .sp{flex:1}
+.sch-tools details{position:relative}
+.sch-tools details summary{list-style:none;cursor:pointer;border:1px solid var(--border);border-radius:var(--rs);padding:6px 12px;background:var(--surface)}
+.sch-tools details summary::-webkit-details-marker{display:none}
+.sch-tools details > div{position:absolute;right:0;top:110%;z-index:15;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:6px;display:flex;flex-direction:column;gap:3px;min-width:210px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.sch-tools details > div button{border:none;text-align:left}
+#sch-print{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.sch-title{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.sch-title b{font-size:15px}.sch-title span{font-size:11.5px;color:var(--muted)}
+.wk{display:grid;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.wk .wh{background:var(--gray-lt);font-size:11px;font-weight:600;text-align:center;padding:7px 2px 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--border);border-left:1px solid var(--border)}
+.wk .wh:first-child{border-left:none}
+.wk .wh.today{background:var(--teal-lt);color:var(--teal)}
+.wk .wh small{display:flex;justify-content:center;gap:3px;margin-top:3px;font-weight:400;text-transform:none;min-height:13px}
+.wk .wh small img{width:13px;height:13px;object-fit:contain;border-radius:2px;background:#fff}
+.wk .tc{position:relative;background:var(--gray-lt)}
+.wk .tc span{position:absolute;right:5px;font-size:10px;color:var(--muted);transform:translateY(2px)}
+.wk .dc{position:relative;border-left:1px solid var(--border);cursor:copy}
+.wk .dc.today{background:rgba(29,158,117,.05)}
+.wk .ln{position:absolute;left:0;right:0;border-top:1px solid var(--gray-lt);pointer-events:none}
+.wk .ln.half{border-top-style:dashed;opacity:.7}
+.blk{position:absolute;border-radius:5px;border-left:3px solid;padding:3px 5px;font-size:11px;line-height:1.25;overflow:hidden;cursor:pointer;color:var(--text)}
+.blk:hover{filter:brightness(1.04);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.blk b{display:flex;align-items:center;gap:3px;font-weight:600}
+.blk b img{width:11px;height:11px;object-fit:contain;border-radius:2px;background:#fff;flex-shrink:0}
+.blk span{display:block;font-size:10px;opacity:.75;margin-top:1px}
+.blk.dash{border-left-style:dashed;opacity:.8}
+.sch-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;color:var(--muted)}
+.sch-legend i{display:inline-block;width:9px;height:9px;border-radius:2.5px;margin-right:5px;vertical-align:-1px}
+.mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.mo .mh{background:var(--gray-lt);text-align:center;font-size:10.5px;font-weight:600;text-transform:uppercase;color:var(--muted);padding:6px 0;letter-spacing:.05em}
+.mo .mh.sun{color:var(--red)}.mo .mh.sat{color:var(--blue)}
+.mo .mc{background:var(--surface);min-height:92px;padding:4px 5px;font-size:10.5px}
+.mo .mc.dim{background:var(--bg)}.mo .mc.dim .mn{opacity:.55}
+.mo .mc.today{box-shadow:inset 0 0 0 2px var(--teal-md)}
+.mo .mn{font-size:11px;font-weight:600;color:var(--muted)}
+.mo .mn.sun,.mo .mn.hol{color:var(--red)}.mo .mn.sat{color:var(--blue)}.mo .mn.mk{color:var(--amber)}
+.mo .mn em{font-style:normal;font-weight:400;font-size:9.5px;margin-left:4px}
+.mo .pl{display:block;margin-top:2px;padding:0 4px;border-radius:3px;border-left:2px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;line-height:15px}
+.mo .ev{display:block;margin-top:2px;font-size:10px;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo .ev.hol{color:var(--red)}.mo .ev.mk{color:var(--amber)}.mo .ev.term{color:var(--teal);font-weight:600}
+dialog#blk-dlg{border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text);padding:1.1rem 1.25rem;width:min(560px,94vw);margin:auto}
+dialog#blk-dlg::backdrop{background:rgba(0,0,0,.35)}
+dialog#blk-dlg h3{font-size:15px;margin-bottom:10px}
+dialog#blk-dlg .row label{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+dialog#blk-dlg #b-copy label{gap:3px}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body *{visibility:hidden}
+  #sch-print,#sch-print *{visibility:visible}
+  #sch-print{position:fixed;left:0;top:0;width:100%;border:none;padding:0;zoom:var(--print-scale,1)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -161,6 +226,7 @@ details.old{margin-top:1rem}details.old > summary{cursor:pointer;color:var(--mut
     <button class="app" data-app="attend" onclick="openApp('attend')">Attendance</button>
     <button class="app" data-app="feedback" onclick="openApp('feedback')">Talk feedback</button>
     <button class="app" data-app="live" onclick="openApp('live')">Live</button>
+    <button class="app" data-app="schedule" onclick="openApp('schedule')">Schedule</button>
     <button class="app" data-app="schools" onclick="openApp('schools')">Schools</button>
     <button class="app" data-app="notes" onclick="openApp('notes')">Notes</button>
     <span class="sp"></span>
@@ -173,6 +239,24 @@ details.old{margin-top:1rem}details.old > summary{cursor:pointer;color:var(--mut
   <div class="app-pane" id="pane-attend"><iframe class="app-frame" data-src="../attend/admin.html" title="Attendance" allow="fullscreen; clipboard-write"></iframe></div>
   <div class="app-pane" id="pane-feedback"><iframe class="app-frame" data-src="../feedback/admin.html" title="Talk feedback" allow="fullscreen; clipboard-write"></iframe></div>
   <div class="app-pane" id="pane-live"><iframe class="app-frame" data-src="../live/admin.html" title="Live" allow="fullscreen; clipboard-write"></iframe></div>
+  <div class="app-pane" id="pane-schedule">
+    <div class="pbar"><span class="ico">📅</span><h2>Schedule</h2>
+      <span class="note">Weekly blocks per term · private (Firestore) · import / export YAML, JSON, Markdown · save as JPG or PDF</span></div>
+    <div class="page wide" id="schedule"></div>
+    <input type="file" id="sch-file" accept=".yml,.yaml,.json,.md,.txt" hidden onchange="schedImport(this)">
+    <dialog id="blk-dlg"><form onsubmit="blkSave();return false">
+      <h3 id="b-h">Block</h3>
+      <label class="fl">Title <input id="b-title" required></label>
+      <label class="fl">Detail <input id="b-sub" placeholder="room, train times, what to work on…"></label>
+      <div class="row"><label>Day <select id="b-day"></select></label>
+        <label>Start <input type="time" id="b-start" step="300" required></label>
+        <label>End <input type="time" id="b-end" step="300" required></label></div>
+      <div class="row"><label>Type <select id="b-type"></select></label><label>School <select id="b-uni"></select></label>
+        <label title="Leave off to use the school's logo color (or the type's color)"><input type="checkbox" id="b-usecolor"> Own color <input type="color" id="b-color" value="#185fa5"></label></div>
+      <div class="row muted" id="b-copy"></div>
+      <div class="row"><button class="primary" type="submit">Save</button><button type="button" onclick="blkClose()">Cancel</button>
+        <span style="flex:1"></span><button type="button" class="danger" id="b-del" onclick="blkDel()">Delete</button></div>
+    </form></dialog></div>
   <div class="app-pane" id="pane-schools">
     <div class="pbar"><span class="ico">🏫</span><h2>Schools</h2>
       <span class="note">Links and procedures: <code>_data/schools.yml</code> (public repo) · ticks and private notes: your account only · grayed = no course in over a year</span></div>
@@ -197,7 +281,7 @@ const TAUGHT = [
 // ── Apps in the header, in this order. Attendance / Talk feedback / Live are their own pages shown in a
 // frame, loaded the first time you open the tab and then kept running (switching away never stops a live
 // session). Schools and Notes are drawn here.
-const APPS = ['attend', 'feedback', 'live', 'schools', 'notes'];
+const APPS = ['attend', 'feedback', 'live', 'schedule', 'schools', 'notes'];
 const FRAMED = ['attend', 'feedback', 'live'];
 
 // ── Notes tabs: each is a category in the admin_notes collection. "planned" is a placeholder.
@@ -223,7 +307,7 @@ const db = firebase.firestore();
 AdminSession.apply(auth, { idleMinutes: 30 });
 const COL = db.collection('admin_notes');
 
-// hash: #attend #feedback #live #schools = that tab; #notes/<cat> = a Notes category.
+// hash: #attend #feedback #live #schedule #schools = that tab; #notes/<cat> = a Notes category.
 // Old links #course #cqi #admin #planned still open their Notes category (#feedback is the app now).
 function parseHash(h) {
   h = decodeURIComponent(String(h || '').replace(/^#/, ''));
@@ -284,6 +368,7 @@ function openApp(id) {
   if (id === 'notes') { setHash('notes/' + tab); render(); return; }
   setHash(id);
   if (id === 'schools') { renderSchools(); return; }
+  if (id === 'schedule') { renderSched(); return; }
   const f = document.querySelector('#pane-' + id + ' iframe');
   if (!f.getAttribute('src')) f.setAttribute('src', f.dataset.src);
 }
@@ -305,6 +390,7 @@ function listen() {
     if (app === 'notes') render();
     // don't redraw the Schools tab under the cursor while a private note is being typed
     if (app === 'schools' && !schoolEdit) renderSchools();
+    if (app === 'schedule' && !document.getElementById('blk-dlg').open && !schTyping) renderSched();
   }, e => { document.getElementById('panel').innerHTML = '<div class="empty">Could not read notes: ' + esc(e.message) +
     '<br>Publish the admin_notes rule from attend/firestore.rules in the Firebase console.</div>'; });
 }
@@ -556,6 +642,388 @@ function renderSchools() {
     ${old.length ? `<details class="old" data-acc="old" ${openAcc.has('old') || !active.length ? 'open' : ''} ontoggle="accToggle(this)"><summary>Not taught in over a year (${old.length})</summary>
       <div class="sc-grid">${old.map(x => schoolCard(x.u, x.st, month)).join('')}</div></details>` : ''}</div>
   </div>`;
+}
+
+// ═════════ Schedule ═════════
+// Week blocks + month calendar, ported from life.aaron.kr's Week/Month views. One admin_notes doc per term:
+// schedule_<key> (key like 2026-2, 2027-w), cat '_schedule' — private, covered by the existing professor-only
+// rule, never listed in the Notes tabs. Public Korean holidays come from _data/holidays.yml; school make-up
+// days, exams and deadlines go in each term's own "Dates" box (private).
+const SCHED_CAT = '_schedule';
+const HOLI = (({{ site.data.holidays | jsonify }}) || {}).holidays || [];
+const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const BTYPES = {
+  class:    { label: 'Class',         l: '#185FA5', d: '#7eb3e8' },
+  office:   { label: 'Office hours',  l: '#0F6E56', d: '#3fbf95' },
+  admin:    { label: 'Email & admin', l: '#854F0B', d: '#e0a84a' },
+  prep:     { label: 'Prep & grading', l: '#6b4fa8', d: '#b49cf0' },
+  deepwork: { label: 'Deep work',     l: '#4f5a70', d: '#b7bfd6' },
+  family:   { label: 'Family',        l: '#2e7d4f', d: '#6fcf97' },
+  church:   { label: 'Church',        l: '#8a6a1f', d: '#d4af6a' },
+  gym:      { label: 'Gym',           l: '#b0365a', d: '#f0899f' },
+  commute:  { label: 'Commute',       l: '#888780', d: '#9a998f', dash: true },
+  nophone:  { label: 'No-phone',      l: '#888780', d: '#9a998f', dash: true },
+};
+// life.aaron.kr's weekly.yml colors are CSS variable names; map them so an imported file keeps its colors
+const LIFE_COLORS = { '--pink': '#e0607e', '--violet': '#7d6ae0', '--blue': '#3d8fd6', '--red': '#d64560', '--teal': '#2fb5a5',
+  '--green': '#3fa66e', '--gold': '#c09440', '--silver': '#8f97ad', '--yellow': '#c9a93a' };
+const SLOT = 22;                                     // px per 30 minutes
+let schSel = localStorage.getItem('sched-sel') || null, schView = 'week', schWeekend = localStorage.getItem('sched-days') !== '5';
+let schMonthOff = 0, schTyping = false, blkCur = null;
+
+const toMin = t => { const m = String(t || '').match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : 0; };
+const toHM = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function rgba(hex, a) {
+  const h = String(hex).replace('#', ''); if (!/^[0-9a-f]{6}$/i.test(h)) return hex;
+  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+}
+function uniOf(abbr) { return abbr ? UNIS.find(u => u.abbr === abbr) : null; }
+function blkColor(b) {
+  const dark = document.body.classList.contains('dark');
+  if (b.color && /^#[0-9a-f]{6}$/i.test(b.color)) return b.color;
+  const u = uniOf(b.uni);
+  if (u && (u.color_dark || u.color_light)) return dark ? (u.color_dark || u.color) : (u.color_light || u.color);
+  const t = BTYPES[b.type] || BTYPES.class; return dark ? t.d : t.l;
+}
+function scheds() { return notes.filter(n => n.cat === SCHED_CAT).sort((a, b) => String(b.start || b.key).localeCompare(String(a.start || a.key))); }
+function schedState(s, today) {
+  if (!s.start || !s.end) return 'undated';
+  return today < s.start ? 'upcoming' : today > s.end ? 'past' : 'now';
+}
+function curSched() {
+  const list = scheds(), today = ymd(new Date());
+  return list.find(s => s.key === schSel) || list.find(s => schedState(s, today) === 'now')
+    || list.filter(s => schedState(s, today) === 'upcoming').pop() || list[0] || null;
+}
+function guessDates(key) {   // a starting guess for a new term; edit it in the sidebar
+  const m = String(key).match(/^(\d{4})-(1|2|s|w|summer|winter)$/i); if (!m) return ['', ''];
+  const y = +m[1], s = m[2].toLowerCase()[0];
+  return { '1': [y + '-03-02', y + '-06-21'], '2': [y + '-09-01', y + '-12-20'], s: [y + '-06-22', y + '-08-31'],
+           w: [y + '-12-21', (y + 1) + '-02-28'] }[s];
+}
+
+// ── term "Dates" box: one per line — "2026-12-14 KNUT 보강" or "2026-10-19 ~ 2026-10-23 Midterm week".
+// 보강 / make-up → yellow; 휴강 / 휴일 / holiday / no class → red and that day's classes are hidden; anything else = event.
+function parseDates(txt) {
+  return String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.match(/^(\d{4}-\d{2}-\d{2})(?:\s*[~–-]\s*(\d{4}-\d{2}-\d{2}))?\s+(.*)$/); if (!m) return null;
+    const label = m[3], kind = /보강|make-?up/i.test(label) ? 'mk' : /휴강|휴일|holiday|no class|cancel/i.test(label) ? 'hol' : 'ev';
+    return { from: m[1], to: m[2] || m[1], label, kind };
+  }).filter(Boolean);
+}
+
+function renderSched() {
+  const el = document.getElementById('schedule'); if (!el) return;
+  const list = scheds(), s = curSched(), today = ymd(new Date());
+  if (s) schSel = s.key;
+  const groups = [['now', 'Now'], ['upcoming', 'Upcoming'], ['undated', 'No dates yet'], ['past', 'Previous']];
+  const side = list.length ? groups.map(([g, lbl]) => {
+    const xs = list.filter(x => schedState(x, today) === g); if (!xs.length) return '';
+    return `<div class="grp">${lbl}</div><div class="list">${xs.map(x => `<div class="item ${s && x.key === s.key ? 'on' : ''}" onclick="schedOpen('${attr(x.key)}')">
+      <div class="acts"><button title="Copy to a new term" onclick="event.stopPropagation();schedCopy('${attr(x.key)}')">⧉</button>
+      <button title="Delete this term" onclick="event.stopPropagation();schedDel('${attr(x.key)}')">🗑</button></div>
+      <b>${esc(x.title || x.key)}</b><span class="meta">${esc(x.key)}${x.start ? ' · ' + esc(x.start.slice(5)) + ' – ' + esc((x.end || '').slice(5)) : ''} · ${(x.blocks || []).length} blocks</span></div>`).join('')}</div>`;
+  }).join('') : '<p class="muted">No schedules yet.</p>';
+  const settings = s ? `<div class="card"><div class="card-label">Term ${esc(s.key)}</div>
+    <label class="fl">Title <input value="${attr(s.title || '')}" onfocus="schTyping=true" onblur="schTyping=false;schedField('title',this.value)"></label>
+    <div class="row"><label class="fl" style="flex:1">Start <input type="date" value="${attr(s.start || '')}" onchange="schedField('start',this.value)"></label>
+      <label class="fl" style="flex:1">End <input type="date" value="${attr(s.end || '')}" onchange="schedField('end',this.value)"></label></div>
+    <label class="fl">Dates (one per line)
+      <textarea placeholder="2026-10-20 ~ 2026-10-24 Midterm week&#10;2026-12-14 KNUT 보강&#10;2026-11-19 휴강 (수능)&#10;2026-12-28 Grades due JBNU" onfocus="schTyping=true" onblur="schTyping=false;schedField('dates',this.value)">${esc(s.dates || '')}</textarea></label>
+    <p class="muted">보강 / make-up = yellow · 휴강 / holiday = red, hides that day's classes · anything else = event. Public holidays come from <code>_data/holidays.yml</code>.</p></div>` : '';
+  const main = s ? `<div class="sch-tools">
+      <span class="seg"><button class="${schView === 'week' ? 'on' : ''}" onclick="schedView('week')">Week</button><button class="${schView === 'month' ? 'on' : ''}" onclick="schedView('month')">Month</button></span>
+      ${schView === 'week' ? `<span class="seg"><button class="${schWeekend ? '' : 'on'}" onclick="schedWeekend(false)">Mon–Fri</button><button class="${schWeekend ? 'on' : ''}" onclick="schedWeekend(true)">Mon–Sun</button></span>
+        <button onclick="blkOpen(null)">+ Block</button>`
+      : `<span class="seg"><button onclick="schedMonth(-4)">‹</button><button onclick="schedMonth(0)">Today</button><button onclick="schedMonth(4)">›</button></span>`}
+      <span class="sp"></span>
+      <button onclick="document.getElementById('sch-file').click()">Import…</button>
+      <details id="sch-exp"><summary>Export ▾</summary><div>
+        <button onclick="schedExport('yml')">YAML (.yml, life.aaron.kr format)</button>
+        <button onclick="schedExport('json')">JSON (.json)</button>
+        <button onclick="schedExport('md')">Markdown (.md)</button>
+        <button onclick="schedImage()">Image (.jpg)</button>
+        <button onclick="schedPrint()">PDF / print</button>
+        <button onclick="schedExport('all')">Backup of all terms (.json)</button></div></details>
+    </div>
+    <div id="sch-print">${schView === 'week' ? weekHtml(s) : monthHtml()}</div>`
+    : `<div class="card empty">No weekly schedule yet.<br><br><button class="primary" onclick="schedNew()">+ New term</button>
+       <button onclick="document.getElementById('sch-file').click()">Import a file…</button>
+       <p class="muted" style="margin-top:10px">life.aaron.kr's <code>_data/weekly.yml</code> imports as is (YAML, JSON or Markdown).</p></div>`;
+  el.innerHTML = `<div class="sch-layout"><aside class="sch-side"><div class="card"><div class="card-label">Terms
+      <span style="flex:1"></span><button onclick="schedNew()" style="padding:2px 9px;font-size:12px">+ New</button></div>${side}</div>${settings}</aside>
+    <div>${main}</div></div>`;
+}
+
+function weekHtml(s) {
+  const blocks = (s.blocks || []).map((b, i) => ({ ...b, i }));
+  const days = DAYS.slice(0, schWeekend ? 7 : 5);
+  const hidden = schWeekend ? 0 : blocks.filter(b => DAYS.indexOf(b.day) > 4).length;
+  let a = 8 * 60, z = 18 * 60;
+  blocks.filter(b => days.includes(b.day)).forEach(b => { a = Math.min(a, toMin(b.start)); z = Math.max(z, toMin(b.end)); });
+  a = Math.floor(a / 60) * 60; z = Math.min(24 * 60, Math.ceil(z / 60) * 60);
+  const px = m => (m - a) / 30 * SLOT, H = px(z);
+  const todayKey = DAYS[(new Date().getDay() + 6) % 7];
+  const lines = []; for (let m = a; m <= z; m += 30) lines.push(`<i class="ln ${m % 60 ? 'half' : ''}" style="top:${px(m)}px"></i>`);
+  const head = '<div class="wh"></div>' + days.map(d => {
+    const unis = [...new Set(blocks.filter(b => b.day === d && b.uni).map(b => b.uni))].map(uniOf).filter(Boolean);
+    return `<div class="wh ${d === todayKey ? 'today' : ''}">${DAY_SHORT[DAYS.indexOf(d)]}<small>${unis.map(u => `<img src="${attr(u.logo)}" alt="" title="${attr(u.name)}">`).join('')}</small></div>`;
+  }).join('');
+  const times = []; for (let m = a; m < z; m += 60) times.push(`<span style="top:${px(m)}px">${toHM(m)}</span>`);
+  const cols = days.map(d => {
+    const xs = blocks.filter(b => b.day === d).sort((p, q) => toMin(p.start) - toMin(q.start));
+    // side-by-side lanes for overlapping blocks
+    let grp = [], end = -1; const groups = [];
+    xs.forEach(b => { if (grp.length && toMin(b.start) >= end) { groups.push(grp); grp = []; end = -1; } grp.push(b); end = Math.max(end, toMin(b.end)); });
+    if (grp.length) groups.push(grp);
+    groups.forEach(g => { const ends = []; g.forEach(b => { let k = ends.findIndex(e => e <= toMin(b.start)); if (k < 0) k = ends.length; ends[k] = toMin(b.end); b._l = k; }); g.forEach(b => b._n = ends.length); });
+    return `<div class="dc ${d === todayKey ? 'today' : ''}" style="height:${H}px" onclick="blkAddAt(event,'${d}',${a})">${lines.join('')}${xs.map(b => {
+      const c = blkColor(b), t = BTYPES[b.type] || {}, u = uniOf(b.uni), top = px(toMin(b.start)), h = Math.max(12, px(toMin(b.end)) - top - 2);
+      return `<div class="blk ${t.dash ? 'dash' : ''}" style="top:${top + 1}px;height:${h}px;left:calc(${b._l * 100 / b._n}% + 2px);width:calc(${100 / b._n}% - 4px);background:${rgba(c, t.dash ? .07 : .16)};border-left-color:${c}"
+        title="${attr(b.start + '–' + b.end + ' ' + (b.title || '') + (b.sub ? ' · ' + b.sub : ''))}" onclick="event.stopPropagation();blkOpen(${b.i})">
+        <b>${u ? `<img src="${attr(u.logo)}" alt="">` : ''}${esc(b.title || '')}</b>${h > 24 ? `<span>${esc(b.start)}–${esc(b.end)}${b.sub ? ' · ' + esc(b.sub) : ''}</span>` : ''}</div>`;
+    }).join('')}</div>`;
+  }).join('');
+  const used = [...new Set(blocks.map(b => b.type))].filter(t => BTYPES[t]);
+  const dark = document.body.classList.contains('dark');
+  return `<div class="sch-title"><b>${esc(s.title || s.key)}</b><span>${s.start ? esc(s.start) + ' – ' + esc(s.end || '') : ''}${hidden ? ` · ${hidden} weekend block${hidden > 1 ? 's' : ''} hidden` : ''}</span></div>
+    <div class="wk" style="grid-template-columns:44px repeat(${days.length},minmax(0,1fr))">${head}<div class="tc" style="height:${H}px">${times.join('')}</div>${cols}</div>
+    <div class="sch-legend">${used.map(t => `<span><i style="background:${BTYPES[t][dark ? 'd' : 'l']}"></i>${BTYPES[t].label}</span>`).join('')}
+      ${blocks.some(b => b.uni) ? '<span>· classes in each school\'s logo color</span>' : ''}<span style="margin-left:auto">click an empty slot to add · click a block to edit</span></div>`;
+}
+
+function monthHtml() {
+  const list = scheds(), today = new Date(); today.setHours(0, 0, 0, 0);
+  // rolling 6 weeks like life.aaron.kr: 2 weeks back, this week, 3 ahead (‹ › move 4 weeks)
+  const start = new Date(today); start.setDate(today.getDate() - today.getDay() - 14 + schMonthOff * 7);
+  const focal = new Date(start); focal.setDate(start.getDate() + 21);
+  const hol = {}; HOLI.forEach(h => { hol[h.date] = h; });
+  const terms = list.map(s => ({ s, ev: parseDates(s.dates) }));
+  let cells = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => `<div class="mh ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('');
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const k = ymd(d), wd = d.getDay(), dayKey = DAYS[(wd + 6) % 7];
+    const t = terms.find(x => x.s.start && x.s.end && k >= x.s.start && k <= x.s.end);
+    const evs = terms.flatMap(x => x.ev.filter(e => k >= e.from && k <= e.to));
+    const ph = hol[k], off = ph || evs.some(e => e.kind === 'hol'), mk = evs.some(e => e.kind === 'mk');
+    let body = '';
+    terms.forEach(x => { if (x.s.start === k) body += `<span class="ev term">▶ ${esc(x.s.title || x.s.key)} starts</span>`;
+                         if (x.s.end === k) body += `<span class="ev term">■ ${esc(x.s.title || x.s.key)} ends</span>`; });
+    if (ph) body += `<span class="ev hol">${esc(ph.label)}</span>`;
+    evs.forEach(e => { body += `<span class="ev ${e.kind}" title="${attr(e.label)}">${esc(e.label)}</span>`; });
+    if (t && !off) (t.s.blocks || []).filter(b => b.day === dayKey && (b.type === 'class' || b.type === 'office'))
+      .sort((p, q) => toMin(p.start) - toMin(q.start)).forEach(b => {
+        const c = blkColor(b);
+        body += `<span class="pl" style="background:${rgba(c, .14)};border-left-color:${c}" title="${attr(b.start + '–' + b.end + ' ' + b.title)}">${esc(b.start)} ${esc(b.title)}</span>`;
+      });
+    const cls = ['mc', d.getMonth() !== focal.getMonth() ? 'dim' : '', k === ymd(today) ? 'today' : ''].join(' ');
+    const ncls = off ? 'hol' : mk ? 'mk' : wd === 0 ? 'sun' : wd === 6 ? 'sat' : '';
+    cells += `<div class="${cls}"><span class="mn ${ncls}">${d.getDate() === 1 || i === 0 ? d.toLocaleString('en', { month: 'short' }) + ' ' : ''}${d.getDate()}</span>${body}</div>`;
+  }
+  const end = new Date(start); end.setDate(start.getDate() + 41);
+  return `<div class="sch-title"><b>${focal.toLocaleString('en', { month: 'long', year: 'numeric' })}</b><span>${ymd(start)} – ${ymd(end)} · classes from every term whose dates cover the day</span></div><div class="mo">${cells}</div>`;
+}
+
+// ── term list actions
+function schedOpen(key) { schSel = key; localStorage.setItem('sched-sel', key); renderSched(); }
+function schedView(v) { schView = v; renderSched(); }
+function schedWeekend(on) { schWeekend = on; localStorage.setItem('sched-days', on ? '7' : '5'); renderSched(); }
+function schedMonth(n) { schMonthOff = n ? schMonthOff + n : 0; renderSched(); }
+function schedDoc(key) { return COL.doc('schedule_' + key); }
+function schedWrite(s) {
+  const data = { cat: SCHED_CAT, key: s.key, title: s.title || s.key, start: s.start || '', end: s.end || '', dates: s.dates || '',
+    blocks: (s.blocks || []).map(b => { const o = { day: b.day, start: b.start, end: b.end, type: b.type || 'class', title: b.title || '' };
+      if (b.sub) o.sub = b.sub; if (b.uni) o.uni = b.uni; if (b.color) o.color = b.color; return o; }),
+    updated: firebase.firestore.FieldValue.serverTimestamp() };
+  const local = notes.find(n => n.cat === SCHED_CAT && n.key === s.key);
+  if (local) Object.assign(local, data, { updated: null }); else notes.unshift({ id: 'schedule_' + s.key, ...data, updated: null });
+  renderSched();
+  return schedDoc(s.key).set(data).catch(e => alert('Could not save: ' + e.message));
+}
+function askKey(msg, def) {
+  const k = (prompt(msg + '\nUse the term, e.g. 2026-2, 2027-1, 2027-w (winter), 2027-s (summer).', def || '') || '').trim();
+  if (!k) return null;
+  if (!/^[\w.-]{2,30}$/.test(k)) { alert('Letters, numbers, - _ . only.'); return null; }
+  return k;
+}
+function schedNew() {
+  const k = askKey('New term:'); if (!k) return;
+  if (scheds().some(s => s.key === k)) { schedOpen(k); return; }
+  const [st, en] = guessDates(k);
+  schSel = k; localStorage.setItem('sched-sel', k);
+  schedWrite({ key: k, title: k, start: st, end: en, blocks: [], dates: '' });
+}
+function schedCopy(from) {
+  const src = scheds().find(s => s.key === from); if (!src) return;
+  const k = askKey('Copy "' + (src.title || from) + '" (blocks only) to term:'); if (!k) return;
+  if (scheds().some(s => s.key === k) && !confirm(k + ' already exists. Replace its blocks?')) return;
+  const old = scheds().find(s => s.key === k) || {}, [st, en] = guessDates(k);
+  schSel = k; localStorage.setItem('sched-sel', k);
+  schedWrite({ key: k, title: old.title || k, start: old.start || st, end: old.end || en, dates: old.dates || '', blocks: JSON.parse(JSON.stringify(src.blocks || [])) });
+}
+function schedDel(key) {
+  const s = scheds().find(x => x.key === key); if (!s) return;
+  if (!confirm('Delete the term "' + (s.title || key) + '" and its ' + (s.blocks || []).length + ' blocks? (Export it first if you may want it back.)')) return;
+  notes = notes.filter(n => n !== s); if (schSel === key) schSel = null;
+  schedDoc(key).delete().catch(e => alert(e.message)); renderSched();
+}
+function schedField(f, v) { const s = curSched(); if (!s || (s[f] || '') === v) return; s[f] = v; schedWrite(s); }
+
+// ── block dialog
+function blkFillSelects() {
+  const sel = (id, opts) => { document.getElementById(id).innerHTML = opts.map(([v, l]) => `<option value="${attr(v)}">${esc(l)}</option>`).join(''); };
+  sel('b-day', DAYS.map((d, i) => [d, DAY_SHORT[i]]));
+  sel('b-type', Object.entries(BTYPES).map(([k, t]) => [k, t.label]));
+  sel('b-uni', [['', '—']].concat(UNIS.map(u => [u.abbr, u.abbr.toUpperCase() + ' · ' + u.name])));
+}
+function blkOpen(i, preset) {
+  const s = curSched(); if (!s) return;
+  blkFillSelects(); blkCur = i;
+  const b = i === null ? Object.assign({ day: 'monday', start: '09:00', end: '10:00', type: 'class', title: '', sub: '', uni: '' }, preset || {}) : s.blocks[i];
+  const $ = id => document.getElementById(id);
+  $('b-h').textContent = i === null ? 'New block' : 'Edit block';
+  $('b-title').value = b.title || ''; $('b-sub').value = b.sub || ''; $('b-day').value = b.day; $('b-start').value = b.start; $('b-end').value = b.end;
+  $('b-type').value = BTYPES[b.type] ? b.type : 'class'; $('b-uni').value = b.uni || '';
+  $('b-usecolor').checked = !!b.color; $('b-color').value = b.color || blkColor(b);
+  $('b-del').style.display = i === null ? 'none' : '';
+  $('b-copy').innerHTML = (i === null ? 'Also add on:' : 'Also copy to:') + DAYS.map((d, k) => `<label><input type="checkbox" value="${d}">${DAY_SHORT[k]}</label>`).join('');
+  $('blk-dlg').showModal(); $('b-title').focus();
+}
+function blkAddAt(ev, day, a) {
+  const y = ev.clientY - ev.currentTarget.getBoundingClientRect().top;
+  const st = a + Math.floor(y / SLOT) * 30;
+  blkOpen(null, { day, start: toHM(st), end: toHM(Math.min(24 * 60 - 5, st + 60)) });
+}
+function blkClose() { document.getElementById('blk-dlg').close(); blkCur = null; renderSched(); }
+function blkSave() {
+  const s = curSched(); if (!s) return;
+  const $ = id => document.getElementById(id);
+  const b = { day: $('b-day').value, start: $('b-start').value, end: $('b-end').value, type: $('b-type').value,
+              title: $('b-title').value.trim(), sub: $('b-sub').value.trim(), uni: $('b-uni').value, color: $('b-usecolor').checked ? $('b-color').value : '' };
+  if (toMin(b.end) <= toMin(b.start)) { alert('End must be after start.'); return; }
+  s.blocks = s.blocks || [];
+  if (blkCur === null) s.blocks.push(b); else s.blocks[blkCur] = b;
+  [...document.querySelectorAll('#b-copy input:checked')].map(x => x.value).filter(d => d !== b.day).forEach(d => s.blocks.push({ ...b, day: d }));
+  document.getElementById('blk-dlg').close(); blkCur = null; schedWrite(s);
+}
+function blkDel() {
+  const s = curSched(); if (!s || blkCur === null) return;
+  s.blocks.splice(blkCur, 1); document.getElementById('blk-dlg').close(); blkCur = null; schedWrite(s);
+}
+
+// ── import / export
+function normBlock(b) {
+  const day = String(b.day || '').toLowerCase(), d = DAYS.find(x => x === day || x.slice(0, 3) === day.slice(0, 3));
+  const pad = t => { const m = toMin(t); return toHM(m); };
+  let color = b.color || '';
+  if (LIFE_COLORS[color]) color = LIFE_COLORS[color];
+  const uni = b.uni || b.university || '';
+  if (uni && uniOf(uni)) color = '';            // a school block takes the school's logo color
+  if (color && !/^#[0-9a-f]{6}$/i.test(color)) color = '';
+  const type = String(b.type || 'class').toLowerCase().replace(/[^a-z]/g, '');
+  return d ? { day: d, start: pad(b.start), end: pad(b.end), type: BTYPES[type] ? type : 'class', title: String(b.title || ''), sub: String(b.sub || ''), uni, color } : null;
+}
+function parseMd(txt) {
+  const o = { blocks: [] }; let day = null;
+  const fm = txt.match(/^---\n([\s\S]*?)\n---/);
+  if (fm) fm[1].split('\n').forEach(l => { const m = l.match(/^(\w+):\s*"?(.*?)"?\s*$/); if (m) o[m[1]] = m[2]; });
+  const dl = txt.match(/## Dates\n+([\s\S]*?)(\n## |$)/);
+  if (dl) o.dates = dl[1].split('\n').map(l => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean).join('\n');
+  txt.split('\n').forEach(l => {
+    const h = l.match(/^##\s+(\w+)/); if (h) { day = DAYS.find(d => d.slice(0, 3) === h[1].toLowerCase().slice(0, 3)) || null; return; }
+    const c = l.split('|').map(x => x.trim()); if (!day || c.length < 6) return;
+    const t = c[1].match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!t) return;
+    o.blocks.push({ day, start: t[1], end: t[2], title: c[2], sub: c[3], type: c[4], uni: (c[5] || '').toLowerCase() });
+  });
+  return o;
+}
+async function schedImport(inp) {
+  const f = inp.files[0]; inp.value = ''; if (!f) return;
+  const txt = (await f.text()).replace(/\r\n/g, '\n');
+  let o;
+  try {
+    if (/\.json$/i.test(f.name)) o = JSON.parse(txt);
+    else if (/\.(md|txt)$/i.test(f.name)) o = parseMd(txt);
+    else o = jsyaml.load(txt);
+  } catch (e) { alert('Could not read ' + f.name + ': ' + e.message); return; }
+  if (o && Array.isArray(o.terms)) {                                     // a full backup
+    if (!confirm('Restore ' + o.terms.length + ' terms from this backup? Terms with the same key are replaced.')) return;
+    for (const t of o.terms) if (t.key) await schedWrite({ ...t, blocks: (t.blocks || []).map(normBlock).filter(Boolean) });
+    return;
+  }
+  const raw = (o && (o.recurring_blocks || o.blocks)) || [];
+  const blocks = raw.map(normBlock).filter(Boolean);
+  if (!blocks.length) { alert('No blocks found in ' + f.name + '. Expected recurring_blocks: (life.aaron.kr weekly.yml), blocks:, or this page\'s Markdown export.'); return; }
+  const k = askKey('Import ' + blocks.length + ' blocks into which term?', o.term || o.key || (curSched() || {}).key || ''); if (!k) return;
+  const old = scheds().find(s => s.key === k);
+  if (old && (old.blocks || []).length && !confirm('Replace the ' + old.blocks.length + ' blocks in ' + k + ' with these ' + blocks.length + '?')) return;
+  const [st, en] = guessDates(k);
+  schSel = k; localStorage.setItem('sched-sel', k);
+  schedWrite({ key: k, title: o.title || (old && old.title) || k, start: o.start || (old && old.start) || st, end: o.end || (old && old.end) || en,
+               dates: typeof o.dates === 'string' ? o.dates : (old && old.dates) || '', blocks });
+}
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function schedPlain(s) {
+  return { term: s.key, title: s.title || s.key, start: s.start || '', end: s.end || '', dates: s.dates || '',
+    blocks: (s.blocks || []).slice().sort((p, q) => DAYS.indexOf(p.day) - DAYS.indexOf(q.day) || toMin(p.start) - toMin(q.start)) };
+}
+function schedExport(kind) {
+  document.getElementById('sch-exp').open = false;
+  const stamp = ymd(new Date());
+  if (kind === 'all') { download('schedules-backup-' + stamp + '.json', JSON.stringify({ exported: stamp, terms: scheds().map(s => ({ key: s.key, ...schedPlain(s) })) }, null, 2), 'application/json'); return; }
+  const s = curSched(); if (!s) return; const p = schedPlain(s), q = JSON.stringify;
+  if (kind === 'json') { download('schedule-' + s.key + '.json', JSON.stringify(p, null, 2), 'application/json'); return; }
+  if (kind === 'yml') {
+    // flow-style rows like life.aaron.kr's _data/weekly.yml (recurring_blocks + university), so the file drops in there too
+    let out = `# Weekly schedule — ${p.title} (exported from courses.aaron.kr/admin ${stamp})\nterm: ${q(p.term)}\ntitle: ${q(p.title)}\nstart: ${q(p.start)}\nend: ${q(p.end)}\n`;
+    out += p.dates ? 'dates: |\n' + p.dates.split('\n').map(l => '  ' + l).join('\n') + '\n' : 'dates: ""\n';
+    out += 'recurring_blocks:\n';
+    let last = '';
+    p.blocks.forEach(b => {
+      if (last && b.day !== last) out += '\n'; last = b.day;
+      out += `  - { day: ${b.day}, start: ${q(b.start)}, end: ${q(b.end)}, type: ${b.type}, title: ${q(b.title)}${b.sub ? ', sub: ' + q(b.sub) : ''}${b.uni ? ', university: ' + b.uni : ''}${b.color ? ', color: ' + q(b.color) : ''} }\n`;
+    });
+    download('schedule-' + s.key + '.yml', out, 'text/yaml'); return;
+  }
+  // markdown: front matter + one table per day (re-imports through Import…)
+  let md = `---\nterm: ${p.term}\ntitle: ${q(p.title)}\nstart: ${p.start}\nend: ${p.end}\n---\n\n# ${p.title}\n\n${p.start ? p.start + ' – ' + p.end + '\n\n' : ''}`;
+  DAYS.forEach((d, i) => {
+    const xs = p.blocks.filter(b => b.day === d); if (!xs.length) return;
+    md += `## ${d[0].toUpperCase() + d.slice(1)}\n\n| Time | Title | Detail | Type | School |\n|---|---|---|---|---|\n`;
+    xs.forEach(b => { md += `| ${b.start}–${b.end} | ${(b.title || '').replace(/\|/g, '/')} | ${(b.sub || '').replace(/\|/g, '/')} | ${b.type} | ${(b.uni || '').toUpperCase()} |\n`; });
+    md += '\n';
+  });
+  if (p.dates) md += '## Dates\n\n' + p.dates.split('\n').map(l => '- ' + l).join('\n') + '\n';
+  download('schedule-' + s.key + '.md', md, 'text/markdown');
+}
+function loadScript(src) { return new Promise((ok, no) => { const x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); }
+async function schedImage() {
+  document.getElementById('sch-exp').open = false;
+  const el = document.getElementById('sch-print'), s = curSched(); if (!el || !s) return;
+  try {
+    if (!window.html2canvas) await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+    // school logos are on another host and could taint the canvas, so they're left out of the image (as in life.aaron.kr)
+    const c = await html2canvas(el, { scale: 2, backgroundColor: getComputedStyle(el).backgroundColor, ignoreElements: n => n.tagName === 'IMG' });
+    const a = document.createElement('a'); a.download = 'schedule-' + s.key + (schView === 'month' ? '-month' : '') + '.jpg';
+    a.href = c.toDataURL('image/jpeg', 0.92); document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { alert('Could not save the image: ' + (e.message || e)); }
+}
+function schedPrint() {
+  document.getElementById('sch-exp').open = false;
+  const wasDark = document.body.classList.contains('dark');
+  if (wasDark) { document.body.classList.remove('dark'); renderSched(); }     // paper is always the light palette
+  const el = document.getElementById('sch-print');
+  // fit one A4-landscape page: zoom (not transform) so the print layout really shrinks — see life.aaron.kr CLAUDE.md
+  const availH = (210 - 16) * 96 / 25.4, availW = (297 - 16) * 96 / 25.4, r = el.getBoundingClientRect();
+  el.style.setProperty('--print-scale', String(Math.min(1, availH / r.height, availW / r.width)));
+  const done = () => { removeEventListener('afterprint', done); if (wasDark) { document.body.classList.add('dark'); renderSched(); } };
+  addEventListener('afterprint', done);
+  window.print();
 }
 
 function fmt(ts) { const d = ts && ts.toDate ? ts.toDate() : null; return d ? d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'just now'; }

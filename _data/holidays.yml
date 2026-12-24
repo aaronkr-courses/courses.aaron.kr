@@ -1,0 +1,31 @@
+# Korean public holidays for the /admin/ Schedule tab's Month view (red day numbers; classes hidden that day).
+# Public facts only — school-specific make-up days (보강), exams and deadlines go in each term's "Dates" box
+# on the Schedule tab (private, Firestore). 2027 dates from the 2027 government calendar announcement;
+# check new substitute holidays (대체공휴일) once each year's calendar is published.
+holidays:
+  - { date: "2026-09-24", label: "Chuseok holiday" }
+  - { date: "2026-09-25", label: "Chuseok" }
+  - { date: "2026-09-26", label: "Chuseok holiday" }
+  - { date: "2026-10-03", label: "National Foundation Day" }
+  - { date: "2026-10-05", label: "Substitute holiday" }
+  - { date: "2026-10-09", label: "Hangeul Day" }
+  - { date: "2026-12-25", label: "Christmas" }
+
+  - { date: "2027-01-01", label: "New Year's Day" }
+  - { date: "2027-02-06", label: "Seollal holiday" }
+  - { date: "2027-02-07", label: "Seollal" }
+  - { date: "2027-02-08", label: "Seollal holiday" }
+  - { date: "2027-02-09", label: "Substitute holiday" }
+  - { date: "2027-03-01", label: "Independence Movement Day" }
+  - { date: "2027-05-03", label: "Substitute holiday (Labor Day)" }
+  - { date: "2027-05-05", label: "Children's Day" }
+  - { date: "2027-05-13", label: "Buddha's Birthday" }
+  - { date: "2027-06-06", label: "Memorial Day" }
+  - { date: "2027-07-19", label: "Substitute holiday (Constitution Day)" }
+  - { date: "2027-08-16", label: "Substitute holiday (Liberation Day)" }
+  - { date: "2027-09-14", label: "Chuseok holiday" }
+  - { date: "2027-09-15", label: "Chuseok" }
+  - { date: "2027-09-16", label: "Chuseok holiday" }
+  - { date: "2027-10-04", label: "Substitute holiday (National Foundation Day)" }
+  - { date: "2027-10-11", label: "Substitute holiday (Hangeul Day)" }
+  - { date: "2027-12-27", label: "Substitute holiday (Christmas)" }
