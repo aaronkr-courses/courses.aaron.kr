@@ -56,6 +56,15 @@ textarea{width:100%;resize:vertical;line-height:1.45}
 .ans4 input[type=radio]{accent-color:#fff;width:18px;height:18px}
 .ans4 .sym{color:#fff;font-size:15px;width:16px;text-align:center}
 .set-list{display:flex;flex-wrap:wrap;gap:6px}
+/* collapsible editor sections: click a header to open / close; state remembered (localStorage live-sec) */
+details.sec{border-top:1px solid var(--border);padding:.2rem 0}.card>details.sec{border-top:0;padding:0}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:.55rem 0;user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:'▶';color:var(--teal);font-size:12px;width:14px;display:inline-block;transition:transform .15s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>summary h3,details.sec>summary h2{margin:0}
+.sec-sum{font-size:12px;color:var(--muted)}details.sec[open] .sec-sum{display:none}
+.sec-note{margin:0 0 .5rem}.sec-tools{text-align:right;margin:.7rem 0 .3rem}.sec-tools a{color:var(--teal)}
 .set-list button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-family:inherit;font-size:13px}
 .set-list button.on{background:var(--teal);border-color:var(--teal);color:#fff}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -233,11 +242,12 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
       <div style="flex:1"><label class="l">Title (for you)</label><input type="text" id="e-title" style="width:100%"></div>
       <div><label class="l">Seconds per question</label><input type="number" id="e-sec" value="30" min="5" max="300" style="width:90px"></div>
     </div>
-    <h3>① Entrance survey <span class="muted small">— optional, up to 3; asked ON the phone at check-in (e.g. the first class). Options blank = free response. A set with a survey and no quiz is a check-in + survey only.</span></h3>
-    <div class="qcard" id="e-survey"></div>
-    <h3>① Entrance quiz <span class="muted small">— up to 5; blank questions are skipped. Click the circle on the right answer.</span></h3>
-    <div id="e-quiz"></div>
-    <h3>② Homework check</h3>
+    <div class="sec-tools small"><a href="#" onclick="secAll(true);return false">Expand all</a> · <a href="#" onclick="secAll(false);return false">Collapse all</a></div>
+    <details class="sec" data-sec="survey"><summary><h3>① Entrance survey</h3><span class="sec-sum" id="sum-survey"></span></summary><p class="muted small sec-note">— optional, up to 3; asked ON the phone at check-in (e.g. the first class). Options blank = free response. A set with a survey and no quiz is a check-in + survey only.</p>
+    <div class="qcard" id="e-survey"></div></details>
+    <details class="sec" data-sec="quiz"><summary><h3>① Entrance quiz</h3><span class="sec-sum" id="sum-quiz"></span></summary><p class="muted small sec-note">Up to 5; blank questions are skipped. Click the circle on the right answer.</p>
+    <div id="e-quiz"></div></details>
+    <details class="sec" data-sec="hw"><summary><h3>② Homework check</h3><span class="sec-sum" id="sum-hw"></span></summary>
     <div class="qcard">
       <div class="qhead"><b>Last week — evidence question</b>
         <div class="row small"><select id="e-evtype" onchange="evType()"><option value="mcq">Multiple choice</option><option value="text">Typed answer</option></select>
@@ -253,14 +263,14 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
         <select id="e-pvtype" onchange="pvType()" class="small"><option value="mcq">Multiple choice</option><option value="none">No question</option></select></div>
       <textarea id="e-pvq" rows="1" placeholder="e.g. 'How do you hand it in?'"></textarea>
       <div class="ans4" id="e-pvans"></div>
-    </div>
-    <h3>③ Exit ticket <span class="muted small">— 1 to 3 prompts; blank ones are skipped</span></h3>
+    </div></details>
+    <details class="sec" data-sec="exit"><summary><h3>③ Exit ticket</h3><span class="sec-sum" id="sum-exit"></span></summary><p class="muted small sec-note">1 to 3 prompts; blank ones are skipped.</p>
     <div class="qcard">
       <div class="qhead"><b>Prompts</b><div class="row small"><span>sec</span><input type="number" id="e-exsec" value="180" min="30" max="900" style="width:70px"></div></div>
       <input type="text" id="e-ex0" style="width:100%;margin-bottom:6px">
       <input type="text" id="e-ex1" style="width:100%;margin-bottom:6px">
       <input type="text" id="e-ex2" style="width:100%">
-    </div>
+    </div></details>
     <div class="row" style="margin-top:.6rem">
       <button class="btn" onclick="saveSet()">Save</button>
       <button class="btn ghost" onclick="copyToNextWeek()">Copy to next week</button>
@@ -269,15 +279,14 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
     </div>
   </div>
 
-  <div class="card">
-    <h2>Import from your question bank</h2>
+  <div class="card"><details class="sec" data-sec="import"><summary><h2 style="margin:0">Import from your question bank</h2><span class="sec-sum">paste rows from your Sheet</span></summary>
     <p class="small muted" style="margin-bottom:.6rem">Paste rows copied from your Google Sheet (or a CSV). Header row:
       <code>class, week, part, seconds, text, a, b, c, d, correct, image</code> — part is <code>quiz</code>, <code>survey</code> (a–d = options, blank = free response), <code>hw_evidence</code>, <code>hw_link</code>, <code>hw_preview</code>, <code>hw_check</code>, <code>exit</code> or <code>set</code> (title + default seconds).
       Blank class = the class selected at the top. See <code>live/SETUP.md</code>.</p>
     <textarea id="imp-text" rows="6" placeholder="class	week	part	seconds	text	a	b	c	d	correct	image"></textarea>
     <div class="row" style="margin-top:.5rem"><input type="file" id="imp-file" accept=".csv,.tsv,.txt" onchange="impFile(this)">
       <button class="btn" onclick="doImport()">Import</button><span class="small muted" id="imp-msg"></span></div>
-  </div>
+  </details></div>
 </section>
 
 <!-- ═════ RESULTS ═════ -->
@@ -353,7 +362,7 @@ function boot() {
   if (booted) return; booted = true;
   $('cls').innerHTML = CLASSES.map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.school)}</option>`).join('');
   $('cls').value = scheduledClass() || localStorage.getItem('live-cls') || CLASSES[0].id;
-  buildEditor(); classChanged(); resumeIfLive(); purgeRosters().catch(() => {});
+  buildEditor(); secInit(); classChanged(); resumeIfLive(); purgeRosters().catch(() => {});
 }
 function scheduledClass() {
   const n = new Date(), hm = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
@@ -498,7 +507,7 @@ function fillEditor(s) {
   const x = s.exit || blankSet(0).exit;
   for (let i = 0; i < 3; i++) $('e-ex'+i).value = (x.prompts || [])[i] || '';
   $('e-exsec').value = x.sec || 180;
-  evType(); pvType();
+  evType(); pvType(); secSums();
 }
 function readEditor() {
   const quiz = [];
@@ -522,6 +531,27 @@ function readEditor() {
 }
 // "A | B | C" → ['A','B','C']; fewer than 2 options = free response (null)
 function surveyChoices(t){ const c = String(t || '').split('|').map(x => x.trim()).filter(Boolean).slice(0, 8); return c.length >= 2 ? c : null; }
+// ── collapsible sections ──
+const SEC_DEFAULT = { quiz: true };
+function secState(){ try { return { ...SEC_DEFAULT, ...JSON.parse(localStorage.getItem('live-sec') || '{}') }; } catch (_) { return SEC_DEFAULT; } }
+function secInit() {
+  const st = secState();
+  document.querySelectorAll('details.sec').forEach(d => { d.open = !!st[d.dataset.sec];
+    d.addEventListener('toggle', () => { const s = secState(); s[d.dataset.sec] = d.open; localStorage.setItem('live-sec', JSON.stringify(s)); }); });
+  $('editor').addEventListener('input', secSums); $('editor').addEventListener('change', secSums);
+}
+function secAll(open){ document.querySelectorAll('#editor details.sec').forEach(d => d.open = open); }
+// What each closed section holds, so you can tell without opening it.
+function secSums() {
+  const n = (k, w) => k ? `${k} ${w}${k > 1 ? 's' : ''}` : 'empty';
+  const sv = [0,1,2].filter(i => $('sv'+i+'q').value.trim()).length, qz = [0,1,2,3,4].filter(q => $('q'+q+'text').value.trim()).length;
+  const ex = [0,1,2].filter(i => $('e-ex'+i).value.trim()).length;
+  const hw = [$('e-evq').value.trim() && 'evidence question' + ($('e-evlink').checked ? ' + link' : ''), $('e-preview').value.trim() && 'preview',
+              $('e-pvtype').value === 'mcq' && $('e-pvq').value.trim() && 'preview check'].filter(Boolean);
+  $('sum-survey').textContent = n(sv, 'question'); $('sum-quiz').textContent = n(qz, 'question') + (qz ? ` · ${$('e-sec').value || 30} s each` : '');
+  $('sum-hw').textContent = hw.length ? hw.join(' · ') + ` · ${$('e-hwsec').value} s` : 'empty';
+  $('sum-exit').textContent = n(ex, 'prompt') + (ex ? ` · ${$('e-exsec').value} s` : '');
+}
 function editSet(id){ editing = sets.find(s => s.id === id); fillEditor(editing); loadSets(); $('editor').scrollIntoView({ behavior: 'smooth' }); }
 function newSet(){ editing = null; fillEditor(blankSet((sets.at(-1)?.week || 0) + 1)); loadSets(); }
 async function saveSet() {

@@ -77,7 +77,12 @@ iframe.app-frame{width:100%;height:calc(100vh - 50px);border:0;display:block;bac
 .item{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer;position:relative}
 .item.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
 .item.archived{opacity:.6}
-.item b{display:block;font-size:13px;padding-right:76px}.item span.meta{font-size:11px;color:var(--muted)}
+.item b{display:block;font-size:13px;padding-right:76px}
+/* drag to reorder: grab the ⋮⋮ handle (mouse or finger); order saved in each note's 'order' field */
+.list.sortable .item{padding-left:26px}
+.item .grip{position:absolute;left:4px;top:0;bottom:0;width:18px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;touch-action:none;font-size:13px;letter-spacing:-2px;opacity:.5}
+.item:hover .grip{opacity:1}.item.dragging{opacity:.85;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:5;cursor:grabbing}
+.item.drop-gap{border-style:dashed;background:var(--bg)}.item.drop-gap>*{visibility:hidden}.item span.meta{font-size:11px;color:var(--muted)}
 .item .acts{position:absolute;top:5px;right:5px;display:flex;gap:2px;opacity:.35;transition:opacity .15s}
 .item:hover .acts,.item.on .acts{opacity:1}
 .item .acts button{border:none;background:none;padding:2px 5px;font-size:13px;border-radius:5px}
@@ -413,7 +418,7 @@ function listen() {
   unsub = COL.orderBy('updated', 'desc').onSnapshot(s => {
     notes = s.docs.map(d => ({ id: d.id, ...d.data() }));
     if (cur && cur.id && !editing) cur = notes.find(n => n.id === cur.id) || null;
-    if (app === 'notes') render();
+    if (app === 'notes' && !drag) render();       // never redraw the list under a card being dragged
     // don't redraw the Schools tab under the cursor while a private note is being typed
     if (app === 'schools' && !schoolEdit) renderSchools();
     if (app === 'schedule' && !document.getElementById('blk-dlg').open && !document.getElementById('dt-dlg').open && !schTyping) renderSched();
@@ -428,8 +433,9 @@ function renderTabs() {
 }
 function go(id) { if (editing) flush(); tab = id; cur = null; editing = false; setHash('notes/' + id); render(); }
 
-function itemHtml(n) {
-  return `<div class="item ${cur && cur.id === n.id ? 'on' : ''} ${n.archived ? 'archived' : ''}" onclick="openNote('${n.id}')">
+function itemHtml(n, sortable) {
+  return `<div class="item ${cur && cur.id === n.id ? 'on' : ''} ${n.archived ? 'archived' : ''}" data-id="${n.id}" onclick="openNote('${n.id}')">
+    ${sortable ? '<span class="grip" title="Drag to reorder" onclick="event.stopPropagation()" onpointerdown="dragStart(event)">⋮⋮</span>' : ''}
     <div class="acts">
       <button title="Edit" onclick="event.stopPropagation();editNote('${n.id}')">✎</button>
       <button title="${n.archived ? 'Move back from the archive' : 'Archive (hide from the list, keep it)'}" onclick="event.stopPropagation();archiveNote('${n.id}', ${!n.archived})">${n.archived ? '↩' : '🗄'}</button>
@@ -446,18 +452,54 @@ function render() {
       PLANNED.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
     return;
   }
-  const mine = notes.filter(n => n.cat === t.id), active = mine.filter(n => !n.archived), arch = mine.filter(n => n.archived);
+  const mine = notes.filter(n => n.cat === t.id), active = sortNotes(mine.filter(n => !n.archived)), arch = mine.filter(n => n.archived);
   P.innerHTML = `<div class="layout">
     <div><div class="row"><button class="primary" onclick="newNote()">+ New</button>
       <label class="muted"><input type="file" accept=".md,.txt" onchange="importFile(this)" style="display:none">
       <button onclick="this.previousElementSibling.click()">Import .md</button></label></div>
       <p class="muted" style="margin-bottom:8px">${esc(t.hint)}</p>
-      <div class="list">${active.map(itemHtml).join('') || '<div class="empty">Nothing here yet.</div>'}</div>
+      <div class="list sortable" id="note-list">${active.map(n => itemHtml(n, true)).join('') || '<div class="empty">Nothing here yet.</div>'}</div>
       ${arch.length ? `<label class="show-arch"><input type="checkbox" ${showArchived ? 'checked' : ''} onchange="showArchived=this.checked;render()"> Show archived (${arch.length})</label>
-        ${showArchived ? '<div class="list">' + arch.map(itemHtml).join('') + '</div>' : ''}` : ''}</div>
+        ${showArchived ? '<div class="list">' + arch.map(n => itemHtml(n, false)).join('') + '</div>' : ''}` : ''}</div>
     <div id="note">${noteView()}</div></div>`;
 }
 
+// ── order: notes you have not placed yet (incl. new ones) stay on top, newest first; then your order ──
+function sortNotes(list) {
+  const ms = n => (n.updated && n.updated.toMillis ? n.updated.toMillis() : Date.now());
+  return list.slice().sort((a, b) => (a.order == null) !== (b.order == null) ? (a.order == null ? -1 : 1)
+    : a.order == null ? ms(b) - ms(a) : a.order - b.order);
+}
+// Pointer-based drag (mouse and touch alike): the grabbed card follows the pointer, a dashed gap shows where it lands.
+let drag = null;
+function dragStart(e) {
+  const el = e.target.closest('.item'), list = el.parentElement; e.preventDefault();
+  const r = el.getBoundingClientRect(), gap = el.cloneNode(true);
+  gap.classList.add('drop-gap'); gap.removeAttribute('onclick'); list.insertBefore(gap, el);
+  Object.assign(el.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', pointerEvents: 'none' });
+  el.classList.add('dragging');
+  drag = { el, gap, list, dy: e.clientY - r.top };
+  addEventListener('pointermove', dragMove); addEventListener('pointerup', dragEnd, { once: true }); addEventListener('pointercancel', dragEnd, { once: true });
+}
+function dragMove(e) {
+  if (!drag) return;
+  drag.el.style.top = (e.clientY - drag.dy) + 'px';
+  const others = [...drag.list.querySelectorAll('.item:not(.dragging):not(.drop-gap)')];
+  const before = others.find(o => { const r = o.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; });
+  drag.list.insertBefore(drag.gap, before || null);
+}
+async function dragEnd() {
+  removeEventListener('pointermove', dragMove);
+  if (!drag) return;
+  const { el, gap, list } = drag; drag = null;
+  list.insertBefore(el, gap); gap.remove(); el.removeAttribute('style'); el.classList.remove('dragging');
+  const ids = [...list.querySelectorAll('.item[data-id]')].map(x => x.dataset.id);
+  const changed = ids.filter((id, i) => (notes.find(n => n.id === id) || {}).order !== i);
+  if (!changed.length) return;
+  ids.forEach((id, i) => { const n = notes.find(x => x.id === id); if (n) n.order = i; });
+  const b = db.batch(); changed.forEach(id => b.update(COL.doc(id), { order: ids.indexOf(id) }));   // 'updated' untouched: reordering is not an edit
+  try { await b.commit(); } catch (e) { alert('Order not saved: ' + e.message); }
+}
 function noteView() {
   if (!cur) return '<div class="card empty">Pick a note, or make a new one.</div>';
   if (editing) return `<div class="card">
