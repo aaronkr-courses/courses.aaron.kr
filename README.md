@@ -96,7 +96,7 @@ The section is hidden automatically when the file is empty.
 - [ ] Nothing to check here — the Today Pill and homepage university-group day labels read directly from `_data/office_hours.yml` (see step 5)
 
 ### 6b · End-of-term notices — `_data/final_notices.yml` (automatic)
-- [ ] Nothing to do for a normal semester: every course with a lecture list gets a pink **FINAL HOMEWORK CALL** box in week 14 of its schedule, a banner (course page + homepage) from week 14 to the deadline (the Sunday after its last class), then a yellow **Grading** banner for 21 days.
+- [ ] **Currently OFF** (`enabled: false`). Per course: `final_call: true` + `final_hw_deadline:` + `grades_due:` in its front matter turns it on with your own dates. `enabled: true` = on everywhere with computed dates: every course with a lecture list gets a pink **FINAL HOMEWORK CALL** box in week 14 of its schedule, a banner (course page + homepage) from week 14 to the deadline (the Sunday after its last class), then a yellow **Grading** banner for 21 days.
 - [ ] 보강주 / unusual calendar → add to that course's front matter: `final_hw_deadline: 2026-12-20` (and/or `final_call_date:`, `grades_due:`); `final_call: false` turns it off for that course.
 - [ ] Check it: open a course page with `?notice_date=YYYY-MM-DD` (e.g. a day in week 14, then a day after the deadline).
 - [ ] Week 14 in class: announce it too (slides / e-mail / KakaoTalk). The texts are in `ainedu-tools/templates/notices/`.

@@ -6,15 +6,20 @@
 #                 intensive courses: the first of the last `intensive_days` class days
 #   deadline      the Sunday after the course's last row (week 15, or week 16 when there is a 보강주)
 #   grading ends  `grading_days` after the deadline (weeks 16-18)
+# ON / OFF:
+#   enabled: false (below)       everything off (Dec 24 2026: off, the computed dates did not match
+#                                the real grade deadlines) - EXCEPT courses with final_call: true
+#   final_call: true             in a course's front matter: on for that course even when enabled is false
+#                                (set its dates with the overrides below)
+#   final_call: false            no box, no banner for this course even when enabled is true
 # Per-course overrides in the course's front matter (all optional):
-#   final_call: false            no box, no banner for this course
 #   final_call_week: 13          start the call in another week
 #   final_call_date: 2026-12-01  start the call on this day
 #   final_hw_deadline: 2026-12-13
 #   grades_due: 2027-01-04       last day of the Grading notice
 # Preview any day: add ?notice_date=2026-12-10 to a page URL.
 
-enabled: true
+enabled: false
 call_week: 14
 intensive_days: 5
 grading_days: 21

@@ -2,7 +2,7 @@
   End-of-term dates for one course (decision #60). Usage: {% include final_dates.html course=c %}
   Week 1 = the first dated row whose week is not 0 (week: 0 orientation rows and skip: true rows do not count).
   Sets, in the caller's scope:
-    _fn_ok        true when the course has lecture dates and final_call is not false
+    _fn_ok        true when the course has lecture dates and is switched on (enabled + not final_call: false, or final_call: true)
     _fn_call_ts   start of the FINAL HOMEWORK CALL (unix seconds, local midnight)
     _fn_call / _fn_deadline / _fn_end   the same three dates as YYYY-MM-DD (for the browser)
     _fn_dl_en / _fn_dl_ko               the deadline written out ("Sun, Dec 13" / "12월 13일(일)")
@@ -14,7 +14,10 @@
 {%- assign _fn_c = include.course -%}
 {%- assign _fn_al = _fn_c.assignments_list -%}
 {%- unless _fn_al -%}{%- for _s in _fn_c.information -%}{%- if _s.assignments_list -%}{%- assign _fn_al = _s.assignments_list -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
-{%- if _fn.enabled and _fn_c.final_call != false and _fn_c.data_file -%}
+{%- assign _fn_on = false -%}
+{%- if _fn.enabled and _fn_c.final_call != false -%}{%- assign _fn_on = true -%}{%- endif -%}
+{%- if _fn_c.final_call == true -%}{%- assign _fn_on = true -%}{%- endif -%}
+{%- if _fn_on and _fn_c.data_file -%}
   {%- assign _fn_p = _fn_c.data_file | split: "/" -%}
   {%- assign _fn_y = _fn_p | first -%}{%- assign _fn_k = _fn_p | last -%}
   {%- assign _fn_rows = site.data[_fn_y][_fn_k] -%}

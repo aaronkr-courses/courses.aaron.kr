@@ -7,7 +7,8 @@
   Texts and settings: _data/final_notices.yml.
 {%- endcomment -%}
 {%- assign _fnd = site.data.final_notices -%}
-{%- if _fnd.enabled -%}
+{%- comment -%} Always rendered: final_dates.html decides per course (a course with final_call: true shows even when enabled is false). {%- endcomment -%}
+{%- if true -%}
 {%- assign _em = site.email | replace: '@', ' &#064; ' -%}
 {%- capture _fn_call_items -%}
 {%- for c in include.courses -%}
