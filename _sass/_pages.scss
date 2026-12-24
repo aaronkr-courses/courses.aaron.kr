@@ -472,3 +472,31 @@ a.related-card {
   .fc-btn { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .82rem; background: var(--error); color: #fff; text-decoration: none; font-weight: 600; }
 }
 [data-theme="light"] .final-call-box .fc-head { color: #c0182e; }
+
+// ── /tools/ + /tools/linebreaks/ + My methods (_layouts/method.html) ──
+.tools-empty { color: var(--muted); font-style: italic; padding: 8px 0 24px; }
+.page-header .eyebrow a { color: inherit; text-decoration: none; }
+.page-header .eyebrow a:hover { text-decoration: underline; }
+.method-updated { font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--muted); margin-top: 10px; }
+.method-body { max-width: 760px; padding: 36px 0 80px; }
+
+.lb-header { padding-bottom: 24px; }
+.lb-tool { padding: 8px 0 80px; }
+.lb-options { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; font-size: .9rem; color: var(--sub); }
+.lb-options label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.lb-options input { accent-color: var(--accent); width: 16px; height: 16px; }
+.lb-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .lb-panes { grid-template-columns: 1fr; } }
+.lb-pane { display: flex; flex-direction: column; min-width: 0; }
+.lb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+  font-family: 'IBM Plex Mono', monospace; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--sub); }
+.lb-pane textarea { width: 100%; min-height: 52vh; resize: vertical; padding: 14px 16px; box-sizing: border-box;
+  font: 400 .95rem/1.6 'DM Sans', sans-serif; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); }
+.lb-pane textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#lb-out { background: var(--tag-bg); }
+.lb-btn { font: 500 .8rem 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0; padding: 5px 14px; cursor: pointer;
+  border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); }
+.lb-btn:hover { border-color: var(--accent); }
+.lb-btn.lb-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lb-stats { margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--muted); min-height: 1.2em; }

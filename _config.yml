@@ -67,6 +67,10 @@ collections:
   courses:
     output: true
     permalink: /courses/:path/
+  # "My methods" write-ups (how I work with PDFs, build slides, …) — plain Markdown, listed on /tools/
+  methods:
+    output: true
+    permalink: /tools/methods/:name/
 
 # ─────────────────────────────────────────
 # Archive pages (_includes/archive_page.html)
@@ -216,6 +220,11 @@ defaults:
       path: "_pages"
     values:
       layout: page
+  - scope:
+      path: ""
+      type: "methods"
+    values:
+      layout: method
   - scope:
       path: "attend"
     values:

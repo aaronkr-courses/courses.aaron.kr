@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- comment -%} A "My methods" write-up from _methods/ (listed on /tools/). {%- endcomment -%}
+<div class="wrap">
+  <header class="page-header">
+    <p class="eyebrow animate d1"><a href="{{ '/tools/#methods' | relative_url }}"><span class="lang-en">My Methods</span><span class="lang-ko">작업 방법</span></a></p>
+    <h1 class="animate d2">{{ page.title }}</h1>
+    {%- if page.summary %}<p class="hero-desc animate d3">{{ page.summary }}</p>{% endif %}
+    {%- if page.updated %}<p class="method-updated animate d3">{{ page.updated | date: '%b %Y' }}</p>{% endif %}
+  </header>
+  <article class="page-content method-body">
+    {{ content }}
+  </article>
+</div>

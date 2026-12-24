@@ -32,7 +32,7 @@
                 {%- if sub.divider -%}
                 <li class="dd-divider"></li>
                 {%- else -%}
-                <li><a href="{{ sub.url | relative_url }}"><span class="lang-en">{{ sub.title_en }}</span><span class="lang-ko">{{ sub.title_ko }}</span></a></li>
+                <li><a href="{{ sub.url | relative_url }}"{% if sub.external %} target="_blank" rel="noopener"{% endif %}><span class="lang-en">{{ sub.title_en }}</span><span class="lang-ko">{{ sub.title_ko }}</span>{% if sub.external %} <span class="dd-ext" aria-hidden="true">&#x2197;</span>{% endif %}</a></li>
                 {%- endif -%}
               {%- endfor -%}
               {%- if item.footer_url -%}
@@ -88,7 +88,7 @@
             {%- if sub.divider -%}
             <div class="dd-divider"></div>
             {%- else -%}
-            <a href="{{ sub.url | relative_url }}"><span class="lang-en">{{ sub.title_en }}</span><span class="lang-ko">{{ sub.title_ko }}</span></a>
+            <a href="{{ sub.url | relative_url }}"{% if sub.external %} target="_blank" rel="noopener"{% endif %}><span class="lang-en">{{ sub.title_en }}</span><span class="lang-ko">{{ sub.title_ko }}</span>{% if sub.external %} <span class="dd-ext" aria-hidden="true">&#x2197;</span>{% endif %}</a>
             {%- endif -%}
           {%- endfor -%}
           {%- if item.footer_url -%}

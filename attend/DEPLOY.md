@@ -24,7 +24,7 @@ repo root/
 
 Live URLs:
 - **Student page (QR target):** `https://courses.aaron.kr/attend/`
-- **Your dashboard:**           `https://courses.aaron.kr/attend/admin.html`
+- **Your dashboard:**           `https://courses.aaron.kr/admin/#attend` (the old `/attend/admin.html` forwards there; add `?direct` for the stand-alone page)
 
 ---
 

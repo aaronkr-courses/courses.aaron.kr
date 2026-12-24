@@ -90,3 +90,28 @@
     - title_en: "ESP32 (IoT)"
       title_ko: "ESP32"
       url: "https://www.pailab.io/pages/esp32-overview"
+
+# Tools: pages on this site (tools + "My methods" write-ups from _methods/) and outside links.
+# `external: true` → opens in a new tab with ↗ (nav.html).
+- title_en: "Tools"
+  title_ko: "도구"
+  dropdown_id: "dd-tools"
+  footer_en: "All Tools"
+  footer_ko: "전체 도구"
+  footer_url: "/tools"
+  items:
+    - title_en: "Line Break Remover"
+      title_ko: "줄바꿈 제거"
+      url: "/tools/linebreaks"
+    - title_en: "My Methods"
+      title_ko: "작업 방법"
+      url: "/tools/#methods"
+    - divider: true
+    - title_en: "Scientia AI — Research"
+      title_ko: "Scientia AI — 연구 도구"
+      url: "https://sci.aaron.kr/"
+      external: true
+    - title_en: "ainedu.org — AI for Learning"
+      title_ko: "ainedu.org — 학습을 돕는 AI"
+      url: "https://ainedu.org/"
+      external: true
