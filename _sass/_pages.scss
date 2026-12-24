@@ -431,3 +431,44 @@ a.related-card {
   .related-grid { grid-template-columns: 1fr; }
   .week-grid { grid-template-columns: 1fr; }
 }
+
+// ── End-of-term notices (decision #60): FINAL HOMEWORK CALL (pink) + Grading (amber) ──
+.final-notices { margin: 0 0 28px; display: grid; gap: 14px; }
+.final-notices[hidden], .final-notice[hidden], .final-notice li[hidden] { display: none; }
+.final-notice {
+  display: flex; align-items: flex-start; gap: 16px;
+  border-radius: var(--radius); padding: 18px 22px;
+  background: rgba(251,111,132,.10); border: 1px solid rgba(251,111,132,.40); border-left: 5px solid var(--error);
+  .fn-icon { font-size: 1.6rem; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+  .fn-body { min-width: 0;
+    > strong { display: block; font-family: 'IBM Plex Mono', monospace; letter-spacing: .06em; font-size: 1rem; color: var(--error); margin-bottom: 6px; }
+    p { font-size: .9rem; color: var(--muted); margin: 6px 0 10px; line-height: 1.55; }
+  }
+  .fn-list { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.7;
+    li > a:first-child { font-weight: 600; }
+  }
+  .fn-btn { display: inline-block; margin: 2px 6px 2px 0; padding: 3px 10px; border-radius: 999px; font-size: .8rem;
+    border: 1px solid currentColor; color: var(--error); text-decoration: none; white-space: nowrap;
+    &:hover { background: rgba(251,111,132,.15); }
+  }
+  &.is-grading { background: rgba(251,191,36,.09); border-color: rgba(251,191,36,.40); border-left-color: var(--warn);
+    .fn-body > strong, .fn-btn { color: var(--warn); }
+    .fn-btn:hover { background: rgba(251,191,36,.15); }
+  }
+}
+[data-theme="light"] .final-notice {
+  .fn-body > strong, .fn-btn { color: #c0182e; }
+  &.is-grading .fn-body > strong, &.is-grading .fn-btn { color: #8a5a00; }
+}
+
+// Week-14 box inside the schedule table
+.sched-table tr.final-call-row > td { padding: 10px 0; border: 0; }
+.final-call-box {
+  border-radius: var(--radius); padding: 14px 18px; text-align: left;
+  background: rgba(251,111,132,.12); border: 2px solid var(--error);
+  box-shadow: 0 0 0 4px rgba(251,111,132,.10);
+  .fc-head { font-family: 'IBM Plex Mono', monospace; font-weight: 700; letter-spacing: .08em; color: var(--error); margin-bottom: 4px; }
+  p { margin: 0 0 8px; font-size: .9rem; }
+  .fc-btn { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .82rem; background: var(--error); color: #fff; text-decoration: none; font-weight: 600; }
+}
+[data-theme="light"] .final-call-box .fc-head { color: #c0182e; }

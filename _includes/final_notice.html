@@ -1,0 +1,71 @@
+{%- comment -%}
+  End-of-term banner (decision #60): pink FINAL HOMEWORK CALL from the call date to the deadline,
+  then a yellow "Grading" notice until grades are due. Hidden otherwise. Dates are checked in the
+  browser (decision #30); preview any day with ?notice_date=YYYY-MM-DD.
+  Usage: homepage    {% include final_notice.html courses=list home=true %}  → one banner, one line per course
+         course page {% include final_notice.html courses=list %}            → list = just this page
+  Texts and settings: _data/final_notices.yml.
+{%- endcomment -%}
+{%- assign _fnd = site.data.final_notices -%}
+{%- if _fnd.enabled -%}
+{%- assign _em = site.email | replace: '@', ' &#064; ' -%}
+{%- capture _fn_call_items -%}
+{%- for c in include.courses -%}
+  {%- include final_dates.html course=c -%}
+  {%- if _fn_ok -%}
+  <li data-from="{{ _fn_call }}" data-to="{{ _fn_deadline }}" hidden>
+    {%- if include.home %}<a href="{{ c.url | relative_url }}#final-call">{{ c.title | strip_html }}</a> — <b><span class="lang-en">{{ _fn_dl_en }}</span><span class="lang-ko">{{ _fn_dl_ko }}</span> 23:59</b>
+    {%- else -%}
+    <span class="lang-en">{{ _fnd.call.body_en | replace: '%DEADLINE%', _fn_dl_en }}</span><span class="lang-ko">{{ _fnd.call.body_ko | replace: '%DEADLINE%', _fn_dl_ko }}</span>
+    {%- endif -%}
+    {%- if _fn_al and _fn_al != '' %} <a class="fn-btn" href="{{ _fn_al }}" target="_blank" rel="noopener">📋 <span class="lang-en">{{ _fnd.call.list_en }}</span><span class="lang-ko">{{ _fnd.call.list_ko }}</span> →</a>{% endif -%}
+  </li>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- capture _fn_grade_items -%}
+{%- for c in include.courses -%}
+  {%- include final_dates.html course=c -%}
+  {%- if _fn_ok -%}
+  <li data-from="{{ _fn_deadline }}" data-after="1" data-to="{{ _fn_end }}" hidden>
+    {%- if include.home %}<a href="{{ c.url | relative_url }}">{{ c.title | strip_html }}</a> — {% endif -%}
+    <span class="lang-en">{{ _fnd.grading.until_en | capitalize }} {{ _fn_end_en }}</span><span class="lang-ko">{{ _fn_end_ko }}{{ _fnd.grading.until_ko }}</span>
+  </li>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+<div class="final-notices" hidden>
+  <div class="final-notice is-call" hidden>
+    <span class="fn-icon">{{ _fnd.call.icon }}</span>
+    <div class="fn-body">
+      <strong><span class="lang-en">{{ _fnd.call.title_en }}</span><span class="lang-ko">{{ _fnd.call.title_ko }}</span></strong>
+      <ul class="fn-list">{{ _fn_call_items }}</ul>
+      {%- if include.home %}<p><span class="lang-en">{{ _fnd.call.home_en }}</span><span class="lang-ko">{{ _fnd.call.home_ko }}</span></p>{% endif %}
+    </div>
+  </div>
+  <div class="final-notice is-grading" hidden>
+    <span class="fn-icon">{{ _fnd.grading.icon }}</span>
+    <div class="fn-body">
+      <strong><span class="lang-en">{{ _fnd.grading.title_en }}</span><span class="lang-ko">{{ _fnd.grading.title_ko }}</span></strong>
+      <ul class="fn-list">{{ _fn_grade_items }}</ul>
+      <p><span class="lang-en">{{ _fnd.grading.body_en }}</span><span class="lang-ko">{{ _fnd.grading.body_ko }}</span></p>
+      <a class="fn-btn" href="mailto:{{ site.email }}?subject=Grade%20change%20request">✉ {{ _em }}</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling, q = location.search.match(/notice_date=(\d{4}-\d{2}-\d{2})/);
+  var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+  var today = q ? q[1] : d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  box.querySelectorAll('.final-notice').forEach(function (n) {
+    var on = 0;
+    n.querySelectorAll('li[data-from]').forEach(function (li) {
+      var f = li.dataset.from, ok = (li.dataset.after ? today > f : today >= f) && today <= li.dataset.to;
+      li.hidden = !ok; on += ok ? 1 : 0;
+    });
+    n.hidden = !on; if (on) box.hidden = false;
+  });
+})();
+</script>
+{%- endif -%}

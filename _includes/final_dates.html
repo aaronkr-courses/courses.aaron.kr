@@ -1,0 +1,68 @@
+{%- comment -%}
+  End-of-term dates for one course (decision #60). Usage: {% include final_dates.html course=c %}
+  Week 1 = the first dated row whose week is not 0 (week: 0 orientation rows and skip: true rows do not count).
+  Sets, in the caller's scope:
+    _fn_ok        true when the course has lecture dates and final_call is not false
+    _fn_call_ts   start of the FINAL HOMEWORK CALL (unix seconds, local midnight)
+    _fn_call / _fn_deadline / _fn_end   the same three dates as YYYY-MM-DD (for the browser)
+    _fn_dl_en / _fn_dl_ko               the deadline written out ("Sun, Dec 13" / "12월 13일(일)")
+    _fn_al        the course's Full assignments list URL ('' when none)
+  Settings and texts: _data/final_notices.yml.
+{%- endcomment -%}
+{%- assign _fn = site.data.final_notices -%}
+{%- assign _fn_ok = false -%}
+{%- assign _fn_c = include.course -%}
+{%- assign _fn_al = _fn_c.assignments_list -%}
+{%- unless _fn_al -%}{%- for _s in _fn_c.information -%}{%- if _s.assignments_list -%}{%- assign _fn_al = _s.assignments_list -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
+{%- if _fn.enabled and _fn_c.final_call != false and _fn_c.data_file -%}
+  {%- assign _fn_p = _fn_c.data_file | split: "/" -%}
+  {%- assign _fn_y = _fn_p | first -%}{%- assign _fn_k = _fn_p | last -%}
+  {%- assign _fn_rows = site.data[_fn_y][_fn_k] -%}
+  {%- assign _fn_first = 0 -%}{%- assign _fn_last = 0 -%}{%- assign _fn_n = 0 -%}
+  {%- for _r in _fn_rows -%}{%- if _r.date -%}
+    {%- assign _t = _fn_y | append: "/" | append: _r.date | date: '%s' | plus: 0 -%}
+    {%- if _fn_first == 0 and _r.week != 0 and _r.skip != true -%}{%- assign _fn_first = _t -%}{%- endif -%}
+    {%- assign _fn_last = _t -%}{%- assign _fn_n = _fn_n | plus: 1 -%}
+  {%- endif -%}{%- endfor -%}
+  {%- if _fn_n > 0 and _fn_first > 0 -%}
+    {%- assign _fn_ok = true -%}
+    {%- comment -%} call start {%- endcomment -%}
+    {%- if _fn_c.final_call_date -%}
+      {%- assign _fn_call_ts = _fn_c.final_call_date | date: '%s' | plus: 0 -%}
+    {%- elsif _fn_c.intensive -%}
+      {%- assign _want = _fn_n | minus: _fn.intensive_days | plus: 1 -%}{%- if _want < 1 -%}{%- assign _want = 1 -%}{%- endif -%}
+      {%- assign _i = 0 -%}
+      {%- for _r in _fn_rows -%}{%- if _r.date -%}{%- assign _i = _i | plus: 1 -%}
+        {%- if _i == _want -%}{%- assign _fn_call_ts = _fn_y | append: "/" | append: _r.date | date: '%s' | plus: 0 -%}{%- endif -%}
+      {%- endif -%}{%- endfor -%}
+    {%- else -%}
+      {%- assign _wk = _fn_c.final_call_week | default: _fn.call_week | minus: 1 | times: 604800 -%}
+      {%- assign _t = _fn_first | plus: _wk -%}
+      {%- assign _wd = _t | date: '%w' | plus: 6 | modulo: 7 | times: 86400 -%}
+      {%- assign _fn_call_ts = _t | minus: _wd -%}
+    {%- endif -%}
+    {%- comment -%} deadline: the Sunday after the last row {%- endcomment -%}
+    {%- if _fn_c.final_hw_deadline -%}
+      {%- assign _dl_ts = _fn_c.final_hw_deadline | date: '%s' | plus: 0 -%}
+    {%- else -%}
+      {%- assign _w = _fn_last | date: '%w' | plus: 0 -%}
+      {%- assign _to_sun = 7 | minus: _w | modulo: 7 | times: 86400 -%}
+      {%- assign _dl_ts = _fn_last | plus: _to_sun -%}
+    {%- endif -%}
+    {%- if _fn_c.grades_due -%}
+      {%- assign _end_ts = _fn_c.grades_due | date: '%s' | plus: 0 -%}
+    {%- else -%}
+      {%- assign _g = _fn.grading_days | times: 86400 -%}
+      {%- assign _end_ts = _dl_ts | plus: _g -%}
+    {%- endif -%}
+    {%- assign _fn_call = _fn_call_ts | date: '%Y-%m-%d' -%}
+    {%- assign _fn_deadline = _dl_ts | date: '%Y-%m-%d' -%}
+    {%- assign _fn_end = _end_ts | date: '%Y-%m-%d' -%}
+    {%- assign _fn_dl_en = _dl_ts | date: '%a, %b %-d' -%}
+    {%- assign _kwd = "일,월,화,수,목,금,토" | split: "," -%}
+    {%- assign _kw = _dl_ts | date: '%w' | plus: 0 -%}
+    {%- assign _fn_dl_ko = _dl_ts | date: '%-m월 %-d일' | append: '(' | append: _kwd[_kw] | append: ')' -%}
+    {%- assign _fn_end_en = _end_ts | date: '%b %-d' -%}
+    {%- assign _fn_end_ko = _end_ts | date: '%-m월 %-d일' -%}
+  {%- endif -%}
+{%- endif -%}

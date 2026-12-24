@@ -1,0 +1,40 @@
+# End-of-term notices — the FINAL HOMEWORK CALL and the Grading notice (decision #60 in CLAUDE.md).
+#
+# Every date comes from each course's lecture data (_data/YYYY/*_lectures.yml), so nothing here
+# changes from term to term:
+#   call starts   Monday of calendar week `call_week` (week 1 = the week of the first lecture row);
+#                 intensive courses: the first of the last `intensive_days` class days
+#   deadline      the Sunday after the course's last row (week 15, or week 16 when there is a 보강주)
+#   grading ends  `grading_days` after the deadline (weeks 16-18)
+# Per-course overrides in the course's front matter (all optional):
+#   final_call: false            no box, no banner for this course
+#   final_call_week: 13          start the call in another week
+#   final_call_date: 2026-12-01  start the call on this day
+#   final_hw_deadline: 2026-12-13
+#   grades_due: 2027-01-04       last day of the Grading notice
+# Preview any day: add ?notice_date=2026-12-10 to a page URL.
+
+enabled: true
+call_week: 14
+intensive_days: 5
+grading_days: 21
+
+call:
+  icon: "📣"
+  title_en: "FINAL HOMEWORK CALL"
+  title_ko: "최종 과제 제출 안내"
+  body_en: "Submit ALL homework by <b>%DEADLINE% 23:59</b>. Grading starts the next morning, and nothing submitted after the deadline can be graded."
+  body_ko: "모든 과제를 <b>%DEADLINE% 23:59</b>까지 제출하세요. 다음 날 아침부터 채점을 시작하며, 마감 이후 제출물은 채점하지 않습니다."
+  home_en: "Submit ALL homework by the deadline (23:59). Grading starts the next morning, and nothing submitted after the deadline can be graded."
+  home_ko: "마감(23:59)까지 모든 과제를 제출하세요. 다음 날 아침부터 채점을 시작하며, 마감 이후 제출물은 채점하지 않습니다."
+  list_en: "Full assignments list"
+  list_ko: "전체 과제 목록"
+
+grading:
+  icon: "📝"
+  title_en: "Grading in progress"
+  title_ko: "성적 처리 중"
+  body_en: "Questions about your grade? Send a grade change request by <b>e-mail</b> (student number, course, what to check) — and also through your school's system if it has one. E-mail is the one I am sure to see."
+  body_ko: "성적 문의가 있으면 <b>이메일</b>로 정정 요청을 보내 주세요 (학번, 과목, 확인할 내용). 학교 시스템에 정정 신청 기능이 있으면 그곳에도 신청하세요. 이메일은 제가 반드시 확인합니다."
+  until_en: "until"
+  until_ko: "까지"

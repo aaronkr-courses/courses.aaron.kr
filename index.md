@@ -76,6 +76,10 @@ permalink: /
     <button class="wave-btn ctrl-btn" aria-label="Toggle wave animation" aria-pressed="true">🌊</button>
   </div>
   </header>
+<div id="final-outer">
+{%- assign _fn_list = site.courses | where_exp: "c", "c.now" | where_exp: "c", "c.upcoming != true" | where_exp: "c", "c.canceled != true" -%}
+{%- include final_notice.html courses=_fn_list home=true -%}
+</div>
 
   <!-- ── Fall 2026 — Current Courses by University ───────────────────── -->
   <div class="semester-section animate d4">

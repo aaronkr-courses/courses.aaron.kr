@@ -87,11 +87,27 @@
   </tr>
 </thead>
 <tbody>
+{%- comment -%} FINAL HOMEWORK CALL box before the first row of week 14 (decision #60) {%- endcomment -%}
+{%- include final_dates.html course=page -%}
+{%- assign _fn_shown = false -%}
+{%- assign _fn_t = site.data.final_notices.call -%}
 {%- for item in lecture_data -%}
   {%- if item.date -%}
     {%- comment -%} Prepend the year so Ruby parses the correct calendar year {%- endcomment -%}
     {%- assign _dated  = _df_year | append: "/" | append: item.date -%}
     {%- assign item_ts = _dated | date: '%s' | plus: 0 -%}
+    {%- if _fn_ok and _fn_shown == false and item_ts >= _fn_call_ts -%}
+      {%- assign _fn_shown = true -%}
+      {%- assign _fn_ben = _fn_t.body_en | replace: '%DEADLINE%', _fn_dl_en -%}
+      {%- assign _fn_bko = _fn_t.body_ko | replace: '%DEADLINE%', _fn_dl_ko -%}
+  <tr class="final-call-row" id="final-call"><td colspan="4"><div class="final-call-box">
+    <div class="fc-head">{{ _fn_t.icon }} <span class="lang-en">{{ _fn_t.title_en }}</span><span class="lang-ko">{{ _fn_t.title_ko }}</span></div>
+    <p><span class="lang-en">{{ _fn_ben }}</span><span class="lang-ko">{{ _fn_bko }}</span></p>
+    {%- if _fn_al and _fn_al != '' %}
+    <a class="fc-btn" href="{{ _fn_al }}" target="_blank" rel="noopener">📋 <span class="lang-en">{{ _fn_t.list_en }}</span><span class="lang-ko">{{ _fn_t.list_ko }}</span> →</a>
+    {%- endif %}
+  </div></td></tr>
+    {%- endif -%}
     {%- assign title_lower = item.title | downcase -%}
 
     {%- comment -%}
