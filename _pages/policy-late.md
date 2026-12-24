@@ -8,12 +8,13 @@ pol_title_en: "Late<br><em>Policy</em>"
 pol_title_ko: "지각 제출<br><em>정책</em>"
 pol_effective_en: "September 2023"
 pol_effective_ko: "2023년 9월"
-pol_updated_en: "April 2026"
-pol_updated_ko: "2026년 4월"
+pol_updated_en: "December 2026"
+pol_updated_ko: "2026년 12월"
 pol_applies_en: "All courses"
 pol_applies_ko: "모든 강좌"
 sections:
   - { id: overview,  en: Overview,             ko: 개요 }
+  - { id: final-call, en: Final Deadline,      ko: 최종 마감 }
   - { id: late-days, en: Late Days,            ko: 지각 유예 일수 }
   - { id: penalties, en: Penalties,            ko: 감점 }
   - { id: minimum,   en: Minimum Submission,   ko: 최소 제출 }
@@ -50,6 +51,23 @@ related:
     <span class="lang-en"> You have <strong>6 total late days</strong> per semester. Use them wisely. After they are exhausted, a 50% penalty applies per late day, then zero after 48 hours.</span>
     <span class="lang-ko"> 학기당 <strong>총 6일의 지각 유예 일수</strong>가 있습니다. 현명하게 사용하세요. 소진 후에는 지각일당 50% 감점이 적용되고, 48시간 후에는 0점입니다.</span>
   </div>
+</div>
+
+<div class="pol-content-section" id="final-call">
+  <h2><span class="lang-en">Final Homework Deadline</span><span class="lang-ko">최종 과제 마감</span></h2>
+  <p>
+    <span class="lang-en">From the Spring 2027 semester, every course has one <strong>FINAL HOMEWORK CALL</strong>, announced in <strong>week 14</strong> in class, by e-mail/LMS, in the KakaoTalk room and on the course page. The deadline is <strong>Sunday 23:59 of the last class week</strong> (week 15, or week 16 when there is a make-up week). This is the last moment for <em>all</em> homework, late work and corrections &mdash; late days cannot go past it.</span>
+    <span class="lang-ko">2027학년도 1학기부터 모든 과목은 <strong>14주차</strong>에 수업, 이메일/LMS, 카카오톡 방, 강좌 페이지로 <strong>최종 과제 제출 안내</strong>를 합니다. 마감은 <strong>마지막 수업 주 일요일 23:59</strong>입니다 (15주차, 보강주가 있으면 16주차). 모든 과제, 지각 제출, 수정본의 마지막 기한이며, 지각 유예 일수로도 이 마감을 넘길 수 없습니다.</span>
+  </p>
+  <div class="pol-highlight">
+    <strong><span class="lang-en">Why so strict:</span><span class="lang-ko">엄격한 이유:</span></strong>
+    <span class="lang-en"> grading of everything starts the next Monday. Work that arrives after the deadline cannot be graded. If you think something you submitted is missing, ask <strong>before</strong> the deadline.</span>
+    <span class="lang-ko"> 다음 월요일부터 모든 채점을 시작합니다. 마감 이후 도착한 과제는 채점할 수 없습니다. 제출한 과제가 누락된 것 같으면 마감 <strong>전에</strong> 문의하세요.</span>
+  </div>
+  <p>
+    <span class="lang-en">During grading (about three weeks), send grade questions and change requests by <strong>e-mail</strong> (student number, course, what to check), and also through your school's system if it has one.</span>
+    <span class="lang-ko">채점 기간(약 3주) 동안 성적 문의와 정정 요청은 <strong>이메일</strong>로 보내 주세요 (학번, 과목, 확인할 내용). 학교 시스템에 정정 신청 기능이 있으면 그곳에도 신청하세요.</span>
+  </p>
 </div>
 
 <div class="pol-content-section" id="late-days">

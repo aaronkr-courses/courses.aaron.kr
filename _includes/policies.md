@@ -87,6 +87,7 @@ Once those days are used, you will be penalized according to the following polic
 - The allowed late days are counted by day (i.e., each new late day starts at 12:00 am KST).<br>허용된 지각일은 일별로 계산됩니다 (즉, 새로운 지각일은 한국 표준시 오전 12시에 시작됩니다).
 - Once the allowed late days are exceeded, the penalty is 50% per late day counted by hour (i.e., 2.0833% per hour).<br>허용된 지각일을 초과하면, 지각일당 50%의 벌칙이 시간별로 계산됩니다 (즉, 시간당 2.0833%).
 - The homework is worth zero credit 48 hours after exceeding the late day limit.<br>지각일 한도를 초과한 48시간 후에는 과제가 0점이 됩니다.
+- **Final deadline (from 2027-1):** all homework, late work and corrections close at the **FINAL HOMEWORK CALL deadline** — Sunday 23:59 of the last class week, announced in week 14. Nothing after it is graded.<br>**최종 마감 (2027-1학기부터):** 모든 과제, 지각 제출, 수정본은 **최종 과제 제출 마감**(마지막 수업 주 일요일 23:59, 14주차 공지)에 마감됩니다. 이후 제출물은 채점하지 않습니다.
 
 **You must turn in 75% of the practices and assignments, even if for zero credit, in order to pass the course.**<br>**과제를 제출해야 하는 날짜에 과제를 제출하지 않으면 0점이 됩니다.**<br>**과제는 48시간 후에는 0점이 됩니다.**
 
