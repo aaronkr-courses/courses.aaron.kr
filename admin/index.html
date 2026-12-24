@@ -455,7 +455,7 @@ function render() {
   const mine = notes.filter(n => n.cat === t.id), active = sortNotes(mine.filter(n => !n.archived)), arch = mine.filter(n => n.archived);
   P.innerHTML = `<div class="layout">
     <div><div class="row"><button class="primary" onclick="newNote()">+ New</button>
-      <label class="muted"><input type="file" accept=".md,.txt" onchange="importFile(this)" style="display:none">
+      <label class="muted"><input type="file" accept=".md,.txt" multiple onchange="importFile(this)" style="display:none">
       <button onclick="this.previousElementSibling.click()">Import .md</button></label></div>
       <p class="muted" style="margin-bottom:8px">${esc(t.hint)}</p>
       <div class="list sortable" id="note-list">${active.map(n => itemHtml(n, true)).join('') || '<div class="empty">Nothing here yet.</div>'}</div>
@@ -551,20 +551,43 @@ async function delNote(id) {
 }
 
 // A .md file with optional front matter:  ---\ntitle: …\ncourse: …\ncat: feedback\n---\n(body)
-function importFile(inp) {
-  const f = inp.files[0]; if (!f) return;
-  const rd = new FileReader();
-  rd.onload = async () => {
-    let txt = String(rd.result).replace(/^﻿/, ''), meta = {};
-    const m = txt.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-    if (m) { m[1].split(/\r?\n/).forEach(l => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].replace(/^["']|["']$/g, ''); }); txt = txt.slice(m[0].length); }
-    const cat = TABS.some(t => t.id === meta.cat && t.kind === 'notes') ? meta.cat : tab;
-    const r = await COL.add({ title: meta.title || f.name.replace(/\.\w+$/, ''), course: meta.course || '', cat, body: txt,
-      created: firebase.firestore.FieldValue.serverTimestamp(), updated: firebase.firestore.FieldValue.serverTimestamp() });
-    // stay in Notes: #notes/feedback, never #feedback (that is the Talk feedback app)
-    tab = cat; cur = { id: r.id }; editing = false; inp.value = ''; setHash('notes/' + cat); render();
-  };
-  rd.readAsText(f, 'utf-8');
+// Re-importing is safe: a note with the same title in the same tab is the same note. The file's date
+// (front matter `date:` / `updated:`, else the file's modified time) is compared with the note's
+// (`srcDate` of the last import, or `updated` if it was edited here later) — newer overwrites the
+// note in place, older or identical is skipped. Several files at once → one summary.
+const tsMs = t => t && t.toMillis ? t.toMillis() : (+t || 0);
+async function importOne(f) {
+  let txt = String(await f.text()).replace(/^﻿/, ''), meta = {};
+  const m = txt.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (m) { m[1].split(/\r?\n/).forEach(l => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].replace(/^["']|["']$/g, ''); }); txt = txt.slice(m[0].length); }
+  const cat = TABS.some(t => t.id === meta.cat && t.kind === 'notes') ? meta.cat : tab;
+  const title = meta.title || f.name.replace(/\.\w+$/, '');
+  const fdate = Date.parse(meta.updated || meta.date || '') || f.lastModified || Date.now();
+  const same = notes.filter(n => n.cat === cat && (n.title || '').trim().toLowerCase() === title.trim().toLowerCase())
+    .sort((a, b) => tsMs(b.updated) - tsMs(a.updated))[0];
+  const now = firebase.firestore.FieldValue.serverTimestamp();
+  if (!same) {
+    const r = await COL.add({ title, course: meta.course || '', cat, body: txt, srcDate: fdate, created: now, updated: now });
+    return { kind: 'new', id: r.id, cat, title };
+  }
+  if ((same.body || '').trim() === txt.trim()) return { kind: 'same', id: same.id, cat, title };
+  const have = Math.max(same.srcDate || 0, tsMs(same.updated));
+  if (fdate <= have) return { kind: 'older', id: same.id, cat, title, fdate, have };
+  await COL.doc(same.id).update({ body: txt, course: meta.course || same.course || '', srcDate: fdate, updated: now });
+  return { kind: 'updated', id: same.id, cat, title };
+}
+async function importFile(inp) {
+  const files = [...inp.files]; inp.value = ''; if (!files.length) return;
+  if (cur && editing) { await flush(); editing = false; }   // save open typing first, so it can't save over the import later
+  const res = [];
+  for (const f of files) { try { res.push(await importOne(f)); } catch (e) { res.push({ kind: 'error', title: f.name, err: e.message }); } }
+  const last = res.filter(r => r.kind === 'new' || r.kind === 'updated').pop() || res.find(r => r.id);
+  // stay in Notes: #notes/feedback, never #feedback (that is the Talk feedback app)
+  if (last) { tab = last.cat; cur = { id: last.id }; setHash('notes/' + last.cat); render(); }
+  const d = ms => new Date(ms).toLocaleString();
+  const line = r => ({ new: '＋ new', updated: '↻ updated', same: '= unchanged, skipped',
+    older: '⏸ older than the note, skipped (file ' + d(r.fdate) + ' · note ' + d(r.have) + ')', error: '⚠ ' + r.err }[r.kind]) + ' — ' + r.title;
+  if (res.length > 1 || res[0].kind !== 'new') alert(res.map(line).join('\n'));
 }
 
 // ═════════ Schools ═════════
