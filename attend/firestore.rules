@@ -1,7 +1,7 @@
 // Firestore rules for the WHOLE aaronkr-courses Firebase project:
 //   • /attend/    — QR attendance   (sessions, session_history, logs)
 //   • /feedback/  — talk ratings     (fb_events, fb_sessions, fb_talks, fb_raters, fb_ratings, fb_reports)
-//   • /live/      — entrance quiz · homework check · exit ticket (lv_live, lv_sets, lv_images, lv_runs, lv_scans, lv_answers, lv_results)
+//   • /live/      — entrance quiz · homework check · exit ticket (lv_live, lv_sets, lv_images, lv_runs, lv_scans, lv_answers, lv_results, lv_rosters, lv_ids)
 //   • /admin/     — private notes (admin_notes)
 // A Firebase project has only one rules file, so every app lives here.
 //
@@ -171,6 +171,14 @@ service cloud.firestore {
     match /lv_sets/{id}   { allow read, write: if isProf(); }
     match /lv_images/{id} { allow read, write: if isProf(); }
     match /lv_runs/{id}   { allow read, write: if isProf(); }
+    // Class roster (IDs + names), professor only; deleted by the admin page after Jan 31 / Jul 31.
+    match /lv_rosters/{id} { allow read, write: if isProf(); }
+    // One empty-ish doc per roster ID (<classId>_<studentId>): a phone may GET one by its exact
+    // ID to hear "not recognized" — it can never list them, so the roster itself stays private.
+    match /lv_ids/{id} {
+      allow get:         if true;
+      allow list, write: if isProf();
+    }
 
     // ── Scans: doc id = <runId>_<step>_<uid> → one per phone per step ──
     // Created when the student checks in (QR token must be current or the
@@ -191,8 +199,11 @@ service cloud.firestore {
 
     function validJoin(scanId, d, L) {
       return scanId == d.runId + '_' + d.step + '_' + request.auth.uid
-          && d.keys().hasOnly(['runId', 'step', 'uid', 'studentId', 'name', 'color', 'token', 'done', 'at', 'seat', 'survey'])
-          && (!('seat' in d) || (d.seat is string && d.seat.size() <= 8))
+          && d.keys().hasOnly(['runId', 'step', 'uid', 'studentId', 'name', 'color', 'token', 'done', 'at', 'isNew', 'survey'])
+          && (!('isNew' in d) || d.isNew == true)
+          // Roster on: the ID must be on it, or the student says "I'm new" (shown orange; the professor adds them).
+          && (L.get('rosterOn', false) != true || ('isNew' in d)
+              || exists(/databases/$(database)/documents/lv_ids/$(L.classId + '_' + d.studentId)))
           && (!('survey' in d) || (d.step == 'entrance' && validSurvey(d.survey)))
           && d.uid == request.auth.uid
           && d.runId == L.runId && d.step == L.step

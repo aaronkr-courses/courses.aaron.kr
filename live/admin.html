@@ -71,6 +71,10 @@ td.att{cursor:pointer;white-space:nowrap}
 details summary{cursor:pointer;color:var(--teal);font-size:12px}
 .ex-ans{white-space:pre-wrap;font-size:12px;color:var(--text);margin:3px 0 6px;border-left:3px solid var(--border);padding-left:8px}
 #auth{max-width:380px;margin:12vh auto;text-align:center}
+/* phone: the same page works as a second screen (roster, results) */
+@media (max-width:720px){.topbar{height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px}.topbar .sp,.who{display:none}.tabs{margin-left:0}
+  .steps{grid-template-columns:1fr 1fr}.steps>*{min-width:0}.steps .btn.big{padding:12px 6px;font-size:14px}
+  main{padding:.7rem}.card{overflow:hidden;padding:.9rem}select{max-width:100%}.ans4{grid-template-columns:1fr 1fr}th{top:0}}
 #auth-err{color:var(--red);margin-top:.8rem;font-size:13px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2C2C2A;color:#fff;padding:9px 16px;border-radius:var(--rs);font-size:13px;display:none;z-index:99}
 
@@ -96,6 +100,9 @@ details summary{cursor:pointer;color:var(--teal);font-size:12px}
 .bubbles span.late{outline:2px dashed #ffd257;outline-offset:1px}
 .timer-big{font-size:9vh;font-weight:800;font-family:monospace}
 .q-wrap{display:flex;flex-direction:column;width:100%;min-height:0}
+.q-wrap.withqr{padding-right:calc(22vh + 3vw)}
+.lateqr{position:absolute;right:3vw;top:3vh;text-align:center;font-size:1.8vh;color:#b9b9b2}
+.lateqr .qrbox{background:#fff;padding:8px;border-radius:8px;line-height:0;margin-bottom:.6vh}
 .q-top{display:flex;justify-content:space-between;align-items:center;font-size:2.6vh;color:#b9b9b2}
 .q-top .timer-big{font-size:7vh;color:#fff}
 .q-text{font-size:5vh;font-weight:700;line-height:1.25;margin:1vh 0 2vh;white-space:pre-wrap}
@@ -115,6 +122,12 @@ details summary{cursor:pointer;color:var(--teal);font-size:12px}
 .rq .bar i.low{background:#D85A30}.rq .pct{width:7vw;font-family:monospace}
 .rq .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .form-pane .title{font-size:5vh;font-weight:800}
+.join .count.sm{font-size:4.5vh;margin-bottom:1.4vh}.join .count.sm span{font-size:2.6vh}
+.idgrid{display:grid;gap:.45em;align-content:start;min-height:0;overflow:hidden}
+.idgrid span{font-family:monospace;font-weight:700;text-align:center;padding:.3em .2em;border-radius:.4em;background:#24242c;color:#8d8d96;border:2px solid #24242c;transition:background .3s,color .3s}
+.idgrid span.in{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.idgrid span.half{border-color:#1D9E75;color:#cfeee2}
+.idgrid span.new{background:#C8621B;border-color:#ffb066;color:#fff;cursor:pointer}
 .ans-panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3c3c46 transparent;padding-bottom:1vh;min-height:0;display:flex;flex-direction:column;gap:2.2vh;padding-right:1vw}
 .ans-q .ans-t{font-size:2.8vh;font-weight:700;margin-bottom:1vh}.ans-q .ans-t span{color:#b9b9b2;font-weight:400}
 .top-ans{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2vh}
@@ -123,8 +136,8 @@ details summary{cursor:pointer;color:var(--teal);font-size:12px}
 .cloud span:nth-child(3n+1){color:#5ee6a3}.cloud span:nth-child(3n+2){color:#ffd257}
 .spot{position:absolute;inset:0;background:rgba(10,10,14,.82);display:flex;align-items:center;justify-content:center;z-index:5}
 .spot-card{background:#22222a;border:2px solid #ffd257;border-radius:18px;padding:4vh 5vw;text-align:center;min-width:40vw}
-.spot-k{font-size:2.4vh;color:#ffd257;margin-bottom:1vh}.spot-id{font-size:11vh;font-weight:800;font-family:monospace;line-height:1.1}
-.spot-seat{font-size:4vh;margin-top:1vh}.spot-seat b{color:#5ee6a3}.spot-name{font-size:3.4vh;margin:1.6vh 0;min-height:4.5vh}
+.spot-k{font-size:2.4vh;color:#ffd257;margin-bottom:1vh}.spot-id{font-size:10vh;font-weight:800;line-height:1.15}
+.spot-name{font-size:3.4vh;margin:1.6vh 0;font-family:monospace;color:#b9b9b2}
 .spot button{background:#2b2b33;color:#f3f3f0;border:1px solid #3c3c46;border-radius:8px;padding:9px 16px;font-size:16px;cursor:pointer;font-family:inherit;margin:0 4px}
 .spot .no{background:#7a2a16;border-color:#7a2a16}.bubbles span small{font-weight:400;opacity:.85}
 </style>
@@ -172,7 +185,6 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
       <div><label class="l">Reveal (sec)</label><input type="number" id="reveal-sec" value="5" min="2" max="30" style="width:70px"></div>
       <label class="row small" style="gap:5px"><input type="checkbox" id="auto-next" checked> Auto-advance after reveal</label>
       <label class="row small" style="gap:5px"><input type="checkbox" id="phone-text" checked> Phones show answer text (off = colors only)</label>
-      <label class="row small" style="gap:5px" title="Students type the number on their desk at every check-in. Two IDs on one seat, or a seat that changes during class, is flagged."><input type="checkbox" id="ask-seat"> Ask for seat number</label>
     </div>
     <div class="steps">
       <button class="btn big" id="b-ent" onclick="openEntrance()">① Entrance quiz</button>
@@ -182,12 +194,26 @@ addEventListener('DOMContentLoaded', () => { const b = document.getElementById('
     </div>
     <p class="small muted" style="margin-top:.8rem" id="run-status">No class running.</p>
   </div>
+  <div class="card" id="roster-card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Roster <span class="muted small" id="ros-info"></span></h2>
+      <div class="row small"><input type="text" id="ros-add-id" placeholder="Student ID" style="width:130px"><input type="text" id="ros-add-name" placeholder="Name" style="width:150px">
+        <button class="btn ghost" onclick="rosterAddOne()">+ Add</button></div></div>
+    <details style="margin-top:.6rem"><summary>Paste / replace the whole roster</summary>
+      <p class="small muted" style="margin:.4rem 0">Paste from your Sheet: one student per line, <b>ID</b> and <b>name</b> (tab or comma; a header row is skipped). Saving replaces the list.
+        Stored privately (professor only); phones can only ask whether one exact ID is on it. Deleted automatically after Jan 31 / Jul 31 — export your grade sheets first.</p>
+      <textarea id="ros-text" rows="6" placeholder="2026123456	Hong Gildong"></textarea>
+      <div class="row" style="margin-top:.4rem"><button class="btn" onclick="rosterSavePaste()">Save roster</button>
+        <button class="btn ghost" onclick="rosterClear()" style="color:var(--red)">Delete roster</button><span class="small muted" id="ros-msg"></span></div>
+    </details>
+    <details style="margin-top:.4rem"><summary>Show the list</summary><div id="ros-list" class="small" style="columns:3 220px;margin-top:.4rem"></div></details>
+  </div>
   <div class="card small muted">
-    <b>How a class runs.</b> ① shows the QR + student bubbles; press <b>Start quiz</b> when everyone is in (joining closes, so late students can't take it). Each question: timer → correct answer → next.
+    <b>How a class runs.</b> ① shows the QR + student bubbles; press <b>Start quiz</b> when most are in. Late students can still scan the small QR on the question pages: they are marked <i>late</i> and miss the questions already asked (<b>Close late joining</b> stops it). Each question: timer → correct answer → next.
     ② and ③ show a QR with a timer. <b>End class</b> computes o / ~ / \ marks and attendance into the Results tab.
     Keyboard on the projector screen: <b>Space</b> = main button, <b>R</b> = 🎲 random spot check, <b>+ / −</b> = bigger / smaller QR, <b>A</b> = 📊 answers / people, <b>Esc</b> = back to this page (the class keeps running).<br>
     <b>Spot check</b> picks a checked-in student not yet picked today; mark ✓ here / ✗ not here (shown in Results). <b>📊 Answers</b> shows the most frequent answers + a word cloud for survey, typed homework and exit-ticket answers (no names).
-    <b>⚠ same-text</b> = two students typed the same (or almost the same) answer or link; <b>⚠ seat shared</b> = two IDs on one seat. Both are reasons to look, not proof.
+    <b>⚠ same-text</b> = two students typed the same (or almost the same) answer or link: a reason to look, not proof.
+    A presenter clicker works too: <b>Page Down / →</b> = main button.
   </div>
 </section>
 
@@ -327,7 +353,7 @@ function boot() {
   if (booted) return; booted = true;
   $('cls').innerHTML = CLASSES.map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.school)}</option>`).join('');
   $('cls').value = scheduledClass() || localStorage.getItem('live-cls') || CLASSES[0].id;
-  buildEditor(); classChanged(); resumeIfLive();
+  buildEditor(); classChanged(); resumeIfLive(); purgeRosters().catch(() => {});
 }
 function scheduledClass() {
   const n = new Date(), hm = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
@@ -336,10 +362,90 @@ function scheduledClass() {
 }
 const cls = () => CLASSES.find(c => c.id === $('cls').value) || CLASSES[0];
 async function classChanged() {
-  localStorage.setItem('live-cls', cls().id);
+  localStorage.setItem('live-cls', cls().id); watchRoster();
   $('sets-cls').textContent = $('res-cls').textContent = '· ' + cls().name;
   await loadSets();
   if ($('p-results').classList.contains('on')) loadRuns();
+}
+
+// ═════════════════════════════════════════════════════════════
+//  ROSTER  (lv_rosters/<classId> = { rows: [{id, name}], purgeAfter }, plus one lv_ids/<classId>_<id> per student)
+// ═════════════════════════════════════════════════════════════
+let roster = {}, rosterUnsub = null;                 // id → name, for the selected class; live (a phone can add students)
+const rosterIds = () => Object.keys(roster);
+const mask = id => '******' + String(id).slice(-4);
+// Rosters are for one term: delete after Jan 31 (fall) or Jul 31 (spring).
+function purgeDate() { const d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1;
+  return m >= 8 ? (y + 1) + '-02-01' : m === 1 ? y + '-02-01' : y + '-08-01'; }
+function watchRoster() {
+  if (rosterUnsub) rosterUnsub();
+  rosterUnsub = db.collection('lv_rosters').doc(cls().id).onSnapshot(d => {
+    roster = {}; ((d.exists && d.data().rows) || []).forEach(r => roster[r.id] = r.name || '');
+    drawRoster(d.exists ? d.data() : null); renderStage();
+  });
+}
+function drawRoster(doc) {
+  const ids = rosterIds().sort((a, b) => a.slice(-4).localeCompare(b.slice(-4)) || a.localeCompare(b));
+  $('ros-info').textContent = ids.length ? `· ${ids.length} students · deleted after ${doc.purgeAfter}` : '· none — check-in accepts any ID';
+  $('ros-list').innerHTML = ids.map(id => `<div>${esc(id)} ${esc(roster[id])} <a href="#" onclick="rosterRemove('${esc(id)}');return false" title="remove" style="color:var(--red)">×</a></div>`).join('');
+}
+// One line → { id, name }. Cells split on tabs or commas (or spaces, if a line has neither).
+// ID = the first 4–20 letter/digit cell with 4+ digits; name = the first cell after it with a letter
+// (else the last one before it). Row numbers, 학과 etc. are ignored. A header line is skipped.
+function parseRoster(text) {
+  const out = {}, bad = [], isId = c => /^[A-Za-z0-9-]{4,20}$/.test(c) && (c.match(/\d/g) || []).length >= 4;
+  const hasLetter = c => /\p{L}/u.test(c) && !isId(c);
+  text.split(/\r?\n/).forEach((line, n) => {
+    let cells = line.split(/\t|,/).map(c => c.replace(/^"|"$/g, '').trim()).filter(Boolean); if (!cells.length) return;
+    if (cells.length === 1 && !isId(cells[0])) { const w = cells[0].split(/\s+/), k = w.findIndex(isId); if (k >= 0) cells = [w.slice(0, k).join(' '), w[k], w.slice(k + 1).join(' ')].filter(Boolean); }
+    const i = cells.findIndex(isId);
+    if (i < 0) { if (n > 0) bad.push(line.slice(0, 40)); return; }
+    const name = cells.slice(i + 1).find(hasLetter) || cells.slice(0, i).reverse().find(hasLetter) || '';
+    out[cells[i]] = name.slice(0, 60);
+  });
+  return { rows: out, bad };
+}
+async function rosterWrite(next) {
+  const prev = new Set(rosterIds()), ids = Object.keys(next), cid = cls().id;
+  const ops = [...ids.filter(id => !prev.has(id)).map(id => ['set', id]), ...[...prev].filter(id => !(id in next)).map(id => ['del', id])];
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = db.batch();
+    ops.slice(i, i + 400).forEach(([op, id]) => { const ref = db.collection('lv_ids').doc(cid + '_' + id); op === 'set' ? b.set(ref, { classId: cid, studentId: id }) : b.delete(ref); });
+    await b.commit();
+  }
+  if (ids.length) await db.collection('lv_rosters').doc(cid).set({ classId: cid, rows: ids.map(id => ({ id, name: next[id] })), purgeAfter: purgeDate(), updated: TS() });
+  else await db.collection('lv_rosters').doc(cid).delete();
+  if (live && live.classId === cid && live.runId && !!live.rosterOn !== ids.length > 0) await setLive({ rosterOn: ids.length > 0 });
+}
+async function rosterSavePaste() {
+  const { rows, bad } = parseRoster($('ros-text').value), n = Object.keys(rows).length;
+  if (!n) { $('ros-msg').textContent = 'No IDs found.'; return; }
+  if (bad.length && !confirm(`${bad.length} line(s) without an ID will be skipped:\n\n${bad.slice(0, 8).join('\n')}\n\nSave ${n} students?`)) return;
+  if (rosterIds().length && !confirm(`Replace the roster of ${cls().name} (${rosterIds().length}) with these ${n}?`)) return;
+  await rosterWrite(rows); $('ros-text').value = ''; $('ros-msg').textContent = `Saved ${n}.`;
+}
+async function rosterAddOne(id, name) {
+  id = (id || $('ros-add-id').value).trim(); name = (name != null ? name : $('ros-add-name').value).trim();
+  if (!/^[A-Za-z0-9-]{4,20}$/.test(id)) { toast('Check the ID (4–20 letters / digits).'); return; }
+  await rosterWrite({ ...roster, [id]: name }); $('ros-add-id').value = $('ros-add-name').value = ''; toast('Added ' + mask(id));
+}
+async function rosterRemove(id) { if (!confirm('Remove ' + id + ' ' + (roster[id] || '') + ' from the roster?')) return; const n = { ...roster }; delete n[id]; await rosterWrite(n); }
+async function rosterClear() { if (!rosterIds().length || !confirm('Delete the whole roster of ' + cls().name + '?')) return; await rosterWrite({}); $('ros-msg').textContent = 'Deleted.'; }
+// Old rosters: deleted when the page opens after their purge date.
+async function purgeRosters() {
+  const old = await db.collection('lv_rosters').where('purgeAfter', '<=', today()).get();
+  for (const d of old.docs) {
+    const ids = await db.collection('lv_ids').where('classId', '==', d.id).get();
+    for (let i = 0; i < ids.docs.length; i += 400) { const b = db.batch(); ids.docs.slice(i, i + 400).forEach(x => b.delete(x.ref)); await b.commit(); }
+    await d.ref.delete();
+  }
+  if (old.size) toast(`Deleted ${old.size} old roster(s).`);
+}
+// Orange tile on the projector = a student who tapped "I'm new". Click → add to the roster.
+function addFromStage(sid) {
+  const sc = Object.values(scans).find(x => x.studentId === sid);
+  const name = prompt(`Add ${sid} to the roster? Name:`, sc ? sc.name : ''); if (name == null) return;
+  rosterAddOne(sid, name);
 }
 
 // ═════════════════════════════════════════════════════════════
@@ -538,7 +644,7 @@ async function resumeIfLive() {
   if (CLASSES.some(c => c.id === run.classId)) { $('cls').value = run.classId; await classChanged(); }
   set = sets.find(x => x.id === run.setId) || (await db.collection('lv_sets').doc(run.setId).get()).data();
   if (set) $('run-set').value = run.setId;
-  running = true; status(); $('ask-seat').checked = !!live.askSeat;
+  running = true; status();
   if (!set) return;
   quiz = (set.quiz || []).filter(q => q.text);
   watch(live.step); rotate(live.open);
@@ -583,12 +689,14 @@ async function openEntrance() {
   if (!quiz.length && !survey.length) { toast('This set has no quiz questions and no survey.'); return; }
   qi = -1; spotShown = null; panel = 'people';
   await setLive({ runId: run.id, classId: run.classId, className: run.className, step: 'entrance', phase: 'join', open: true,
-    token: rnd(10), prevToken: '', phoneText: $('phone-text').checked, askSeat: $('ask-seat').checked, survey,
+    token: rnd(10), prevToken: '', phoneText: $('phone-text').checked, rosterOn: rosterIds().length > 0, survey,
     q: null, reveal: null, form: null, openedAt: null, sec: 0 }, true);
   watch('entrance'); rotate(true); stageOn();
 }
 async function startQuiz() {
-  await setLive({ open: false, startedAt: TS() }); rotate(false);
+  // Joining stays OPEN during the quiz (small QR in the corner): late students can still check in,
+  // and are marked late because they joined after startedAt. "Close late joining" stops it.
+  await setLive({ startedAt: TS(), ...(quiz.length ? {} : { open: false }) }); if (!quiz.length) rotate(false);
   await db.collection('lv_runs').doc(run.id).update({ 'ran.entrance': true, startedAt: TS() }); run.ran.entrance = true; status();
   if (!quiz.length) { await setLive({ phase: 'review' }); renderStage(); return; }    // survey only: check-in closes, answers stay on screen
   if (unsubAns) unsubAns(); answers = {};
@@ -649,7 +757,7 @@ async function openForm(step) {
   deadline = Date.now() + sec * 1000;
   spotShown = null; panel = 'people';
   await setLive({ runId: run.id, classId: run.classId, className: run.className, step, phase: 'form', open: true,
-    token: rnd(10), prevToken: '', askSeat: $('ask-seat').checked, form, openedAt: TS(), sec, q: null, reveal: null }, true);
+    token: rnd(10), prevToken: '', rosterOn: rosterIds().length > 0, form, openedAt: TS(), sec, q: null, reveal: null }, true);
   await db.collection('lv_runs').doc(run.id).update({ ['ran.' + step]: true }); run.ran[step] = true; status();
   watch(step); rotate(true); stageOn();
   tickLoop(() => { if (Date.now() >= deadline && live.open) closeForm(); });
@@ -681,10 +789,10 @@ async function computeRun(runId) {
   const startMs = r.startedAt ? r.startedAt.toMillis() : Infinity, rows = {}, uidsBy = {};
   const byStep = { entrance: [], hw: [], exit: [] };
   sc.forEach(d => {
-    const x = d.data(), row = rows[x.studentId] || (rows[x.studentId] = { name: x.name, flags: [], seats: {} });
+    const x = d.data(), row = rows[x.studentId] || (rows[x.studentId] = { name: x.name, flags: [] });
     const k = x.step + ':' + x.studentId; (uidsBy[k] = uidsBy[k] || new Set()).add(x.uid);
     if (byStep[x.step]) byStep[x.step].push(x);
-    if (x.seat) row.seats[x.step] = String(x.seat).trim().toUpperCase();
+    if (x.isNew && !row.newFlag && rosterIds().length && !(x.studentId in roster)) { row.newFlag = true; row.flags.push('new: not on the roster'); }
     if (x.step === 'entrance') {
       row.ent = true; row.entLate = x.at && x.at.toMillis() > startMs;
       if (x.survey) row.survey = x.survey;
@@ -694,15 +802,11 @@ async function computeRun(runId) {
     else if (x.step === 'exit') { row.exit = true; if (!row.exitScan || x.done) row.exitScan = x; }
   });
   Object.entries(uidsBy).forEach(([k, set]) => { if (set.size > 1) rows[k.split(':')[1]].flags.push(k.split(':')[0] + ': ' + set.size + ' phones'); });
-  // Seats: one ID on two seats during the class, or two IDs on one seat.
-  Object.values(rows).forEach(x => { const v = [...new Set(Object.values(x.seats))]; x.seat = Object.values(x.seats)[0] || ''; if (v.length > 1) x.flags.push('seat changed: ' + v.join(' → ')); });
-  Object.entries(byStep).forEach(([step, L]) => sharedSeats(L).forEach(({ seat, ids }) =>
-    ids.forEach(id => rows[id].flags.push(`${step}: seat ${seat} also ${ids.filter(o => o !== id).join(', ')}`))));
   // Identical / near-identical typed answers between different students.
   const pairs = [].concat(...Object.entries(byStep).map(([step, L]) => LIVE.sameText(textItems(L, step, step === 'exit' ? s.exit : s.hw))));
   pairs.forEach(p => { rows[p.a].flags.push(`${p.exact ? 'same' : 'almost same'} ${p.field} as ${p.b}`); rows[p.b].flags.push(`${p.exact ? 'same' : 'almost same'} ${p.field} as ${p.a}`); });
   // Spot checks.
-  (r.spot || []).forEach(p => { const x = rows[p.sid] || (rows[p.sid] = { name: '', flags: [], seats: {} }); x.flags.push(p.here ? '🎲 spot check ✓' : '🎲 NOT HERE at spot check (' + p.step + ')'); });
+  (r.spot || []).forEach(p => { const x = rows[p.sid] || (rows[p.sid] = { name: roster[p.sid] || '', flags: [] }); x.flags.push(p.here ? '🎲 spot check ✓' : '🎲 NOT HERE at spot check (' + p.step + ')'); });
   const ran = r.ran || {}, out = {};
   Object.entries(rows).forEach(([sid, x]) => {
     out[sid] = { name: x.name, flags: x.flags,
@@ -710,7 +814,7 @@ async function computeRun(runId) {
       score: x.ent ? x.score : null, n: qz.length, late: !!x.entLate,
       hw: ran.hw ? LIVE.markHw(x.hwScan, s.hw) : '', hwData: x.hwScan && x.hwScan.data || null,
       exit: ran.exit ? LIVE.markExit(x.exitScan, nEx) : '', exitAns: x.exitScan && x.exitScan.data || null,
-      seat: x.seat || '', survey: x.survey || null,
+      survey: x.survey || null,
       att: LIVE.attendance(x, ran) };
   });
   const perQ = qz.map((q, i) => { const g = Object.values(A).filter(a => a.idx === i); return { text: q.text, answered: g.length, right: g.filter(a => a.choice === q.correct).length }; });
@@ -729,20 +833,21 @@ function bar(btns, info = '') {
 }
 function bubbles(list, total) {
   const f = total > 70 ? 11 : total > 45 ? 13 : 16;
-  return `<div class="bubbles" style="--bf:${f}px">` + list.map(s => `<span class="${s.cls || ''}" style="background:${s.color || '#555'};color:${s.cls && s.cls.includes('ghost') ? s.color : '#fff'}">${esc(s.studentId)}${s.seat ? `<small> · ${esc(s.seat)}</small>` : ''}</span>`).join('') + '</div>';
+  return `<div class="bubbles" style="--bf:${f}px">` + list.map(s => `<span class="${s.cls || ''}" style="background:${s.color || '#555'};color:${s.cls && s.cls.includes('ghost') ? s.color : '#fff'}">${esc(mask(s.studentId))}</span>`).join('') + '</div>';
 }
 let qrDrawn = '';
+const qrFrac = titled => titled ? .7 : .8;          // check-in screen: no title, so the QR takes 80% of the height
 const qrScale = () => Math.min(1.25, Math.max(.5, +localStorage.getItem('live-qr-scale') || 1));
 function qrResize(d){ localStorage.setItem('live-qr-scale', (qrScale() + d).toFixed(2)); qrDrawn = ''; renderStage(); }
 addEventListener('resize', () => { qrDrawn = ''; renderStage(); });
 function drawQR() {
   const box = $('qrbox'); if (!box) return;
   const url = qrUrl(); if (qrDrawn === url && box.firstChild) return; qrDrawn = url;
-  // Big by default (huge rooms): ~70% of the screen height. + / − on the projector resize it (saved per computer).
-  const k = qrScale(), size = box.dataset.small ? window.innerHeight * .3 : Math.min(window.innerHeight * .7 * k, window.innerWidth * .5);
+  // Big by default (huge rooms): ~80% of the screen height. + / − on the projector resize it (saved per computer).
+  const k = qrScale(), size = box.dataset.small ? window.innerHeight * .22 : Math.min(window.innerHeight * qrFrac(!!box.dataset.mid) * k, window.innerWidth * .5);
   new QRCode(box, { text: url, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
 }
-// ── stage extras: answer summaries, same-text + seat warnings, spot check ──
+// ── stage extras: answer summaries, same-text warning, spot check ──
 let panel = 'people', spotShown = null;            // panel: 'people' | 'answers'
 // The free-text / choice questions of the open step, with every answer given so far.
 function stageQuestions() {
@@ -771,16 +876,10 @@ function textItems(list, step, form) {
   });
   return it;
 }
-// Seats claimed by more than one student ID.
-function sharedSeats(list) {
-  const m = {}; list.forEach(x => { if (x.seat) { const k = String(x.seat).trim().toUpperCase(); (m[k] = m[k] || new Set()).add(x.studentId); } });
-  return Object.entries(m).filter(([, ids]) => ids.size > 1).map(([seat, ids]) => ({ seat, ids: [...ids] }));
-}
 function warnings(list) {
-  const w = [], pairs = LIVE.sameText(textItems(list, live.step, live.form)), seats = sharedSeats(list);
+  const w = [], pairs = LIVE.sameText(textItems(list, live.step, live.form));
   const who = new Set(pairs.flatMap(p => [p.a, p.b]));
   if (who.size) w.push(`⚠ same text: ${who.size} students`);
-  if (seats.length) w.push(`⚠ seat ${seats.map(x => esc(x.seat)).join(', ')} shared`);
   return w.length ? `<span style="color:#ffd257;margin-right:10px" title="Details in Results after End class">${w.join(' · ')}</span>` : '';
 }
 function answersHtml() {
@@ -809,7 +908,7 @@ function spotCheck() {
   const from = pool.length ? pool : all;
   if (!from.length) { toast('Nobody has checked in yet.'); return; }
   const r = crypto.getRandomValues(new Uint32Array(1))[0] % from.length;
-  spotShown = { ...from[r], nameOn: false }; renderStage();
+  spotShown = from[r]; renderStage();
 }
 async function spotMark(here) {
   if (here != null) {
@@ -824,34 +923,51 @@ function spotHtml() {
   if (!spotShown) return '';
   const x = spotShown;
   return `<div class="spot"><div class="spot-card"><div class="spot-k">🎲 Spot check · 무작위 확인</div>
-    <div class="spot-id">${esc(x.studentId)}</div>${x.seat ? `<div class="spot-seat">Seat · 좌석 <b>${esc(x.seat)}</b></div>` : ''}
-    <div class="spot-name">${x.nameOn ? esc(x.name) : `<button onclick="spotShown.nameOn=true;renderStage()">Show name</button>`}</div>
+    <div class="spot-id">${esc(roster[x.studentId] || x.name)}</div><div class="spot-name">${esc(mask(x.studentId))}</div>
     <div class="spot-btns"><button onclick="spotMark(true)">✓ Here</button><button class="no" onclick="spotMark(false)">✗ Not here</button>
       <button onclick="spotCheck()">🎲 Another</button><button onclick="spotMark(null)">Close</button></div></div></div>`;
 }
 const spotBtn = [['🎲 Spot check', 'spotCheck()']];
 
+// The ID grid: one evenly spaced tile per roster student (******1234), sorted by those last 4 digits,
+// lighting up green as they check in. Orange = scanned with an ID not on the roster ("I'm new"; click to add).
+// Form steps: outlined = scanned, green = submitted. Tile size is chosen so the whole class fits beside the QR.
+function idGrid(list, form) {
+  const by = {}; list.forEach(x => by[x.studentId] = x);
+  const ids = rosterIds().sort((a, b) => a.slice(-4).localeCompare(b.slice(-4)) || a.localeCompare(b));
+  const extra = list.filter(x => !(x.studentId in roster)).map(x => x.studentId);
+  const tiles = [...ids.map(id => { const x = by[id]; return { id, cls: !x ? '' : form && !x.done ? 'half' : 'in' }; }),
+                 ...[...new Set(extra)].map(id => ({ id, cls: 'new' }))];
+  const qr = Math.min(innerHeight * qrFrac(form) * qrScale(), innerWidth * .5) + innerHeight * .04;
+  const W = innerWidth * .94 - qr - innerWidth * .03, H = innerHeight * .8 - 70, n = tiles.length || 1;
+  let best = { f: 0, c: 1 };
+  for (let c = 1; c <= 14; c++) { const f = Math.min(W / c / 7.4, H / Math.ceil(n / c) / 2.15); if (f > best.f) best = { f, c }; }
+  const f = Math.min(best.f, innerHeight * .045);
+  return `<div class="idgrid" style="grid-template-columns:repeat(${best.c},1fr);font-size:${f.toFixed(1)}px">` + tiles.map(t =>
+    `<span class="${t.cls}"${t.cls === 'new' ? ` onclick="addFromStage('${esc(t.id)}')" title="Not on the roster: click to add"` : ''}>${esc(mask(t.id))}</span>`).join('') + '</div>';
+}
 function renderStage() {
   if (!$('stage').classList.contains('on') || !live) return;
   const body = $('st-body'), list = Object.values(scans).sort((a, b) => (a.at?.toMillis?.() || 0) - (b.at?.toMillis?.() || 0));
-  const total = cls().students || list.length;
+  const total = rosterIds().length || cls().students || list.length, useGrid = rosterIds().length > 0;
   const warn = warnings(list);
   if (live.step === 'entrance' && live.phase === 'join') {
     qrDrawn = '';
-    body.innerHTML = `<div class="join"><div class="qr"><div class="t">입장 · Entrance check-in</div><div class="qrbox" id="qrbox"></div><div class="u">${esc(STUDENT_URL.replace(/^https?:\/\//, ''))}</div></div>
-      <div class="people"><div class="count">${list.length} <span>/ ${total}</span></div>${panel === 'answers' ? answersHtml() : `<div class="sub">Find your ID · 내 학번을 찾으세요</div>${bubbles(list, total)}`}</div></div>`;
+    // Only the big QR and the ID grid: nothing else competes for the room's eyes.
+    body.innerHTML = `<div class="join"><div class="qr"><div class="qrbox" id="qrbox"></div><div class="u">${esc(STUDENT_URL.replace(/^https?:\/\//, ''))}</div></div>
+      <div class="people"><div class="count sm">${list.length} <span>/ ${total}</span></div>${panel === 'answers' ? answersHtml() : useGrid ? idGrid(list, false) : bubbles(list, total)}</div></div>`;
     drawQR(); bar([[quiz.length ? '▶ Start quiz' : '■ Close check-in', 'startQuiz()', true], ...panelBtn(), ...spotBtn], warn + `QR changes every ${TOKEN_SEC}s`);
   } else if (live.step === 'entrance' && (live.phase === 'question' || live.phase === 'reveal')) {
     const q = quiz[live.q.idx], rv = live.phase === 'reveal', got = Object.values(answers).filter(a => a.idx === live.q.idx);
     const cnt = [0,1,2,3].map(i => got.filter(a => a.choice === i).length);
-    body.innerHTML = `<div class="q-wrap"><div class="q-top"><span>Q${live.q.idx + 1} / ${live.q.n}</span><span>${got.length} / ${list.length} answered</span><span class="timer-big" id="st-timer">${rv ? '✓' : left()}</span></div>
-      ${live.open ? '<div style="position:absolute;right:3vw;top:12vh;text-align:center;font-size:1.8vh;color:#b9b9b2"><div class="qrbox" id="qrbox" data-small="1" style="background:#fff;padding:8px;border-radius:8px"></div>late check-in</div>' : ''}
+    body.innerHTML = `<div class="q-wrap${live.open ? ' withqr' : ''}"><div class="q-top"><span>Q${live.q.idx + 1} / ${live.q.n}</span><span>${got.length} / ${list.length} answered</span><span class="timer-big" id="st-timer">${rv ? '✓' : left()}</span></div>
+      ${live.open ? '<div class="lateqr"><div class="qrbox" id="qrbox" data-small="1"></div>늦었나요? · Late? Scan</div>' : ''}
       <div class="q-text">${esc(q.text)}</div>
       <div class="q-mid">${q._src ? `<div class="q-img"><img src="${esc(q._src)}" alt=""></div>` : ''}<div class="q-ans">${q.choices.map((c, i) => c === '' ? '' :
         `<div style="background:${LIVE.ANSWERS[i].color}" class="${rv ? (i === q.correct ? 'right' : 'dim') : ''}"><span class="sym">${LIVE.ANSWERS[i].sym}</span><span>${esc(c)}</span>${rv ? `<span class="cnt">${cnt[i]}</span>` : ''}</div>`).join('')}</div></div></div>`;
     bar(rv ? [[nextTimer ? '⏸ Hold' : (live.q.idx + 1 < live.q.n ? 'Next ▶' : 'Finish ▶'), 'holdOrNext()', true]]
            : [['+10s', 'addTime(10)'], ['Time up now ▶', 'deadline=Date.now()', true]],
-        `<button onclick="toggleLateJoin()" style="margin-right:6px">${live.open ? '🔒 Close late joining' : 'Let a late student in'}</button>`);
+        `<button onclick="toggleLateJoin()" style="margin-right:6px">${live.open ? '🔒 Close late joining' : 'Reopen late joining'}</button>`);
     if (live.open) { qrDrawn = ''; drawQR(); }
   } else if (live.step === 'entrance' && live.phase === 'review') {
     const per = quiz.map((q, i) => { const g = Object.values(answers).filter(a => a.idx === i); return { q, n: g.length, r: g.filter(a => a.choice === q.correct).length }; });
@@ -864,11 +980,11 @@ function renderStage() {
   } else if (live.phase === 'form') {
     const hw = live.step === 'hw', done = list.filter(s => s.done).length;
     qrDrawn = '';
-    body.innerHTML = `<div class="join"><div class="qr"><div class="t">${hw ? '과제 체크 · Homework check' : '나가기 전에 · Exit ticket'}</div>${live.open ? '<div class="qrbox" id="qrbox"></div>' : '<div class="t" style="font-size:5vh">Closed · 마감</div>'}
+    body.innerHTML = `<div class="join"><div class="qr"><div class="t">${hw ? '과제 체크 · Homework check' : '나가기 전에 · Exit ticket'}</div>${live.open ? '<div class="qrbox" id="qrbox" data-mid="1"></div>' : '<div class="t" style="font-size:5vh">Closed · 마감</div>'}
       <div class="u">${esc(STUDENT_URL.replace(/^https?:\/\//, ''))}</div></div>
       <div class="people form-pane"><div class="row" style="justify-content:space-between;align-items:baseline"><div class="count">${done} <span>submitted · ${list.length} scanned / ${total}</span></div><div class="timer-big" id="st-timer"></div></div>
-      ${panel === 'answers' ? answersHtml() : `<div class="sub">${hw ? 'Last week + this week — on your phone · 휴대폰에서' : 'No right answers — your own words · 정답 없음, 내 말로'}</div>
-      ${bubbles(list.map(s => ({ ...s, cls: s.done ? '' : 'ghost' })), total)}`}</div></div>`;
+      ${panel === 'answers' ? answersHtml() : `${useGrid ? '' : `<div class="sub">${hw ? 'Last week + this week — on your phone · 휴대폰에서' : 'No right answers — your own words · 정답 없음, 내 말로'}</div>`}
+      ${useGrid ? idGrid(list, true) : bubbles(list.map(s => ({ ...s, cls: s.done ? '' : 'ghost' })), total)}`}</div></div>`;
     drawQR(); renderTimer();
     bar([...(live.open ? [['+30s', 'addTime(30)'], ['Close now', 'closeForm(true)', true]] : [[hw ? '③ Exit ticket' : '■ End class', hw ? "openForm('exit')" : 'endClass()', true]]), ...panelBtn(), ...spotBtn],
         warn + `QR changes every ${TOKEN_SEC}s`);
@@ -882,7 +998,7 @@ document.addEventListener('keydown', e => {
   if (e.key === '+' || e.key === '=') qrResize(.1);
   if (e.key === '-' || e.key === '_') qrResize(-.1);
   if (e.key === 'a' || e.key === 'A') { if (stageQuestions().length) togglePanel(); }
-  if (e.key === ' ') { e.preventDefault(); const b = document.querySelector('#st-bar button.primary'); if (b) b.click(); }
+  if (e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowRight') { e.preventDefault(); const b = document.querySelector('#st-bar button.primary'); if (b) b.click(); }
 });
 
 // ═════════════════════════════════════════════════════════════
@@ -897,7 +1013,8 @@ async function loadRuns() {
 }
 function showRun(id){ cur = runs.find(r => r.id === id); loadRuns(); }
 async function recompute(){ if (!cur) return; await computeRun(cur.id); toast('Recomputed (your manual changes are kept)'); loadRuns(); }
-function roster() { const m = {}; runs.forEach(r => Object.entries((r.summary || {}).rows || {}).forEach(([sid, x]) => m[sid] = m[sid] || x.name)); return m; }
+// Everyone seen on any day, plus the current roster (so a student who never scanned is listed as absent).
+function classList() { const m = {}; Object.entries(roster).forEach(([sid, n]) => m[sid] = n); runs.forEach(r => Object.entries((r.summary || {}).rows || {}).forEach(([sid, x]) => m[sid] = m[sid] || x.name)); return m; }
 function rowFor(r, sid) {
   const ran = r.ran || {}, x = ((r.summary || {}).rows || {})[sid], o = (r.over || {})[sid] || {};
   const base = x || { name: '', ent: ran.entrance ? '\\' : '', hw: ran.hw ? '\\' : '', exit: ran.exit ? '\\' : '', att: 'absent', score: null, n: 0, flags: [] };
@@ -907,18 +1024,18 @@ function drawRun() {
   const r = cur; $('res-card').style.display = '';
   $('res-title').textContent = `${mmdd(r.date)} · week ${r.week}`;
   if (!r.summary) { $('res-table').innerHTML = '<p class="muted">Not computed yet (class not ended). Press <b>Recompute from scans</b>.</p>'; return; }
-  const ran = r.ran || {}, ros = roster(), prompts = r.summary.prompts || [];
+  const ran = r.ran || {}, ros = classList(), prompts = r.summary.prompts || [];
   const ids = Object.keys(ros).sort();
   const cols = [ran.entrance && 'ent', ran.hw && 'hw', ran.exit && 'exit'].filter(Boolean), label = { ent: 'Entrance', hw: 'Homework', exit: 'Exit' };
   const count = {}; ids.forEach(sid => { const a = rowFor(r, sid).att; count[a] = (count[a] || 0) + 1; });
-  const hasSeat = Object.values(r.summary.rows || {}).some(x => x.seat), svq = r.summary.survey || [];
+  const svq = r.summary.survey || [];
   $('res-table').innerHTML = `<p class="small" style="margin-bottom:.5rem">${Object.entries(count).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>
-    <table><tr><th>ID</th><th>Name</th>${hasSeat ? '<th>Seat</th>' : ''}${cols.map(c => `<th>${label[c]}</th>`).join('')}<th>Attendance</th><th>Quiz (you only)</th><th>Details</th></tr>` + ids.map(sid => {
+    <table><tr><th>ID</th><th>Name</th>${cols.map(c => `<th>${label[c]}</th>`).join('')}<th>Attendance</th><th>Quiz (you only)</th><th>Details</th></tr>` + ids.map(sid => {
     const x = rowFor(r, sid);
     const hd = x.hwData ? `hw: ${esc(x.hwData.sub || '')}${x.hwData.ev != null ? ' · evidence: ' + esc(x.hwData.ev) : ''}${x.hwData.link ? ` · <a href="${esc(x.hwData.link)}" target="_blank" rel="noopener">link</a>` : ''}${x.hwData.pv != null ? ' · preview: ' + esc(x.hwData.pv) : ''}` : '';
     const sv = x.survey ? `<details><summary>survey</summary>${svq.map((q, i) => x.survey['s' + i] ? `<div class="ex-ans"><b>${esc(q)}</b><br>${esc(x.survey['s' + i])}</div>` : '').join('')}</details>` : '';
     const ex = x.exitAns ? `<details><summary>exit ticket</summary>${prompts.map((p, i) => x.exitAns['a' + i] ? `<div class="ex-ans">${esc(x.exitAns['a' + i])}</div>` : '').join('')}</details>` : '';
-    return `<tr class="att-${x.att}"><td>${esc(sid)}</td><td>${esc(x.name || ros[sid])}${(x.flags || []).map(f => `<span class="flag${/NOT HERE/.test(f) ? ' bad' : ''}">${esc(f)}</span>`).join('')}</td>${hasSeat ? `<td>${esc(x.seat || '')}</td>` : ''}
+    return `<tr class="att-${x.att}"><td>${esc(sid)}</td><td>${esc(x.name || ros[sid])}${(x.flags || []).map(f => `<span class="flag${/NOT HERE/.test(f) ? ' bad' : ''}">${esc(f)}</span>`).join('')}</td>
       ${cols.map(c => `<td class="m ${x._over[c] != null ? 'over' : ''}" onclick="cycle('${sid}','${c}')">${esc(x[c])}</td>`).join('')}
       <td class="att" onclick="cycle('${sid}','att')">${x.att}</td>
       <td>${x.score != null ? x.score + ' / ' + x.n : ''}</td><td class="small">${hd}${sv}${ex}</td></tr>`;
@@ -932,18 +1049,18 @@ async function cycle(sid, key) {
   cur.over = cur.over || {}; cur.over[sid] = { ...(cur.over[sid] || {}), [key]: v }; drawRun();
 }
 function exportHw() {
-  const ros = roster(), ids = Object.keys(ros).sort(), head = ['id', 'name'], keys = [];
+  const ros = classList(), ids = Object.keys(ros).sort(), head = ['id', 'name'], keys = [];
   runs.forEach(r => { const ran = r.ran || {}; [['ent', 'entrance', 'quiz'], ['hw', 'hw', 'homework'], ['exit', 'exit', 'exit']].forEach(([k, rk, lab]) => { if (ran[rk] && r.summary) { head.push(`${mmdd(r.date)} ${lab}`); keys.push([r, k]); } }); });
   download(`live-homework_${cls().id}.csv`, [head, ...ids.map(sid => [sid, ros[sid], ...keys.map(([r, k]) => rowFor(r, sid)[k] || '\\')])]);
 }
 function exportAtt() {
   // same symbols as /attend/'s gradebook: . present · x late · e left early · / absent
   const sym = { present: '.', late: 'x', left: 'e', 'late+left': 'x', absent: '/' };
-  const ros = roster(), ids = Object.keys(ros).sort(), rs = runs.filter(r => r.summary);
+  const ros = classList(), ids = Object.keys(ros).sort(), rs = runs.filter(r => r.summary);
   download(`live-attendance_${cls().id}.csv`, [['id', 'name', ...rs.map(r => mmdd(r.date))], ...ids.map(sid => [sid, ros[sid], ...rs.map(r => sym[rowFor(r, sid).att])])]);
 }
 function exportScores() {
-  const ros = roster(), ids = Object.keys(ros).sort(), rs = runs.filter(r => r.summary && (r.ran || {}).entrance);
+  const ros = classList(), ids = Object.keys(ros).sort(), rs = runs.filter(r => r.summary && (r.ran || {}).entrance);
   download(`live-quiz-scores_${cls().id}.csv`, [['id', 'name', ...rs.map(r => `${mmdd(r.date)} (of ${((r.summary.perQ) || []).length})`)],
     ...ids.map(sid => [sid, ros[sid], ...rs.map(r => { const x = (r.summary.rows || {})[sid]; return x && x.score != null ? x.score : ''; })])]);
 }
@@ -951,8 +1068,8 @@ function exportSurvey() {
   if (!cur || !cur.summary) return;
   const q = cur.summary.survey || [], rows = cur.summary.rows || {};
   if (!q.length) { toast('No survey on this day.'); return; }
-  download(`live-survey_${cls().id}_${cur.date}.csv`, [['id', 'name', 'seat', ...q], ...Object.keys(rows).sort().filter(sid => rows[sid].survey).map(sid =>
-    [sid, rows[sid].name, rows[sid].seat || '', ...q.map((_, i) => rows[sid].survey['s' + i] || '')])]);
+  download(`live-survey_${cls().id}_${cur.date}.csv`, [['id', 'name', ...q], ...Object.keys(rows).sort().filter(sid => rows[sid].survey).map(sid =>
+    [sid, rows[sid].name, ...q.map((_, i) => rows[sid].survey['s' + i] || '')])]);
 }
 function exportExit() {
   if (!cur || !cur.summary) return;

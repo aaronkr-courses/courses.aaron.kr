@@ -17,7 +17,7 @@ Same Firebase project and config as `/attend/` and `/feedback/` (`../attend/fire
 
 ## One class, one screen
 
-1. **① Entrance quiz** (about 10 minutes in). The screen shows a big QR and, on the right, a bubble for each student who checks in, showing only their ID, in the color they picked. Students type their ID and name. Press **Start quiz** when the count looks right; joining closes, so late students can't take it. If someone was held up for a real reason, press **Let a late student in**: a small QR appears and that student is marked *late*.
+1. **① Entrance quiz** (about 10 minutes in). The screen shows only a huge QR (about 80% of the height) and, with a roster, the **ID grid**: one evenly spaced tile per student, `******1234` (last 4 digits, sorted by them), turning **green** as each student checks in; **orange** = an ID not on the roster (see *Roster* below). Without a roster it shows a bubble per student instead. Students type their ID and name. Press **Start quiz** when most are in. Joining stays open during the questions through a small QR in the corner: a late student can still check in, is marked *late*, and misses the questions already asked. **Close late joining** stops it.
 2. Each question: big text (and an image, if any), four colored answers, a timer. Phones show only the four colored buttons, never the question text. One tap, no changes. When time is up, the correct answer is shown with how many chose each option. The next question starts after the reveal time (5 s), or press **Hold**.
 3. After the last question, each phone shows **only that student's** questions, marked right or wrong, as a study list. "My past reviews" on the phone lists every earlier quiz taken on that phone. The projector shows % right per question; red bars are the ones to re-teach.
 4. **② Homework check** (any time mid-class). The phone asks:
@@ -26,15 +26,22 @@ Same Firebase project and config as `/attend/` and `/feedback/` (`../attend/fire
 5. **③ Exit ticket** (last minutes). The phone shows 1–3 prompts. There is no visible minimum. If an answer is too thin (under ~6 words, or "......" / "ㅋㅋㅋ"), the phone asks once: *"Can you add one more sentence — why, or an example?"*, and a second press submits anyway. Pasting into the boxes is blocked.
 6. **■ End class & save marks** computes everything into the Results tab.
 
-Keyboard on the projector: **Space** = the main button, **R** = 🎲 spot check, **+ / −** = QR size (it starts at ~70% of the screen height), **A** = 📊 answers / people, **Esc** = back to the dashboard (the class keeps running). If the page reloads mid-class, it picks up where it was.
+Keyboard on the projector: **Space** (or a presenter clicker's **Page Down / →**) = the main button, **R** = 🎲 spot check, **+ / −** = QR size, **A** = 📊 answers / people, **Esc** = back to the dashboard (the class keeps running). If the page reloads mid-class, it picks up where it was.
 
 ### Extras (December 2026)
 
 - **Entrance survey.** Up to 3 questions per set, asked *on the phone* in the check-in form (unlike quiz questions). Options blank = free response; `A | B | C` = one tap. A set with a survey and no quiz is a plain check-in + survey (e.g. the first class): the main button says **Close check-in**, and everyone who joined gets o. Results → **Survey CSV**.
 - **📊 Answers** (projector, PollEverywhere-style, no names): choice questions as bars; free answers as the most frequent answers (×count) plus a word cloud (filler words and common Korean particles removed). Works for the survey, typed homework answers and exit tickets. Off until you press it, so students' exit answers are never shown by accident.
-- **🎲 Spot check.** Picks a random checked-in student of the open step who has not been picked today, shows ID (+ seat; name only after **Show name**). Mark **✓ Here** / **✗ Not here**; Results shows the flag (red for not here).
+- **🎲 Spot check.** Picks a random checked-in student of the open step who has not been picked today and shows the **name** (from the roster) with `******1234`, so you can call it out. Mark **✓ Here** / **✗ Not here**; Results shows the flag (red for not here).
 - **Same-text check** at every step: two students with identical answers (after case, punctuation and spacing), nearly identical answers (6+ words, 85% shared words), or the same link. Answers under 4 words are ignored. Live count on the projector bar (`⚠ same text: N students`), details as flags in Results. A reason to look, never proof.
-- **Seat number** (Run → *Ask for seat number*): students type the number on their desk at each check-in. Flags: two IDs on one seat, and one ID whose seat changed during class. The seat also appears on the bubbles and in the spot check, so you can walk to it. There is no seat map; any label works (14, B3).
+
+### Roster (Run tab → Roster)
+
+- **Paste** the ID and name columns from your Sheet (or the list you build Classroom50 from): one student per line, tab or comma separated; a header row, a row-number column and extra columns (학과…) are ignored. **Save roster** replaces the class's list; **+ Add** adds one student, any time, also while a check-in is running (the projector updates at once). **Show the list** has × to remove someone.
+- **Phones never get the list.** The roster lives in `lv_rosters/<classId>` (professor only). Each ID also gets one tiny doc `lv_ids/<classId>_<ID>`: a phone may ask about one exact ID, never list them. Typing an ID that isn't there gives *"ID not recognized: check the number"* plus an **I'm new to this class** button; that student checks in anyway, shows **orange** on the grid, and is flagged *new* in Results. **Click the orange tile** to add them (name prefilled).
+- **Deleted automatically:** a roster saved Aug–Jan is deleted after **Jan 31**, one saved Feb–Jul after **Jul 31** (when the admin page next opens). Export the grade sheets first.
+- Results lists every roster student, so someone who never scanned shows as absent.
+- **Two screens:** sign in to the admin page on your phone as well as the computer. The computer runs the projector; on the phone you can add students to the roster or read Results. The projector picks up roster changes live. The class buttons stay on the computer (or use a presenter clicker).
 
 ## Marks (rules are in `live-common.js`, one place)
 
@@ -70,7 +77,7 @@ Importing a week replaces only the parts present in the import (e.g. only its qu
 - **Attendance CSV**: `.` present · `x` late · `e` left early · `/` absent (the same symbols as /attend/'s gradebook).
 - **Quiz scores CSV**: correct answers per day (reference only).
 - **Exit answers CSV**: one day's exit tickets, to read before the next class.
-- **Survey CSV**: one day's entrance-survey answers (id, name, seat, one column per question).
+- **Survey CSV**: one day's entrance-survey answers (id, name, one column per question).
 
 ## Not done yet
 
