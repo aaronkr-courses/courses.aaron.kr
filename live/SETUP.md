@@ -26,7 +26,7 @@ Same Firebase project and config as `/attend/` and `/feedback/` (`../attend/fire
 5. **③ Exit ticket** (last minutes). The phone shows 1–3 prompts. There is no visible minimum. If an answer is too thin (under ~6 words, or "......" / "ㅋㅋㅋ"), the phone asks once: *"Can you add one more sentence — why, or an example?"*, and a second press submits anyway. Pasting into the boxes is blocked.
 6. **■ End class & save marks** computes everything into the Results tab.
 
-Keyboard on the projector: **Space** = the main button, **R** = 🎲 spot check, **A** = 📊 answers / people, **Esc** = back to the dashboard (the class keeps running). If the page reloads mid-class, it picks up where it was.
+Keyboard on the projector: **Space** = the main button, **R** = 🎲 spot check, **+ / −** = QR size (it starts at ~70% of the screen height), **A** = 📊 answers / people, **Esc** = back to the dashboard (the class keeps running). If the page reloads mid-class, it picks up where it was.
 
 ### Extras (December 2026)
 
