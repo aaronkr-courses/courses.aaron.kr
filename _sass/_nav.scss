@@ -77,6 +77,11 @@ nav {
 }
 .nav-dropdown .dd-divider { height: 1px; background: var(--border); margin: 5px 0; }
 .nav-dropdown .dd-all a { color: var(--accent); }
+// Two-column dropdown (nav.yml `columns: 2`, used by Tools): dividers and the footer span both columns
+.has-dropdown.open .nav-dropdown.dd-cols { display: grid; grid-template-columns: 1fr 1fr; min-width: 470px; }
+.nav-dropdown.dd-cols .dd-divider, .nav-dropdown.dd-cols .dd-all { grid-column: 1 / -1; }
+.nav-dropdown.dd-cols li a { padding: 8px 16px; white-space: nowrap; }
+.nav-dropdown .dd-ico, .mobile-sub .dd-ico { display: inline-block; width: 1.5em; }
 .nav-dropdown .dd-code { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; color: var(--muted); margin-right: 6px; }
 .dd-semester { display: block; padding: 6px 18px 3px; font-family: 'IBM Plex Mono', monospace; font-size: .6rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
 

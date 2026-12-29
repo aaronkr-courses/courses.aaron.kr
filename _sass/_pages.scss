@@ -475,6 +475,63 @@ a.related-card {
 
 // ── /tools/ + /tools/linebreaks/ + My methods (_layouts/method.html) ──
 .tools-empty { color: var(--muted); font-style: italic; padding: 8px 0 24px; }
+
+// Category jump bar (sticky under the nav) + legend
+.tools-jump {
+  position: sticky; top: 60px; z-index: 20;
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 0;
+  background: var(--bg); border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  a {
+    font-size: .76rem; padding: 5px 11px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+    border: 1px solid var(--border); color: var(--sub); background: var(--surface);
+    transition: border-color .15s, color .15s;
+    &:hover { border-color: var(--accent); color: var(--text); }
+  }
+}
+.tools-legend { font-size: .78rem; color: var(--muted); margin: 0 0 34px; line-height: 2; }
+
+// Sections + cards (thumbnail on top)
+.tools-section { margin-bottom: 46px; scroll-margin-top: 130px; }
+.tools-intro { color: var(--sub); font-size: .9rem; max-width: 760px; margin: -4px 0 18px; }
+.tools-note { margin: 14px 0 0; font-size: .85rem; a { color: var(--accent); } }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+a.tool-card {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color .2s, transform .18s, box-shadow .2s;
+  &:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.3); }
+  &.is-soon { opacity: .7; }
+}
+.tool-shot {
+  display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tag-bg); border-bottom: 1px solid var(--border);
+  img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .3s; }
+}
+a.tool-card:hover .tool-shot img { transform: scale(1.03); }
+.tool-shot-icon { display: flex; align-items: center; justify-content: center; font-size: 2.6rem;
+  background: linear-gradient(135deg, var(--tag-bg), var(--surface)); }
+.tool-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
+.tool-name { font-weight: 700; font-size: .95rem; color: var(--text); }
+.tool-ext { color: var(--muted); font-weight: 400; font-size: .8em; }
+.tool-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tool-tag {
+  font-family: 'IBM Plex Mono', monospace; font-size: .62rem; padding: 2px 7px; border-radius: 999px;
+  background: var(--tag-bg); color: var(--sub); border: 1px solid var(--border); white-space: nowrap;
+  &.t-free { color: var(--accent3); border-color: var(--accent3); }
+  &.t-done { color: #1a1a1a; background: var(--accent3); border-color: var(--accent3); font-weight: 700; }
+  &.t-ko   { color: var(--accent2); border-color: var(--accent2); }
+  &.t-mine { color: var(--warn); border-color: var(--warn); }
+  &.t-warn { color: var(--error); border-color: var(--error); }
+}
+.tool-desc { font-size: .82rem; color: var(--sub); line-height: 1.5; }
+.tool-use { font-size: .78rem; color: var(--text); line-height: 1.5; padding: 6px 8px; border-radius: 6px; background: var(--tag-bg);
+  strong { color: var(--accent); } }
+.tool-for { font-family: 'IBM Plex Mono', monospace; font-size: .66rem; color: var(--muted); margin-top: auto; padding-top: 4px; }
+@media (max-width: 700px) {
+  .tools-jump { position: static; }
+  .tools-grid { grid-template-columns: 1fr 1fr; }
+  .tool-desc { font-size: .78rem; }
+}
+@media (max-width: 440px) { .tools-grid { grid-template-columns: 1fr; } }
 .page-header .eyebrow a { color: inherit; text-decoration: none; }
 .page-header .eyebrow a:hover { text-decoration: underline; }
 .method-updated { font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--muted); margin-top: 10px; }

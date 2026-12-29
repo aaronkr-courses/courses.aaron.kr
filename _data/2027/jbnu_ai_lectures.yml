@@ -1,30 +1,32 @@
 # _data/2027/jbnu_ai_lectures.yml
-# 전북대학교 인공지능 (Artificial Intelligence) — 2027년 1학기
+# 전북대학교 인공지능 (Artificial Intelligence) — 2027년 1학기, MONDAYS (all JBNU classes are on Monday)
 #
 # Books (none required):
-#   HAW  = How AI Works (Kneusel, No Starch 2023): 8 chapters. A 30–60 min conceptual opener, about 2 chapters' worth of pace.
+#   HAW  = How AI Works (Kneusel, No Starch 2023): 8 chapters. A 30–60 min conceptual opener each week.
 #   DLCC = Deep Learning Crash Course (Volpe et al., No Starch 2026): the deeper lecture + Colab lab.
-#          Code: https://github.com/deepTrackAI/deeplearningcrashcourse (PyTorch). Later chapters
-#          (GANs, diffusion) want a GPU: use Colab's free GPU runtime and cut epochs/dataset sizes.
-#   PCC  = Python Crash Course 3e (Matthes): the week-2 workshop + Python refresher homework, weeks 2–5.
+#          Code: https://github.com/deepTrackAI/deeplearningcrashcourse (PyTorch). Slow GPU labs
+#          (GANs, diffusion, deep RL) are started in class and finished as homework.
+#   PCC  = Python Crash Course 3e (Matthes): the week-3 workshop + Python refresher homework, weeks 3–6.
+#   Optional math background: Math for Deep Learning (Kneusel, No Starch 2021) — Ch. 5–6 linear algebra,
+#          Ch. 7–8 calculus, Ch. 10 backpropagation, Ch. 11 gradient descent (pairs with DLCC Ch. 1–2).
 # Homework = Colab notebooks via Google Classroom (no GitHub for this class).
 #
-# Pairing (from the instructor's plan, Dec 29 2026):
-#   HAW 3 + DLCC 1 · HAW 4 + DLCC 2 · HAW 5 + DLCC 3 · HAW 6 + DLCC 4 · DLCC 5 · midterm · DLCC 6
-#   HAW 7 + DLCC 7 · DLCC 8 · DLCC 9 · HAW 8 + DLCC 10 · final
-# Not scheduled:
-#   DLCC 13 Deep Reinforcement Learning: the most important of the last chapters (robots, game AI,
-#     the RLHF step behind chatbots; it ties to JBNU's Physical AI push). Add it if a week opens up,
-#     e.g. when the real meeting day has no holiday, or if the final moves to week 16.
-#   DLCC 11 GNNs, 12 Active Learning, 14 Reservoir Computing: specialized; mention them in passing at most.
+# Pairing (instructor's plan, Dec 29 2026; HAW 7 moved next to transformers):
+#   HAW 1 · HAW 2 + PCC · HAW 3 + DLCC 1 · HAW 4 + DLCC 2 · HAW 5 + DLCC 3 · HAW 6 + DLCC 4 · midterm
+#   DLCC 5 · DLCC 6 · DLCC 7 · HAW 7 + DLCC 8 · DLCC 9 · HAW 8 + DLCC 10 · DLCC 13 · final
+#   Skipped: DLCC 11 GNNs, 12 Active Learning, 14 Reservoir Computing (specialized; mention in passing).
 #
-# 🔗 OVERLAP with JBNU Digital Engineering 1 (2027-1): DE week 9's perceptron/XOR notebook = AI week 3 warm-up.
+# 🔗 OVERLAP with JBNU Digital Engineering 1 (same Monday): DE week 10's perceptron/XOR notebook = AI week 4 warm-up.
 #
-# Timetable not assigned yet. Dates assume THURSDAYS (free of the other 2027-1 classes), 3/4–6/10.
-# Thu 5/13 (부처님오신날) is a holiday. Shift every date once the timetable is out.
+# 16 Mondays, 3/1–6/14. Mon 3/1 (삼일절) is a holiday, so the final falls in week 16 (6/14).
 
-- date: 3/4
+- date: 3/1
   week: 1
+  title: >
+    <strong>No Class</strong> — 삼일절 (Independence Movement Day)
+
+- date: 3/8
+  week: 2
   title: >
     <strong>Course Intro; An AI Overview</strong>
     <small class="sched-alt">수업 소개; 인공지능 개관</small>
@@ -36,8 +38,9 @@
     Join Google Classroom · open Google Colab<br>
     HW: Python self-check notebook (what do you already know?)
 
-- date: 3/11
-  week: 2
+
+- date: 3/15
+  week: 3
   title: >
     A History of AI; Python Crash Course Workshop
     <small class="sched-alt">인공지능의 역사; Python 기초 워크숍</small>
@@ -49,12 +52,13 @@
     Workshop in Colab: variables, lists, <code>if</code>, loops, dictionaries<br>
     HW: Python Refresher 1 (PCC Ch. 2–6)
 
-- date: 3/18
-  week: 3
+
+- date: 3/22
+  week: 4
   title: >
     Classical Machine Learning → Your First Neural Network
     <small class="sched-alt">고전적 머신러닝 → 첫 번째 신경망</small>
-  readings: "How AI Works Ch. 3: Classical Models · DLCC Ch. 1: Building and Training Your First Neural Network"
+  readings: "How AI Works Ch. 3: Classical Models · DLCC Ch. 1: Building and Training Your First Neural Network · 📐 Math for Deep Learning Ch. 9–11: Data Flow, Backpropagation, Gradient Descent (optional)"
   hw:
   slides:
   img:
@@ -62,12 +66,13 @@
     Lab: DLCC Ch. 1 notebook<br>
     HW: Python Refresher 2 (PCC Ch. 7–8: input, <code>while</code>, functions) + Ch. 1 exercise
 
-- date: 3/25
-  week: 4
+
+- date: 3/29
+  week: 5
   title: >
     Neural Networks → Dense Neural Networks
     <small class="sched-alt">신경망 → 완전 연결 신경망</small>
-  readings: "How AI Works Ch. 4: Neural Networks · DLCC Ch. 2: Capturing Trends and Recognizing Patterns with Dense Neural Networks"
+  readings: "How AI Works Ch. 4: Neural Networks · DLCC Ch. 2: Capturing Trends and Recognizing Patterns with Dense Neural Networks · 📐 Math for Deep Learning Ch. 5–6: Linear Algebra (optional)"
   hw:
   slides:
   img:
@@ -75,8 +80,9 @@
     Lab: DLCC Ch. 2 notebook<br>
     HW: Python Refresher 3 (PCC Ch. 9–10: classes, files) + Ch. 2 exercise
 
-- date: 4/1
-  week: 5
+
+- date: 4/5
+  week: 6
   title: >
     AI Learns to See → Convolutional Neural Networks
     <small class="sched-alt">이미지를 보는 AI → 합성곱 신경망(CNN)</small>
@@ -88,8 +94,9 @@
     Lab: DLCC Ch. 3 notebook<br>
     HW: Python Refresher 4 (PCC Ch. 15: plotting data with Matplotlib) + Ch. 3 exercise
 
-- date: 4/8
-  week: 6
+
+- date: 4/12
+  week: 7
   title: >
     Generative AI → Autoencoders
     <small class="sched-alt">생성형 AI → 오토인코더</small>
@@ -99,29 +106,31 @@
   img:
   logistics: >
     Lab: DLCC Ch. 4 notebook<br>
-    HW: Ch. 4 exercise
+    HW: Ch. 4 exercise · midterm review
 
-- date: 4/15
-  week: 7
-  exam: false
+
+- date: 4/19
+  week: 8
   title: >
-    Image Segmentation with U-Nets; Midterm Review
-    <small class="sched-alt">U-Net을 이용한 이미지 분할; 중간고사 복습</small>
+    <strong>Midterm Test</strong>
+    <small class="sched-alt">중간고사 (How AI Works Ch. 1–6, DLCC Ch. 1–4)</small>
+
+- date: 4/26
+  week: 9
+  title: >
+    Image Segmentation with U-Nets
+    <small class="sched-alt">U-Net을 이용한 이미지 분할</small>
   readings: "DLCC Ch. 5: Segmenting and Analyzing Images with U-Nets"
   hw:
   slides:
   img:
   logistics: >
-    Lab: DLCC Ch. 5 notebook
+    Lab: DLCC Ch. 5 notebook<br>
+    HW: Ch. 5 exercise
 
-- date: 4/22
-  week: 8
-  title: >
-    <strong>Midterm Test</strong>
-    <small class="sched-alt">중간고사 (How AI Works Ch. 1–6, DLCC Ch. 1–5)</small>
 
-- date: 4/29
-  week: 9
+- date: 5/3
+  week: 10
   title: >
     Self-Supervised Learning
     <small class="sched-alt">자기 지도 학습</small>
@@ -133,12 +142,13 @@
     Lab: DLCC Ch. 6 notebook<br>
     HW: Ch. 6 exercise
 
-- date: 5/6
-  week: 10
+
+- date: 5/10
+  week: 11
   title: >
-    Large Language Models → Recurrent Neural Networks
-    <small class="sched-alt">대규모 언어 모델 → 순환 신경망(RNN)</small>
-  readings: "How AI Works Ch. 7: Large Language Models · DLCC Ch. 7: Processing Time Series and Language with Recurrent Neural Networks"
+    Recurrent Neural Networks
+    <small class="sched-alt">순환 신경망(RNN)</small>
+  readings: "DLCC Ch. 7: Processing Time Series and Language with Recurrent Neural Networks"
   hw:
   slides:
   img:
@@ -146,17 +156,13 @@
     Lab: DLCC Ch. 7 notebook<br>
     HW: Ch. 7 exercise
 
-- date: 5/13
-  week: 11
-  title: >
-    <strong>No Class</strong> — 부처님오신날 (Buddha's Birthday)
 
-- date: 5/20
+- date: 5/17
   week: 12
   title: >
-    Attention and Transformers
-    <small class="sched-alt">어텐션과 트랜스포머</small>
-  readings: "DLCC Ch. 8: Processing Language and Classifying Images with Attention and Transformers"
+    Large Language Models → Attention and Transformers
+    <small class="sched-alt">대규모 언어 모델 → 어텐션과 트랜스포머</small>
+  readings: "How AI Works Ch. 7: Large Language Models · DLCC Ch. 8: Processing Language and Classifying Images with Attention and Transformers"
   hw:
   slides:
   img:
@@ -164,7 +170,8 @@
     Lab: DLCC Ch. 8 notebook<br>
     HW: Ch. 8 exercise
 
-- date: 5/27
+
+- date: 5/24
   week: 13
   title: >
     Generative Adversarial Networks
@@ -174,24 +181,40 @@
   slides:
   img:
   logistics: >
-    Lab: DLCC Ch. 9 notebook (Colab GPU runtime)<br>
+    Lab: DLCC Ch. 9 notebook (Colab GPU runtime) — finish as homework<br>
     HW: Ch. 9 exercise
 
-- date: 6/3
+
+- date: 5/31
   week: 14
-  exam: false
   title: >
-    The Implications of AI → Diffusion Models; Final Review
-    <small class="sched-alt">AI의 함의 → 확산 모델; 기말고사 복습</small>
+    The Implications of AI → Diffusion Models
+    <small class="sched-alt">AI의 함의 → 확산 모델</small>
   readings: "How AI Works Ch. 8: Musings · DLCC Ch. 10: Implementing Generative AI with Diffusion Models"
   hw:
   slides:
   img:
   logistics: >
-    Lab: DLCC Ch. 10 notebook (Colab GPU runtime)
+    Lab: DLCC Ch. 10 notebook (Colab GPU runtime) — finish as homework
+    HW: Ch. 10 exercise
 
-- date: 6/10
+
+- date: 6/7
   week: 15
   title: >
+    Deep Reinforcement Learning; Final Review
+    <small class="sched-alt">심층 강화 학습; 기말고사 복습</small>
+  exam: false
+  readings: "DLCC Ch. 13: Mastering Decision-Making with Deep Reinforcement Learning"
+  hw:
+  slides:
+  img:
+  logistics: >
+    Lab: DLCC Ch. 13 notebook — finish as homework<br>
+    How robots, game AIs and chatbots (RLHF) learn from rewards
+
+- date: 6/14
+  week: 16
+  title: >
     <strong>Final Test</strong>
-    <small class="sched-alt">기말고사 (How AI Works Ch. 7–8, DLCC Ch. 6–10)</small>
+    <small class="sched-alt">기말고사 (DLCC Ch. 5–10 and 13, How AI Works Ch. 7–8)</small>

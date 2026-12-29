@@ -50,7 +50,7 @@
   title_ko: >
     <strong>추상 자료형; 알고리즘 분석</strong>
     <small class="sched-alt">Abstract Data Types; Analyzing Algorithms</small>
-  readings: Ch. 3–4
+  readings: "Ch. 3–4 · 📐 Math for Programming Ch. 5: Induction · Ch. 6: Recurrence and Recursion"
   hw:
   slides:
   img:
@@ -67,7 +67,7 @@
     <strong>알고리즘 설계</strong><br>
     재귀, 동적 프로그래밍, 탐욕 알고리즘
     <small class="sched-alt">Designing Algorithms: recursion, dynamic programming, greedy</small>
-  readings: Ch. 5
+  readings: "Ch. 5 · 📐 Math for Programming Ch. 6: Recurrence and Recursion"
   hw:
   slides:
   img:
@@ -97,7 +97,7 @@
   title_ko: >
     <strong>선택; 셔플과 표본 추출</strong>
     <small class="sched-alt">Selecting; Shuffling and Sampling</small>
-  readings: Ch. 7–8
+  readings: "Ch. 7–8 · 📐 Math for Programming Ch. 8: Counting and Combinatorics · Ch. 11: Probability"
   hw:
   slides:
   img:
@@ -162,7 +162,7 @@
     <strong>백, 집합, 맵</strong><br>
     해싱
     <small class="sched-alt">Bags, Sets, and Maps: hashing</small>
-  readings: Ch. 11
+  readings: "Ch. 11 · 📐 Math for Programming Ch. 2: Sets · Ch. 4: Functions and Relations"
   hw:
   slides:
   img:
@@ -181,7 +181,7 @@
     <strong>이진 트리</strong><br>
     탐색 트리, 균형
     <small class="sched-alt">Binary Trees: search trees, balancing</small>
-  readings: Ch. 12
+  readings: "Ch. 12 · 📐 Math for Programming Ch. 10: Trees"
   hw:
   slides:
   img:
@@ -198,7 +198,7 @@
     <strong>트리와 포리스트</strong><br>
     일반 트리, 순회, B-트리
     <small class="sched-alt">Trees and Forests: general trees, traversals, B-trees</small>
-  readings: Ch. 13
+  readings: "Ch. 13 · 📐 Math for Programming Ch. 10: Trees"
   hw:
   slides:
   img:
@@ -253,7 +253,7 @@
     <strong>그래프; 불변성</strong> (개요)<br>
     기말고사 복습
     <small class="sched-alt">Graphs; Immutability (overview only); final review</small>
-  readings: Ch. 17–18
+  readings: "Ch. 17–18 · 📐 Math for Programming Ch. 9: Graphs"
   exam: false
   hw:
   slides:

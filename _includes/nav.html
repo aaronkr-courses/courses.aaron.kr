@@ -27,7 +27,14 @@
           {%- comment -%}Static dropdown — items listed in nav.yml{%- endcomment -%}
           <li class="has-dropdown" id="{{ item.dropdown_id }}">
             <button aria-haspopup="true" aria-expanded="false" aria-label="{{ item.title_en }} menu"><span class="lang-en">{{ item.title_en }}</span><span class="lang-ko">{{ item.title_ko }}</span> &#x25BE;</button>
-            <ul class="nav-dropdown">
+            <ul class="nav-dropdown{% if item.columns %} dd-cols{% endif %}">
+              {%- if item.tools_menu -%}
+                {%- comment -%}Tools: one link per category in _data/tools.yml → /tools/#id{%- endcomment -%}
+                {%- for _tc in site.data.tools -%}
+                <li><a href="{{ '/tools/' | relative_url }}#{{ _tc.id }}"><span class="dd-ico" aria-hidden="true">{{ _tc.icon }}</span><span class="lang-en">{{ _tc.en }}</span><span class="lang-ko">{{ _tc.ko }}</span></a></li>
+                {%- endfor -%}
+                <li class="dd-divider"></li>
+              {%- endif -%}
               {%- for sub in item.items -%}
                 {%- if sub.divider -%}
                 <li class="dd-divider"></li>
@@ -84,6 +91,12 @@
           <span class="m-chevron">&#x25BE;</span>
         </button>
         <div class="mobile-sub" id="m-{{ _mob_id }}-sub">
+          {%- if item.tools_menu -%}
+            {%- for _tc in site.data.tools -%}
+            <a href="{{ '/tools/' | relative_url }}#{{ _tc.id }}"><span class="dd-ico" aria-hidden="true">{{ _tc.icon }}</span> <span class="lang-en">{{ _tc.en }}</span><span class="lang-ko">{{ _tc.ko }}</span></a>
+            {%- endfor -%}
+            <div class="dd-divider"></div>
+          {%- endif -%}
           {%- for sub in item.items -%}
             {%- if sub.divider -%}
             <div class="dd-divider"></div>

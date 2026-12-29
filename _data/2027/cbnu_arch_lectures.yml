@@ -12,10 +12,10 @@
 # logistics = lab or practice for the week
 # readings  = Fox chapter · 📕 matching chapter of The Secret Life of Circuits (Zalewski, No Starch 2026), Parts IV–V
 #
-# 🔗 OVERLAP with JBNU Digital Engineering 1 (_data/2027/jbnu_digital_lectures.yml, Mon/Wed). Prepare once, use twice:
-#   wk 1 Install LogiSim · wk 2 Data Representation ↔ DE wk 1 (Wed 3/3) number systems
-#   wk 4 gates in LogiSim ↔ DE wk 2–3 · wk 5 adder + counter in LogiSim ↔ DE wk 5 (Mon 3/29, the day before)
-#   wk 9 I/O / wk 11 embedded ↔ DE wk 2 bare-metal register blink · wk 10 memory ↔ DE wk 4 lookup table = ROM
+# 🔗 OVERLAP with JBNU Digital Engineering 1 (_data/2027/jbnu_digital_lectures.yml, Mondays). Prepare once, use twice:
+#   wk 1 Install LogiSim · wk 2 Data Representation ↔ DE wk 2 (3/8) number systems
+#   wk 4 gates in LogiSim ↔ DE wk 3–4 · wk 5 adder + counter in LogiSim ↔ DE wk 6 (4/5, a week later)
+#   wk 9 I/O / wk 11 embedded ↔ DE wk 3 bare-metal register blink · wk 10 memory ↔ DE wk 5 lookup table = ROM
 
 
 - date: 3/2
@@ -41,7 +41,7 @@
   title_ko: >
     <strong>데이터 표현</strong>
     <small class="sched-alt">Data Representation</small>
-  readings: "Ch. 2 · 📕 Secret Life of Circuits Ch. 19: Adders and Binary Math"
+  readings: "Ch. 2 · 📕 Secret Life of Circuits Ch. 19: Adders and Binary Math · 📐 Math for Programming Ch. 1: Computers and Numbers (integers, floating point)"
   hw:
   slides:
   img:

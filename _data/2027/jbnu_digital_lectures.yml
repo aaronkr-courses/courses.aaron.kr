@@ -25,39 +25,42 @@
 #   (TensorFlow Lite Micro doesn't fit in the UNO's 2 KB of RAM; on the ESP32 it's an option.)
 #
 # 🔗 OVERLAP with CBNU Computer Architecture (_data/2027/cbnu_arch_lectures.yml, Tuesdays). Prepare once, use twice:
-#   DE wk 1 (Wed 3/3)  number systems   ↔ Arch wk 2 (3/9)  Data Representation: same slides/problems
-#   DE wk 1            install LogiSim  ↔ Arch wk 1 (3/2)  Install LogiSim
-#   DE wk 2–3          gates in LogiSim ↔ Arch wk 4 (3/23) Build logic gates in LogiSim: same lab file
-#   DE wk 5 (Mon 3/29) adders           ↔ Arch wk 5 (Tue 3/30) Build an adder and a counter in LogiSim: same lab, consecutive days
-#   DE wk 2  registers / bare-metal     ↔ Arch wk 9 (4/27) I/O and wk 11 (5/11) Embedded Architectures (memory-mapped I/O)
-#   DE wk 4  lookup table = ROM         ↔ Arch wk 10 (5/4) Memory
-#   DE wk 11 mux/decoder                ↔ Arch wk 6 (4/6) CPU design (the decoder in fetch-decode-execute)
-# 🔗 OVERLAP with JBNU Artificial Intelligence (2027-1): the week-9 perceptron/XOR notebook works for both.
+#   DE wk 2 (3/8)  number systems + install LogiSim ↔ Arch wk 1 (3/2) Install LogiSim, wk 2 (3/9) Data Representation
+#   DE wk 3–4      gates in LogiSim                 ↔ Arch wk 4 (3/23) Build logic gates in LogiSim: same lab file
+#   DE wk 6 (4/5)  half/full adder in LogiSim       ↔ Arch wk 5 (3/30) Build an adder and a counter: same lab, one week earlier at CBNU
+#   DE wk 3  registers / bare-metal blink           ↔ Arch wk 9 (4/27) I/O and wk 11 (5/11) Embedded Architectures
+#   DE wk 5  lookup table = ROM                     ↔ Arch wk 10 (5/4) Memory
+#   DE wk 12 mux/decoder                            ↔ Arch wk 6 (4/6) CPU design (the decoder in fetch-decode-execute)
+# 🔗 OVERLAP with JBNU Artificial Intelligence (same Monday): DE week 10's perceptron/XOR notebook = AI week 4 warm-up.
 #
-# Timetable not assigned yet. Dates assume the 2026-1 slot (Mon 3–4 + Wed 3) and give the Monday of each week.
-# Mon 3/1 (삼일절) and Wed 5/5 (어린이날) are holidays.
+# MONDAYS (all JBNU classes are on Monday), one 3-hour block. Mon 3/1 (삼일절) is a holiday,
+# so the final falls in week 16 (6/14). K-maps II now comes right after the midterm.
 
-- date: 3/3
+- date: 3/1
   week: 1
   title: >
-    <strong>Course Intro; Number Systems and Conversion</strong>
-    <small class="sched-alt">수업 소개; 수 체계와 변환</small>
-  readings: "LiEC Ch. 1: Numeration Systems · Roth Ch. 1 · Embedded AI Ch. 1"
-  hw:
-  slides:
-  img:
-  logistics: >
-    Wed only (Mon 3/1 holiday).<br>
-    🐍 Binary/hex conversion by hand, then check in Python (<code>bin()</code>, <code>hex()</code>, <code>int(x, 2)</code>)<br>
-    🔌 Install LogiSim Evolution<br>
-    🤖 Make a Wokwi account · Blink on the UNO (SLC Ch. 27)
+    <strong>No Class</strong> — 삼일절 (Independence Movement Day)
 
 - date: 3/8
   week: 2
   title: >
+    <strong>Course Intro; Number Systems and Conversion</strong>
+    <small class="sched-alt">수업 소개; 수 체계와 변환</small>
+  readings: "LiEC Ch. 1: Numeration Systems · Roth Ch. 1 · Embedded AI Ch. 1 · 📐 Math for Programming Ch. 1: Computers and Numbers"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🐍 Binary/hex conversion by hand, then check in Python (<code>bin()</code>, <code>hex()</code>, <code>int(x, 2)</code>)<br>
+    🔌 Install LogiSim Evolution<br>
+    🤖 Make a Wokwi account · Blink on the UNO (SLC Ch. 27)
+
+- date: 3/15
+  week: 3
+  title: >
     Boolean Algebra I: Logic Gates and Truth Tables
     <small class="sched-alt">부울 대수 I: 논리 게이트와 진리표</small>
-  readings: "LiEC Ch. 3: Logic Gates, Ch. 7.1–7.4 · Roth Ch. 2 · SLC Ch. 18: Logic Gates"
+  readings: "LiEC Ch. 3: Logic Gates, Ch. 7.1–7.4 · Roth Ch. 2 · SLC Ch. 18: Logic Gates · 📐 Math for Programming Ch. 3: Boolean Algebra (Boolean Functions in Code)"
   hw:
   slides:
   img:
@@ -66,12 +69,12 @@
     🔌 AND/OR/NOT in LogiSim<br>
     🤖 <strong>Lab:</strong> Bare-metal Blink (Embedded AI Ch. 2): set bits in the UNO's DDRB/PORTB registers with <code>&amp;</code>, <code>|</code>, <code>~</code> (SLC Ch. 26: Memory-Mapped Registers)
 
-- date: 3/15
-  week: 3
+- date: 3/22
+  week: 4
   title: >
     Boolean Algebra II: Identities and DeMorgan's Theorems
     <small class="sched-alt">부울 대수 II: 항등식과 드모르간 정리</small>
-  readings: "LiEC Ch. 7.5–7.8 · Roth Ch. 3"
+  readings: "LiEC Ch. 7.5–7.8 · Roth Ch. 3 · 📐 Math for Programming Ch. 3: Boolean Algebra (Algebraic Simplification, Logic Gate Construction)"
   hw:
   slides:
   img:
@@ -80,8 +83,8 @@
     🔌 Show DeMorgan equivalence in LogiSim<br>
     🤖 <strong>Lab:</strong> Gates in code: buttons in, LEDs out. Same logic with Wokwi's gate parts · switch bounce (SLC Ch. 9)
 
-- date: 3/22
-  week: 4
+- date: 3/29
+  week: 5
   title: >
     Minterm and Maxterm Expansions I
     <small class="sched-alt">최소항·최대항 전개 I</small>
@@ -93,8 +96,8 @@
     🐍 Truth table → SOP/POS with <code>sympy</code>'s <code>SOPform</code> / <code>POSform</code><br>
     🤖 <strong>Lab:</strong> Using a Lookup Table to Monitor Battery SOC (Embedded AI Ch. 3). A lookup table is a truth table stored in memory. A potentiometer stands in for the battery (UNO or Wokwi)
 
-- date: 3/29
-  week: 5
+- date: 4/5
+  week: 6
   title: >
     Minterm and Maxterm Expansions II; Binary Arithmetic and Adders
     <small class="sched-alt">최소항·최대항 전개 II; 이진 연산과 가산기</small>
@@ -106,8 +109,8 @@
     🔌 Half adder and full adder in LogiSim<br>
     🤖 <strong>Lab:</strong> EDA for Battery SOC Prediction (Embedded AI Ch. 5, Colab)
 
-- date: 4/5
-  week: 6
+- date: 4/12
+  week: 7
   title: >
     Karnaugh Maps I
     <small class="sched-alt">카르노 맵 I</small>
@@ -119,8 +122,14 @@
     🐍 Solve K-maps by hand, check with <code>sympy</code>'s <code>simplify_logic</code><br>
     🤖 <strong>Project #1:</strong> Using Machine Learning to Monitor Battery SOC (Embedded AI Ch. 3). Train a small model in Colab, export it to C, run it on the UNO, and compare with the lookup table
 
-- date: 4/12
-  week: 7
+- date: 4/19
+  week: 8
+  title: >
+    <strong>Midterm Test</strong>
+    <small class="sched-alt">중간고사 (LiEC Ch. 1–3, 7, 8.1–8.7)</small>
+
+- date: 4/26
+  week: 9
   title: >
     Karnaugh Maps II: Don't-Cares, 5–6 Variables; Quine-McCluskey as an Algorithm
     <small class="sched-alt">카르노 맵 II; 퀸-맥클러스키 알고리즘</small>
@@ -132,14 +141,8 @@
     🐍 Implement Quine-McCluskey in Python (or trace <code>sympy</code>'s)<br>
     🤖 <strong>Project #1</strong> demo and report
 
-- date: 4/19
-  week: 8
-  title: >
-    <strong>Midterm Test</strong>
-    <small class="sched-alt">중간고사 (LiEC Ch. 1–3, 7–8)</small>
-
-- date: 4/26
-  week: 9
+- date: 5/3
+  week: 10
   title: >
     Multi-Level Gate Circuits; NAND and NOR Gates
     <small class="sched-alt">다단 게이트 회로; NAND·NOR 게이트</small>
@@ -151,8 +154,8 @@
     🔌 Convert a circuit to NAND-only in LogiSim<br>
     🤖 <strong>Lab:</strong> A neuron is a threshold gate. Train a perceptron for AND/OR, then see why XOR needs two layers, just as it needs two levels of gates (Colab)
 
-- date: 5/3
-  week: 10
+- date: 5/10
+  week: 11
   title: >
     Combinational Circuit Design and Simulation
     <small class="sched-alt">조합회로 설계와 시뮬레이션</small>
@@ -161,12 +164,11 @@
   slides:
   img:
   logistics: >
-    Mon only (Wed 5/5 holiday).<br>
     🔌 Design a 7-segment decoder in LogiSim<br>
     🤖 <strong>Project #2:</strong> A neural network on the board, adapted from "Detect Proximity Using ANNs" (Embedded AI Ch. 4). Train in Colab, export the weights as a C array, and classify kit-sensor readings on the UNO or ESP32 (or in Wokwi)
 
-- date: 5/10
-  week: 11
+- date: 5/17
+  week: 12
   title: >
     Decoders, Encoders, and Multiplexers
     <small class="sched-alt">디코더, 인코더, 멀티플렉서</small>
@@ -178,8 +180,8 @@
     🔌 4-to-1 mux and 2-to-4 decoder in LogiSim<br>
     🤖 <strong>Project #2</strong> demo · <strong>Lab:</strong> 74HC595 shift register driving LEDs and a 7-segment display (kit or Wokwi; SLC Ch. 27: LED Chaser)
 
-- date: 5/17
-  week: 12
+- date: 5/24
+  week: 13
   title: >
     Programmable Logic (Lookup Tables, ROM); Digital to Analog and Back
     <small class="sched-alt">프로그래머블 논리; 디지털-아날로그 변환</small>
@@ -190,8 +192,8 @@
   logistics: >
     🤖 <strong>Project #3:</strong> Build a Signal Generator with an R-2R resistor DAC, adapted from Embedded AI Ch. 2 (Pico → UNO). Breadboard with the kit, or build it in Tinkercad and view the wave on the oscilloscope · ADC bar meter (SLC Ch. 27)
 
-- date: 5/24
-  week: 13
+- date: 5/31
+  week: 14
   title: >
     Sensor Data for Physical AI: IMUs and Sensor Fusion
     <small class="sched-alt">피지컬 AI를 위한 센서 데이터: IMU와 센서 융합</small>
@@ -203,8 +205,8 @@
     🤖 <strong>Lab:</strong> Estimate Orientation with a Complementary Filter (MPU6050 on the UNO/ESP32, or Wokwi's MPU6050)<br>
     Final project proposal due (ESP32 Wi-Fi/IoT welcome)
 
-- date: 5/31
-  week: 14
+- date: 6/7
+  week: 15
   exam: false
   title: >
     <strong>Final Project Demo Day</strong>
@@ -216,8 +218,8 @@
   logistics: >
     Team demos (real kit or Wokwi/Tinkercad) + short report
 
-- date: 6/7
-  week: 15
+- date: 6/14
+  week: 16
   title: >
     <strong>Final Test</strong>
-    <small class="sched-alt">기말고사 (LiEC Ch. 2–3, 9, 13)</small>
+    <small class="sched-alt">기말고사 (LiEC Ch. 3.9, 8.10–8.11, 9, 13)</small>
