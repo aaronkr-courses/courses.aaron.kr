@@ -1,6 +1,6 @@
 ---
 name: CodePen
-url: "https://codepen.io/"
+link: "https://codepen.io/"
 order: 70
 tags: [freemium]
 fits: Web

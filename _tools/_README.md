@@ -15,7 +15,7 @@ Copy any file in the same folder, rename it, edit the front matter:
 ```yaml
 ---
 name: Logisim.app
-url: "https://logisim.app/"
+link: "https://logisim.app/"
 order: 5                 # smaller = earlier in its category (tools without order: go after, A→Z)
 install: true            # optional: desktop app → ⬇ badge, always listed after the web tools
 tags: [free, ko]         # free | freemium | paid | done | ko | soon | beta | mine
@@ -28,6 +28,7 @@ shot: false              # optional: never screenshot (sites that block it); ico
 ---
 ```
 
+`link:` (not `url:` — Jekyll reserves `url` for its own page addresses).
 Quote a value (`"…"`) if it contains `: ` or starts with a special character.
 
 ## Reorder

@@ -1,6 +1,6 @@
 ---
 name: "PAI Lab — Arduino & ESP32 Guides"
-url: "https://www.pailab.io/pages/arduino-overview"
+link: "https://www.pailab.io/pages/arduino-overview"
 order: 80
 tags: [free, mine]
 fits: Arduino, IoT

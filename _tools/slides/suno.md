@@ -1,6 +1,6 @@
 ---
 name: Suno
-url: "https://suno.com/"
+link: "https://suno.com/"
 order: 60
 tags: [freemium]
 en: AI music generator — describe a style and get a full song with vocals.

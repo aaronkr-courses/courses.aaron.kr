@@ -1,6 +1,6 @@
 ---
 name: ChatGPT
-url: "https://chatgpt.com/"
+link: "https://chatgpt.com/"
 order: 20
 tags: [freemium, ko]
 en: The all-rounder — quick explanations, summaries, practice questions and brainstorming.

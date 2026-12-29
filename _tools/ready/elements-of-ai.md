@@ -1,6 +1,6 @@
 ---
 name: Elements of AI
-url: "https://www.elementsofai.com/"
+link: "https://www.elementsofai.com/"
 order: 140
 tags: [free, done]
 fits: AI (any major), Teacher education

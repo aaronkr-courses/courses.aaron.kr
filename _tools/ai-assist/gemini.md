@@ -1,6 +1,6 @@
 ---
 name: Gemini
-url: "https://gemini.google.com/"
+link: "https://gemini.google.com/"
 order: 30
 tags: [freemium, ko]
 en: "Google's assistant, connected to Search, YouTube and Google Docs, with a Deep Research mode."

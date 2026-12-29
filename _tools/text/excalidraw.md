@@ -1,6 +1,6 @@
 ---
 name: Excalidraw
-url: "https://excalidraw.com/"
+link: "https://excalidraw.com/"
 order: 50
 tags: [free]
 en: A hand-drawn style whiteboard for quick sketches and diagrams.

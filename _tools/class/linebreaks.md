@@ -1,6 +1,6 @@
 ---
 name: Line Break Remover (beta)
-url: "/tools/linebreaks/"
+link: "/tools/linebreaks/"
 order: 60
 tags: [mine, beta]
 en: "This site's own line break remover — still being tested; use removelinebreaks.net for now."

@@ -1,6 +1,6 @@
 ---
 name: Wokwi
-url: "https://wokwi.com/"
+link: "https://wokwi.com/"
 order: 50
 tags: [freemium]
 fits: Arduino, IoT, Digital

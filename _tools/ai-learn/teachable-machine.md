@@ -1,6 +1,6 @@
 ---
 name: Teachable Machine
-url: "https://teachablemachine.withgoogle.com/"
+link: "https://teachablemachine.withgoogle.com/"
 order: 20
 tags: [free, ko]
 fits: AI, Teacher education

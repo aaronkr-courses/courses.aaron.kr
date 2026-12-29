@@ -1,6 +1,6 @@
 ---
 name: diagrams.net (draw.io)
-url: "https://app.diagrams.net/"
+link: "https://app.diagrams.net/"
 order: 40
 tags: [free, ko]
 en: Free flowcharts, circuit block diagrams, ER diagrams and UML — saves to Google Drive.

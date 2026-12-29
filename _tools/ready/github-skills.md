@@ -1,6 +1,6 @@
 ---
 name: GitHub Skills
-url: "https://skills.github.com/"
+link: "https://skills.github.com/"
 order: 20
 tags: [free, done]
 fits: Any class using GitHub

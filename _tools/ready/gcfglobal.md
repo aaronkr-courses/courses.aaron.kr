@@ -1,6 +1,6 @@
 ---
 name: GCFGlobal
-url: "https://edu.gcfglobal.org/en/"
+link: "https://edu.gcfglobal.org/en/"
 order: 160
 tags: [free, done]
 fits: Computer literacy, Office

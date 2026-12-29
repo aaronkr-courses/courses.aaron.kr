@@ -1,6 +1,6 @@
 ---
 name: DeepSeek
-url: "https://chat.deepseek.com/"
+link: "https://chat.deepseek.com/"
 order: 78
 tags: [free, ko]
 en: Free open-weight model that is strong at math and code reasoning. Data is stored on servers in China — never paste personal or school data.

@@ -1,6 +1,6 @@
 ---
 name: KiCad
-url: "https://www.kicad.org/"
+link: "https://www.kicad.org/"
 order: 80
 install: true
 tags: [free, ko]

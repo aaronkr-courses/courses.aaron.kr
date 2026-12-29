@@ -1,6 +1,6 @@
 ---
 name: Jupyter (Try in Browser)
-url: "https://jupyter.org/try"
+link: "https://jupyter.org/try"
 order: 30
 tags: [free]
 fits: Python, AI

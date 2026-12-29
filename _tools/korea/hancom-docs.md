@@ -1,6 +1,6 @@
 ---
 name: Hancom Docs 한컴독스
-url: "https://www.hancomdocs.com/"
+link: "https://www.hancomdocs.com/"
 order: 10
 tags: [freemium, ko]
 en: Open and edit .hwp/.hwpx files — the Korean word-processor format schools and government offices use — in the browser.

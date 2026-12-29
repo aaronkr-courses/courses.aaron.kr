@@ -1,6 +1,6 @@
 ---
 name: "Claude & Claude Code"
-url: "https://claude.ai/"
+link: "https://claude.ai/"
 order: 10
 tags: [freemium, ko]
 en: Strong at careful writing, long documents and code. Claude Code works inside your project to read, edit and run code.

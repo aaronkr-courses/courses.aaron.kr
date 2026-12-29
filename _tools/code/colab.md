@@ -1,6 +1,6 @@
 ---
 name: Google Colab
-url: "https://colab.research.google.com/"
+link: "https://colab.research.google.com/"
 order: 10
 tags: [free, ko]
 fits: Python, AI, Data

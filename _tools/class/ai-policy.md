@@ -1,6 +1,6 @@
 ---
 name: AI Tool Use Policy
-url: "/policies/ai/"
+link: "/policies/ai/"
 order: 40
 tags: [mine]
 en: What AI use is allowed in my classes, and how to cite it.

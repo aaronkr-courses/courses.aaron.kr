@@ -1,6 +1,6 @@
 ---
 name: NandGame
-url: "https://nandgame.com/"
+link: "https://nandgame.com/"
 order: 30
 tags: [free, done]
 fits: Digital Engineering, Computer Architecture

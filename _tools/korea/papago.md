@@ -1,6 +1,6 @@
 ---
 name: Papago
-url: "https://papago.naver.com/"
+link: "https://papago.naver.com/"
 order: 20
 tags: [free, ko]
 en: "Naver's translator — usually better than others for Korean, and it can translate photos of signs, menus and notices."

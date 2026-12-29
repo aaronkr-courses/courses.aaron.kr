@@ -1,6 +1,6 @@
 ---
 name: Moonlight
-url: "https://www.themoonlight.io/"
+link: "https://www.themoonlight.io/"
 order: 70
 tags: [freemium, ko]
 en: An AI reading assistant for research papers — explains equations, figures and terms as you read.

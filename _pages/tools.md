@@ -65,9 +65,9 @@ permalink: /tools/
   <p class="tools-intro"><span class="lang-en">{{ c.intro_en }}</span><span class="lang-ko">{{ c.intro_ko }}</span></p>
   <div class="tools-grid">
     {%- for t in _list %}
-    {%- assign _ext = true -%}{%- if t.url contains '://' -%}{%- else -%}{%- assign _ext = false -%}{%- endif -%}
+    {%- assign _ext = true -%}{%- if t.link contains '://' -%}{%- else -%}{%- assign _ext = false -%}{%- endif -%}
     {%- assign _id = t.slug -%}{%- capture _key -%}|{{ _id }}|{%- endcapture -%}
-    <a class="tool-card{% if t.tags contains 'soon' %} is-soon{% endif %}{% if forloop.index > 3 %} is-extra{% endif %}" href="{% if _ext %}{{ t.url }}{% else %}{{ t.url | relative_url }}{% endif %}"{% if _ext %} target="_blank" rel="noopener"{% endif %}>
+    <a class="tool-card{% if t.tags contains 'soon' %} is-soon{% endif %}{% if forloop.index > 3 %} is-extra{% endif %}" href="{% if _ext %}{{ t.link }}{% else %}{{ t.link | relative_url }}{% endif %}"{% if _ext %} target="_blank" rel="noopener"{% endif %}>
       {%- if t.shot != false and _shots contains _key %}
       <span class="tool-shot"><img src="{{ '/assets/img/tools/' | append: _id | append: '.jpg' | relative_url }}" alt="" loading="lazy" width="480" height="300"></span>
       {%- else %}
@@ -135,8 +135,21 @@ permalink: /tools/
 </section>
 </div>
 
+<button class="tools-top" id="tools-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
 <script>
 (function () {
+  // Floating "back to top" — shows after the first screen.
+  var top = document.getElementById('tools-top');
+  if (top) {
+    var onScroll = function () { top.classList.toggle('is-shown', window.scrollY > 700); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    top.addEventListener('click', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
   // "View all": collapse each category to its first row (3 cards). No JS → everything shows.
   document.querySelectorAll('.tools-section').forEach(function (sec) {
     var btn = sec.querySelector('.tools-more');

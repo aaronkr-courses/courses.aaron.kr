@@ -36,6 +36,13 @@
   intro_en: "Documentation and project guides for the Arduino and ESP32 kits we use in class."
   intro_ko: "수업에서 쓰는 Arduino·ESP32 키트의 문서와 프로젝트 안내입니다."
 
+- id: medical
+  icon: "🩺"
+  en: Medical Imaging (BioMed)
+  ko: 의료 영상 (바이오메디컬)
+  intro_en: "Viewers and Python libraries for DICOM (CT, MRI, X-ray) and NIfTI (.nii) files, for BioMed classes. Practice only with public sample data — never real patient files."
+  intro_ko: "바이오메디컬 수업용 DICOM(CT, MRI, X선)·NIfTI(.nii) 뷰어와 Python 라이브러리. 공개 샘플 데이터로만 연습하고 실제 환자 파일은 절대 사용하지 마세요."
+
 - id: ai-learn
   icon: "🧠"
   en: Learn AI Visually

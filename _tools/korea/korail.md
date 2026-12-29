@@ -1,6 +1,6 @@
 ---
 name: Korail (KTX)
-url: "https://www.korail.com/"
+link: "https://www.korail.com/"
 order: 110
 tags: [ko]
 en: Book KTX and regular trains (English available). Student and youth discounts exist — check before you buy.

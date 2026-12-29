@@ -1,6 +1,6 @@
 ---
 name: LTspice
-url: "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+link: "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
 order: 70
 install: true
 tags: [free]

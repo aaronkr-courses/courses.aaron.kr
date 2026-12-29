@@ -1,6 +1,6 @@
 ---
 name: SQLBolt
-url: "https://sqlbolt.com/"
+link: "https://sqlbolt.com/"
 order: 100
 tags: [free, done]
 fits: Database

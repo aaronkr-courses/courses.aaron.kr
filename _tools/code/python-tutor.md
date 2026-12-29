@@ -1,6 +1,6 @@
 ---
 name: Python Tutor
-url: "https://pythontutor.com/"
+link: "https://pythontutor.com/"
 order: 40
 tags: [free]
 fits: Python, C, Java beginners

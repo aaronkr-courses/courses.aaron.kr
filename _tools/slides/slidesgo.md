@@ -1,6 +1,6 @@
 ---
 name: "Slidesgo & SlidesCarnival"
-url: "https://slidesgo.com/"
+link: "https://slidesgo.com/"
 order: 40
 tags: [free]
 en: Free Google Slides and PowerPoint themes (also slidescarnival.com).

@@ -1,6 +1,6 @@
 ---
 name: Hugging Face
-url: "https://huggingface.co/"
+link: "https://huggingface.co/"
 order: 70
 tags: [free]
 fits: AI, Research

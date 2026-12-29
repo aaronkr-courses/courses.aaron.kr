@@ -1,6 +1,6 @@
 ---
 name: HiKorea
-url: "https://www.hikorea.go.kr/"
+link: "https://www.hikorea.go.kr/"
 order: 70
 tags: [free, ko]
 en: "Immigration e-government: book a visit to the immigration office, extend your stay, alien registration (ARC). Questions: call 1345 (multilingual)."

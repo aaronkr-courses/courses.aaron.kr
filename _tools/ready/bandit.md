@@ -1,6 +1,6 @@
 ---
 name: OverTheWire Bandit
-url: "https://overthewire.org/wargames/bandit/"
+link: "https://overthewire.org/wargames/bandit/"
 order: 130
 tags: [free, done]
 fits: Linux, Security

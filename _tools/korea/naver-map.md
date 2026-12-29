@@ -1,6 +1,6 @@
 ---
 name: Naver Map
-url: "https://map.naver.com/"
+link: "https://map.naver.com/"
 order: 50
 tags: [free, ko]
 en: "The map that works in Korea (Google Maps directions don't): bus and subway routes, walking directions, shop info. Get the app."

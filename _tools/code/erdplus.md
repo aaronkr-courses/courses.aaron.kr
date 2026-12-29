@@ -1,6 +1,6 @@
 ---
 name: ERDPlus
-url: "https://erdplus.com/"
+link: "https://erdplus.com/"
 order: 45
 tags: [free]
 fits: Database classes

@@ -1,6 +1,6 @@
 ---
 name: KIICE 한국정보통신학회
-url: "https://kiice.org/"
+link: "https://kiice.org/"
 order: 30
 tags: [ko]
 en: The Korea Institute of Information and Communication Engineering — computing, networks, AI and IoT; spring and fall conferences.

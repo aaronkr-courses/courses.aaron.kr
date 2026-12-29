@@ -1,6 +1,6 @@
 ---
 name: Diffchecker
-url: "https://www.diffchecker.com/"
+link: "https://www.diffchecker.com/"
 order: 30
 tags: [freemium]
 en: Paste two versions of text or code and see exactly what changed.

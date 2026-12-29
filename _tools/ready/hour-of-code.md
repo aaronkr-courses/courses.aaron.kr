@@ -1,6 +1,6 @@
 ---
 name: Hour of Code (code.org)
-url: "https://code.org/learn"
+link: "https://code.org/learn"
 order: 150
 tags: [free, done, ko]
 fits: Teacher education, Beginners

@@ -1,6 +1,6 @@
 ---
 name: IEEE
-url: "https://www.ieee.org/"
+link: "https://www.ieee.org/"
 order: 70
 tags: []
 en: "The world's largest engineering society — journals, conferences and IEEE Xplore, where most circuits, electronics and AI papers are published."

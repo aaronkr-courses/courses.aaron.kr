@@ -1,6 +1,6 @@
 ---
 name: Arduino Project Hub
-url: "https://projecthub.arduino.cc/"
+link: "https://projecthub.arduino.cc/"
 order: 40
 tags: [free]
 fits: Arduino projects

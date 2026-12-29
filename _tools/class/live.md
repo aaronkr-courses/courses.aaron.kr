@@ -1,6 +1,6 @@
 ---
 name: Live Class Check
-url: "/live/"
+link: "/live/"
 order: 20
 tags: [mine]
 en: Join in-class quizzes, homework checks and exit tickets.

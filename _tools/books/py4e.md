@@ -1,6 +1,6 @@
 ---
 name: Python for Everybody
-url: "https://www.py4e.com/"
+link: "https://www.py4e.com/"
 order: 80
 tags: [free, done]
 fits: Python

@@ -1,6 +1,6 @@
 ---
 name: Cursor
-url: "https://cursor.com/"
+link: "https://cursor.com/"
 order: 82
 install: true
 tags: [freemium]

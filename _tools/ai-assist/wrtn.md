@@ -1,6 +1,6 @@
 ---
 name: 뤼튼 Wrtn
-url: "https://wrtn.ai/"
+link: "https://wrtn.ai/"
 order: 81
 tags: [free, ko]
 en: Korean AI service with several models and Korean-first templates for reports, essays and presentations.

@@ -1,6 +1,6 @@
 ---
 name: MIT OpenCourseWare
-url: "https://ocw.mit.edu/"
+link: "https://ocw.mit.edu/"
 order: 50
 tags: [free]
 en: Full MIT course materials — lecture notes, problem sets and videos — for free.

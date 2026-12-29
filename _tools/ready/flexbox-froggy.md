@@ -1,6 +1,6 @@
 ---
 name: Flexbox Froggy
-url: "https://flexboxfroggy.com/"
+link: "https://flexboxfroggy.com/"
 order: 70
 tags: [free, done, ko]
 fits: Web

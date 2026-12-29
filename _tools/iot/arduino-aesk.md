@@ -1,6 +1,6 @@
 ---
 name: Arduino Education Starter Kit
-url: "https://aesk.arduino.cc/"
+link: "https://aesk.arduino.cc/"
 order: 20
 tags: [free]
 fits: AC/DC labs, Arduino

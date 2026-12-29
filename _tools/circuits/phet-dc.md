@@ -1,6 +1,6 @@
 ---
 name: PhET Circuit Construction Kit
-url: "https://phet.colorado.edu/en/simulations/circuit-construction-kit-ac"
+link: "https://phet.colorado.edu/en/simulations/circuit-construction-kit-ac"
 order: 30
 tags: [free, ko]
 fits: DC, AC (first weeks)

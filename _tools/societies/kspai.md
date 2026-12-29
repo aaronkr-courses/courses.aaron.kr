@@ -1,6 +1,6 @@
 ---
 name: "KSPAI & JPAI Journal"
-url: "https://kspai.org/"
+link: "https://kspai.org/"
 order: 10
 tags: [free, mine, ko]
 en: The Korean Society of Physical AI — conferences and the JPAI journal, where students can submit.

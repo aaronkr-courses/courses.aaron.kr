@@ -1,6 +1,6 @@
 ---
 name: Information Theory, Inference, and Learning Algorithms
-url: "https://www.inference.org.uk/mackay/itila/book.html"
+link: "https://www.inference.org.uk/mackay/itila/book.html"
 order: 120
 tags: [free]
 fits: Information theory, AI

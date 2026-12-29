@@ -1,6 +1,6 @@
 ---
 name: Visual Studio Code
-url: "https://code.visualstudio.com/"
+link: "https://code.visualstudio.com/"
 order: 50
 install: true
 tags: [free, ko]

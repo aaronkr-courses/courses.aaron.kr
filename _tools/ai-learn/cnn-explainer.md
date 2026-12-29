@@ -1,6 +1,6 @@
 ---
 name: CNN Explainer
-url: "https://poloclub.github.io/cnn-explainer/"
+link: "https://poloclub.github.io/cnn-explainer/"
 order: 30
 tags: [free]
 fits: AI (CNNs)

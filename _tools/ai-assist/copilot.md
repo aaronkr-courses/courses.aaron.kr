@@ -1,6 +1,6 @@
 ---
 name: GitHub Copilot
-url: "https://github.com/features/copilot"
+link: "https://github.com/features/copilot"
 order: 60
 tags: [freemium]
 en: AI code completion and chat inside VS Code — free for verified students.

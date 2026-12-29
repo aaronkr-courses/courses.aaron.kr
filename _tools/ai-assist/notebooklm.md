@@ -1,6 +1,6 @@
 ---
 name: NotebookLM
-url: "https://notebooklm.google.com/"
+link: "https://notebooklm.google.com/"
 order: 50
 tags: [free, ko]
 en: Upload your own slides, PDFs and notes; it answers only from them, with citations — and makes audio overviews.

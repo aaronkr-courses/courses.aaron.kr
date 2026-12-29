@@ -1,6 +1,6 @@
 ---
 name: IEEE Student Membership
-url: "https://www.ieee.org/membership/join/student"
+link: "https://www.ieee.org/membership/join/student"
 order: 71
 tags: []
 en: "Student membership costs a fraction of the full price: IEEE Spectrum, member discounts, student branches, and a line on your CV. Recommended for engineering students."

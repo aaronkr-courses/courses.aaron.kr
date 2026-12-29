@@ -1,6 +1,6 @@
 ---
 name: Machine Learning Q and AI
-url: "https://sebastianraschka.com/books/ml-q-and-ai/"
+link: "https://sebastianraschka.com/books/ml-q-and-ai/"
 order: 110
 tags: [free]
 fits: AI (going further)

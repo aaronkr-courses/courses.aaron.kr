@@ -1,6 +1,6 @@
 ---
 name: ACM
-url: "https://www.acm.org/"
+link: "https://www.acm.org/"
 order: 80
 tags: []
 en: Association for Computing Machinery — the main computer science society (ACM Digital Library, SIG conferences); discounted student membership.

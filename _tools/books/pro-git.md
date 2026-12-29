@@ -1,6 +1,6 @@
 ---
 name: Pro Git
-url: "https://git-scm.com/book/en/v2"
+link: "https://git-scm.com/book/en/v2"
 order: 130
 tags: [free, ko]
 fits: Git

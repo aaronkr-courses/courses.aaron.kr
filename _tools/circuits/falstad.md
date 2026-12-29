@@ -1,6 +1,6 @@
 ---
 name: Falstad CircuitJS
-url: "https://www.falstad.com/circuit/"
+link: "https://www.falstad.com/circuit/"
 order: 10
 tags: [free]
 fits: DC, AC, Electronics

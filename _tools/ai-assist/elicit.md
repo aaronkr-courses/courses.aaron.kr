@@ -1,6 +1,6 @@
 ---
 name: Elicit
-url: "https://elicit.com/"
+link: "https://elicit.com/"
 order: 80
 tags: [freemium]
 en: Finds relevant papers and pulls out their key findings into a table.

@@ -1,6 +1,6 @@
 ---
 name: Open Textbook Library
-url: "https://open.umn.edu/opentextbooks/"
+link: "https://open.umn.edu/opentextbooks/"
 order: 30
 tags: [free]
 fits: Engineering, CS

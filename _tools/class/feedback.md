@@ -1,6 +1,6 @@
 ---
 name: Talk Feedback
-url: "/feedback/"
+link: "/feedback/"
 order: 30
 tags: [mine]
 en: "Give feedback on classmates' presentations."

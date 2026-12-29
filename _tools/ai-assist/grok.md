@@ -1,6 +1,6 @@
 ---
 name: Grok
-url: "https://grok.com/"
+link: "https://grok.com/"
 order: 75
 tags: [freemium]
 en: "xAI's assistant, with live access to posts on X; also generates images."

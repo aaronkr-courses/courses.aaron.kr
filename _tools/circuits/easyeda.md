@@ -1,6 +1,6 @@
 ---
 name: EasyEDA
-url: "https://easyeda.com/"
+link: "https://easyeda.com/"
 order: 90
 tags: [free]
 fits: Electronics projects

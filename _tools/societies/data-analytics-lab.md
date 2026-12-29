@@ -1,6 +1,6 @@
 ---
 name: Data Analytics Lab (CBNU)
-url: "https://sites.google.com/view/data-analytics-lab/research_1"
+link: "https://sites.google.com/view/data-analytics-lab/research_1"
 order: 90
 tags: []
 en: "A colleague's research lab in Computer Science at Chungbuk National University — data analytics and AI research; see it for undergraduate research ideas."

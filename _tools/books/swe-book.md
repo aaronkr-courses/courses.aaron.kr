@@ -1,6 +1,6 @@
 ---
 name: Software Engineering at Google
-url: "https://abseil.io/resources/swe-book"
+link: "https://abseil.io/resources/swe-book"
 order: 140
 tags: [free]
 fits: Software Engineering

@@ -1,6 +1,6 @@
 ---
 name: Remove Line Breaks
-url: "https://www.removelinebreaks.net/"
+link: "https://www.removelinebreaks.net/"
 order: 10
 tags: [free]
 en: Paste text copied from a PDF and get clean paragraphs back.

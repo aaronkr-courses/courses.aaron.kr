@@ -1,6 +1,6 @@
 ---
 name: Entry (엔트리)
-url: "https://playentry.org/"
+link: "https://playentry.org/"
 order: 90
 tags: [free, ko]
 fits: Teacher education

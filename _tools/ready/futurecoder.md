@@ -1,6 +1,6 @@
 ---
 name: futurecoder
-url: "https://futurecoder.io/"
+link: "https://futurecoder.io/"
 order: 40
 tags: [free, done]
 fits: Python beginners

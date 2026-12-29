@@ -1,6 +1,6 @@
 ---
 name: Overleaf
-url: "https://www.overleaf.com/"
+link: "https://www.overleaf.com/"
 order: 90
 tags: [freemium]
 en: Write LaTeX papers in the browser, with IEEE/ACM templates and real-time collaboration.

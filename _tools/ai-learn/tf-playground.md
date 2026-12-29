@@ -1,6 +1,6 @@
 ---
 name: TensorFlow Playground
-url: "https://playground.tensorflow.org/"
+link: "https://playground.tensorflow.org/"
 order: 10
 tags: [free]
 fits: AI, Digital Engineering (perceptron lab)

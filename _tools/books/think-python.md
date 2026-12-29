@@ -1,6 +1,6 @@
 ---
 name: Think Python, 3rd ed.
-url: "https://allendowney.github.io/ThinkPython/"
+link: "https://allendowney.github.io/ThinkPython/"
 order: 60
 tags: [free]
 fits: Python

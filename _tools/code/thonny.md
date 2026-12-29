@@ -1,6 +1,6 @@
 ---
 name: Thonny
-url: "https://thonny.org/"
+link: "https://thonny.org/"
 order: 80
 install: true
 tags: [free, ko]

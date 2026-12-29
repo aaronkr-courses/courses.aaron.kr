@@ -1,6 +1,6 @@
 ---
 name: MiriCanvas (미리캔버스)
-url: "https://www.miricanvas.com/ko"
+link: "https://www.miricanvas.com/ko"
 order: 20
 tags: [freemium, ko]
 en: A Korean design tool with many templates and Korean fonts.

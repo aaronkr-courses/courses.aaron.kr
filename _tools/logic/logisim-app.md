@@ -1,6 +1,6 @@
 ---
 name: Logisim.app
-url: "https://logisim.app/"
+link: "https://logisim.app/"
 order: 5
 tags: [free]
 fits: Digital Engineering, Computer Architecture

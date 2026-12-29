@@ -1,6 +1,6 @@
 ---
 name: Automate the Boring Stuff with Python
-url: "https://automatetheboringstuff.com/"
+link: "https://automatetheboringstuff.com/"
 order: 70
 tags: [free]
 fits: Python

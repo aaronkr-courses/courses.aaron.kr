@@ -1,6 +1,6 @@
 ---
 name: KLIFE 삶의질정보학회
-url: "http://www.klife.re.kr/"
+link: "http://www.klife.re.kr/"
 order: 50
 tags: [ko]
 en: Korean society on information technology for quality of life; welcoming to student and interdisciplinary papers.

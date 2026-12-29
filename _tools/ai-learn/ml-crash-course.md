@@ -1,6 +1,6 @@
 ---
 name: Google ML Crash Course
-url: "https://developers.google.com/machine-learning/crash-course"
+link: "https://developers.google.com/machine-learning/crash-course"
 order: 50
 tags: [free, ko]
 fits: AI, Data

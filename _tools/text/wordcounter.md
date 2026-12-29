@@ -1,6 +1,6 @@
 ---
 name: WordCounter
-url: "https://wordcounter.net/"
+link: "https://wordcounter.net/"
 order: 20
 tags: [free]
 en: Live word, character and sentence counts — handy for abstracts with a word limit.

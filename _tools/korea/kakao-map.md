@@ -1,6 +1,6 @@
 ---
 name: Kakao Map
-url: "https://map.kakao.com/"
+link: "https://map.kakao.com/"
 order: 60
 tags: [free, ko]
 en: The other main Korean map — real-time bus arrivals and good transit directions.

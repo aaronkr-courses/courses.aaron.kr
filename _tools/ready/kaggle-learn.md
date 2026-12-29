@@ -1,6 +1,6 @@
 ---
 name: Kaggle Learn
-url: "https://www.kaggle.com/learn"
+link: "https://www.kaggle.com/learn"
 order: 30
 tags: [free, done]
 fits: Python, AI, Data

@@ -1,6 +1,6 @@
 ---
 name: arXiv
-url: "https://arxiv.org/"
+link: "https://arxiv.org/"
 order: 70
 tags: [free]
 en: Free preprints — where most new AI and physics papers appear first.

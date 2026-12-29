@@ -1,6 +1,6 @@
 ---
 name: Digital (hneemann)
-url: "https://github.com/hneemann/Digital"
+link: "https://github.com/hneemann/Digital"
 order: 40
 install: true
 tags: [free]

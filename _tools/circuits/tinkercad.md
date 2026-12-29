@@ -1,6 +1,6 @@
 ---
 name: Tinkercad Circuits
-url: "https://www.tinkercad.com/circuits"
+link: "https://www.tinkercad.com/circuits"
 order: 40
 tags: [free, ko]
 fits: DC, AC, Arduino

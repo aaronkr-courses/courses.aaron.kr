@@ -1,6 +1,6 @@
 ---
 name: KIPEE 한국실천공학교육학회
-url: "https://kipee.or.kr/"
+link: "https://kipee.or.kr/"
 order: 20
 tags: [ko]
 en: Korean society for practical engineering education — teaching methods, project-based learning, curriculum.

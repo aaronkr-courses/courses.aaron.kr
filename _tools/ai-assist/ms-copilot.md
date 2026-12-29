@@ -1,6 +1,6 @@
 ---
 name: Microsoft Copilot
-url: "https://copilot.microsoft.com/"
+link: "https://copilot.microsoft.com/"
 order: 77
 tags: [freemium, ko]
 en: "Microsoft's assistant, free with a Microsoft account; school Microsoft 365 accounts may include Copilot in Word, PowerPoint and Excel."

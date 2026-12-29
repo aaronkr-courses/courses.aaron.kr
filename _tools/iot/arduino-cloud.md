@@ -1,6 +1,6 @@
 ---
 name: Arduino Cloud
-url: "https://app.arduino.cc/"
+link: "https://app.arduino.cc/"
 order: 30
 tags: [freemium]
 fits: Arduino, IoT

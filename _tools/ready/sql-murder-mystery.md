@@ -1,6 +1,6 @@
 ---
 name: SQL Murder Mystery
-url: "https://mystery.knightlab.com/"
+link: "https://mystery.knightlab.com/"
 order: 110
 tags: [free, done]
 fits: Database

@@ -1,6 +1,6 @@
 ---
 name: Gamma
-url: "https://gamma.app/"
+link: "https://gamma.app/"
 order: 30
 tags: [freemium, ko]
 en: Generates a first draft of a slide deck from an outline — always edit what it makes.

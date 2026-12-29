@@ -1,6 +1,6 @@
 ---
 name: Edge Impulse
-url: "https://edgeimpulse.com/"
+link: "https://edgeimpulse.com/"
 order: 70
 tags: [freemium]
 fits: Embedded AI, IoT

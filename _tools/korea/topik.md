@@ -1,6 +1,6 @@
 ---
 name: TOPIK
-url: "https://www.topik.go.kr/"
+link: "https://www.topik.go.kr/"
 order: 100
 tags: [ko]
 en: Test of Proficiency in Korean — dates, registration, past papers. Many scholarships and jobs ask for a TOPIK level.

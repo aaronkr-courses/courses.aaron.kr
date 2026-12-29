@@ -1,6 +1,6 @@
 ---
 name: Canva
-url: "https://www.canva.com/"
+link: "https://www.canva.com/"
 order: 10
 tags: [freemium, ko]
 en: Templates for slides, posters and infographics — free Canva for Education for teachers and students.

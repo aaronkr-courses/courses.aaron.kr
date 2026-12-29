@@ -1,6 +1,6 @@
 ---
 name: Zotero
-url: "https://www.zotero.org/"
+link: "https://www.zotero.org/"
 order: 100
 install: true
 tags: [free, ko]

@@ -1,6 +1,6 @@
 ---
 name: Google Scholar
-url: "https://scholar.google.com/"
+link: "https://scholar.google.com/"
 order: 50
 tags: [free, ko]
 en: Search papers, see who cites them, and copy citations in APA/IEEE format.

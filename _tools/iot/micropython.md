@@ -1,6 +1,6 @@
 ---
 name: MicroPython
-url: "https://micropython.org/"
+link: "https://micropython.org/"
 order: 60
 tags: [free]
 fits: IoT

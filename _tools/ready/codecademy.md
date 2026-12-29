@@ -1,6 +1,6 @@
 ---
 name: Codecademy
-url: "https://www.codecademy.com/"
+link: "https://www.codecademy.com/"
 order: 50
 tags: [freemium, done]
 fits: Python, Web, Git

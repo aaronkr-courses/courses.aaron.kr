@@ -1,6 +1,6 @@
 ---
 name: LogiSim Evolution
-url: "https://github.com/logisim-evolution/logisim-evolution"
+link: "https://github.com/logisim-evolution/logisim-evolution"
 order: 10
 install: true
 tags: [free]

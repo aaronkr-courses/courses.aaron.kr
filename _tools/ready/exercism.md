@@ -1,6 +1,6 @@
 ---
 name: Exercism
-url: "https://exercism.org/tracks/python"
+link: "https://exercism.org/tracks/python"
 order: 60
 tags: [free, done]
 fits: Python, C++, Java

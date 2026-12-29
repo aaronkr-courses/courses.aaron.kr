@@ -44,7 +44,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     tmp = tempfile.mkdtemp()
     for t in load_tools():
-        tid, url = t["id"], t["url"]
+        tid, url = t["id"], t.get("link") or t.get("url")
         if t.get("shot") is False or (only and tid not in only):
             continue
         dest = os.path.join(OUT, f"{tid}.jpg")

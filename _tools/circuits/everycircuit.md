@@ -1,6 +1,6 @@
 ---
 name: EveryCircuit
-url: "https://everycircuit.com/"
+link: "https://everycircuit.com/"
 order: 20
 tags: [freemium]
 fits: DC, AC, Electronics

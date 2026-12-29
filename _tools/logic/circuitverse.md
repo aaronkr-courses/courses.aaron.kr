@@ -1,6 +1,6 @@
 ---
 name: CircuitVerse
-url: "https://circuitverse.org/simulator"
+link: "https://circuitverse.org/simulator"
 order: 20
 tags: [free]
 fits: Digital Engineering, Computer Architecture

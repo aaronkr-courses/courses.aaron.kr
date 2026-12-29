@@ -1,6 +1,6 @@
 ---
 name: Dive into Deep Learning
-url: "https://d2l.ai/"
+link: "https://d2l.ai/"
 order: 90
 tags: [free, ko]
 fits: AI

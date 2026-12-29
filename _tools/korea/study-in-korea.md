@@ -1,6 +1,6 @@
 ---
 name: Study in Korea
-url: "https://www.studyinkorea.go.kr/"
+link: "https://www.studyinkorea.go.kr/"
 order: 90
 tags: [free, ko]
 en: "The government site for international students: scholarships (GKS), university info, visa and life guides."

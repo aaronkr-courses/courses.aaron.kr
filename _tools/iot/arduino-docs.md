@@ -1,6 +1,6 @@
 ---
 name: Arduino Docs
-url: "https://docs.arduino.cc/"
+link: "https://docs.arduino.cc/"
 order: 10
 tags: [free]
 fits: Arduino

@@ -507,6 +507,14 @@ a.related-card {
 }
 .tools-dock.is-open .tools-dock-tab span { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .tools-dock, .tools-dock-tab span { transition: none !important; } }
+.tools-top {
+  position: fixed; right: max(16px, calc((100vw - 1200px) / 2)); bottom: 24px; z-index: 45;
+  width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 1.15rem; line-height: 1;
+  color: var(--sub); background: var(--surface); border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(0,0,0,.3);
+  opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s, transform .25s, visibility 0s .25s;
+  &.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .25s; }
+  &:hover, &:focus-visible { color: var(--accent); border-color: var(--accent); }
+}
 .tools-legend { font-size: .78rem; color: var(--muted); margin: 0 0 34px; line-height: 2; }
 
 // Sections + cards (thumbnail on top). One row of 3 per category until "View all".

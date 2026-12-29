@@ -1,6 +1,6 @@
 ---
 name: Attendance Check-in
-url: "/attend/"
+link: "/attend/"
 order: 10
 tags: [mine]
 en: Check in to class with the code shown on the screen.

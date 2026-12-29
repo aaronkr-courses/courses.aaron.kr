@@ -1,6 +1,6 @@
 ---
 name: Multisim Live
-url: "https://www.multisim.com/"
+link: "https://www.multisim.com/"
 order: 60
 tags: [freemium]
 fits: AC, Electronics

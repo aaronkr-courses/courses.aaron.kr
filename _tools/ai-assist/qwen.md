@@ -1,6 +1,6 @@
 ---
 name: Qwen Chat
-url: "https://chat.qwen.ai/"
+link: "https://chat.qwen.ai/"
 order: 79
 tags: [free, ko]
 en: "Alibaba's free assistant built on the open Qwen models, which many open-source AI projects (and our labs) build on."

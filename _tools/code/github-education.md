@@ -1,6 +1,6 @@
 ---
 name: GitHub Student Developer Pack
-url: "https://education.github.com/pack"
+link: "https://education.github.com/pack"
 order: 60
 tags: [free]
 fits: All programming classes

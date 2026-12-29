@@ -1,6 +1,6 @@
 ---
 name: Connected Papers
-url: "https://www.connectedpapers.com/"
+link: "https://www.connectedpapers.com/"
 order: 80
 tags: [freemium]
 en: "Start from one paper and see a graph of related work — a fast way to find a topic's key papers."

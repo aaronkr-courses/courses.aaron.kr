@@ -1,6 +1,6 @@
 ---
 name: Conference Paper Templates
-url: "https://drive.google.com/drive/folders/1XRI8KHzocVz4gamFO_V0qjqBXhmhyljl?usp=sharing"
+link: "https://drive.google.com/drive/folders/1XRI8KHzocVz4gamFO_V0qjqBXhmhyljl?usp=sharing"
 order: 10
 tags: [free, mine]
 en: My template files for student conference papers and presentations.

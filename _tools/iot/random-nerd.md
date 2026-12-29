@@ -1,6 +1,6 @@
 ---
 name: Random Nerd Tutorials
-url: "https://randomnerdtutorials.com/"
+link: "https://randomnerdtutorials.com/"
 order: 50
 tags: [free]
 fits: IoT, ESP32

@@ -1,6 +1,6 @@
 ---
 name: Learn Git Branching
-url: "https://learngitbranching.js.org/"
+link: "https://learngitbranching.js.org/"
 order: 10
 tags: [free, done, ko]
 fits: Any class using Git/GitHub

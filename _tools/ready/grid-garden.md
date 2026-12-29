@@ -1,6 +1,6 @@
 ---
 name: Grid Garden
-url: "https://cssgridgarden.com/"
+link: "https://cssgridgarden.com/"
 order: 80
 tags: [free, done, ko]
 fits: Web

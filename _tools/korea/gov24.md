@@ -1,6 +1,6 @@
 ---
 name: Gov24 정부24
-url: "https://www.gov.kr/"
+link: "https://www.gov.kr/"
 order: 80
 tags: [free, ko]
 en: Government services and certificates online — e.g. the residence certificate (외국인등록사실증명) banks and schools ask for.

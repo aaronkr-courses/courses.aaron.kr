@@ -1,6 +1,6 @@
 ---
 name: AAAI
-url: "https://aaai.org/"
+link: "https://aaai.org/"
 order: 60
 tags: []
 en: Association for the Advancement of Artificial Intelligence — runs the AAAI conference, one of the top AI venues; discounted student membership.

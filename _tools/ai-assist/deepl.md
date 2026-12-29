@@ -1,6 +1,6 @@
 ---
 name: "DeepL & Papago"
-url: "https://www.deepl.com/translator"
+link: "https://www.deepl.com/translator"
 order: 90
 tags: [freemium, ko]
 en: High-quality translators — DeepL for English and European languages, Papago (papago.naver.com) for Korean.

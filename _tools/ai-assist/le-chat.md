@@ -1,6 +1,6 @@
 ---
 name: Le Chat (Mistral)
-url: "https://chat.mistral.ai/"
+link: "https://chat.mistral.ai/"
 order: 80
 tags: [freemium]
 en: Fast assistant from Mistral, the European open-weight model company.

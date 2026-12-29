@@ -1,6 +1,6 @@
 ---
 name: Semantic Scholar
-url: "https://www.semanticscholar.org/"
+link: "https://www.semanticscholar.org/"
 order: 60
 tags: [free]
 en: AI-powered paper search with one-line summaries and the most influential citations.

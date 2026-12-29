@@ -1,6 +1,6 @@
 ---
 name: Mermaid Live Editor
-url: "https://mermaid.live/"
+link: "https://mermaid.live/"
 order: 60
 tags: [free]
 en: Turn a few lines of text into flowcharts, sequence diagrams and Gantt charts.

@@ -1,6 +1,6 @@
 ---
 name: Ideogram
-url: "https://ideogram.ai/"
+link: "https://ideogram.ai/"
 order: 50
 tags: [freemium]
 en: AI image generator that is good at putting readable text into images — posters, title cards, logos.

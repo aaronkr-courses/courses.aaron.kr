@@ -1,6 +1,6 @@
 ---
 name: All About Circuits Textbook
-url: "https://www.allaboutcircuits.com/textbook/"
+link: "https://www.allaboutcircuits.com/textbook/"
 order: 20
 tags: [free]
 fits: DC, AC, Digital

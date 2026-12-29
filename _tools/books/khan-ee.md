@@ -1,6 +1,6 @@
 ---
 name: Khan Academy — Electrical Engineering
-url: "https://www.khanacademy.org/science/electrical-engineering"
+link: "https://www.khanacademy.org/science/electrical-engineering"
 order: 40
 tags: [free, done, ko]
 fits: DC, AC

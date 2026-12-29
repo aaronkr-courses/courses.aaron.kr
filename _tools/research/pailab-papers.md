@@ -1,6 +1,6 @@
 ---
 name: PAI Lab — Papers, Conferences, Journals
-url: "https://www.pailab.io/pages/papers"
+link: "https://www.pailab.io/pages/papers"
 order: 20
 tags: [free, mine]
 en: My guides to writing a research paper, presenting at a conference and publishing in a journal.

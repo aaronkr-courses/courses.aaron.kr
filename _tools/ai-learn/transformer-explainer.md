@@ -1,6 +1,6 @@
 ---
 name: Transformer Explainer
-url: "https://poloclub.github.io/transformer-explainer/"
+link: "https://poloclub.github.io/transformer-explainer/"
 order: 40
 tags: [free]
 fits: AI (Transformers, LLMs)

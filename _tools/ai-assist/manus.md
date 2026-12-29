@@ -1,6 +1,6 @@
 ---
 name: Manus
-url: "https://manus.im/"
+link: "https://manus.im/"
 order: 76
 tags: [freemium]
 en: An AI agent that carries out a multi-step task on its own — research, slides, web pages, images — and hands back finished files.

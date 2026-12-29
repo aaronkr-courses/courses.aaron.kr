@@ -1,6 +1,6 @@
 ---
 name: SRT
-url: "https://etk.srail.kr/"
+link: "https://etk.srail.kr/"
 order: 120
 tags: [ko]
 en: The other high-speed train (from Suseo in southeast Seoul); often cheaper than KTX on its routes.

@@ -1,6 +1,6 @@
 ---
 name: CircuitBread Textbooks
-url: "https://www.circuitbread.com/textbooks"
+link: "https://www.circuitbread.com/textbooks"
 order: 10
 tags: [free]
 fits: DC, AC, Semiconductors, Digital

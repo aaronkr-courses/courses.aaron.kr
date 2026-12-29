@@ -1,6 +1,6 @@
 ---
 name: Colab — Overview of Features
-url: "https://colab.research.google.com/notebooks/basic_features_overview.ipynb"
+link: "https://colab.research.google.com/notebooks/basic_features_overview.ipynb"
 order: 20
 tags: [free]
 fits: First week of any Python class

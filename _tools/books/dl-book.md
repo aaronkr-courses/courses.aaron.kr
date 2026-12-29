@@ -1,6 +1,6 @@
 ---
 name: Deep Learning (Goodfellow et al.)
-url: "https://www.deeplearningbook.org/"
+link: "https://www.deeplearningbook.org/"
 order: 100
 tags: [free]
 fits: AI (advanced)

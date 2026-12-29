@@ -1,6 +1,6 @@
 ---
 name: Perplexity
-url: "https://www.perplexity.ai/"
+link: "https://www.perplexity.ai/"
 order: 40
 tags: [freemium, ko]
 en: An answer engine that searches the web and cites every source.

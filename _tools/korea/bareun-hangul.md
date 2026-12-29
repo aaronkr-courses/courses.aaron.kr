@@ -1,6 +1,6 @@
 ---
 name: 바른한글 (맞춤법 검사기)
-url: "https://nara-speller.co.kr/speller/"
+link: "https://nara-speller.co.kr/speller/"
 order: 40
 tags: [free, ko]
 en: Korean spelling and grammar checker (formerly the Pusan National University checker) — run Korean reports through it before submitting.

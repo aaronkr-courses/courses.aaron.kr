@@ -1,6 +1,6 @@
 ---
 name: ainedu.org
-url: "https://ainedu.org/"
+link: "https://ainedu.org/"
 order: 50
 tags: [mine, soon]
 en: Free tools and plain guidance for teachers and students who want AI to support learning, not replace it.

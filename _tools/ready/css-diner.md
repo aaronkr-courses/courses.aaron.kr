@@ -1,6 +1,6 @@
 ---
 name: CSS Diner
-url: "https://flukeout.github.io/"
+link: "https://flukeout.github.io/"
 order: 90
 tags: [free, done]
 fits: Web
