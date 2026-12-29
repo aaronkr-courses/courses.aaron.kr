@@ -476,11 +476,12 @@ a.related-card {
 // ── /tools/ + /tools/linebreaks/ + My methods (_layouts/method.html) ──
 .tools-empty { color: var(--muted); font-style: italic; padding: 8px 0 24px; }
 
-// Category jump bar (sticky under the nav) + legend
+// Category chips: in the page header (.tools-jump), and a fixed dock under the nav that
+// appears once those scroll away — folded up to a ▾ tab; click to slide it down, it folds
+// itself back after 2.5 s unless the pointer/focus is on it (JS in _pages/tools.md).
 .tools-jump {
-  position: sticky; top: 60px; z-index: 20;
   display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 0;
-  background: var(--bg); border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  border-bottom: 1px solid var(--border); margin-bottom: 14px;
   a {
     font-size: .76rem; padding: 5px 11px; border-radius: 999px; text-decoration: none; white-space: nowrap;
     border: 1px solid var(--border); color: var(--sub); background: var(--surface);
@@ -488,13 +489,37 @@ a.related-card {
     &:hover { border-color: var(--accent); color: var(--text); }
   }
 }
+.tools-dock {
+  position: fixed; left: 0; right: 0; top: $nav-height; z-index: 40;
+  background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: 0 10px 24px rgba(0,0,0,.25);
+  transform: translateY(-100%); transition: transform .35s ease, visibility 0s .35s; visibility: hidden;
+  .tools-jump { border: 0; margin: 0; padding: 12px 0; }
+  &.is-active { visibility: visible; transition: transform .35s ease; }
+  &.is-open { transform: translateY(0); }
+}
+.tools-dock-tab {
+  position: absolute; right: max(16px, calc((100vw - 1200px) / 2)); top: 100%;
+  width: 40px; height: 26px; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 10px 10px;
+  background: var(--bg); color: var(--sub); cursor: pointer; font-size: .9rem; line-height: 1;
+  box-shadow: 0 6px 14px rgba(0,0,0,.2);
+  span { display: inline-block; transition: transform .3s; }
+  &:hover, &:focus-visible { color: var(--accent); }
+}
+.tools-dock.is-open .tools-dock-tab span { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .tools-dock, .tools-dock-tab span { transition: none !important; } }
 .tools-legend { font-size: .78rem; color: var(--muted); margin: 0 0 34px; line-height: 2; }
 
-// Sections + cards (thumbnail on top)
-.tools-section { margin-bottom: 46px; scroll-margin-top: 130px; }
+// Sections + cards (thumbnail on top). One row of 3 per category until "View all".
+.tools-section { margin-bottom: 46px; scroll-margin-top: $nav-height + 40px; }
 .tools-intro { color: var(--sub); font-size: .9rem; max-width: 760px; margin: -4px 0 18px; }
 .tools-note { margin: 14px 0 0; font-size: .85rem; a { color: var(--accent); } }
-.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tools-section.is-collapsed .tool-card.is-extra { display: none; }
+.tools-more {
+  display: block; margin: 14px auto 0; padding: 7px 18px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: .8rem; color: var(--sub); background: var(--surface); border: 1px solid var(--border);
+  &:hover { border-color: var(--accent); color: var(--text); }
+}
 a.tool-card {
   display: flex; flex-direction: column; text-decoration: none; color: inherit; overflow: hidden;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -512,6 +537,7 @@ a.tool-card:hover .tool-shot img { transform: scale(1.03); }
 .tool-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
 .tool-name { font-weight: 700; font-size: .95rem; color: var(--text); }
 .tool-ext { color: var(--muted); font-weight: 400; font-size: .8em; }
+.tool-dl { color: var(--accent2); font-size: .85em; }
 .tool-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .tool-tag {
   font-family: 'IBM Plex Mono', monospace; font-size: .62rem; padding: 2px 7px; border-radius: 999px;
@@ -521,16 +547,14 @@ a.tool-card:hover .tool-shot img { transform: scale(1.03); }
   &.t-ko   { color: var(--accent2); border-color: var(--accent2); }
   &.t-mine { color: var(--warn); border-color: var(--warn); }
   &.t-warn { color: var(--error); border-color: var(--error); }
+  &.t-dl   { color: var(--sub); border-style: dashed; }
 }
 .tool-desc { font-size: .82rem; color: var(--sub); line-height: 1.5; }
 .tool-use { font-size: .78rem; color: var(--text); line-height: 1.5; padding: 6px 8px; border-radius: 6px; background: var(--tag-bg);
   strong { color: var(--accent); } }
 .tool-for { font-family: 'IBM Plex Mono', monospace; font-size: .66rem; color: var(--muted); margin-top: auto; padding-top: 4px; }
-@media (max-width: 700px) {
-  .tools-jump { position: static; }
-  .tools-grid { grid-template-columns: 1fr 1fr; }
-  .tool-desc { font-size: .78rem; }
-}
+@media (max-width: 900px) { .tools-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .tool-desc { font-size: .78rem; } }
 @media (max-width: 440px) { .tools-grid { grid-template-columns: 1fr; } }
 .page-header .eyebrow a { color: inherit; text-decoration: none; }
 .page-header .eyebrow a:hover { text-decoration: underline; }

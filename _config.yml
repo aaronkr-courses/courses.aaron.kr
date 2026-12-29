@@ -71,6 +71,9 @@ collections:
   methods:
     output: true
     permalink: /tools/methods/:name/
+  # /tools/ directory — one file per tool in _tools/<category>/<id>.md (no pages of their own)
+  tools:
+    output: false
 
 # ─────────────────────────────────────────
 # Archive pages (_includes/archive_page.html)

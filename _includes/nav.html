@@ -30,7 +30,7 @@
             <ul class="nav-dropdown{% if item.columns %} dd-cols{% endif %}">
               {%- if item.tools_menu -%}
                 {%- comment -%}Tools: one link per category in _data/tools.yml → /tools/#id{%- endcomment -%}
-                {%- for _tc in site.data.tools -%}
+                {%- for _tc in site.data.tool_categories -%}
                 <li><a href="{{ '/tools/' | relative_url }}#{{ _tc.id }}"><span class="dd-ico" aria-hidden="true">{{ _tc.icon }}</span><span class="lang-en">{{ _tc.en }}</span><span class="lang-ko">{{ _tc.ko }}</span></a></li>
                 {%- endfor -%}
                 <li class="dd-divider"></li>
@@ -92,7 +92,7 @@
         </button>
         <div class="mobile-sub" id="m-{{ _mob_id }}-sub">
           {%- if item.tools_menu -%}
-            {%- for _tc in site.data.tools -%}
+            {%- for _tc in site.data.tool_categories -%}
             <a href="{{ '/tools/' | relative_url }}#{{ _tc.id }}"><span class="dd-ico" aria-hidden="true">{{ _tc.icon }}</span> <span class="lang-en">{{ _tc.en }}</span><span class="lang-ko">{{ _tc.ko }}</span></a>
             {%- endfor -%}
             <div class="dd-divider"></div>

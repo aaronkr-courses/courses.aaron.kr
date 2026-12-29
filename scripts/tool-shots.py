@@ -1,4 +1,4 @@
-"""Screenshot every tool in _data/tools.yml for the /tools/ page.
+"""Screenshot every tool in _tools/<category>/<id>.md for the /tools/ page.
 
 Usage (from the repo root):
     python scripts/tool-shots.py            # only tools without a screenshot yet
@@ -22,11 +22,11 @@ BROWSERS = [
 ]
 
 def load_tools():
-    rb = "require 'yaml'; require 'json'; puts JSON.generate(YAML.load_file(ARGV[0]))"
-    raw = subprocess.check_output(["ruby", "-e", rb, os.path.join(ROOT, "_data", "tools.yml")])
-    for cat in json.loads(raw):
-        for t in cat.get("tools", []):
-            yield t
+    """Yield {id, url, shot} for every _tools/<category>/<id>.md (front matter read with Ruby's YAML)."""
+    rb = ("require 'yaml'; require 'json'; puts JSON.generate(Dir[File.join(ARGV[0], '_tools', '*', '*.md')].sort.map { |f| "
+          "(YAML.safe_load(File.read(f, encoding: 'utf-8')[/\\A---\\s*\\n(.*?)\\n---/m, 1]) || {}).merge('id' => File.basename(f, '.md')) })")
+    for t in json.loads(subprocess.check_output(["ruby", "-e", rb, ROOT.replace(os.sep, "/")])):
+        yield t
 
 def shoot(browser, url, png):
     subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars",

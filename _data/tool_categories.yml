@@ -1,0 +1,100 @@
+# _data/tool_categories.yml — the /tools/ categories, in page order (also the nav "Tools" menu).
+# Each category's tools are the files in _tools/<id>/ (one file per tool). See _tools/_README.md.
+
+- id: ready
+  icon: "🏁"
+  en: Get Up to Speed
+  ko: 준비 운동
+  intro_en: "Interactive tutorials that give you tasks and check your answers. Finish one, screenshot the completion screen or certificate, and upload it when a class asks you to prove you're \"ready.\""
+  intro_ko: "과제를 주고 정답을 확인해 주는 인터랙티브 튜토리얼입니다. 끝까지 마친 뒤 완료 화면(또는 수료증)을 캡처해 제출하세요."
+
+- id: code
+  icon: "💻"
+  en: "Code & Notebooks"
+  ko: 코딩과 노트북
+  intro_en: "Where we write and run code. Colab is the default for Python and AI classes — nothing to install."
+  intro_ko: "코드를 작성하고 실행하는 곳입니다. Python·AI 수업은 설치가 필요 없는 Colab을 기본으로 씁니다."
+
+- id: circuits
+  icon: "⚡"
+  en: "Circuits & Electronics"
+  ko: 회로와 전자
+  intro_en: "Simulators for when there's no lab or kit. Falstad and PhET animate the current, which makes the ideas behind the math visible — try them before solving the textbook problems."
+  intro_ko: "실험실이나 키트가 없을 때 쓰는 시뮬레이터입니다. Falstad와 PhET은 전류의 흐름을 움직임으로 보여 주어 수식 뒤의 개념을 눈으로 볼 수 있게 해 줍니다."
+
+- id: logic
+  icon: "🔣"
+  en: "Logic & Computer Architecture"
+  ko: 논리 회로와 컴퓨터 구조
+  intro_en: "Build gates, adders, flip-flops — and eventually a whole CPU — from the bottom up."
+  intro_ko: "게이트, 가산기, 플립플롭에서 시작해 CPU 전체까지 아래에서부터 만들어 봅니다."
+
+- id: iot
+  icon: "🤖"
+  en: "Arduino, IoT & Embedded AI"
+  ko: 아두이노, IoT, 임베디드 AI
+  intro_en: "Documentation and project guides for the Arduino and ESP32 kits we use in class."
+  intro_ko: "수업에서 쓰는 Arduino·ESP32 키트의 문서와 프로젝트 안내입니다."
+
+- id: ai-learn
+  icon: "🧠"
+  en: Learn AI Visually
+  ko: 눈으로 배우는 AI
+  intro_en: "Interactive explainers that let you see what a model is doing — no code needed."
+  intro_ko: "모델이 무엇을 하는지 직접 볼 수 있는 인터랙티브 설명 도구입니다. 코딩이 필요 없습니다."
+
+- id: ai-assist
+  icon: "✨"
+  en: AI Assistants — Recommended Uses
+  ko: AI 도우미 — 추천 활용법
+  intro_en: "Which assistant to reach for, and for what. Use them to learn, not to skip learning — read the AI Tool Use policy for what's allowed in each class."
+  intro_ko: "어떤 도우미를 어디에 쓰면 좋은지 정리했습니다. 배우는 일을 건너뛰는 데가 아니라 배우는 데 쓰세요 — 수업별 허용 범위는 AI 사용 정책을 확인하세요."
+
+- id: research
+  icon: "🔬"
+  en: "Research & Papers"
+  ko: 연구와 논문
+  intro_en: "For research classes, conference papers and theses — find papers, manage citations, write, and present."
+  intro_ko: "연구 수업, 학회 논문, 학위논문을 위한 도구 — 논문 찾기, 인용 관리, 작성, 발표."
+
+- id: societies
+  icon: "🏛️"
+  en: "Societies & Conferences"
+  ko: 학회
+  intro_en: "Academic societies (학회) I belong to and have presented at, plus the big international ones. Korean societies hold summer and winter conferences where students can present a short paper — a great first research experience. Ask me if you want to submit."
+  intro_ko: "제가 활동하고 발표해 온 학회와 주요 국제 학회입니다. 국내 학회는 하계·동계 학술대회에서 학생도 짧은 논문을 발표할 수 있어 첫 연구 경험으로 좋습니다. 투고하고 싶다면 상담하세요."
+
+- id: text
+  icon: "📝"
+  en: "Text & Everyday Utilities"
+  ko: 텍스트와 생활 도구
+  intro_en: "Small tools I use every day for writing, checking and comparing text."
+  intro_ko: "글을 쓰고, 확인하고, 비교할 때 매일 쓰는 작은 도구들입니다."
+
+- id: slides
+  icon: "🎨"
+  en: "Slides & Design"
+  ko: 슬라이드와 디자인
+  intro_en: "For presentations, posters and project reports."
+  intro_ko: "발표, 포스터, 프로젝트 보고서를 위한 도구입니다."
+
+- id: books
+  icon: "📚"
+  en: "Free Textbooks & Courses"
+  ko: 무료 교재와 강좌
+  intro_en: "Complete, free textbooks — many cover what my circuits, AI and programming courses teach, so you never have to buy a book to keep up."
+  intro_ko: "무료로 읽을 수 있는 완전한 교재들입니다. 회로·AI·프로그래밍 수업 내용을 상당 부분 다루므로, 책을 사지 않아도 따라올 수 있습니다."
+
+- id: korea
+  icon: "🧳"
+  en: Life in Korea
+  ko: 한국 생활
+  intro_en: "For international students: everyday tools for documents, translation, maps, trains, visas and Korean."
+  intro_ko: "유학생을 위한 생활 도구: 문서, 번역, 지도, 기차, 비자, 한국어."
+
+- id: class
+  icon: "🏫"
+  en: My Class Tools
+  ko: 수업 도구
+  intro_en: "Apps and pages I built for my own classes."
+  intro_ko: "제 수업을 위해 직접 만든 앱과 페이지입니다."
