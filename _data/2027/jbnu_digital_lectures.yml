@@ -205,6 +205,7 @@
 
 - date: 5/31
   week: 14
+  exam: false
   title: >
     <strong>Final Project Demo Day</strong>
     <small class="sched-alt">기말 프로젝트 발표</small>
