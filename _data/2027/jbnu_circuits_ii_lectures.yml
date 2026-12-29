@@ -1,0 +1,201 @@
+# _data/2027/jbnu_circuits_ii_lectures.yml
+# 전북대학교 프로그램 기반 회로 이론 II (AC) — 2027년 1학기
+# Copied from _data/2026/jbnu_circuits_ii_lectures.yml (2026-2), same slides.
+# Replaces Convergence Power Electronics (0000131120) for 2027-1.
+# Day not yet assigned: dates assume TUESDAYS (as in 2026-2), 3/2–6/15.
+# There are no Tuesday holidays in spring 2027. Shift every date if the timetable says otherwise.
+# 2026-2 Classroom / Forms links were dropped. The `_`-prefixed Arduino project ideas are kept (hidden).
+#
+# slides2 / slides2_title = matching chapter of the supplementary text,
+# The Secret Life of Circuits (Zalewski, No Starch 2026); links to the book page until there are slides.
+# Weeks 2–3 already use slides2, so the chapter goes in `readings` there.
+
+- date: 3/2
+  week: 1
+  title: >
+    <strong>Introduction</strong>
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1uax1Gg_SwhISKl637FFrNWMGQGhQGlGX5T6Ks27pG0M/edit?usp=sharing"
+  slides2:
+  img: 2025/jbnu-circuits-ii/1-intro.jpg
+  logistics:
+
+- date: 3/9
+  week: 2
+  title: >
+    Chp 9. Sinusoids and Phasors I
+  supp:
+  readings: "Secret Life of Circuits Ch. 4: Signals That Change Over Time (frequency, amplitude, RMS, sine waves)"
+  hw:
+  slides: "https://docs.google.com/presentation/d/1HVV1afL8p5Gd28sLagNwib-bDQYRYPz4dw5v9YEt-3U/edit?usp=sharing"
+  slides2: "https://docs.google.com/presentation/d/1Gys3z-lZiNholhtD5ubriQUBpfVvEi5EtoHDv7cTUXk/edit?usp=sharing"
+  img: 2025/jbnu-circuits-ii/2-sinusoids.jpg
+  logistics:
+
+- date: 3/16
+  week: 3
+  title: >
+    Chp 9. Sinusoids and Phasors II
+  supp:
+  readings: "Secret Life of Circuits Ch. 5: Ideal Inductors and Capacitors (reactance, impedance)"
+  hw:
+  slides: "https://docs.google.com/presentation/d/19LFPCXflIs4DN3cG2-610VEE7fj6XNYWBKTZEsP-bHU/edit?usp=sharing"
+  slides2: "https://colab.research.google.com/drive/1w0vlz9vLKLxcGopV1l_l9gsojaomNyQ7?usp=sharing"
+  slides2_title: "Colab: Sinusoid and Phasor Analysis"
+  img2: 2025/jbnu-circuits-ii/3-sinusoids-ii.jpg
+  logistics: "Chp 9"
+
+- date: 3/23
+  week: 4
+  title: >
+    Chp 10. Sinusoidal Steady-State Analysis I
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1yTW1ImXGjBLwgpinahKU70J_1qnF17nRym67EE0cJLI/edit?usp=sharing"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 12: Kirchhoff's Laws & Complex Impedances"
+  img2: 2025/jbnu-circuits-ii/4-sinusoid-ssa.jpg
+  _logistics: >
+    <a href="https://www.khanacademy.org/join/XHUDCE3A">BONUS: Khan Academy Electrical Engineering Course</a>
+
+- date: 3/30
+  week: 5
+  title: >
+    Chp 10. Sinusoidal Steady-State Analysis II
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1yTW1ImXGjBLwgpinahKU70J_1qnF17nRym67EE0cJLI/edit?usp=drive_link"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 12: Impedance in Series, Parallel & Mixed"
+  img2: 2025/jbnu-circuits-ii/4-sinusoid-ssa.jpg
+  _logistics: >
+    <a href="https://docs.arduino.cc/hardware/uno-rev3/">Learn about your Arduino UNO</a> ·
+    <a href="https://aesk.arduino.cc/aesk/module/education/lesson/getting-started">Getting Started</a>
+
+- date: 4/6
+  week: 6
+  title: >
+    Chp 11. AC Power Analysis I
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1lEkpuQw6aPd-7C1HlNmmbWXwGpgVuDo3dnUTW8qlCTQ/edit?usp=sharing"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 3–4: Energy & Power, RMS Voltage"
+  img2: 2025/jbnu-circuits-ii/9-ac-power.jpg
+  _logistics: >
+    Arduino Safety and <a href="https://aesk.arduino.cc/aesk/module/education/lesson/getting-started">Getting Started</a> ·
+    <a href="https://aesk.arduino.cc/aesk/module/education/lesson/traffic-signals">Traffic Signals Project</a>
+
+- date: 4/13
+  week: 7
+  title: >
+    Chp 11. AC Power Analysis II
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1lEkpuQw6aPd-7C1HlNmmbWXwGpgVuDo3dnUTW8qlCTQ/edit?usp=sharing"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 7 & 13: AC Adapters, Rectification"
+  img: 2025/jbnu-circuits-ii/9-ac-power.jpg
+  _logistics: >
+    <a href="https://aesk.arduino.cc/aesk/module/education/lesson/dimmer-switch">Dimmer Switch Project</a>
+
+- date: 4/20
+  week: 8
+  title: >
+    <strong>Midterm Test</strong><br>
+    <a href="https://docs.google.com/presentation/d/11ac-rFaeBNeNNLwcXGMR8xe0ebteHAqTZe9Py_1fvTE/edit?usp=sharing">Study Guide</a>
+
+- date: 4/27
+  week: 9
+  title: >
+    Chp 12. Three-Phase Circuits I
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1amfCscQHDUMPfttznKBRFGjBtBvE02aGQtncabxm7K4/edit?usp=sharing"
+  slides2:
+  img: 2025/jbnu-circuits-ii/10-3-phase.jpg
+  logistics:
+
+- date: 5/4
+  week: 10
+  title: >
+    Chp 12. Three-Phase Circuits II
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1amfCscQHDUMPfttznKBRFGjBtBvE02aGQtncabxm7K4/edit?usp=sharing"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 9: Motors (Brushed & Brushless)"
+  img: 2025/jbnu-circuits-ii/10-3-phase.jpg
+  _logistics: >
+    <a href="https://aesk.arduino.cc/aesk/module/education/lesson/holiday-lights">Holiday Lights Project</a>
+
+- date: 5/11
+  week: 11
+  title: >
+    Chp 13. Magnetically Coupled Circuits I
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/17cjro_BUqAZCmKj93ToRS1WmwQtuc55MoIOt1aBLn70/edit?usp=sharing"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 8: Inductors, Chokes & Transformers"
+  img: 2025/jbnu-circuits-ii/12-magnetic-coupling.jpg
+  _logistics: >
+    <a href="https://aesk.arduino.cc/aesk/module/education/lesson/sports-robot">Sports Robot (Servo Motor)</a>
+
+- date: 5/18
+  week: 12
+  title: >
+    Chp 13. Magnetically Coupled Circuits II
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/17cjro_BUqAZCmKj93ToRS1WmwQtuc55MoIOt1aBLn70/edit?usp=sharing"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 9: Speakers & Relays"
+  img: 2025/jbnu-circuits-ii/12-magnetic-coupling.jpg
+  _logistics: >
+    <a href="https://aesk.arduino.cc/aesk/module/education/lesson/windshield-wipers">Windshield Wipers</a>
+
+- date: 5/25
+  week: 13
+  title: >
+    Chp 14. Frequency Response I
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1pHAgSR-2xsDewQwf6-c_c7afYWJ5Cygrg6xGnP5cCUc/edit?usp=sharing"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 12: R-C Low-Pass & High-Pass Filters"
+  img: 2025/jbnu-circuits-ii/14-freq.jpg
+  _logistics: >
+    Select one:
+    <a href="https://aesk.arduino.cc/aesk/module/education/lesson/musical-keyboard">Music Keyboard</a> ·
+    <a href="https://aesk.arduino.cc/aesk/module/education/lesson/light-wave-radar-cp">Lightwave Radar</a>
+
+- date: 6/1
+  week: 14
+  title: >
+    Chp 14. Frequency Response II
+  supp:
+  readings:
+  hw:
+  slides: "https://docs.google.com/presentation/d/1pHAgSR-2xsDewQwf6-c_c7afYWJ5Cygrg6xGnP5cCUc/edit?usp=sharing"
+  slides2: "https://nostarch.com/secret-life-of-circuits"
+  slides2_title: "Secret Life Ch. 5 & 15: L-C Resonance, Op-Amp Frequency Response"
+  img: 2025/jbnu-circuits-ii/14-freq.jpg
+  logistics:
+
+- date: 6/8
+  week: 15
+  title: >
+    <strong>Final Test</strong><br>
+    <a href="https://docs.google.com/document/d/1uYXiL6CKEvRVDEN5N_WHVI_n2ltkY-hFhlWoBg1HyJw/edit?usp=sharing">Study Guide</a>

@@ -34,7 +34,7 @@
   title: >
     <strong>Chp 1. Basic Concepts I</strong>
   supp:
-  readings: p. 1-14
+  readings: "p. 1-14 · 📕 Secret Life of Circuits Ch. 1: A Primer on Conduction · Ch. 3: Charge, Current, Voltage"
   hw:
   slides: "https://docs.google.com/presentation/d/1LLIqsFH-8qO6zdtHeP6Vue1C9fs_AmxkcKCmTJ61TUY/edit?usp=sharing"
   img: 2025/jbnu-circuits/2-basics.jpg
@@ -45,7 +45,7 @@
   title: >
     <strong>Chp 1. Basic Concepts II</strong>
   supp:
-  readings: p. 14-26
+  readings: "p. 14-26 · 📕 Secret Life of Circuits Ch. 3: Energy and Power, The Question of Signs · Ch. 7: Voltage and Current Sources"
   hw: 
   slides: "https://docs.google.com/presentation/d/12ai9_AzZy7c9PaxbaXH11upoyMPaJc2MOQ_hjNaxtv8/edit?usp=sharing"
   img: 2025/jbnu-circuits/4-basics-ii.jpg
@@ -56,7 +56,7 @@
   title: >
     <strong>Chp 2. Basic Laws</strong>
   supp:
-  readings: p. 29-78
+  readings: "p. 29-78 · 📕 Secret Life of Circuits Ch. 3: Resistance, Ohm's Law · Ch. 12: Kirchhoff's Circuit Laws"
   hw:
   slides: "https://docs.google.com/presentation/d/1F1D4gPhXG2Dx_HoFXOaHqP4UVdpWnULg9L8otjp5fW0/edit?usp=sharing"
   img: 2025/jbnu-circuits/5-basic-laws.jpg
@@ -67,7 +67,7 @@
   title: >
     <strong>Chp 2. Basic Laws II</strong>
   supp:
-  readings: p. 29-78
+  readings: "p. 29-78 · 📕 Secret Life of Circuits Ch. 12: Uses of Resistors (Voltage Dividers, Current Limiters) · Ch. 8: Resistors"
   hw:
   slides: "https://docs.google.com/presentation/d/1F1D4gPhXG2Dx_HoFXOaHqP4UVdpWnULg9L8otjp5fW0/edit?usp=sharing"
   img: 2025/jbnu-circuits/5-basic-laws.jpg
@@ -78,7 +78,7 @@
   title: >
     <strong>Chp 3. Methods of Analysis I</strong> Node Analysis
   supp:
-  readings: p. 79-124
+  readings: "p. 79-124 · 📕 Secret Life of Circuits Ch. 12: Kirchhoff's Circuit Laws (review)"
   hw:
   slides: "https://docs.google.com/presentation/d/1Q6H4PJ45v2BFa136pgPdXyQpYTX5--O1IBou_61RbrU/edit?usp=sharing"
   img: 2025/jbnu-circuits/7-methods.jpg
@@ -89,7 +89,7 @@
   title: >
     <strong>Chp 3. Methods of Analysis II</strong> Mesh Analysis
   supp:
-  readings: p. 79-124
+  readings: "p. 79-124 · 📕 Secret Life of Circuits Ch. 12: Kirchhoff's Circuit Laws (review)"
   hw: 
   slides: "https://docs.google.com/presentation/d/1x-08M3jYXoZ8TRgv-5ZGMeb5d2944PHTt4fkvxb9qJQ/edit?usp=sharing"
   img: 2025/jbnu-circuits/7-methods.jpg
@@ -106,7 +106,7 @@
   title: >
     <strong>Chp 4. Circuit Theorems I</strong>
   supp:
-  readings: p. 125-171
+  readings: "p. 125-171 · 📕 Secret Life of Circuits Ch. 7: Batteries, Current and Voltage Characteristics (a real source = ideal source + resistance)"
   hw: 
   slides: "https://docs.google.com/presentation/d/1-inXDXOmnyMGSuMCToj63lDjvydTU-5SL-rl3ClKazA/edit?usp=sharing"
   img: 2025/jbnu-circuits/11-c-theorems.jpg
@@ -117,7 +117,7 @@
   title: >
     <strong>Chp 4. Circuit Theorems II</strong>
   supp:
-  readings: p. 125-171
+  readings: "p. 125-171 · 📕 Secret Life of Circuits Ch. 3: Joule's Law (power)"
   hw: 
   slides: "https://docs.google.com/presentation/d/1-inXDXOmnyMGSuMCToj63lDjvydTU-5SL-rl3ClKazA/edit?usp=sharing"
   img: 2025/jbnu-circuits/11-c-theorems.jpg
@@ -128,7 +128,7 @@
   title: >
     <strong>Chp 5. Operational Amplifiers</strong>
   supp:
-  readings: p. 173-212
+  readings: "p. 173-212 · 📕 Secret Life of Circuits Ch. 15: Operational Amplifiers"
   hw:
   slides: "https://docs.google.com/presentation/d/1W6gFBPmHSEoJ0QRlopsB_K6YHS8qvHvvvxEdM8CwnuM/edit?usp=sharing"
   img: 2025/jbnu-circuits/12-op-amps.jpg
@@ -139,7 +139,7 @@
   title: >
     <strong>Chp 6. Capacitors & Inductors</strong>
   supp:
-  readings: p. 213-249
+  readings: "p. 213-249 · 📕 Secret Life of Circuits Ch. 5: Ideal Inductors and Capacitors · Ch. 8: Capacitors, Inductors and Chokes"
   hw:
   slides: "https://docs.google.com/presentation/d/1ThNA5y9FphWOMz9NBIrGSjqZTa06_lxkxWFwdah4JJM/edit?usp=sharing"
   img: 2025/jbnu-circuits/13-capacitors-inductors.jpg
@@ -150,7 +150,7 @@
   title: >
     <strong>Chp 7. First-Order Circuits</strong>
   supp:
-  readings: p. 251-309
+  readings: "p. 251-309 · 📕 Secret Life of Circuits Ch. 12: The Dark Art of Charging a Capacitor"
   hw: 
   slides: "https://docs.google.com/presentation/d/1amjSqpvLULjzbvBpUYQTCvOfq-aqHfLbDMDTizzjXaY/edit?usp=sharing"
   img: 2025/jbnu-circuits/14-first-order.jpg
@@ -161,7 +161,7 @@
   title: >
     <strong>Chp 8. Second-Order Circuits</strong>
   supp:
-  readings: p. 311-365
+  readings: "p. 311-365 · 📕 Secret Life of Circuits Ch. 5: L-C in Series · Ch. 15: Oscillators"
   hw:
   slides: "https://docs.google.com/presentation/d/1BvbdAqtSf0tlU_czFPCp92kK_Yw0jQ5UdICJXTKtyxU/edit?usp=sharing"
   img: 2025/jbnu-circuits/15-second-order.jpg

@@ -52,6 +52,14 @@ Supplementary:
     publisher: "No Starch Press | 2019년"
     link: "https://www.yes24.com/product/goods/70886796"
     image: books/secret-life.jpg
+
+  - text: "참고 도서"
+    author: "Michal Zalewski"
+    title: >
+      <strong>The Secret Life of Circuits</strong> (Parts IV–V)
+    publisher: "No Starch Press | 2026년 10월"
+    link: "https://nostarch.com/secret-life-of-circuits"
+    image: books/secret-life-circuits.jpg
 ---
 
 <img style="float: left; width: 150px; margin: 0 10px 10px 0;" src="/assets/img/books/comp-arch.jpg" alt="Computer Architecture Book" />
@@ -63,5 +71,7 @@ Supplementary:
 **Course Objectives:** To understand how a computer is built in layers, from switches and logic gates up through the CPU, memory, I/O and parallel hardware, and to be able to explain how software actually runs on that hardware.
 **Key Topics:** History of computing and data representation (binary, hexadecimal, floating point), digital logic and simple machines (adders, flip-flops, counters), CPU design (fetch, decode, execute), pipelining and hazards, input/output (buses, interrupts, DMA), the memory hierarchy and caches, embedded systems, CISC (x86) vs. RISC (RISC-V), and parallel (multicore, GPU) and future architectures.
 **Course Methodology and Assessment:** Lectures are paired with LogiSim circuit labs, paper-and-pencil problems (number conversion, cache hits and misses, pipeline diagrams), and short Arduino and x86/RISC-V assembly exercises. Assessment is based on weekly lab assignments plus midterm and final exams.
+
+**Related course:** [JBNU Digital Engineering 1](/courses/2027/jbnu-digital/) (2027-1) uses the same LogiSim labs for gates and adders, and continues into logic design and Physical AI labs on Arduino.
 
 ---

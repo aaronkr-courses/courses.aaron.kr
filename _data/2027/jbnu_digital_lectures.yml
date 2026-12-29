@@ -1,0 +1,222 @@
+# _data/2027/jbnu_digital_lectures.yml
+# 전북대학교 디지털공학 1 (Digital Engineering 1) — 2027년 1학기, 국제이공학부 3학년
+# Replaces Device Analysis (기기분석의 이해, 0000131119) for 2027-1.
+#
+# TOPICS follow the previous instructor's 2026-1 syllabus (Roth & Kinney 7e, Ch. 1–9, one topic a week).
+# Lecture reading is the free Lessons in Electric Circuits Vol. IV — Digital (LiEC, Kuphaldt, CC BY):
+#   https://www.allaboutcircuits.com/textbook/digital/
+#   LiEC has no Quine-McCluskey, PLDs or VHDL. Roth Ch. 6 and 9 cover those if needed.
+# Changes from 2026-1: Q-M shrinks to half a week (taught as an algorithm to code);
+#   Intro to VHDL (no FPGA boards or software) is replaced by DAC/ADC (week 12) and IMU sensor fusion (week 13).
+#
+# Each week has three kinds of exercise:
+#   readings   = LiEC chapter (+ Roth, + SLC = The Secret Life of Circuits, Zalewski 2026)
+#   logistics  = 🐍 Python / 🔌 LogiSim exercise, then 🤖 the lab
+# LABS are adapted from Embedded AI (David Such, No Starch 2026; repo code is MIT-licensed:
+#   https://github.com/Reefwing-Software/Embedded-AI).
+#   They run on the instructor's class kits (15 UNO, 15 ESP32), so students buy nothing.
+#   Every lab also runs in a browser simulator:
+#     Wokwi:     UNO / ESP32 / Pico code, logic gate parts, 74HC595, 7-segment, MPU6050, potentiometer, logic analyzer.
+#                Digital only. Wokwi does not simulate resistor networks, so it can't do the R-2R DAC.
+#     Tinkercad: resistor/analog circuits with an oscilloscope (the week-12 DAC).
+#   Book projects not used: anything that needs a Nano 33 BLE Sense, a Nicla board, the ST ISM330BX,
+#   the robot arm, or the custom PCBs (Ch. 10, 11, 13).
+#   Tiny neural nets are trained in Colab, and the weights are exported as a C array.
+#   (TensorFlow Lite Micro doesn't fit in the UNO's 2 KB of RAM; on the ESP32 it's an option.)
+#
+# 🔗 OVERLAP with CBNU Computer Architecture (_data/2027/cbnu_arch_lectures.yml, Tuesdays). Prepare once, use twice:
+#   DE wk 1 (Wed 3/3)  number systems   ↔ Arch wk 2 (3/9)  Data Representation: same slides/problems
+#   DE wk 1            install LogiSim  ↔ Arch wk 1 (3/2)  Install LogiSim
+#   DE wk 2–3          gates in LogiSim ↔ Arch wk 4 (3/23) Build logic gates in LogiSim: same lab file
+#   DE wk 5 (Mon 3/29) adders           ↔ Arch wk 5 (Tue 3/30) Build an adder and a counter in LogiSim: same lab, consecutive days
+#   DE wk 2  registers / bare-metal     ↔ Arch wk 9 (4/27) I/O and wk 11 (5/11) Embedded Architectures (memory-mapped I/O)
+#   DE wk 4  lookup table = ROM         ↔ Arch wk 10 (5/4) Memory
+#   DE wk 11 mux/decoder                ↔ Arch wk 6 (4/6) CPU design (the decoder in fetch-decode-execute)
+# 🔗 OVERLAP with JBNU Artificial Intelligence (2027-1): the week-9 perceptron/XOR notebook works for both.
+#
+# Timetable not assigned yet. Dates assume the 2026-1 slot (Mon 3–4 + Wed 3) and give the Monday of each week.
+# Mon 3/1 (삼일절) and Wed 5/5 (어린이날) are holidays.
+
+- date: 3/3
+  week: 1
+  title: >
+    <strong>Course Intro; Number Systems and Conversion</strong>
+    <small class="sched-alt">수업 소개; 수 체계와 변환</small>
+  readings: "LiEC Ch. 1: Numeration Systems · Roth Ch. 1 · Embedded AI Ch. 1"
+  hw:
+  slides:
+  img:
+  logistics: >
+    Wed only (Mon 3/1 holiday).<br>
+    🐍 Binary/hex conversion by hand, then check in Python (<code>bin()</code>, <code>hex()</code>, <code>int(x, 2)</code>)<br>
+    🔌 Install LogiSim Evolution<br>
+    🤖 Make a Wokwi account · Blink on the UNO (SLC Ch. 27)
+
+- date: 3/8
+  week: 2
+  title: >
+    Boolean Algebra I: Logic Gates and Truth Tables
+    <small class="sched-alt">부울 대수 I: 논리 게이트와 진리표</small>
+  readings: "LiEC Ch. 3: Logic Gates, Ch. 7.1–7.4 · Roth Ch. 2 · SLC Ch. 18: Logic Gates"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🐍 Write a truth-table generator for any Boolean expression<br>
+    🔌 AND/OR/NOT in LogiSim<br>
+    🤖 <strong>Lab:</strong> Bare-metal Blink (Embedded AI Ch. 2): set bits in the UNO's DDRB/PORTB registers with <code>&amp;</code>, <code>|</code>, <code>~</code> (SLC Ch. 26: Memory-Mapped Registers)
+
+- date: 3/15
+  week: 3
+  title: >
+    Boolean Algebra II: Identities and DeMorgan's Theorems
+    <small class="sched-alt">부울 대수 II: 항등식과 드모르간 정리</small>
+  readings: "LiEC Ch. 7.5–7.8 · Roth Ch. 3"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🐍 Prove identities by brute force over every input; simplify with <code>sympy</code><br>
+    🔌 Show DeMorgan equivalence in LogiSim<br>
+    🤖 <strong>Lab:</strong> Gates in code: buttons in, LEDs out. Same logic with Wokwi's gate parts · switch bounce (SLC Ch. 9)
+
+- date: 3/22
+  week: 4
+  title: >
+    Minterm and Maxterm Expansions I
+    <small class="sched-alt">최소항·최대항 전개 I</small>
+  readings: "LiEC Ch. 7.9, 8.8–8.9: Σ and Π Notation · Roth Ch. 4"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🐍 Truth table → SOP/POS with <code>sympy</code>'s <code>SOPform</code> / <code>POSform</code><br>
+    🤖 <strong>Lab:</strong> Using a Lookup Table to Monitor Battery SOC (Embedded AI Ch. 3). A lookup table is a truth table stored in memory. A potentiometer stands in for the battery (UNO or Wokwi)
+
+- date: 3/29
+  week: 5
+  title: >
+    Minterm and Maxterm Expansions II; Binary Arithmetic and Adders
+    <small class="sched-alt">최소항·최대항 전개 II; 이진 연산과 가산기</small>
+  readings: "LiEC Ch. 2: Binary Arithmetic, Ch. 9.2–9.3 · Roth Ch. 4 · SLC Ch. 19: Adders and Binary Math"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🔌 Half adder and full adder in LogiSim<br>
+    🤖 <strong>Lab:</strong> EDA for Battery SOC Prediction (Embedded AI Ch. 5, Colab)
+
+- date: 4/5
+  week: 6
+  title: >
+    Karnaugh Maps I
+    <small class="sched-alt">카르노 맵 I</small>
+  readings: "LiEC Ch. 8.1–8.7 · Roth Ch. 5"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🐍 Solve K-maps by hand, check with <code>sympy</code>'s <code>simplify_logic</code><br>
+    🤖 <strong>Project #1:</strong> Using Machine Learning to Monitor Battery SOC (Embedded AI Ch. 3). Train a small model in Colab, export it to C, run it on the UNO, and compare with the lookup table
+
+- date: 4/12
+  week: 7
+  title: >
+    Karnaugh Maps II: Don't-Cares, 5–6 Variables; Quine-McCluskey as an Algorithm
+    <small class="sched-alt">카르노 맵 II; 퀸-맥클러스키 알고리즘</small>
+  readings: "LiEC Ch. 8.10–8.11 · Roth Ch. 5–6"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🐍 Implement Quine-McCluskey in Python (or trace <code>sympy</code>'s)<br>
+    🤖 <strong>Project #1</strong> demo and report
+
+- date: 4/19
+  week: 8
+  title: >
+    <strong>Midterm Test</strong>
+    <small class="sched-alt">중간고사 (LiEC Ch. 1–3, 7–8)</small>
+
+- date: 4/26
+  week: 9
+  title: >
+    Multi-Level Gate Circuits; NAND and NOR Gates
+    <small class="sched-alt">다단 게이트 회로; NAND·NOR 게이트</small>
+  readings: "LiEC Ch. 3.9: Gate Universality · Roth Ch. 7 · SLC Ch. 18: Universal Gates · Embedded AI Ch. 4"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🔌 Convert a circuit to NAND-only in LogiSim<br>
+    🤖 <strong>Lab:</strong> A neuron is a threshold gate. Train a perceptron for AND/OR, then see why XOR needs two layers, just as it needs two levels of gates (Colab)
+
+- date: 5/3
+  week: 10
+  title: >
+    Combinational Circuit Design and Simulation
+    <small class="sched-alt">조합회로 설계와 시뮬레이션</small>
+  readings: "LiEC Ch. 9.8 · Roth Ch. 8 · Embedded AI Ch. 4"
+  hw:
+  slides:
+  img:
+  logistics: >
+    Mon only (Wed 5/5 holiday).<br>
+    🔌 Design a 7-segment decoder in LogiSim<br>
+    🤖 <strong>Project #2:</strong> A neural network on the board, adapted from "Detect Proximity Using ANNs" (Embedded AI Ch. 4). Train in Colab, export the weights as a C array, and classify kit-sensor readings on the UNO or ESP32 (or in Wokwi)
+
+- date: 5/10
+  week: 11
+  title: >
+    Decoders, Encoders, and Multiplexers
+    <small class="sched-alt">디코더, 인코더, 멀티플렉서</small>
+  readings: "LiEC Ch. 9.4–9.7 · Roth Ch. 9 · SLC Ch. 21: Data Routing"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🔌 4-to-1 mux and 2-to-4 decoder in LogiSim<br>
+    🤖 <strong>Project #2</strong> demo · <strong>Lab:</strong> 74HC595 shift register driving LEDs and a 7-segment display (kit or Wokwi; SLC Ch. 27: LED Chaser)
+
+- date: 5/17
+  week: 12
+  title: >
+    Programmable Logic (Lookup Tables, ROM); Digital to Analog and Back
+    <small class="sched-alt">프로그래머블 논리; 디지털-아날로그 변환</small>
+  readings: "LiEC Ch. 13: Digital-Analog Conversion · Roth Ch. 9 · SLC Ch. 22: Analog to Digital and Back"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🤖 <strong>Project #3:</strong> Build a Signal Generator with an R-2R resistor DAC, adapted from Embedded AI Ch. 2 (Pico → UNO). Breadboard with the kit, or build it in Tinkercad and view the wave on the oscilloscope · ADC bar meter (SLC Ch. 27)
+
+- date: 5/24
+  week: 13
+  title: >
+    Sensor Data for Physical AI: IMUs and Sensor Fusion
+    <small class="sched-alt">피지컬 AI를 위한 센서 데이터: IMU와 센서 융합</small>
+  readings: "Embedded AI Ch. 7: IMU Data Preprocessing · Ch. 8: Sensor Fusion"
+  hw:
+  slides:
+  img:
+  logistics: >
+    🤖 <strong>Lab:</strong> Estimate Orientation with a Complementary Filter (MPU6050 on the UNO/ESP32, or Wokwi's MPU6050)<br>
+    Final project proposal due (ESP32 Wi-Fi/IoT welcome)
+
+- date: 5/31
+  week: 14
+  title: >
+    <strong>Final Project Demo Day</strong>
+    <small class="sched-alt">기말 프로젝트 발표</small>
+  readings:
+  hw:
+  slides:
+  img:
+  logistics: >
+    Team demos (real kit or Wokwi/Tinkercad) + short report
+
+- date: 6/7
+  week: 15
+  title: >
+    <strong>Final Test</strong>
+    <small class="sched-alt">기말고사 (LiEC Ch. 2–3, 9, 13)</small>

@@ -10,6 +10,12 @@
 # title    = English page, Korean beneath in <small class="sched-alt">
 # title_ko = Korean page, English beneath in <small class="sched-alt">
 # logistics = lab or practice for the week
+# readings  = Fox chapter · 📕 matching chapter of The Secret Life of Circuits (Zalewski, No Starch 2026), Parts IV–V
+#
+# 🔗 OVERLAP with JBNU Digital Engineering 1 (_data/2027/jbnu_digital_lectures.yml, Mon/Wed). Prepare once, use twice:
+#   wk 1 Install LogiSim · wk 2 Data Representation ↔ DE wk 1 (Wed 3/3) number systems
+#   wk 4 gates in LogiSim ↔ DE wk 2–3 · wk 5 adder + counter in LogiSim ↔ DE wk 5 (Mon 3/29, the day before)
+#   wk 9 I/O / wk 11 embedded ↔ DE wk 2 bare-metal register blink · wk 10 memory ↔ DE wk 4 lookup table = ROM
 
 
 - date: 3/2
@@ -35,7 +41,7 @@
   title_ko: >
     <strong>데이터 표현</strong>
     <small class="sched-alt">Data Representation</small>
-  readings: Ch. 2
+  readings: "Ch. 2 · 📕 Secret Life of Circuits Ch. 19: Adders and Binary Math"
   hw:
   slides:
   img:
@@ -65,7 +71,7 @@
   title_ko: >
     <strong>스위치; 디지털 논리</strong>
     <small class="sched-alt">Switches; Digital Logic</small>
-  readings: Ch. 4–5
+  readings: "Ch. 4–5 · 📕 Secret Life of Circuits Ch. 9: Switches · Ch. 10: Transistors · Ch. 18: Logic Gates"
   hw:
   slides:
   img:
@@ -82,7 +88,7 @@
     <strong>단순 기계</strong><br>
     가산기, 플립플롭, 카운터
     <small class="sched-alt">Simple Machines: adders, flip-flops, counters</small>
-  readings: Ch. 6
+  readings: "Ch. 6 · 📕 Secret Life of Circuits Ch. 19: Half/Full Adder · Ch. 20: Memory (Latches, Flip-Flops) · Ch. 21: Counters"
   hw:
   slides:
   img:
@@ -99,7 +105,7 @@
     <strong>디지털 CPU 설계</strong><br>
     인출, 해독, 실행
     <small class="sched-alt">Digital CPU Design: fetch, decode, execute</small>
-  readings: Ch. 7
+  readings: "Ch. 7 · 📕 Secret Life of Circuits Ch. 23: Clocks in Digital Circuits · Ch. 24: A Computer at a Glance"
   hw:
   slides:
   img:
@@ -143,7 +149,7 @@
     <strong>입출력</strong><br>
     버스, 인터럽트, DMA
     <small class="sched-alt">Input/Output: buses, interrupts, DMA</small>
-  readings: Ch. 9
+  readings: "Ch. 9 · 📕 Secret Life of Circuits Ch. 26: Working with Peripherals"
   hw:
   slides:
   img:
@@ -160,7 +166,7 @@
     <strong>메모리</strong><br>
     계층 구조, 캐시
     <small class="sched-alt">Memory: hierarchy, caches</small>
-  readings: Ch. 10
+  readings: "Ch. 10 · 📕 Secret Life of Circuits Ch. 20: Memory"
   hw:
   slides:
   img:
@@ -175,7 +181,7 @@
   title_ko: >
     <strong>레트로 아키텍처</strong> (개요)<strong>; 임베디드 아키텍처</strong>
     <small class="sched-alt">Retro Architectures (overview only); Embedded Architectures</small>
-  readings: Ch. 11–12
+  readings: "Ch. 11–12 · 📕 Secret Life of Circuits Ch. 25: Exploring Microcontrollers · Ch. 27: Hello, World"
   hw:
   slides:
   img:

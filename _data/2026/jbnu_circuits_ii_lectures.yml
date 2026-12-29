@@ -35,7 +35,7 @@
   title: >
     Chp 9. Sinusoids and Phasors I
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 4: Signals That Change Over Time (frequency, amplitude, RMS, sine waves)"
   hw:
   slides: "https://docs.google.com/presentation/d/1HVV1afL8p5Gd28sLagNwib-bDQYRYPz4dw5v9YEt-3U/edit?usp=sharing"
   slides2: "https://docs.google.com/presentation/d/1Gys3z-lZiNholhtD5ubriQUBpfVvEi5EtoHDv7cTUXk/edit?usp=sharing"
@@ -47,7 +47,7 @@
   title: >
     Chp 9. Sinusoids and Phasors II
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 5: Ideal Inductors and Capacitors (reactance, impedance)"
   hw:
   slides: "https://docs.google.com/presentation/d/19LFPCXflIs4DN3cG2-610VEE7fj6XNYWBKTZEsP-bHU/edit?usp=sharing"
   slides2: "https://colab.research.google.com/drive/1w0vlz9vLKLxcGopV1l_l9gsojaomNyQ7?usp=sharing"
@@ -60,7 +60,7 @@
   title: >
     Chp 10. Sinusoidal Steady-State Analysis I
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 12: Kirchhoff's Laws, Complex Currents, Voltages, and Impedances"
   hw:
   slides: "https://docs.google.com/presentation/d/1yTW1ImXGjBLwgpinahKU70J_1qnF17nRym67EE0cJLI/edit?usp=sharing"
   slides2:
@@ -79,7 +79,7 @@
       <li><a href="https://app.arduino.cc/">Explore Arduino Cloud</a></li>
     </ul>
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 12: Impedance in Series, Parallel, and Mixed"
   _hw2: "https://forms.gle/yPACnX2hgDAgJWtW9"
   slides: "https://docs.google.com/presentation/d/1yTW1ImXGjBLwgpinahKU70J_1qnF17nRym67EE0cJLI/edit?usp=drive_link"
   slides2:
@@ -97,7 +97,7 @@
       <a href="https://aesk.arduino.cc/aesk/module/education/lesson/traffic-signals">Traffic Signals Project</a>
     </p>
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 3: Energy and Power · Ch. 4: Root-Mean-Square Voltage"
   _hw: "https://classroom.google.com/c/ODA0MjcwNTc3NDEx/a/ODEyNDg2NTg1NDc1/details"
   _hw2: "https://classroom.google.com/c/ODA0MjcwNTc3NDEx/a/ODA0MjcyMjI2ODY4/details"
   slides: "https://docs.google.com/presentation/d/1lEkpuQw6aPd-7C1HlNmmbWXwGpgVuDo3dnUTW8qlCTQ/edit?usp=sharing"
@@ -115,7 +115,7 @@
       <a href="https://aesk.arduino.cc/aesk/module/education/lesson/dimmer-switch">Dimmer Switch Project</a>
     </p>
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 7: AC Adapters · Ch. 13: Rectification"
   _hw: "https://classroom.google.com/c/ODA0MjcwNTc3NDEx/a/ODE1ODkyMzE0ODMz/details"
   slides: "https://docs.google.com/presentation/d/1lEkpuQw6aPd-7C1HlNmmbWXwGpgVuDo3dnUTW8qlCTQ/edit?usp=sharing"
   _slides2: "https://docs.google.com/presentation/d/1zSw6xTzT_-e1egdPLCmg5YFbwLQJXfdp910QppV4fBU/edit?usp=sharing"
@@ -145,7 +145,7 @@
   title: >
     Chp 12. Three-Phase Circuits II
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 9: Motors (Brushed and Brushless)"
   hw:
   slides: "https://docs.google.com/presentation/d/1amfCscQHDUMPfttznKBRFGjBtBvE02aGQtncabxm7K4/edit?usp=sharing"
   slides2:
@@ -158,7 +158,7 @@
   title: >
     Chp 13. Magnetically Coupled Circuits I
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 8: Inductors and Chokes, Transformers"
   hw:
   slides: "https://docs.google.com/presentation/d/17cjro_BUqAZCmKj93ToRS1WmwQtuc55MoIOt1aBLn70/edit?usp=sharing"
   slides2:
@@ -171,7 +171,7 @@
   title: >
     Chp 13. Magnetically Coupled Circuits II
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 9: Speakers and Relays"
   hw:
   slides: "https://docs.google.com/presentation/d/17cjro_BUqAZCmKj93ToRS1WmwQtuc55MoIOt1aBLn70/edit?usp=sharing"
   slides2:
@@ -184,7 +184,7 @@
   title: >
     Chp 14. Frequency Response I
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 12: R-C Low-Pass and High-Pass Filters"
   hw:
   slides: "https://docs.google.com/presentation/d/1pHAgSR-2xsDewQwf6-c_c7afYWJ5Cygrg6xGnP5cCUc/edit?usp=sharing"
   slides2:
@@ -200,7 +200,7 @@
   title: >
     Chp 14. Frequency Response II
   supp:
-  readings:
+  readings: "📕 Secret Life of Circuits Ch. 5: L-C in Series (resonance) · Ch. 15: Frequency Response"
   hw:
   slides: "https://docs.google.com/presentation/d/1pHAgSR-2xsDewQwf6-c_c7afYWJ5Cygrg6xGnP5cCUc/edit?usp=sharing"
   slides2:
