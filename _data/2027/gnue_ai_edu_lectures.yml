@@ -1,5 +1,5 @@
 # _data/2027/gnue_ai_edu_lectures.yml
-# 광주교육대학교 AI 융합교육 프로젝트(1) (대학원) — 2026학년도 동계 계절학기 (Jan 4–22, 2027)
+# 광주교육대학교 AI 융합교육 프로젝트(1) (대학원) — 2026학년도 동계 계절학기 (Jan 4-22, 2027)
 # 15 daily 3-hour sessions. Details live in the FULL resources (linked at the top of the course page):
 #   /courses/2027/gnue-grad-ai-edu/syllabus/      full syllabus
 #   /courses/2027/gnue-grad-ai-edu/reading/       co-reading list (all books, sections, why)
@@ -10,7 +10,7 @@
 #   2. Khan, Brave New Words / 나는 AI와 공부한다 — the story
 #   3. 요즘 교사를 위한 AI 디지털 수업 설계 가이드 — the practice (supp:), feeds the project
 #
-# Fields: title (EN page) / title_ko (KO page) · readings / readings_ko · supp · hw / hw_ko
+# Fields: title (EN page) / title_ko (KO page)<br>readings / readings_ko · supp · hw / hw_ko
 # (text = daily task name, links to the assignments page #day-N) · logistics / logistics_ko.
 # Khan: EN = "Part N: <part title>, Ch.M" (chapter within the part); KO edition = "N장-M".
 # Page numbers: Shah from the Wiley TOC; p.__ = fill in from your copy.
@@ -19,134 +19,134 @@
 - date: 1/4
   title: <strong>Embracing AI in Education</strong>
   title_ko: <strong>교육에서 AI 받아들이기</strong>
-  readings: "Shah Preface + Ch.1 (pp. xi, 1–14) · Khan Intro + Part I: AI Tutor, Ch.1 (p.__)"
-  readings_ko: "Shah 서문 + 1장 (xi, 1–14쪽) · 칸 들어가며 + 1장-1 (__쪽)"
-  supp: "요즘 교사 Part 01, Ch.01–02 (p.__)"
+  readings: "Shah Preface + Ch.1 (pp. xi, 1-14)<br>Khan Intro + Part I: AI Tutor, Ch.1 (p. 8-30)"
+  readings_ko: "Shah 서문 + 1장 (xi, 1-14쪽)<br>칸 들어가며 + 1장-1 (8-30쪽)"
+  supp: "요즘 교사 Part 01, Ch.01-02 (p.__)"
   hw: My AI starting line
   hw_ko: 나의 AI 출발선
   zoom: "https://zoom.us/j/0000000001"
-  logistics: "Live Zoom<br>6–9pm<br>Orientation · teams"
-  logistics_ko: "실시간 원격<br>18:00–21:00<br>오리엔테이션 · 팀 구성"
+  logistics: "Live Zoom<br>6-9pm<br>Orientation · teams"
+  logistics_ko: "실시간 원격<br>18:00-21:00<br>오리엔테이션 · 팀 구성"
 
 - date: 1/5
   title: <strong>Defining AI</strong>
   title_ko: <strong>AI란 무엇인가</strong>
-  readings: "Shah Ch.2 (pp. 15–30) · Khan Part I: AI Tutor, Ch.2–3 (p.__)"
-  readings_ko: "Shah 2장 (15–30쪽) · 칸 1장-2·3 (__쪽)"
+  readings: "Shah Ch.2 (pp. 15-30)<br>Khan Part I: AI Tutor, Ch.2-3 (p. 31-43)"
+  readings_ko: "Shah 2장 (15-30쪽)<br>칸 1장-2·3 (31-43쪽)"
   supp: "요즘 교사 Part 03, Ch.01 (p.__)"
   hw: Hallucination hunt
   hw_ko: 할루시네이션 찾기
   zoom: "https://zoom.us/j/0000000002"
-  logistics: "Live Zoom<br>6–9pm<br>Prompt workshop"
-  logistics_ko: "실시간 원격<br>18:00–21:00<br>프롬프트 워크숍"
+  logistics: "Live Zoom<br>6-9pm<br>Prompt workshop"
+  logistics_ko: "실시간 원격<br>18:00-21:00<br>프롬프트 워크숍"
 
 - date: 1/6
   title: <strong>Reframing Education in the Age of AI</strong>
   title_ko: <strong>AI 시대, 교육의 재구성</strong>
-  readings: "Shah Ch.3 (pp. 31–50) · Khan Part III: Next Innovators, Ch.3 + Part II: Social Sciences, Ch.3 (p.__)"
-  readings_ko: "Shah 3장 (31–50쪽) · 칸 3장-3 + 2장-3 (__쪽)"
+  readings: "Shah Ch.3 (pp. 31-50)<br>Khan Part III: Next Innovators, Ch.3 + Part II: Social Sciences, Ch.3 (p.95-)"
+  readings_ko: "Shah 3장 (31-50쪽)<br>칸 3장-3 + 2장-3 (__쪽)"
   supp: "요즘 교사 Part 02, Ch.01 (p.__)"
   hw: Fool the machine
   hw_ko: 기계 속이기
   zoom: "https://zoom.us/j/0000000003"
-  logistics: "Live Zoom<br>6–9pm<br>Image recognition"
-  logistics_ko: "실시간 원격<br>18:00–21:00<br>이미지 인식 원리"
+  logistics: "Live Zoom<br>6-9pm<br>Image recognition"
+  logistics_ko: "실시간 원격<br>18:00-21:00<br>이미지 인식 원리"
 
 - date: 1/7
   title: <strong>Adapting Pedagogy for AI Integration</strong>
   title_ko: <strong>AI 통합을 위한 교수법</strong>
-  readings: "Shah Ch.4 (pp. 51–89) · Khan Part IV: Better Together, Ch.1 + Part III: Next Innovators, Ch.2 (p.__)"
-  readings_ko: "Shah 4장 (51–89쪽) · 칸 4장-1 + 3장-2 (__쪽)"
+  readings: "Shah Ch.4 (pp. 51-89)<br>Khan Part IV: Better Together, Ch.1 + Part III: Next Innovators, Ch.2 (p.__)"
+  readings_ko: "Shah 4장 (51-89쪽)<br>칸 4장-1 + 3장-2 (__쪽)"
   supp: "요즘 교사 Part 02, Ch.02 (p.__)"
   hw: Bloom's ladder
   hw_ko: 블룸 사다리
   zoom: "https://zoom.us/j/0000000004"
-  logistics: "Live Zoom<br>6–9pm<br>PBL · backward design<br><strong>Assignment 1 out</strong>"
-  logistics_ko: "실시간 원격<br>18:00–21:00<br>PBL · 백워드 설계<br><strong>과제1 제시</strong>"
+  logistics: "Live Zoom<br>6-9pm<br>PBL · backward design<br><strong>Assignment 1 out</strong>"
+  logistics_ko: "실시간 원격<br>18:00-21:00<br>PBL · 백워드 설계<br><strong>과제1 제시</strong>"
 
 - date: 1/8
   title: <strong>Using AI in Curriculum Development</strong>
   title_ko: <strong>AI를 활용한 교육과정 개발</strong>
-  readings: "Shah Ch.5 (pp. 90–135) · Khan Part II: Social Sciences, Ch.1–2 (p.__)"
-  readings_ko: "Shah 5장 (90–135쪽) · 칸 2장-1·2 (__쪽)"
-  supp: "요즘 교사 Part 03, Ch.02–03 (p.__)"
+  readings: "Shah Ch.5 (pp. 90-135)<br>Khan Part II: Social Sciences, Ch.1-2 (p.__)"
+  readings_ko: "Shah 5장 (90-135쪽)<br>칸 2장-1·2 (__쪽)"
+  supp: "요즘 교사 Part 03, Ch.02-03 (p.__)"
   hw: Generate & critique
   hw_ko: 생성하고 비평하기
   zoom: "https://zoom.us/j/0000000005"
-  logistics: "Live Zoom<br>6–9pm"
-  logistics_ko: "실시간 원격<br>18:00–21:00"
+  logistics: "Live Zoom<br>6-9pm"
+  logistics_ko: "실시간 원격<br>18:00-21:00"
 
 - date: 1/11
   title: <strong>Project Proposal Presentations</strong>
   title_ko: <strong>프로젝트 기획서 발표</strong>
-  readings: "Review Shah Ch.1–5 · Khan Part III: Next Innovators, Ch.1 (p.__)"
-  readings_ko: "Shah 1–5장 복습 · 칸 3장-1 (__쪽)"
+  readings: "Review Shah Ch.1-5 · Khan Part III: Next Innovators, Ch.1 (p.__)"
+  readings_ko: "Shah 1-5장 복습 · 칸 3장-1 (__쪽)"
   supp: "요즘 교사 Part 03, Ch.04 (p.__)"
   hw: Feedback triage
   hw_ko: 피드백 분류
   zoom: "https://zoom.us/j/0000000006"
-  logistics: "Live Zoom<br>6–9pm<br><strong>Assignment 1 due · Presentation 1</strong>"
-  logistics_ko: "실시간 원격<br>18:00–21:00<br><strong>과제1 제출 · 발표1</strong>"
+  logistics: "Live Zoom<br>6-9pm<br><strong>Assignment 1 due · Presentation 1</strong>"
+  logistics_ko: "실시간 원격<br>18:00-21:00<br><strong>과제1 제출 · 발표1</strong>"
 
 - date: 1/12
   title: <strong>Automating Administrative Tasks</strong>
   title_ko: <strong>교사 업무 자동화</strong>
-  readings: "Shah Ch.6 (pp. 136–158) · Khan Part VI: Teaching, Ch.2 + Part IV: Better Together, Ch.3 (p.__)"
-  readings_ko: "Shah 6장 (136–158쪽) · 칸 6장-2 + 4장-3 (__쪽)"
+  readings: "Shah Ch.6 (pp. 136-158)<br>Khan Part VI: Teaching, Ch.2 + Part IV: Better Together, Ch.3 (p.__)"
+  readings_ko: "Shah 6장 (136-158쪽)<br>칸 6장-2 + 4장-3 (__쪽)"
   supp: "요즘 교사 Part 03, Ch.06 (p.__)"
   hw: Time audit
   hw_ko: 업무 시간 점검
   zoom: "https://zoom.us/j/0000000007"
-  logistics: "Live Zoom<br>6–9pm<br>LMS · Classroom"
-  logistics_ko: "실시간 원격<br>18:00–21:00<br>LMS · 클래스룸 연동"
+  logistics: "Live Zoom<br>6-9pm<br>LMS · Classroom"
+  logistics_ko: "실시간 원격<br>18:00-21:00<br>LMS · 클래스룸 연동"
 
 - date: 1/13
   title: <strong>Boosting Engagement and Motivation</strong>
   title_ko: <strong>참여와 동기 높이기</strong>
-  readings: "Shah Ch.7 (pp. 159–180) · Khan Part IV: Better Together, Ch.2 + Part II: Social Sciences, Ch.4 (p.__)"
-  readings_ko: "Shah 7장 (159–180쪽) · 칸 4장-2 + 2장-4 (__쪽)"
+  readings: "Shah Ch.7 (pp. 159-180)<br>Khan Part IV: Better Together, Ch.2 + Part II: Social Sciences, Ch.4 (p.__)"
+  readings_ko: "Shah 7장 (159-180쪽)<br>칸 4장-2 + 2장-4 (__쪽)"
   supp: "요즘 교사 Part 04, Ch.01 (p.__)"
   hw: Break your bot
   hw_ko: 내 챗봇 깨뜨리기
   zoom: "https://zoom.us/j/0000000008"
-  logistics: "Live Zoom<br>2–5pm<br>Build a chatbot<br><strong>Assignment 2 out</strong>"
-  logistics_ko: "실시간 원격<br>14:00–17:00<br>챗봇 만들기<br><strong>과제2 제시</strong>"
+  logistics: "Live Zoom<br>2-5pm<br>Build a chatbot<br><strong>Assignment 2 out</strong>"
+  logistics_ko: "실시간 원격<br>14:00-17:00<br>챗봇 만들기<br><strong>과제2 제시</strong>"
 
 - date: 1/14
   title: <strong>Teaching Students about AI</strong>
   title_ko: <strong>학생에게 AI 가르치기</strong>
-  readings: "Shah Ch.8 (pp. 181–197) · Khan Part VI: Teaching, Ch.4 + Part V: Keeping Safe, Ch.1 (p.__)"
-  readings_ko: "Shah 8장 (181–197쪽) · 칸 6장-4 + 5장-1 (__쪽)"
+  readings: "Shah Ch.8 (pp. 181-197)<br>Khan Part VI: Teaching, Ch.4 + Part V: Keeping Safe, Ch.1 (p.__)"
+  readings_ko: "Shah 8장 (181-197쪽)<br>칸 6장-4 + 5장-1 (__쪽)"
   supp: "요즘 교사 Part 03, Ch.05 (p.__)"
   hw: My classroom AI policy
   hw_ko: 우리 반 AI 사용 규칙
   zoom: "https://zoom.us/j/0000000009"
-  logistics: "Live Zoom<br>2–5pm<br>MOE guidelines"
-  logistics_ko: "실시간 원격<br>14:00–17:00<br>교육부 수행평가 지침"
+  logistics: "Live Zoom<br>2-5pm<br>MOE guidelines"
+  logistics_ko: "실시간 원격<br>14:00-17:00<br>교육부 수행평가 지침"
 
 - date: 1/15
   title: <strong>Ethical Considerations for AI in Education</strong>
   title_ko: <strong>교육에서 AI의 윤리적 고려</strong>
-  readings: "Shah Ch.9 (pp. 198–209) · Khan Part V: Keeping Safe, Ch.2 + Part VII: Global Classroom, Ch.1 (p.__)"
-  readings_ko: "Shah 9장 (198–209쪽) · 칸 5장-2 + 7장-1 (__쪽)"
+  readings: "Shah Ch.9 (pp. 198-209)<br>Khan Part V: Keeping Safe, Ch.2 + Part VII: Global Classroom, Ch.1 (p.__)"
+  readings_ko: "Shah 9장 (198-209쪽)<br>칸 5장-2 + 7장-1 (__쪽)"
   supp: "UNESCO GenAI Guidance (2023)"
   supp_ko: "UNESCO 생성형 AI 지침 (2023)"
   hw: Privacy check
   hw_ko: 개인정보 점검
   zoom: "https://zoom.us/j/0000000010"
-  logistics: "Live Zoom<br>2–5pm<br>Case analysis"
-  logistics_ko: "실시간 원격<br>14:00–17:00<br>교실 사례 분석"
+  logistics: "Live Zoom<br>2-5pm<br>Case analysis"
+  logistics_ko: "실시간 원격<br>14:00-17:00<br>교실 사례 분석"
 
 - date: 1/18
   title: <strong>Teacher Professional Development in the AI Era</strong>
   title_ko: <strong>AI 시대 교사 전문성 개발</strong>
-  readings: "Shah Ch.10 (pp. 210–217) · Khan Part VI: Teaching, Ch.1 + Ch.3 (p.__)"
-  readings_ko: "Shah 10장 (210–217쪽) · 칸 6장-1·3 (__쪽)"
+  readings: "Shah Ch.10 (pp. 210-217)<br>Khan Part VI: Teaching, Ch.1 + Ch.3 (p.__)"
+  readings_ko: "Shah 10장 (210-217쪽)<br>칸 6장-1·3 (__쪽)"
   supp: "요즘 교사 Part 04, Ch.02 (p.__)"
   hw: Starting line, revisited
   hw_ko: 출발선 다시 보기
-  logistics: "<strong>In person</strong><br>2–5pm<br>Teachable Machine · Entry"
-  logistics_ko: "<strong>대면</strong><br>14:00–17:00<br>Teachable Machine · 엔트리"
+  logistics: "<strong>In person</strong><br>2-5pm<br>Teachable Machine · Entry"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br>Teachable Machine · 엔트리"
 
 - date: 1/19
   title: "<strong>Project Development: Maker Lab & Consulting</strong>"
@@ -155,29 +155,29 @@
   supp_ko: "요즘 교사 Part 04 (복습)"
   hw: Build one small thing
   hw_ko: 작은 도구 하나 만들기
-  logistics: "<strong>In person</strong><br>2–5pm<br><strong>Assignment 2 due</strong>"
-  logistics_ko: "<strong>대면</strong><br>14:00–17:00<br><strong>과제2 · 중간 보고서 제출</strong>"
+  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Assignment 2 due</strong>"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>과제2 · 중간 보고서 제출</strong>"
 
 - date: 1/20
   title: <strong>Microteaching Preparation</strong>
   title_ko: <strong>마이크로티칭 준비</strong>
   hw: Rehearsal notes
   hw_ko: 리허설 메모
-  logistics: "<strong>In person</strong><br>2–5pm"
-  logistics_ko: "<strong>대면</strong><br>14:00–17:00"
+  logistics: "<strong>In person</strong><br>2-5pm"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00"
 
 - date: 1/21
   exam: false   # "Final presentation" would otherwise trigger exam-row styling
   title: <strong>Final Presentations I</strong>
   title_ko: <strong>최종 발표 Ⅰ</strong>
-  logistics: "<strong>In person</strong><br>2–5pm<br><strong>Presentation 2</strong>"
-  logistics_ko: "<strong>대면</strong><br>14:00–17:00<br><strong>최종발표</strong>"
+  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Presentation 2</strong>"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>최종발표</strong>"
 
 - date: 1/22
   exam: false
   title: <strong>Adapting and Growing with AI in Education</strong>
   title_ko: <strong>AI와 함께 적응하고 성장하기</strong>
-  readings: "Shah Ch.11 (pp. 218–222) · Khan Part IX: Work, Ch.2 + Ch.4 (p.__)"
-  readings_ko: "Shah 11장 (218–222쪽) · 칸 9장-2·4 (__쪽)"
-  logistics: "<strong>In person</strong><br>2–5pm<br><strong>Final Presentations II</strong><br>Portfolio due Sun 1/24"
-  logistics_ko: "<strong>대면</strong><br>14:00–17:00<br><strong>최종 발표 Ⅱ</strong><br>포트폴리오 1/24(일) 마감"
+  readings: "Shah Ch.11 (pp. 218-222)<br>Khan Part IX: Work, Ch.2 + Ch.4 (p.__)"
+  readings_ko: "Shah 11장 (218-222쪽)<br>칸 9장-2·4 (__쪽)"
+  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Final Presentations II</strong><br>Portfolio due Sun 1/24"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>최종 발표 Ⅱ</strong><br>포트폴리오 1/24(일) 마감"
