@@ -73,7 +73,7 @@ Supplementary:
     title: "<strong>수행평가 시 인공지능(AI) 활용 관리 방안</strong>"
     publisher: "교육부 | 2025년 12월 23일"
     link: https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=104984&lev=0&m=020402
-    image: books/ai-moe.jpg
+    image: books/ai-moe.png
 
   - text: "참고문헌"
     author: "UNESCO"
@@ -81,7 +81,7 @@ Supplementary:
     publisher: "UNESCO | 2023"
     link: https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research
     pdf: https://unesdoc.unesco.org/ark:/48223/pf0000386693/PDF/386693eng.pdf.multi
-    image: books/ai-unesco.jpg
+    image: books/ai-unesco.png
 
   - text: "참고문헌"
     author: "살만 칸 저/박세연 역"
