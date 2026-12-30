@@ -11,7 +11,7 @@
   readings_ko / supp_ko / hw_ko / logistics_ko: Korean-page versions (else the plain field shows on both).
   supp: second reading line (🛠 — e.g. the practical book that feeds the project).
   hw: a URL → "HW →" button (col 4); plain text → the day's short task name (✏️ line in col 3),
-      linked to the course's assignments_list page at #day-N.
+      linked to the course's assignments_list page at #day-N (external URL: no anchor, new tab).
 
   hw / hw2 render as two SEPARATE homework links (e.g. one per section, when a
   course has two sections with different assignments). hw_label / hw2_label let
@@ -251,7 +251,8 @@
       <div class="sched-readings sched-supp">🛠 {% if item.supp_ko %}<span class="lang-en">{{ item.supp }}</span><span class="lang-ko">{{ item.supp_ko }}</span>{% else %}{{ item.supp }}{% endif %}</div>
       {%- endif -%}
       {%- comment -%} hw that is not a URL = the day's short task name (✏️ line),
-           linked to the course's assignments page #day-N when it has one {%- endcomment -%}
+           linked to the course's assignments page (#day-N on a site page; an external
+           URL such as a Google Doc opens as is, in a new tab) when it has one {%- endcomment -%}
       {%- assign _hw_s = item.hw | append: "" -%}
       {%- assign _hw_url = false -%}
       {%- assign _hw_c = _hw_s | slice: 0, 1 -%}
@@ -260,7 +261,8 @@
       {%- assign _al = page.assignments_list -%}
       {%- unless _al -%}{%- for _s in page.information -%}{%- if _s.assignments_list -%}{%- assign _al = _s.assignments_list -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
       {%- capture _hw_txt -%}{% if item.hw_ko %}<span class="lang-en">{{ item.hw }}</span><span class="lang-ko">{{ item.hw_ko }}</span>{% else %}{{ item.hw }}{% endif %}{%- endcapture -%}
-      <div class="sched-task">✏️ {% if _al %}<a href="{{ _al | relative_url }}#day-{{ display_week }}">{{ _hw_txt }}</a>{% else %}{{ _hw_txt }}{% endif %}</div>
+      {%- if _al contains "://" -%}{%- capture _al_href -%}{{ _al }}" target="_blank" rel="noopener noreferrer{%- endcapture -%}{%- else -%}{%- capture _al_href -%}{{ _al | relative_url }}#day-{{ display_week }}{%- endcapture -%}{%- endif -%}
+      <div class="sched-task">✏️ {% if _al %}<a href="{{ _al_href }}">{{ _hw_txt }}</a>{% else %}{{ _hw_txt }}{% endif %}</div>
       {%- endif -%}
     </td>
 

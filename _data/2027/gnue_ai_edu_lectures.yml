@@ -1,9 +1,8 @@
 # _data/2027/gnue_ai_edu_lectures.yml
 # 광주교육대학교 AI 융합교육 프로젝트(1) (대학원) — 2026학년도 동계 계절학기 (Jan 4-22, 2027)
-# 15 daily 3-hour sessions. Details live in the FULL resources (linked at the top of the course page):
-#   /courses/2027/gnue-grad-ai-edu/syllabus/      full syllabus
-#   /courses/2027/gnue-grad-ai-edu/reading/       co-reading list (all books, sections, why)
-#   /courses/2027/gnue-grad-ai-edu/assignments/   assignments & grading (daily tasks = #day-N)
+# 15 daily 3-hour sessions. Details live in the FULL resources = Google Docs linked in the
+# course page's Resources box (_courses/2027/gnue-grad-ai-edu.md): full syllabus,
+# co-reading list (all books, sections, why), assignments & grading (daily task table).
 #
 # Each day = 3 blocks (~40 min each, break between):
 #   1. Shah, AI and the Future of Education — the concept   (title = Shah chapter)

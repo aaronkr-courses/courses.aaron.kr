@@ -45,9 +45,9 @@ information:
     kakaotalk:
     syllabus: /assets/pdf/2027/2027-winter-GNUE-AI-project-syllabus.pdf
   - links: Resources
-    "📄 Full Syllabus": /courses/2027/gnue-grad-ai-edu/syllabus/
-    "📚 Co-Reading List": /courses/2027/gnue-grad-ai-edu/reading/
-    assignments_list: /courses/2027/gnue-grad-ai-edu/assignments/
+    "📄 Full Syllabus": https://docs.google.com/document/d/1E6h7zogG263TiyP42Rn0fmswBNVkBpCmxrJM-_plwGc/edit
+    "📚 Co-Reading List": https://docs.google.com/document/d/1py2YAL8b7bXEWJhct-z_uBIRi_Z-0ffnizk_pSgVBcQ/edit
+    assignments_list: https://docs.google.com/document/d/11ZJ8VzE-vPRgJ1p4BfOJesxIbaJ3wVFzKUN3q2hdc1U/edit
 
 Main-Text:
   - text: "주교재"
