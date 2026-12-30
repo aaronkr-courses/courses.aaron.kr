@@ -12,6 +12,7 @@ pol_updated_en: "December 2026"
 pol_updated_ko: "2026년 12월"
 pol_applies_en: "Courses that use GitHub"
 pol_applies_ko: "GitHub을 사용하는 강좌"
+glance: repos
 sections:
   - { id: overview, en: Overview,          ko: 개요 }
   - { id: layout,   en: The Layout,        ko: 폴더 구조 }

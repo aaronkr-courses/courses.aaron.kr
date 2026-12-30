@@ -12,6 +12,7 @@ pol_updated_en: "December 2026"
 pol_updated_ko: "2026년 12월"
 pol_applies_en: "All courses"
 pol_applies_ko: "모든 강좌"
+glance: tests
 sections:
   - { id: overview,     en: Overview,              ko: 개요 }
   - { id: written,      en: "Written (Closed)",    ko: "필기 (닫힌 책)" }
@@ -120,6 +121,10 @@ related:
     <li>
       <span class="pol-rule-num">04</span>
       <span><span class="lang-en">Arrive on time. Students arriving late may not receive extra time to finish.</span><span class="lang-ko">제시간에 도착하세요. 늦게 도착한 학생은 추가 시간을 받지 못할 수 있습니다.</span></span>
+    </li>
+    <li>
+      <span class="pol-rule-num">&rarr;</span>
+      <span><span class="lang-en">Missed a test? Make-up tests are in person and on paper: excused &minus;5 points, unexcused at most 75. See <a href="{{ '/policies/late/#makeup' | relative_url }}">Missed Tests &amp; Make-ups</a>.</span><span class="lang-ko">시험을 놓쳤나요? 추가 시험은 대면·지필이며, 정당한 사유는 &minus;5점, 사유 없음은 최대 75점입니다. <a href="{{ '/policies/late/#makeup' | relative_url }}">시험 결시와 추가 시험</a> 참고.</span></span>
     </li>
     <li>
       <span class="pol-rule-num">05</span>

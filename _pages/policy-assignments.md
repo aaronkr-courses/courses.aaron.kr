@@ -12,6 +12,7 @@ pol_updated_en: "April 2026"
 pol_updated_ko: "2026년 4월"
 pol_applies_en: "All courses"
 pol_applies_ko: "모든 강좌"
+glance: assignments
 sections:
   - { id: overview,     en: Overview,    ko: 개요 }
   - { id: assignments,  en: Assignments, ko: 과제 }

@@ -12,6 +12,7 @@ pol_updated_en: "December 2026"
 pol_updated_ko: "2026년 12월"
 pol_applies_en: "All paper tests · JBNU: official"
 pol_applies_ko: "모든 지필 시험 · 전북대: 공식 규정"
+glance: exam-rules
 sections:
   - { id: overview,  en: Overview,                 ko: 개요 }
   - { id: desk,      en: "On Your Desk",           ko: "책상 위" }

@@ -43,6 +43,8 @@ layout: default
       </ul>
     </aside>
     <main>
+      {%- comment -%} At-a-glance box above the Overview: front matter `glance: <key>`; text lives in _data/policy_glance.yml. {%- endcomment -%}
+      {%- if page.glance -%}{% include glance_box.html key=page.glance %}{%- endif -%}
       {{ content }}
       {%- if page.related -%}
       <div class="pol-content-section">

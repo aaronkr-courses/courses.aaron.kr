@@ -12,6 +12,7 @@ pol_updated_en: "December 2026"
 pol_updated_ko: "2026년 12월"
 pol_applies_en: "All courses"
 pol_applies_ko: "모든 강좌"
+glance: grades
 sections:
   - { id: overview,   en: Overview,                    ko: 개요 }
   - { id: basis,      en: "How Grades Are Calculated",  ko: "성적 산정 방법" }
@@ -40,14 +41,6 @@ related:
     ko_desc: "시험 규정 및 보충 시험."
 ---
 
-<div class="pol-alert-box">
-  <p class="pab-lead"><span class="lang-en">I do <strong>not</strong> change grades after they are released.</span><span class="lang-ko">성적 공개 후에는 성적을 <strong>변경하지 않습니다</strong>.</span></p>
-  <ul>
-    <li><span class="lang-en">Asking is not a reason. <strong>A0 cannot be raised to A+</strong> on request.</span><span class="lang-ko">요청만으로는 바뀌지 않습니다. <strong>A0를 A+로 올려 달라는 요청은 받지 않습니다.</strong></span></li>
-    <li><span class="lang-en">Grades = your submitted work + attendance + test scores.</span><span class="lang-ko">성적 = 제출한 과제 + 출석 + 시험 점수.</span></li>
-    <li><span class="lang-en">The <strong>only</strong> exception: <strong>evidence of a calculation error</strong> on my part — see <a href="#appeals">Grade Changes</a>.</span><span class="lang-ko"><strong>유일한</strong> 예외: 교수의 <strong>계산 오류에 대한 증거</strong> — <a href="#appeals">성적 변경</a> 참고.</span></li>
-  </ul>
-</div>
 
 <div class="pol-content-section" id="overview">
   <h2><span class="lang-en">Overview</span><span class="lang-ko">개요</span></h2>

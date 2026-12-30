@@ -1,0 +1,19 @@
+{%- comment -%}
+  One "At a glance" box. Data: _data/policy_glance.yml (the one source).
+  Use: {% include glance_box.html key="late" %}  (optional: title=true adds the policy title + link, for /policies/at-a-glance/)
+{%- endcomment -%}
+{%- for _g in site.data.policy_glance -%}{%- if _g.key == include.key -%}
+<div class="pol-alert-box{% if _g.style != 'alert' %} pol-tldr{% endif %}{% if include.title %} glance-slide{% endif %}" id="glance-{{ _g.key }}">
+  {%- if include.title -%}
+  <h2 class="glance-title"><a href="{{ _g.url | relative_url }}"><span class="lang-en">{{ _g.title }}</span><span class="lang-ko">{{ _g.title_ko }}</span></a></h2>
+  {%- else -%}
+  <p class="pab-label"><span class="lang-en">At a glance</span><span class="lang-ko">한눈에 보기</span></p>
+  {%- endif -%}
+  {%- if _g.lead -%}<p class="pab-lead"><span class="lang-en">{{ _g.lead }}</span><span class="lang-ko">{{ _g.lead_ko }}</span></p>{%- endif -%}
+  <ul>
+    {%- for t in _g.bullets limit: 3 -%}
+    <li><span class="lang-en">{{ t.en }}</span><span class="lang-ko">{{ t.ko }}</span></li>
+    {%- endfor -%}
+  </ul>
+</div>
+{%- endif -%}{%- endfor -%}

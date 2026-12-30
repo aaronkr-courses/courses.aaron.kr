@@ -17,6 +17,10 @@ permalink: /resources/how-to-get-an-a/
     <span class="lang-ko">성적은 일관된 습관으로 얻는 것입니다 — 막판 노력으로 얻는 것이 아닙니다. 내 강좌에서 최우수 학생들이 하는 것과 효과적인 공부에 관해 연구가 말하는 것을 소개합니다.</span>
   </p>
 </header>
+<div class="hta-glance">
+{% include glance_box.html key="how-to-get-an-a" title=true %}
+{% include glance_box.html key="lost-points" title=true %}
+</div>
 
 <div class="hta-page-layout">
 

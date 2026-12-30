@@ -1,0 +1,164 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# POLICIES AT A GLANCE: the ONE source for every policy summary.
+#
+#   Edit here, and it changes in three places:
+#   1. the "At a glance" box above the Overview on each policy page
+#      (the page's front matter says `glance: <key>`)
+#   2. /policies/at-a-glance/: every slide on one page, to show in class
+#      or to copy into slides (one slide = one entry below)
+#   3. your slides, if you copy them from that page
+#
+#   Rules: 3 bullets max · short · one idea per bullet · en + ko both.
+#   style: alert = big PINK box (only grades + ai); no style = purple.
+#   lead: optional bold first line.
+#   Order here = order on /policies/at-a-glance/.
+#   HTML allowed (<strong>, <a>). Use single quotes; write '' for an apostrophe.
+# ─────────────────────────────────────────────────────────────────────────────
+
+- key: how-to-get-an-a
+  title: How to Get an A
+  title_ko: A 받는 법
+  url: /resources/how-to-get-an-a/
+  bullets:
+    - en: '<strong>Show up</strong> every class, on time. Attendance is graded, and 15+ minutes late = half an absence.'
+      ko: '매 수업 제시간에 <strong>출석</strong>하세요. 출석은 성적에 들어가고, 15분 이상 지각은 결석 0.5회입니다.'
+    - en: '<strong>Submit every assignment</strong> on time, in the right place, with the right name. Partial work beats zero.'
+      ko: '<strong>모든 과제</strong>를 제때, 정해진 곳에, 정해진 이름으로 내세요. 부분 점수가 0점보다 낫습니다.'
+    - en: 'Study a week before tests by <strong>testing yourself</strong>, not re-reading. Ask for help by <strong>week 4</strong>, not week 14.'
+      ko: '시험 1주일 전부터 다시 읽지 말고 <strong>스스로 문제를 풀며</strong> 공부하세요. 도움은 14주차가 아니라 <strong>4주차까지</strong> 요청하세요.'
+
+- key: lost-points
+  title: How Students Lost Points This Year
+  title_ko: 올해 학생들이 점수를 잃은 이유
+  url: /policies/
+  bullets:
+    - en: 'Work in the <strong>wrong folder</strong> or under a <strong>different name</strong> was not found when grading. Check where you put it and what you called it.'
+      ko: '<strong>다른 폴더</strong>에 있거나 <strong>다른 이름</strong>으로 낸 과제는 채점할 때 찾지 못했습니다. 어디에, 어떤 이름으로 냈는지 확인하세요.'
+    - en: 'Code that <strong>doesn''t run</strong>, <strong>empty files</strong>, and answer sheets <strong>with no student number</strong>. Run your code; write your number.'
+      ko: '<strong>실행되지 않는 코드</strong>, <strong>빈 파일</strong>, <strong>학번 없는</strong> 답안지. 코드를 실행해 보고 학번을 쓰세요.'
+    - en: 'Checking marks only <strong>after</strong> grades were released. Check your attendance and homework marks <strong>during</strong> the semester.'
+      ko: '성적 공개 <strong>후에야</strong> 점수를 확인했습니다. 출석과 과제 점수는 학기 <strong>중에</strong> 확인하세요.'
+
+- key: attendance
+  title: Attendance
+  title_ko: 출석
+  url: /policies/attendance/
+  bullets:
+    - en: 'Missing more than 15% (about 3 classes) lowers your grade; more than <strong>35%</strong>, excused or not, is an automatic F.'
+      ko: '15%(약 3회) 넘게 결석하면 감점, 사유와 관계없이 <strong>35%</strong>를 넘으면 자동으로 F입니다.'
+    - en: 'Arriving 15+ minutes late or leaving early counts as half an absence.'
+      ko: '15분 이상 지각하거나 일찍 나가면 결석 0.5회입니다.'
+    - en: 'Can''t come? Tell me <strong>before</strong> class if you can, and bring documentation when you return.'
+      ko: '못 오면 가능한 한 수업 <strong>전에</strong> 알리고, 돌아올 때 증빙 서류를 가져오세요.'
+
+- key: assignments
+  title: Assignments & Practice
+  title_ko: 과제 및 실습
+  url: /policies/assignments/
+  bullets:
+    - en: 'Homework is individual and submitted online, in the place named in the assignment post (GitHub Classroom, Google Classroom or a form).'
+      ko: '과제는 개인 과제이며, 과제 공지에 적힌 곳(GitHub Classroom, Google Classroom, 설문지)에 온라인으로 제출합니다.'
+    - en: 'Submit at least <strong>75%</strong> of all assignments and practices, even for zero credit, to pass the course.'
+      ko: '과락을 피하려면 모든 과제와 실습의 <strong>75% 이상</strong>을 제출해야 합니다 (0점이라도).'
+    - en: 'Partial work earns partial credit: always submit something. Regrade requests by e-mail within one week.'
+      ko: '부분 점수가 있으니 항상 무언가를 제출하세요. 재채점 요청은 1주일 안에 이메일로.'
+
+- key: late
+  title: Late Work & Make-ups
+  title_ko: 지각 제출 및 추가 시험
+  url: /policies/late/
+  bullets:
+    - en: 'Submit everything, <strong>late work too</strong>, in the <strong>one place</strong> named in the assignment post. Never by e-mail or KakaoTalk.'
+      ko: '모든 과제는 <strong>지각 제출도</strong> 과제 공지에 적힌 <strong>한 곳</strong>에 냅니다. 이메일이나 카카오톡으로 내지 마세요.'
+    - en: '<strong>6 late days</strong> per semester with no penalty; then &minus;50% per day, 0 after 48 hours. Last deadline for everything: <strong>Sunday 23:59</strong> of the last class week.'
+      ko: '학기당 <strong>지각 유예 6일</strong>은 감점 없음, 이후 하루 &minus;50%, 48시간 후 0점. 모든 과제의 마지막 마감: 마지막 수업 주 <strong>일요일 23:59</strong>.'
+    - en: 'Missed a test? <strong>Excused:</strong> one make-up within 7 days, in person on paper, &minus;5 points. <strong>Unexcused:</strong> at most 75.'
+      ko: '시험을 놓쳤나요? <strong>정당한 사유:</strong> 7일 안에 대면·지필 추가 시험 1회, &minus;5점. <strong>사유 없음:</strong> 최대 75점.'
+
+- key: naming
+  title: File Naming
+  title_ko: 파일 이름 규칙
+  url: /policies/naming/
+  bullets:
+    - en: 'Name every file <strong>StudentNumber_Name_Assignment</strong>: 202612345_홍길동_HW03.pdf.'
+      ko: '모든 파일 이름은 <strong>학번_이름_과제명</strong>: 202612345_홍길동_HW03.pdf.'
+    - en: 'Also write your student number and name <strong>inside</strong> the work.'
+      ko: '과제 <strong>안에도</strong> 학번과 이름을 쓰세요.'
+    - en: 'A file that can''t be matched to you can''t be graded. I may ask you to rename and resubmit.'
+      ko: '누구 것인지 알 수 없는 파일은 채점할 수 없습니다. 이름을 고쳐 다시 내라고 할 수 있습니다.'
+
+- key: repos
+  title: Repository Folders
+  title_ko: 저장소 폴더
+  url: /policies/repos/
+  bullets:
+    - en: 'The same folders in every repository: README.md, code/, exercises/, reports/, midterm/, final/.'
+      ko: '모든 저장소에 같은 폴더: README.md, code/, exercises/, reports/, midterm/, final/.'
+    - en: 'Name assignment folders with the code from the assignment post (HW03, Lab05, Week07).'
+      ko: '과제 폴더 이름은 과제 공지의 코드로 (HW03, Lab05, Week07).'
+    - en: 'Team work: one repository per team; every member commits from their own account.'
+      ko: '조별 과제: 조마다 저장소 하나, 조원은 각자 자기 계정으로 커밋합니다.'
+
+- key: tests
+  title: Tests & Exams
+  title_ko: 시험
+  url: /policies/tests/
+  bullets:
+    - en: 'Written portion: closed book, no phones, notes or AI. Programming portion: open book, but write all code yourself.'
+      ko: '필기: 닫힌 책, 휴대폰·노트·AI 금지. 프로그래밍: 열린 책이지만 코드는 모두 직접 작성.'
+    - en: 'Cheating means a zero for the <strong>whole</strong> exam. Late days do not apply to tests.'
+      ko: '부정행위는 시험 <strong>전체</strong> 0점입니다. 지각 유예 일수는 시험에 적용되지 않습니다.'
+    - en: 'Missed a test? See the <a href="/policies/late/#makeup">make-up rules</a>. Regrades by e-mail within one week.'
+      ko: '시험을 놓쳤다면 <a href="/policies/late/#makeup">추가 시험 규정</a>을 보세요. 재채점은 1주일 안에 이메일로.'
+
+- key: exam-rules
+  title: Exam Room Rules
+  title_ko: 시험장 규칙
+  url: /policies/exam-rules/
+  bullets:
+    - en: 'Only a pen, pencil, eraser and (when allowed) a calculator on your desk.'
+      ko: '책상 위에는 펜, 연필, 지우개, (허용될 때) 계산기만 둡니다.'
+    - en: 'Phones, watches, earphones, bags and coats go to the front <strong>before</strong> the test. Having a device on you can count as cheating.'
+      ko: '휴대폰, 시계, 이어폰, 가방, 외투는 시험 <strong>전에</strong> 앞에 둡니다. 기기를 지니고만 있어도 부정행위가 될 수 있습니다.'
+    - en: 'No talking. Hand in the question paper together with your answer sheet.'
+      ko: '대화 금지. 문제지와 답안지를 함께 제출합니다.'
+
+- key: collaboration
+  title: Collaboration
+  title_ko: 협업
+  url: /policies/collaboration/
+  bullets:
+    - en: 'Discuss approaches freely, but write your <strong>own</strong> code and answers.'
+      ko: '풀이 방법은 자유롭게 토론해도 되지만, 코드와 답은 <strong>직접</strong> 쓰세요.'
+    - en: 'Write down who you worked with on every submission.'
+      ko: '제출물마다 함께 공부한 사람을 적으세요.'
+    - en: 'Group projects: full teamwork inside your assigned group, read from GitHub commits. No collaboration in tests.'
+      ko: '조별 프로젝트는 배정된 조 안에서 협업하며, 기여도는 GitHub 커밋으로 확인합니다. 시험 중 협력은 금지.'
+
+- key: ai
+  title: AI Use
+  title_ko: AI 사용
+  url: /policies/ai/
+  style: alert
+  bullets:
+    - en: 'Use AI to <strong>learn</strong>: brainstorm, explain concepts, debug code <em>you</em> wrote, fix grammar.'
+      ko: 'AI는 <strong>배우는 데</strong> 쓰세요: 아이디어 정리, 개념 설명, <em>직접 쓴</em> 코드 디버깅, 문법 교정.'
+    - en: '<strong>Never</strong> submit AI-written answers or solutions as your own. No AI in tests unless I allow it.'
+      ko: 'AI가 쓴 답이나 풀이를 자기 것으로 제출하면 <strong>절대</strong> 안 됩니다. 허용하지 않는 한 시험에서 AI 사용 금지.'
+    - en: '<strong>Always disclose</strong> AI use at the end of your work. Undisclosed use counts as academic dishonesty.'
+      ko: 'AI를 썼다면 과제 끝에 <strong>반드시 밝히세요</strong>. 밝히지 않은 사용은 부정행위입니다.'
+
+- key: grades
+  title: Grade Changes
+  title_ko: 성적 변경
+  url: /policies/grades/
+  style: alert
+  lead: 'I do <strong>not</strong> change grades after they are released.'
+  lead_ko: '성적 공개 후에는 성적을 <strong>변경하지 않습니다</strong>.'
+  bullets:
+    - en: 'Asking is not a reason. <strong>A0 cannot be raised to A+</strong> on request.'
+      ko: '요청만으로는 바뀌지 않습니다. <strong>A0를 A+로 올려 달라는 요청은 받지 않습니다.</strong>'
+    - en: 'Grades = your submitted work + attendance + test scores.'
+      ko: '성적 = 제출한 과제 + 출석 + 시험 점수.'
+    - en: 'The <strong>only</strong> exception: <strong>evidence of a calculation error</strong> on my part. See <a href="/policies/grades/#appeals">Grade Changes</a>.'
+      ko: '<strong>유일한</strong> 예외: 교수의 <strong>계산 오류에 대한 증거</strong>. <a href="/policies/grades/#appeals">성적 변경</a> 참고.'
