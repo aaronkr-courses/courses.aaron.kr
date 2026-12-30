@@ -7,7 +7,9 @@
   Columns: date | slide thumb + slides2 link | week/day + title + readings | logistics + hw
   Test / no-class rows: colspan="3" across the last three columns.
   YAML fields: date, title, title_ko, week, img, img2, slides, slides2, slides2_title, exam, week_no,
-               readings, logistics, hw, hw2, hw_label, hw2_label, zoom, lms, skip, hidden
+               readings, readings_ko, task, task_ko, logistics, hw, hw2, hw_label, hw2_label, zoom, lms, skip, hidden
+  readings_ko / task_ko: Korean-page versions (else readings / task show on both pages).
+  task: a short daily task (✏️ line under the readings) — used by the GNUE intensive.
 
   hw / hw2 render as two SEPARATE homework links (e.g. one per section, when a
   course has two sections with different assignments). hw_label / hw2_label let
@@ -241,7 +243,10 @@
         <span class="lang-ko">{{ item.title_ko | default: item.title }}</span>
       </div>
       {%- if item.readings and item.hidden != true -%}
-      <div class="sched-readings">📖 {{ item.readings }}</div>
+      <div class="sched-readings">📖 {% if item.readings_ko %}<span class="lang-en">{{ item.readings }}</span><span class="lang-ko">{{ item.readings_ko }}</span>{% else %}{{ item.readings }}{% endif %}</div>
+      {%- endif -%}
+      {%- if item.task and item.hidden != true -%}
+      <div class="sched-task">✏️ {% if item.task_ko %}<span class="lang-en">{{ item.task }}</span><span class="lang-ko">{{ item.task_ko }}</span>{% else %}{{ item.task }}{% endif %}</div>
       {%- endif -%}
     </td>
 

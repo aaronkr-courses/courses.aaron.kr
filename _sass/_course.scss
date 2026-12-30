@@ -256,6 +256,17 @@
 .bk-img.main-img { width: 72px; aspect-ratio: 1/1.414; }
 .bk-img.supp-img { width: 50px; aspect-ratio: 1/1.414; }
 .bk-img img { width: 100%; height: 100%; object-fit: cover; }
+// Two covers (Korean translation + English original): one shows, hover/tap swaps.
+// The in-flow image is `image:` (Korean); `.cov-alt` is `en_image:` stacked on top.
+// English page shows the English cover by default, Korean page the Korean one.
+.bk-dual { position: relative; cursor: pointer; outline: none;
+  img { transition: opacity .45s ease; }
+  .cov-alt { position: absolute; inset: 0; opacity: 0; }
+  &::after { content: "⇄"; position: absolute; right: 2px; bottom: 2px; font-size: .55rem; line-height: 1; padding: 2px 3px; border-radius: 2px; background: rgba(0,0,0,.55); color: #fff; pointer-events: none; }
+  &:hover .cov-alt, &:focus .cov-alt { opacity: 1; }
+}
+html:not(.ko) .bk-dual .cov-alt { opacity: 1; }
+html:not(.ko) .bk-dual:hover .cov-alt, html:not(.ko) .bk-dual:focus .cov-alt { opacity: 0; }
 .bk-img-inner { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-family: 'IBM Plex Mono', monospace; font-size: .54rem; color: rgba(255,255,255,.35); text-align: center; padding: 6px; line-height: 1.4; }
 .bk-img-inner.main-bk  { background: linear-gradient(160deg, var(--accent), var(--accent2)); }
 .bk-img-inner.supp-bk1 { background: linear-gradient(160deg, #1a4a8a, var(--accent2)); }

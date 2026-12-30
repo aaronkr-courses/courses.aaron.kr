@@ -1,182 +1,387 @@
 # _data/2027/gnue_ai_edu_lectures.yml
 # 광주교육대학교 AI 융합교육 프로젝트(1) (대학원) — Winter Intensive (계절학기)
-# Jan 4–22, 2027 · 15 daily sessions (M–F, 3 sections) = the 15 weeks of the syllabus
+# Jan 4–22, 2027 · 15 daily 3-hour sessions = the 15 weeks of the syllabus
 # (/assets/pdf/2027/2027-winter-GNUE-AI-project-syllabus.pdf), one week per day.
-# Order adjusted Dec 2026 around students' 졸업식 / school calendars (the PDF table matches).
-# Required: exactly 5 대면 and at most 3 동영상. Zoom is 18:00-21:00 through 1/12; all classes 14:00-17:00 from 1/13.
 #
-# title    = English page, with the Korean beneath in <small class="sched-alt">
-# title_ko = Korean page, with the English beneath in <small class="sched-alt">
+# Delivery (decided Dec 30 2026 — no LMS video days):
+#   1/4–1/12  (7 days)  18:00–21:00  실시간 Zoom
+#   1/13–1/15 (3 days)  14:00–17:00  실시간 Zoom
+#   1/18–1/22 (5 days)  14:00–17:00  대면 (AI융합교육실 333호)
 #
-# Delivery mode (syllabus 기타 column): 대면 = in person · 동영상 = LMS video · 실시간 원격 = live Zoom
-# `zoom:` / `lms:` are optional per-row links rendered by schedule.html.
-# PLACEHOLDER links below — replace with real Zoom/GNUE LMS URLs before publishing.
+# Spine: Shah, *AI and the Future of Education* — one chapter a day, in order
+# (Preface+Ch.1 on Day 1 … Ch.10 on Day 11, Ch.11 on Day 15; Days 6, 12–14 are
+# project days with no new Shah chapter). Each day pairs the chapter with the
+# matching syllabus topic. The in-person week holds the hands-on labs,
+# microteaching and final presentations.
+#
+# Supplementary tags used in `readings`:
+#   요즘 교사 = 요즘 교사를 위한 AI 디지털 수업 설계 가이드 (Korean main text)
+#   BNW       = Khan, Brave New Words = 나는 AI와 공부한다 (Part N = Korean 제N장)
+#   Co-Int    = Mollick, Co-Intelligence = 듀얼 브레인
+#   Co-Ex     = Mollick, Co-Existence = 듀얼 브레인 2.0
+#
+# title / title_ko      = English / Korean page (other language in <small class="sched-alt">)
+# readings / readings_ko, task / task_ko = per-language versions (schedule.html)
+# task = the daily 10–30 min assignment (collected in the final portfolio = 기말 20%)
+# PLACEHOLDER zoom links below — replace with real Zoom URLs before publishing.
+
+# ───────────────────────── Week 1 · Zoom 18:00–21:00 ─────────────────────────
 
 - date: 1/4
   title: >
-    <strong>AI in Education & the 2022 Revised Curriculum</strong><br>
-    UNESCO AI Competency Framework for Teachers · AI literacy pre-assessment · team formation
+    <strong>Embracing AI in Education</strong><br>
+    AI's impact on education & cases · AI in the 2022 Revised Curriculum · UNESCO AI Competency Framework for Teachers · AI-literacy pre-assessment · team formation
     <small class="sched-alt">AI가 교육에 미치는 영향 및 사례, 2022 개정 교육과정과 AI 교육 / UNESCO 교사 AI 역량 프레임워크 / 사전 AI 리터러시 진단, 팀 구성</small>
   title_ko: >
     <strong>AI가 교육에 미치는 영향 및 사례, 2022 개정 교육과정과 AI 교육</strong><br>
     UNESCO 교사 AI 역량 프레임워크 / 사전 AI 리터러시 진단, 팀 구성
-    <small class="sched-alt">AI's impact on education & case studies; AI education in the 2022 Revised National Curriculum / UNESCO AI Competency Framework for Teachers; AI literacy pre-assessment; team formation</small>
+    <small class="sched-alt">Embracing AI in education · the 2022 Revised Curriculum · UNESCO AI CFT · pre-assessment · teams</small>
+  readings: >
+    <strong>Shah Preface + Ch.1</strong> Embracing AI in Education ·
+    요즘 교사 Part 01 (2022 Revised Curriculum, digital-based innovation) ·
+    BNW Intro + Part I ("Throwing Away the Bottle") ·
+    Co-Int Intro "Three Sleepless Nights" ·
+    <a href="https://unesdoc.unesco.org/ark:/48223/pf0000391104" target="_blank" rel="noopener">UNESCO AI CFT (2024)</a>
+  readings_ko: >
+    <strong>Shah 서문 + 1장</strong> Embracing AI in Education ·
+    요즘 교사 Part 01 (2022 개정 교육과정, 디지털 기반 교육 혁신) ·
+    나는 AI와 공부한다 들어가며 + 1장 「빈 램프는 던져버려라」 ·
+    듀얼 브레인 서문 ·
+    <a href="https://unesdoc.unesco.org/ark:/48223/pf0000391104" target="_blank" rel="noopener">UNESCO 교사 AI 역량 프레임워크 (2024)</a>
+  task: >
+    <strong>My AI starting line</strong> (paper, 15 min): 3 things you already use AI for · 3 things you would never let it do in your class · 1 question that keeps you up at night. Photo → LMS.
+  task_ko: >
+    <strong>나의 AI 출발선</strong> (종이, 15분): 이미 AI를 쓰는 일 3가지 · 내 수업에서 절대 맡기지 않을 일 3가지 · 잠 못 들게 하는 질문 1가지. 사진 → LMS.
   zoom: "https://zoom.us/j/0000000001"
   logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00"
 
 - date: 1/5
   title: >
-    <strong>How LLMs Work & Their Limits (Hallucination, Bias)</strong><br>
-    Prompt engineering workshop: drafting & reviewing lesson plans, worksheets, and assessment items
+    <strong>Defining AI: How LLMs Work & Their Limits</strong><br>
+    Machine learning & generative AI basics · hallucination & bias · prompt-writing workshop: lesson plans, worksheets, assessment items
     <small class="sched-alt">대규모 언어 모델의 원리와 한계 (할루시네이션, 편향) / 프롬프트 엔지니어링 워크숍: 지도안·학습지·평가문항 초안 생성 및 검토</small>
   title_ko: >
     <strong>대규모 언어 모델의 원리와 한계 (할루시네이션, 편향)</strong><br>
     프롬프트 엔지니어링 워크숍: 지도안·학습지·평가문항 초안 생성 및 검토
-    <small class="sched-alt">How large language models work & their limits (hallucination, bias) / Prompt engineering workshop: drafting & reviewing lesson plans, worksheets, and assessment items</small>
+    <small class="sched-alt">Defining AI: how LLMs work & their limits · prompt-writing workshop</small>
+  readings: >
+    <strong>Shah Ch.2</strong> Defining AI (incl. Effective Prompt Writing for Teachers) ·
+    Co-Int Ch.1 Creating Alien Minds + Ch.3 Four Rules for Co-Intelligence ·
+    <small>optional: Co-Ex Ch.2 Scale + Ch.3 How to Think Like an AI</small>
+  readings_ko: >
+    <strong>Shah 2장</strong> Defining AI (교사를 위한 프롬프트 작성 포함) ·
+    듀얼 브레인 1장 Creating Alien Minds + 3장 Four Rules for Co-Intelligence ·
+    <small>선택: 듀얼 브레인 2.0 2장 Scale + 3장 How to Think Like an AI</small>
+  task: >
+    <strong>Hallucination hunt</strong> (20–30 min): ask two different AIs the same question from your own subject & grade. Mark every error or unsupported claim, rewrite the prompt once, compare. Screenshots + 3-line note.
+  task_ko: >
+    <strong>할루시네이션 찾기</strong> (20–30분): 내 교과·학년의 같은 질문을 서로 다른 AI 2개에 묻기. 오류·근거 없는 주장을 표시하고, 프롬프트를 한 번 고쳐 다시 비교. 화면 캡처 + 3줄 메모.
   zoom: "https://zoom.us/j/0000000002"
   logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00"
 
 - date: 1/6
   title: >
-    <strong>Project-Based Learning (PBL) & Backward Design</strong><br>
-    Choosing a cross-curricular topic & writing the project proposal
-    <small class="sched-alt">프로젝트 기반 학습(PBL)과 백워드 설계 / 교과 융합 주제 선정 및 기획서 작성</small>
+    <strong>Reframing Education: AI Literacy & Computational Thinking</strong><br>
+    What should students learn now? · how machines "see": image recognition & motion analysis · science, PE & art + AI lesson examples
+    <small class="sched-alt">AI 시대 교육의 재구성: AI 리터러시와 컴퓨팅 사고 / 이미지 인식·모션 분석의 원리 / 과학·체육·미술+AI 수업 사례</small>
   title_ko: >
-    <strong>프로젝트 기반 학습(PBL)과 백워드 설계</strong><br>
-    교과 융합 주제 선정 및 기획서 작성
-    <small class="sched-alt">Project-based learning (PBL) & backward design / Choosing a cross-curricular topic & writing the project proposal</small>
+    <strong>AI 시대 교육의 재구성: AI 리터러시와 컴퓨팅 사고</strong><br>
+    이미지 인식·모션 분석의 원리 / 과학·체육·미술+AI 수업 사례
+    <small class="sched-alt">Reframing education: AI literacy & CT · image recognition & motion analysis · science, PE & art + AI</small>
+  readings: >
+    <strong>Shah Ch.3</strong> Reframing Education in the Age of AI ·
+    BNW Part III (science, math, the subjects schools don't teach) + Part II (creativity) ·
+    Co-Int Ch.5 AI as a Creative ·
+    <small>optional: Co-Ex Ch.5 How to Think Like a Human</small>
+  readings_ko: >
+    <strong>Shah 3장</strong> Reframing Education in the Age of AI ·
+    나는 AI와 공부한다 3장 (과학·수학·학교에서 가르치지 않는 과목) + 2장 「나의 가장 창조적인 친구」 ·
+    듀얼 브레인 5장 AI as a Creative ·
+    <small>선택: 듀얼 브레인 2.0 5장 How to Think Like a Human</small>
+  task: >
+    <strong>Fool the machine</strong> (15–20 min): play 6 rounds of <a href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener">Quick, Draw!</a> On paper: which drawings did it miss, what features was it probably using, and what does that tell your students about how AI "sees"?
+  task_ko: >
+    <strong>기계 속이기</strong> (15–20분): <a href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener">Quick, Draw!</a> 6판 하기. 종이에: 어떤 그림을 못 맞혔는지, AI가 어떤 특징을 봤을지, 학생들에게 AI가 '보는' 방식에 대해 무엇을 알려 줄 수 있는지.
   zoom: "https://zoom.us/j/0000000003"
   logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00"
 
 - date: 1/7
   title: >
-    <strong>Educational Data, Student Privacy, Copyright, Bias & Fairness</strong><br>
-    Classroom case analysis
-    <small class="sched-alt">교육 데이터의 이해, 학생 개인정보 보호, 저작권, 편향과 공정성 / 교실 사례 분석</small>
+    <strong>Adapting Pedagogy: PBL & Backward Design</strong><br>
+    Learning theories & active learning with AI · Bloom's taxonomy in the AI classroom · choosing a cross-curricular topic & starting the proposal
+    <small class="sched-alt">프로젝트 기반 학습(PBL)과 백워드 설계 / AI 시대의 학습 이론·블룸 분류 / 교과 융합 주제 선정 및 기획서 작성</small>
   title_ko: >
-    <strong>교육 데이터의 이해, 학생 개인정보 보호, 저작권, 편향과 공정성</strong><br>
-    교실 사례 분석
-    <small class="sched-alt">Understanding educational data; student privacy, copyright, bias & fairness / Classroom case analysis</small>
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=4"
-  logistics: "동영상 · <small>LMS video</small>"
+    <strong>프로젝트 기반 학습(PBL)과 백워드 설계</strong><br>
+    AI 시대의 학습 이론·블룸 분류 / 교과 융합 주제 선정 및 기획서 작성
+    <small class="sched-alt">Adapting pedagogy: PBL & backward design · Bloom's in the AI classroom · topic & proposal</small>
+  readings: >
+    <strong>Shah Ch.4</strong> Adapting Pedagogy for AI Integration ·
+    요즘 교사 Part 02 (digital-based analog lessons: principles & design framework) + Part 03-04 (science: backward design, concept-based inquiry) ·
+    BNW Part IV (peer & collaborative learning)
+  readings_ko: >
+    <strong>Shah 4장</strong> Adapting Pedagogy for AI Integration ·
+    요즘 교사 Part 02 (디지털 기반 아날로그 수업의 원칙·설계 프레임워크) + Part 03-04 (과학과: 백워드 설계, 개념 기반 탐구) ·
+    나는 AI와 공부한다 4장 「함께 가르치고 함께 배운다」
+  task: >
+    <strong>Bloom's ladder</strong> (paper, 20 min): take one objective you teach and write one task per Bloom level. Circle the tasks AI could finish for a student in 10 seconds; redesign one so it can't be outsourced.
+  task_ko: >
+    <strong>블룸 사다리</strong> (종이, 20분): 내가 가르치는 학습 목표 하나로 블룸 단계마다 과제 1개씩 쓰기. AI가 10초 만에 대신할 수 있는 과제에 동그라미, 그중 하나를 대신할 수 없게 다시 설계.
+  zoom: "https://zoom.us/j/0000000004"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00<br><strong>과제1 제시</strong> · <small>Assignment 1 (proposal) assigned</small>"
 
 - date: 1/8
   title: >
-    <strong>Image Recognition & Motion Analysis</strong><br>
-    Science, PE & art + AI lesson examples
-    <small class="sched-alt">이미지 인식·모션 분석의 원리 / 과학·체육·미술+AI 수업 사례</small>
+    <strong>Using AI in Curriculum Development</strong><br>
+    Lesson plans · learning assets · formative activities · summative assessments & rubrics · special education, ELL & inclusive classrooms · project goals, grade, subject, AI tools
+    <small class="sched-alt">AI를 활용한 교육과정·수업 설계: 지도안, 학습 자료, 형성·총괄 평가와 루브릭, 특수교육·다문화 / 프로젝트 목표, 대상 학년·교과, AI 도구</small>
   title_ko: >
-    <strong>이미지 인식·모션 분석의 원리</strong><br>
-    과학·체육·미술+AI 수업 사례
-    <small class="sched-alt">Principles of image recognition & motion analysis / Science, PE & art + AI lesson examples</small>
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=5"
-  logistics: "동영상 · <small>LMS video</small>"
+    <strong>AI를 활용한 교육과정·수업 설계</strong><br>
+    지도안, 학습 자료, 형성·총괄 평가와 루브릭, 특수교육·다문화 / 프로젝트 목표, 대상 학년·교과, AI 도구
+    <small class="sched-alt">Using AI in curriculum development: lesson plans, assets, assessments, inclusive classrooms · project goals & tools</small>
+  readings: >
+    <strong>Shah Ch.5</strong> Using AI in Curriculum Development (longest chapter — skim the examples) ·
+    요즘 교사 Part 03-01~03 (math & Korean: personalized learning, process-based assessment) ·
+    BNW Part II (writing, literature, history) ·
+    Co-Int Ch.6 AI as a Coworker
+  readings_ko: >
+    <strong>Shah 5장</strong> Using AI in Curriculum Development (가장 긴 장 — 예시는 훑어보기) ·
+    요즘 교사 Part 03-01~03 (수학과·국어과: 개별 맞춤형 학습과 과정 중심 평가) ·
+    나는 AI와 공부한다 2장 (글쓰기·문학·역사) ·
+    듀얼 브레인 6장 AI as a Coworker
+  task: >
+    <strong>Generate & critique</strong> (20–30 min): have AI draft one worksheet or quiz for your project topic. Mark it up (print or PDF): keep / fix / cut, and why. Attach your prompt.
+  task_ko: >
+    <strong>생성하고 비평하기</strong> (20–30분): 내 프로젝트 주제로 학습지나 퀴즈 하나를 AI로 만들기. 출력물이나 PDF에 유지 / 수정 / 삭제와 그 이유를 표시. 사용한 프롬프트 첨부.
+  zoom: "https://zoom.us/j/0000000005"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00"
+
+# ───────────────────────── Week 2 · Zoom ─────────────────────────
 
 - date: 1/11
   title: >
-    <strong>Project Proposal: Goals, Grade & Subject, AI Tools, Plan</strong><br>
-    Revising based on feedback
-    <small class="sched-alt">프로젝트 목표, 대상 학년·교과, AI 도구, 실행 계획 / 피드백을 반영하여 수정</small>
+    <strong>Project Proposal Presentations</strong><br>
+    Goals, target grade & subject, AI tools, implementation plan · peer & instructor feedback · revising
+    <small class="sched-alt">프로젝트 기획서 발표: 목표, 대상 학년·교과, AI 도구, 실행 계획 / 피드백을 반영하여 수정</small>
   title_ko: >
-    <strong>프로젝트 목표, 대상 학년·교과, AI 도구, 실행 계획</strong><br>
+    <strong>프로젝트 기획서 발표: 목표, 대상 학년·교과, AI 도구, 실행 계획</strong><br>
     피드백을 반영하여 수정
-    <small class="sched-alt">Project goals, target grade & subject, AI tools, implementation plan / Revising based on feedback</small>
+    <small class="sched-alt">Project proposal presentations · feedback · revising</small>
+  readings: >
+    Catch-up: Shah Ch.1–5 ·
+    <small>optional: Co-Ex Ch.4 How to Work with AI</small>
+  readings_ko: >
+    밀린 읽기: Shah 1–5장 ·
+    <small>선택: 듀얼 브레인 2.0 4장 How to Work with AI</small>
+  task: >
+    <strong>Feedback triage</strong> (10–15 min): sort the feedback you got into Keep / Change / Park, and write the 3 changes you will make.
+  task_ko: >
+    <strong>피드백 분류</strong> (10–15분): 받은 피드백을 유지 / 변경 / 보류로 나누고, 실제로 바꿀 3가지를 쓰기.
   zoom: "https://zoom.us/j/0000000006"
   logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00<br><strong>과제1 제출 · 기획서 발표</strong> · <small>Assignment 1 due · proposal presentations</small>"
 
 - date: 1/12
   title: >
-    <strong>LMS & Classroom Platform Integration</strong><br>
-    Cautions for AI in teachers' work / Math + AI data-analysis examples
-    <small class="sched-alt">학습관리시스템(LMS)·클래스룸 연동 / 교사 업무 활용 시 유의점 / 수학+AI 데이터 분석 사례</small>
+    <strong>Automating Administrative Tasks</strong><br>
+    Communication & scheduling · LMS & classroom-platform integration · AI-assisted feedback & grading · records (생기부 세특) · cautions for AI in teachers' work · math + AI data analysis
+    <small class="sched-alt">교사 업무 자동화: 소통·일정, 학습관리시스템(LMS)·클래스룸 연동, AI 피드백·채점, 생활기록부 / 교사 업무 활용 시 유의점 / 수학+AI 데이터 분석 사례</small>
   title_ko: >
-    <strong>학습관리시스템(LMS)·클래스룸 연동</strong><br>
-    교사 업무 활용 시 유의점 / 수학+AI 데이터 분석 사례
-    <small class="sched-alt">Integrating AI with LMS & classroom platforms / Cautions when using AI for teachers' work / Math + AI data-analysis examples</small>
-  lms: "https://cyber.gnue.ac.kr/course/view.php?id=0000&week=7"
-  logistics: "동영상 · <small>LMS video</small>"
+    <strong>학습관리시스템(LMS)·클래스룸 연동과 교사 업무 자동화</strong><br>
+    AI 피드백·채점, 생활기록부 / 교사 업무 활용 시 유의점 / 수학+AI 데이터 분석 사례
+    <small class="sched-alt">Automating admin tasks: LMS & classroom integration, feedback & grading, records · cautions · math + AI data analysis</small>
+  readings: >
+    <strong>Shah Ch.6</strong> Automating Administrative Tasks ·
+    요즘 교사 Part 03-06 (recording process-based assessment, writing 세특 with AI) ·
+    BNW Part VI (AI teaching assistants)
+  readings_ko: >
+    <strong>Shah 6장</strong> Automating Administrative Tasks ·
+    요즘 교사 Part 03-06 (과정 중심 평가 기록, 세부능력 및 특기사항 작성) ·
+    나는 AI와 공부한다 6장 「AI 조교의 등장」
+  task: >
+    <strong>Time audit</strong> (15 min): list what you did last school week that wasn't teaching, with rough minutes. ★ what AI could help with; ✗ what must never touch AI (student data!).
+  task_ko: >
+    <strong>업무 시간 점검</strong> (15분): 지난 학기 한 주 동안 수업 외 업무와 대략의 시간 적기. AI가 도울 수 있는 일 ★, 절대 AI에 넣으면 안 되는 일 ✗ (학생 개인정보!).
+  zoom: "https://zoom.us/j/0000000007"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>18:00–21:00"
 
 - date: 1/13
   title: >
-    <strong>Data, Learning, Classification & Prediction (Unplugged)</strong><br>
-    Hands-on: Teachable Machine & Entry AI blocks
-    <small class="sched-alt">언플러그드 활동으로 이해하는 데이터·학습·분류·예측 / Teachable Machine, 엔트리 AI 블록 실습</small>
+    <strong>Boosting Engagement: Tutors, Chatbots & Writing Support</strong><br>
+    Intelligent tutoring, personalized pathways, gamification, debates, SEL · how chatbots, writing support & translation work · Korean, English & social studies + AI · build a no-code classroom chatbot
+    <small class="sched-alt">챗봇, 글쓰기 지원, 번역의 원리 / 지능형 튜터·개별화·게이미피케이션 / 국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습</small>
   title_ko: >
-    <strong>언플러그드 활동으로 이해하는 데이터·학습·분류·예측</strong><br>
-    Teachable Machine, 엔트리 AI 블록 실습
-    <small class="sched-alt">Understanding data, learning, classification & prediction through unplugged activities / Hands-on: Teachable Machine & Entry AI blocks</small>
-  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00"
+    <strong>챗봇, 글쓰기 지원, 번역의 원리</strong><br>
+    지능형 튜터·개별화·게이미피케이션 / 국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습
+    <small class="sched-alt">Boosting engagement: tutors, chatbots, writing support & translation · build a classroom chatbot</small>
+  readings: >
+    <strong>Shah Ch.7</strong> Boosting Engagement and Motivation ·
+    요즘 교사 Part 04-01 (no-code tools with GPTs & Claude Artifacts) ·
+    BNW Part I (AI tutors) + Part IV (mental health & counseling) ·
+    Co-Int Ch.7 AI as a Tutor + Ch.8 AI as a Coach
+  readings_ko: >
+    <strong>Shah 7장</strong> Boosting Engagement and Motivation ·
+    요즘 교사 Part 04-01 (GPTs·Claude 아티팩트로 노코드 수업-평가 도구) ·
+    나는 AI와 공부한다 1장 「나만의 친절한 개인교사」 + 4장 「내 마음을 알아주는 AI 상담사」 ·
+    듀얼 브레인 7장 AI as a Tutor + 8장 AI as a Coach
+  task: >
+    <strong>Break your bot</strong> (20–30 min): ask a colleague or family member to make your chatbot give away answers or go off-topic. Log 3 attempts and how you'll fix the bot's instructions.
+  task_ko: >
+    <strong>내 챗봇 깨뜨리기</strong> (20–30분): 동료나 가족에게 챗봇이 정답을 알려 주거나 주제를 벗어나게 만들어 보라고 하기. 시도 3개와 지침 수정 방법 기록.
+  zoom: "https://zoom.us/j/0000000008"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00<br><strong>과제2 제시</strong> · <small>Assignment 2 assigned</small>"
 
 - date: 1/14
   title: >
-    <strong>Chatbots, Writing Support & Translation</strong><br>
-    Korean, English & social studies + AI lesson examples / Build a classroom chatbot
-    <small class="sched-alt">챗봇, 글쓰기 지원, 번역의 원리 / 국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습</small>
+    <strong>Teaching Students about AI: Integrity & Assessment</strong><br>
+    Responsible use, digital citizenship, misinformation & bias · possibilities & limits of AI feedback and grading · AI cheating & the MOE guidelines on AI in performance assessments
+    <small class="sched-alt">학생에게 AI 가르치기: 책임 있는 활용, 디지털 시민성 / AI 활용 피드백·채점의 가능성과 한계 / AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'</small>
   title_ko: >
-    <strong>챗봇, 글쓰기 지원, 번역의 원리</strong><br>
-    국어·영어·사회+AI 수업 사례 / 교실용 챗봇 만들기 실습
-    <small class="sched-alt">How chatbots, writing assistants & translation work / Korean, English & social studies + AI lesson examples / Hands-on: build a classroom chatbot</small>
-  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00<br><strong>과제2 제시</strong> · <small>Assignment 2 assigned</small>"
+    <strong>AI 활용 피드백·채점의 가능성과 한계</strong><br>
+    책임 있는 활용, 디지털 시민성 / AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'
+    <small class="sched-alt">Teaching students about AI · AI feedback & grading · cheating & the MOE guidelines</small>
+  readings: >
+    <strong>Shah Ch.8</strong> Teaching Students about AI ·
+    <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=104984&lev=0&m=020402" target="_blank" rel="noopener">MOE guidelines (2025.12.23)</a> ·
+    BNW Part VI (academic integrity) + Part VIII (assessments & admissions) ·
+    Co-Ex Ch.6 When to Use AI + Ch.8 Education
+  readings_ko: >
+    <strong>Shah 8장</strong> Teaching Students about AI ·
+    <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=104984&lev=0&m=020402" target="_blank" rel="noopener">교육부 수행평가 시 AI 활용 관리 방안 (2025.12.23)</a> ·
+    나는 AI와 공부한다 6장 「AI는 부정행위를 조장할까, 개선할까?」 + 8장 (시험과 입시) ·
+    듀얼 브레인 2.0 6장 When to Use AI + 8장 Education
+  task: >
+    <strong>My classroom AI policy</strong> (20–30 min): one page (or one index card) for your grade, aligned with the MOE guidelines: allowed · allowed with disclosure · not allowed — with one example each.
+  task_ko: >
+    <strong>우리 반 AI 사용 규칙</strong> (20–30분): 교육부 지침에 맞춘 내 학년용 한 쪽(또는 카드 한 장): 허용 · 밝히고 허용 · 금지 — 각각 예시 1개.
+  zoom: "https://zoom.us/j/0000000009"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00"
 
 - date: 1/15
   title: >
-    <strong>Elective Lab: Physical Computing & Maker Activities</strong>
-    <small class="sched-alt">선택 실습: 피지컬 컴퓨팅·메이커 활동</small>
+    <strong>Ethics: Data, Privacy, Copyright, Bias & Fairness</strong><br>
+    The achievement gap & the digital divide · student privacy & data security · copyright · classroom case analysis
+    <small class="sched-alt">교육 데이터의 이해, 학생 개인정보 보호, 저작권, 편향과 공정성 / 성취 격차·디지털 격차 / 교실 사례 분석</small>
   title_ko: >
-    <strong>선택 실습: 피지컬 컴퓨팅·메이커 활동</strong>
-    <small class="sched-alt">Elective lab: physical computing & maker activities</small>
-  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00"
+    <strong>교육 데이터의 이해, 학생 개인정보 보호, 저작권, 편향과 공정성</strong><br>
+    성취 격차·디지털 격차 / 교실 사례 분석
+    <small class="sched-alt">Ethics: data, privacy, copyright, bias & fairness · achievement gap & digital divide · case analysis</small>
+  readings: >
+    <strong>Shah Ch.9</strong> Ethical Considerations for AI in Education ·
+    BNW Part V Keeping Safe (bias, data & privacy, transparency, safety) + Part VII Global Classroom ·
+    <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693" target="_blank" rel="noopener">UNESCO Guidance for GenAI (2023)</a> ·
+    Co-Int Ch.2 Aligning the Alien ·
+    <small>optional: Co-Ex Ch.9 Society</small>
+  readings_ko: >
+    <strong>Shah 9장</strong> Ethical Considerations for AI in Education ·
+    나는 AI와 공부한다 5장 (아이들의 안전 지키기) + 7장 (세계적인 교실) ·
+    <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693" target="_blank" rel="noopener">UNESCO 생성형 AI 교육·연구 지침 (2023)</a> ·
+    듀얼 브레인 2장 Aligning the Alien ·
+    <small>선택: 듀얼 브레인 2.0 9장 Society</small>
+  task: >
+    <strong>Privacy check</strong> (15–20 min): check your project's AI tool — age limit? login? what student data is stored, where, for how long? can training on it be turned off? One-page checklist.
+  task_ko: >
+    <strong>개인정보 점검</strong> (15–20분): 내 프로젝트의 AI 도구 점검 — 연령 제한? 로그인? 어떤 학생 정보를 어디에 얼마나 저장? 학습 활용을 끌 수 있는지? 한 쪽 체크리스트.
+  zoom: "https://zoom.us/j/0000000010"
+  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00"
+
+# ───────────────────────── Week 3 · In person 14:00–17:00 ─────────────────────────
 
 - date: 1/18
   title: >
-    <strong>AI-Assisted Feedback & Grading: Possibilities and Limits</strong><br>
-    AI cheating issues & the MOE guidelines on AI use in performance assessments
-    <small class="sched-alt">AI 활용 피드백·채점의 가능성과 한계 / AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'</small>
+    <strong>Teacher Competencies & Hands-On AI</strong><br>
+    Essential AI competencies for educators · data, learning, classification & prediction through unplugged activities · Teachable Machine & Entry AI blocks
+    <small class="sched-alt">교사의 AI 역량과 전문성 개발 / 언플러그드 활동으로 이해하는 데이터·학습·분류·예측 / Teachable Machine, 엔트리 AI 블록 실습</small>
   title_ko: >
-    <strong>AI 활용 피드백·채점의 가능성과 한계</strong><br>
-    AI 부정행위 쟁점과 교육부 '수행평가 시 AI 활용 관리 방안'
-    <small class="sched-alt">Possibilities & limits of AI-assisted feedback and grading / AI cheating issues & the Ministry of Education's "Guidelines for Managing AI Use in Performance Assessments"</small>
-  zoom: "https://zoom.us/j/0000000011"
-  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00"
+    <strong>언플러그드 활동으로 이해하는 데이터·학습·분류·예측</strong><br>
+    교사의 AI 역량과 전문성 개발 / Teachable Machine, 엔트리 AI 블록 실습
+    <small class="sched-alt">Teacher AI competencies · unplugged data, learning, classification & prediction · Teachable Machine & Entry AI</small>
+  readings: >
+    <strong>Shah Ch.10</strong> Teacher Professional Development in the AI Era ·
+    UNESCO AI CFT (revisit) ·
+    <small>optional: Co-Ex Ch.7 AI and Work · BNW Part IX (work)</small>
+  readings_ko: >
+    <strong>Shah 10장</strong> Teacher Professional Development in the AI Era ·
+    UNESCO 교사 AI 역량 프레임워크 (다시 보기) ·
+    <small>선택: 듀얼 브레인 2.0 7장 AI and Work · 나는 AI와 공부한다 9장 (일자리)</small>
+  task: >
+    <strong>Starting line, revisited</strong> (15 min): re-read your Day 1 card and re-rate yourself on the UNESCO framework. One paragraph: what changed + one PD goal for the spring semester.
+  task_ko: >
+    <strong>출발선 다시 보기</strong> (15분): 1일차 카드를 다시 읽고 UNESCO 프레임워크로 스스로 재평가. 한 문단: 달라진 점 + 1학기 전문성 개발 목표 1가지.
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00"
 
 - date: 1/19
   title: >
-    <strong>Project Development I: Individual & Team Consulting</strong>
-    <small class="sched-alt">프로젝트 개발 Ⅰ: 개별·팀 컨설팅</small>
+    <strong>Elective Lab: Physical Computing & Maker Activities</strong><br>
+    Project development: individual & team consulting
+    <small class="sched-alt">선택 실습: 피지컬 컴퓨팅·메이커 활동 / 프로젝트 개발: 개별·팀 컨설팅</small>
   title_ko: >
-    <strong>프로젝트 개발 Ⅰ: 개별·팀 컨설팅</strong>
-    <small class="sched-alt">Project development I: individual & team consulting</small>
-  zoom: "https://zoom.us/j/0000000012"
-  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00<br><strong>과제2 · 중간 보고서 제출</strong> · <small>Assignment 2 & interim report due</small>"
+    <strong>선택 실습: 피지컬 컴퓨팅·메이커 활동</strong><br>
+    프로젝트 개발: 개별·팀 컨설팅
+    <small class="sched-alt">Elective lab: physical computing & maker activities · project consulting</small>
+  readings: >
+    요즘 교사 Part 04-02 (coding with AI chat, Google Sheets + Apps Script, AI-API web apps) ·
+    <small>optional: Co-Int Ch.4 AI as a Person</small>
+  readings_ko: >
+    요즘 교사 Part 04-02 (생성형 AI로 코딩 기초, 구글 스프레드시트 + 앱스 스크립트, API 웹앱) ·
+    <small>선택: 듀얼 브레인 4장 AI as a Person</small>
+  task: >
+    <strong>Build one small thing</strong> (20–30 min): with an AI's help, make one tiny classroom tool (timer, random picker, self-check quiz, sensor demo). Note one thing the AI got wrong and how you noticed.
+  task_ko: >
+    <strong>작은 도구 하나 만들기</strong> (20–30분): AI의 도움으로 작은 교실 도구 하나 (타이머, 랜덤 뽑기, 자가 점검 퀴즈, 센서 시연) 만들기. AI가 틀린 점 하나와 알아챈 방법 메모.
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00<br><strong>과제2 · 중간 보고서 제출</strong> · <small>Assignment 2 & interim report due</small>"
 
 - date: 1/20
   title: >
-    <strong>Microteaching Preparation</strong>
-    <small class="sched-alt">마이크로티칭 준비</small>
+    <strong>Microteaching Preparation</strong><br>
+    Rehearse a 10-minute slice of your lesson · peer review with the presentation rubric
+    <small class="sched-alt">마이크로티칭 준비 / 10분 수업 시연 리허설, 루브릭 동료 평가</small>
   title_ko: >
-    <strong>마이크로티칭 준비</strong>
-    <small class="sched-alt">Microteaching preparation</small>
+    <strong>마이크로티칭 준비</strong><br>
+    10분 수업 시연 리허설, 루브릭 동료 평가
+    <small class="sched-alt">Microteaching preparation · rehearsal & peer review</small>
+  readings: >
+    <small>optional: Co-Int Ch.9 AI as Our Future</small>
+  readings_ko: >
+    <small>선택: 듀얼 브레인 9장 AI as Our Future</small>
+  task: >
+    <strong>Rehearsal notes</strong> (15–20 min): run your 10-minute slice once (record it if you can). Write down 3 moments to fix.
+  task_ko: >
+    <strong>리허설 메모</strong> (15–20분): 10분 시연을 한 번 해 보기 (가능하면 녹화). 고칠 장면 3곳 적기.
   logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00"
 
 - date: 1/21
   exam: false   # "Final presentation" would otherwise trigger exam-row styling
   title: >
-    <strong>Completed Project Presentations</strong><br>
-    Demos & peer feedback
-    <small class="sched-alt">완성된 프로젝트 발표 / 시연 및 동료 피드백</small>
+    <strong>Final Project Presentations I</strong><br>
+    Microteaching & demos · peer feedback
+    <small class="sched-alt">최종 프로젝트 발표 Ⅰ / 마이크로티칭·시연 및 동료 피드백</small>
   title_ko: >
-    <strong>완성된 프로젝트 발표</strong><br>
-    시연 및 동료 피드백
-    <small class="sched-alt">Completed project presentations / Demos & peer feedback</small>
-  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00<br><strong>최종발표1</strong> · <small>Final presentation 1</small>"
+    <strong>최종 프로젝트 발표 Ⅰ</strong><br>
+    마이크로티칭·시연 및 동료 피드백
+    <small class="sched-alt">Final project presentations I · microteaching, demos & peer feedback</small>
+  readings: >
+    <small>optional: Co-Ex Ch.10 Who Is on the Other End of the Line?</small>
+  readings_ko: >
+    <small>선택: 듀얼 브레인 2.0 10장 Who Is on the Other End of the Line?</small>
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00<br><strong>최종발표1</strong> · <small>Final presentations 1</small>"
 
 - date: 1/22
   exam: false
   title: >
-    <strong>Classroom Implementation Plan for PBL AI-Convergence Lessons</strong>
-    <small class="sched-alt">프로젝트 기반 AI 융합 수업 현장 적용 계획</small>
+    <strong>Final Project Presentations II · Adapting & Growing with AI</strong><br>
+    Classroom implementation plan for the spring semester · post-course AI-literacy check · wrap-up
+    <small class="sched-alt">최종 프로젝트 발표 Ⅱ / 프로젝트 기반 AI 융합 수업 현장 적용 계획 / 사후 AI 리터러시 진단</small>
   title_ko: >
-    <strong>프로젝트 기반 AI 융합 수업 현장 적용 계획</strong>
-    <small class="sched-alt">Plan for implementing project-based AI-convergence lessons in the classroom</small>
-  zoom: "https://zoom.us/j/0000000015"
-  logistics: "실시간 원격 · <small>Live Zoom</small><br>14:00–17:00<br><strong>최종발표2</strong> · <small>Final presentation 2</small>"
+    <strong>최종 프로젝트 발표 Ⅱ · 프로젝트 기반 AI 융합 수업 현장 적용 계획</strong><br>
+    사후 AI 리터러시 진단, 마무리
+    <small class="sched-alt">Final presentations II · classroom implementation plan · post-assessment & wrap-up</small>
+  readings: >
+    <strong>Shah Ch.11</strong> Adapting and Growing with AI in Education ·
+    Co-Int Epilogue "AI as Us" ·
+    BNW Part IX, last chapter ·
+    <small>optional: Co-Ex Ch.11 + closing "Co-Existence"</small>
+  readings_ko: >
+    <strong>Shah 11장</strong> Adapting and Growing with AI in Education ·
+    듀얼 브레인 에필로그 AI as Us ·
+    나는 AI와 공부한다 9장 「교육받은 용기를 내라!」 ·
+    <small>선택: 듀얼 브레인 2.0 11장 + 맺음말</small>
+  logistics: "<strong>대면</strong> · <small>In person</small><br>14:00–17:00<br><strong>최종발표2</strong> · <small>Final presentations 2</small><br><strong>기말 포트폴리오</strong> 1/24(일) 23:59 · <small>Final portfolio due Sun 1/24</small>"

@@ -113,6 +113,7 @@ td.sched-thumb-cell {
 // Other-language gloss under a schedule title: <small class="sched-alt">…</small>
 .sched-title .sched-alt { display: block; margin-top: 3px; font-size: .74rem; font-weight: 300; color: var(--muted); line-height: 1.4; }
 .sched-readings { font-size: .78rem; color: var(--sub); margin-top: 4px; line-height: 1.5; }
+.sched-task { font-size: .78rem; color: var(--sub); margin-top: 4px; line-height: 1.5; padding-left: 8px; border-left: 2px solid var(--warn); }
 
 // ── Column 4: Logistics (links, HW, notes) ───────────────────────────────────
 td.sched-logistics {

@@ -1,6 +1,9 @@
 {% comment %}
   Renders the Main-Text and Supplementary textbooks from page front matter.
   Used inside the course layout.
+  A book with both `image:` and `en_image:` (Korean translation + English original)
+  gets ONE cover slot that swaps on hover/tap (.bk-dual in _course.scss) — never two
+  covers side by side. `en_link:` adds an "English edition" store button (book_links.html).
 {% endcomment %}
 
 <ul class="book-list">
@@ -8,9 +11,10 @@
   {%- for text in page.Main-Text -%}
   <li class="book-item">
     <div class="book-cover-col">
-      <div class="bk-img main-img">
+      <div class="bk-img main-img{% if text.image and text.en_image %} bk-dual" tabindex="0" title="한국어판 ⇄ English edition{% endif %}">
         {%- if text.image -%}
         <img src="{{ text.image | prepend: '/assets/img/' | relative_url }}" alt="{{ text.title | strip_html }}" />
+        {%- if text.en_image -%}<img class="cov-alt" src="{{ text.en_image | prepend: '/assets/img/' | relative_url }}" alt="{{ text.title | strip_html }} (English edition)" />{%- endif -%}
         {%- else -%}
         <div class="bk-img-inner main-bk">{{ text.title | strip_html | truncate: 30 }}</div>
         {%- endif -%}
@@ -29,9 +33,10 @@
   {%- for text in page.Supplementary -%}
   <li class="book-item">
     <div class="book-cover-col">
-      <div class="bk-img supp-img">
+      <div class="bk-img supp-img{% if text.image and text.en_image %} bk-dual" tabindex="0" title="한국어판 ⇄ English edition{% endif %}">
         {%- if text.image -%}
         <img src="{{ text.image | prepend: '/assets/img/' | relative_url }}" alt="{{ text.title | strip_html }}" />
+        {%- if text.en_image -%}<img class="cov-alt" src="{{ text.en_image | prepend: '/assets/img/' | relative_url }}" alt="{{ text.title | strip_html }} (English edition)" />{%- endif -%}
         {%- else -%}
         <div class="bk-img-inner supp-bk1">{{ text.title | strip_html | truncate: 20 }}</div>
         {%- endif -%}
