@@ -12,12 +12,32 @@
 #   badge:      Badge label text (optional)
 #   badge_type: course | lab | admin  (badge color, defaults to admin)
 
-- date: 2026-06-30
-  type: teal
-  title: "Summer 2026 — Research & Writing Mode"
-  title_ko: "2026년 여름 — 연구 및 집필 모드"
-  body: "Spring semester has ended. I am on research leave through August, focused on PAI Lab projects and writing. Campus visits resume in September. Reach me via KakaoTalk for urgent matters."
-  body_ko: "1학기가 종료되었습니다. 8월까지 PAI 연구소 프로젝트와 집필에 집중하는 연구 휴가 중입니다. 캠퍼스 방문은 9월에 재개됩니다. 긴급한 사항은 카카오톡으로 연락해 주세요."
-  url: "/contact"
-  badge: "Summer 2026"
+- date: 2026-12-30
+  type: new
+  title: "GNUE Graduate Winter Intensive starts Jan 4"
+  title_ko: "광주교대 대학원 계절학기 1월 4일 개강"
+  body: "AI Convergence Education Project — live Zoom Jan 4–15, in person Jan 18–22. Schedule, readings and daily tasks are on the course page."
+  body_ko: "AI 융합교육 프로젝트 — 1/4–15 실시간 Zoom, 1/18–22 대면. 일정·읽기·매일 과제는 강좌 페이지에 있습니다."
+  url: "/courses/2027/gnue-grad-ai-edu/"
+  badge: "Winter 2027"
+  badge_type: course
+
+- date: 2026-12-30
+  type: error
+  title: "Grade Change Requests — read the policy first"
+  title_ko: "성적 변경 요청 — 정책을 먼저 읽어 주세요"
+  body: "Fall 2026 grades are released. Grades are changed only for a documented calculation error on my part."
+  body_ko: "2026년 2학기 성적이 공개되었습니다. 성적은 교수의 계산 오류가 증명된 경우에만 변경됩니다."
+  url: "/policies/grades/"
+  badge: "Grades"
   badge_type: admin
+
+# - date: 2026-06-30   (Summer 2026 research mode — expired)
+#   type: teal
+#   title: "Summer 2026 — Research & Writing Mode"
+#   title_ko: "2026년 여름 — 연구 및 집필 모드"
+#   body: "Spring semester has ended. I am on research leave through August, focused on PAI Lab projects and writing. Campus visits resume in September. Reach me via KakaoTalk for urgent matters."
+#   body_ko: "1학기가 종료되었습니다. 8월까지 PAI 연구소 프로젝트와 집필에 집중하는 연구 휴가 중입니다. 캠퍼스 방문은 9월에 재개됩니다. 긴급한 사항은 카카오톡으로 연락해 주세요."
+#   url: "/contact"
+#   badge: "Summer 2026"
+#   badge_type: admin

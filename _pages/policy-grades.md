@@ -40,17 +40,21 @@ related:
     ko_desc: "시험 규정 및 보충 시험."
 ---
 
+<div class="pol-alert-box">
+  <p class="pab-lead"><span class="lang-en">I do <strong>not</strong> change grades after they are released.</span><span class="lang-ko">성적 공개 후에는 성적을 <strong>변경하지 않습니다</strong>.</span></p>
+  <ul>
+    <li><span class="lang-en">Asking is not a reason. <strong>A0 cannot be raised to A+</strong> on request.</span><span class="lang-ko">요청만으로는 바뀌지 않습니다. <strong>A0를 A+로 올려 달라는 요청은 받지 않습니다.</strong></span></li>
+    <li><span class="lang-en">Grades = your submitted work + attendance + test scores.</span><span class="lang-ko">성적 = 제출한 과제 + 출석 + 시험 점수.</span></li>
+    <li><span class="lang-en">The <strong>only</strong> exception: <strong>evidence of a calculation error</strong> on my part — see <a href="#appeals">Grade Changes</a>.</span><span class="lang-ko"><strong>유일한</strong> 예외: 교수의 <strong>계산 오류에 대한 증거</strong> — <a href="#appeals">성적 변경</a> 참고.</span></li>
+  </ul>
+</div>
+
 <div class="pol-content-section" id="overview">
   <h2><span class="lang-en">Overview</span><span class="lang-ko">개요</span></h2>
   <p>
     <span class="lang-en">Grades are determined by your academic performance throughout the semester — not by your personality, how much I like you, how often you visit office hours, or how nicely you ask. This policy explains how grades are calculated, what <strong>상대평가</strong> (relative grading) means for Korean university courses, and the very limited circumstances under which a grade may be changed.</span>
     <span class="lang-ko">성적은 학기 전반에 걸친 학업 성취도로 결정됩니다 — 개인적인 성격, 교수와의 친밀도, 상담 시간 방문 빈도, 또는 요청 방식과는 무관합니다. 이 규정은 성적 산정 방식, <strong>상대평가</strong>의 의미, 그리고 성적 변경이 허용되는 매우 제한적인 상황을 설명합니다.</span>
   </p>
-  <div class="pol-highlight">
-    <strong><span class="lang-en">Bottom line:</span><span class="lang-ko">핵심:</span></strong>
-    <span class="lang-en"> I will not raise your grade because you asked. Grades reflect the work you submitted, your attendance, and your test performance. Grade changes are only made when there is documented evidence of a calculation error on my part.</span>
-    <span class="lang-ko"> 요청만으로는 성적을 올려드릴 수 없습니다. 성적은 제출한 과제, 출석, 시험 성취도를 반영합니다. 성적 변경은 교수의 계산 오류에 대한 명확한 증거가 있을 때만 이루어집니다.</span>
-  </div>
 </div>
 
 <div class="pol-content-section" id="basis">

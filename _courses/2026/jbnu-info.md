@@ -8,7 +8,6 @@ uni: jbnu
 img: assets/img/books/info-theory-tutorial.jpg
 importance: 4
 category: 2026-2
-now: Yes
 data_file: 2026/jbnu_info_lectures
 
 grading:

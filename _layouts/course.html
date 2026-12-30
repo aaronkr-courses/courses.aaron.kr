@@ -54,7 +54,7 @@ layout: default
       {%- for section in _sections -%}
       <div class="strip-group">
         <div class="strip-item"><span class="strip-label"><span class="lang-en">Section</span><span class="lang-ko">분반</span></span><span class="strip-value">{{ section.section }}</span></div>
-        <div class="strip-item"><span class="strip-label"><span class="lang-en">Time</span><span class="lang-ko">수업 시간</span></span><span class="strip-value">{{ section.time }}</span></div>
+        <div class="strip-item"><span class="strip-label"><span class="lang-en">Time</span><span class="lang-ko">수업 시간</span></span><span class="strip-value">{% if section.time_ko %}<span class="lang-en">{{ section.time }}</span><span class="lang-ko">{{ section.time_ko }}</span>{% else %}{{ section.time }}{% endif %}</span></div>
         <div class="strip-item"><span class="strip-label"><span class="lang-en">Room</span><span class="lang-ko">강의실</span></span><span class="strip-value">{{ section.location }}</span></div>
       </div>
       {%- endfor -%}
@@ -62,7 +62,7 @@ layout: default
     {%- elsif info -%}
     <div class="stats-strip animate d3">
       <div class="strip-item"><span class="strip-label"><span class="lang-en">Section</span><span class="lang-ko">분반</span></span><span class="strip-value">{{ info.section }}</span></div>
-      <div class="strip-item"><span class="strip-label"><span class="lang-en">Time</span><span class="lang-ko">수업 시간</span></span><span class="strip-value">{{ info.time }}</span></div>
+      <div class="strip-item"><span class="strip-label"><span class="lang-en">Time</span><span class="lang-ko">수업 시간</span></span><span class="strip-value">{% if info.time_ko %}<span class="lang-en">{{ info.time }}</span><span class="lang-ko">{{ info.time_ko }}</span>{% else %}{{ info.time }}{% endif %}</span></div>
       <div class="strip-item"><span class="strip-label"><span class="lang-en">Room</span><span class="lang-ko">강의실</span></span><span class="strip-value">{{ info.location }}</span></div>
       <div class="strip-item"><span class="strip-label"><span class="lang-en">Year</span><span class="lang-ko">연도</span></span><span class="strip-value">{{ page.category | split: '-' | first }}</span></div>
     </div>
@@ -128,7 +128,7 @@ layout: default
           "Quick-link buttons"). A `links:` group with `dropdown: true` collapses
           the WHOLE group into one dropdown labeled with the group name.
         {%- endcomment -%}
-        {%- assign _reserved = "section,links,dropdown,time,location,kakaotalk,classroom,github,assignments_list" | split: "," -%}
+        {%- assign _reserved = "section,links,dropdown,time,time_ko,location,kakaotalk,classroom,github,assignments_list" | split: "," -%}
         {%- if section.links and section.dropdown -%}
         <details class="ql-dd">
           <summary class="ql-btn ql-dd-btn">☰ <span class="txt">{{ section.links | escape }}</span><span class="ql-caret" aria-hidden="true">▾</span></summary>

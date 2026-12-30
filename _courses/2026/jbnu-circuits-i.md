@@ -8,7 +8,6 @@ uni: jbnu
 img: assets/img/books/electric-circuits.jpg
 importance: 3
 category: 2026-2
-now: Yes
 data_file: 2026/jbnu_circuits_i_lectures
 
 grading:

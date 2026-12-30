@@ -50,6 +50,7 @@
   {%- else -%}
     {%- assign _uni_keys = _uni_keys | append: cat.key | append: "," -%}
     {%- assign _yr = cat.key | slice: 0, 4 -%}
+    {%- if cat.key contains "-winter" -%}{%- assign _yr = _yr | plus: -1 | append: "" -%}{%- endif -%}
     {%- assign _yk = "," | append: _yr | append: "," -%}
     {%- unless _years_d contains _yk -%}{%- assign _years_d = _years_d | append: _yr | append: "," -%}{%- endunless -%}
   {%- endif -%}
@@ -185,7 +186,11 @@
       {%- if cat_courses.size > 0 -%}
       {%- assign is_current = 0 -%}
       {%- if _part == "shown" -%}{%- assign is_current = cat_courses | where_exp: "c", "c.now" | size -%}{%- endif -%}
-      <div class="semester-group{% if is_current > 0 %} is-current{% endif %}" data-sem="{{ cat.key }}" data-year="{{ cat.key | slice: 0, 4 }}">
+      {%- comment -%} A January winter session (YYYY-winter) belongs to the previous academic
+           year (2026학년도 동계 = Jan 2027), so it sits with that year, not on a year page of its own. {%- endcomment -%}
+      {%- assign _gy = cat.key | slice: 0, 4 -%}
+      {%- if cat.key contains "-winter" -%}{%- assign _gy = _gy | plus: -1 | append: "" -%}{%- endif -%}
+      <div class="semester-group{% if is_current > 0 %} is-current{% endif %}" data-sem="{{ cat.key }}" data-year="{{ _gy }}">
         <div class="group-heading">
           <span class="group-label">{{ cat.label }}</span>
           {%- if is_current > 0 -%}<span class="current-chip">Current</span>{%- endif -%}

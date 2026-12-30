@@ -264,6 +264,11 @@ a.announce-item:hover .ann-arrow { opacity: 1; transform: translateX(3px); }
     .stb-icon { font-size: .9rem; }
     &:hover { background: rgba(109,204,221,.16); color: var(--text); }
   }
+  &.stb-alert {
+    color: var(--error); background: rgba(251,111,132,.10); border: 2px solid var(--error); font-weight: 600;
+    &:hover { background: var(--error); color: var(--bg); }
+  }
+  &[hidden] { display: none; }
   &.stb-secondary {
     font-size: .78rem; color: var(--muted);
     a { color: var(--accent2); text-decoration: none; &:hover { text-decoration: underline; } }
@@ -280,4 +285,15 @@ a.announce-item:hover .ann-arrow { opacity: 1; transform: translateX(3px); }
   .cta-image { display: none; }
   .uni-group-name { display: none; }
   .ann-desc { display: none; }
+}
+
+// ── Grade-change season banner (under the nav, _includes/grade_banner.html) ──
+.grade-banner {
+  background: rgba(251,111,132,.12); border-bottom: 2px solid var(--error);
+  a { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; padding: 9px 0; text-decoration: none; color: var(--error); font-size: .86rem; }
+  strong { font-weight: 700; letter-spacing: .02em; }
+  .gb-sub { color: var(--sub); }
+  .gb-arrow { transition: transform .18s; }
+  a:hover .gb-arrow { transform: translateX(4px); }
+  &[hidden] { display: none; }
 }

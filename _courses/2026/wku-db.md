@@ -8,7 +8,6 @@ uni: wku
 img: assets/img/books/db-by-img.jpg
 importance: 5
 category: 2026-2
-now: Yes
 data_file: 2026/wku_db_lectures
 
 grading:

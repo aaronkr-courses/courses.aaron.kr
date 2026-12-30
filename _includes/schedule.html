@@ -7,9 +7,11 @@
   Columns: date | slide thumb + slides2 link | week/day + title + readings | logistics + hw
   Test / no-class rows: colspan="3" across the last three columns.
   YAML fields: date, title, title_ko, week, img, img2, slides, slides2, slides2_title, exam, week_no,
-               readings, readings_ko, task, task_ko, logistics, hw, hw2, hw_label, hw2_label, zoom, lms, skip, hidden
-  readings_ko / task_ko: Korean-page versions (else readings / task show on both pages).
-  task: a short daily task (✏️ line under the readings) — used by the GNUE intensive.
+               readings, readings_ko, supp, supp_ko, logistics, logistics_ko, hw_ko, hw, hw2, hw_label, hw2_label, zoom, lms, skip, hidden
+  readings_ko / supp_ko / hw_ko / logistics_ko: Korean-page versions (else the plain field shows on both).
+  supp: second reading line (🛠 — e.g. the practical book that feeds the project).
+  hw: a URL → "HW →" button (col 4); plain text → the day's short task name (✏️ line in col 3),
+      linked to the course's assignments_list page at #day-N.
 
   hw / hw2 render as two SEPARATE homework links (e.g. one per section, when a
   course has two sections with different assignments). hw_label / hw2_label let
@@ -245,15 +247,27 @@
       {%- if item.readings and item.hidden != true -%}
       <div class="sched-readings">📖 {% if item.readings_ko %}<span class="lang-en">{{ item.readings }}</span><span class="lang-ko">{{ item.readings_ko }}</span>{% else %}{{ item.readings }}{% endif %}</div>
       {%- endif -%}
-      {%- if item.task and item.hidden != true -%}
-      <div class="sched-task">✏️ {% if item.task_ko %}<span class="lang-en">{{ item.task }}</span><span class="lang-ko">{{ item.task_ko }}</span>{% else %}{{ item.task }}{% endif %}</div>
+      {%- if item.supp and item.hidden != true -%}
+      <div class="sched-readings sched-supp">🛠 {% if item.supp_ko %}<span class="lang-en">{{ item.supp }}</span><span class="lang-ko">{{ item.supp_ko }}</span>{% else %}{{ item.supp }}{% endif %}</div>
+      {%- endif -%}
+      {%- comment -%} hw that is not a URL = the day's short task name (✏️ line),
+           linked to the course's assignments page #day-N when it has one {%- endcomment -%}
+      {%- assign _hw_s = item.hw | append: "" -%}
+      {%- assign _hw_url = false -%}
+      {%- assign _hw_c = _hw_s | slice: 0, 1 -%}
+      {%- if _hw_s contains "://" or _hw_c == "/" -%}{%- assign _hw_url = true -%}{%- endif -%}
+      {%- if item.hw and _hw_url == false and item.hidden != true -%}
+      {%- assign _al = page.assignments_list -%}
+      {%- unless _al -%}{%- for _s in page.information -%}{%- if _s.assignments_list -%}{%- assign _al = _s.assignments_list -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
+      {%- capture _hw_txt -%}{% if item.hw_ko %}<span class="lang-en">{{ item.hw }}</span><span class="lang-ko">{{ item.hw_ko }}</span>{% else %}{{ item.hw }}{% endif %}{%- endcapture -%}
+      <div class="sched-task">✏️ {% if _al %}<a href="{{ _al | relative_url }}#day-{{ display_week }}">{{ _hw_txt }}</a>{% else %}{{ _hw_txt }}{% endif %}</div>
       {%- endif -%}
     </td>
 
     {%- comment -%} ── Column 4: Logistics + HW links ────────────────── {%- endcomment -%}
     <td class="sched-logistics">
       {%- if item.logistics -%}
-      <div class="sched-subtitle">{{ item.logistics }}</div>
+      <div class="sched-subtitle">{% if item.logistics_ko %}<span class="lang-en">{{ item.logistics }}</span><span class="lang-ko">{{ item.logistics_ko }}</span>{% else %}{{ item.logistics }}{% endif %}</div>
       {%- endif -%}
       {%- if item.zoom -%}
       <a href="{{ item.zoom }}" class="mode-link zoom-link" target="_blank" rel="noopener noreferrer">🎥 <span class="lang-en">Zoom</span><span class="lang-ko">실시간 Zoom</span></a>
@@ -261,7 +275,7 @@
       {%- if item.lms -%}
       <a href="{{ item.lms }}" class="mode-link lms-link" target="_blank" rel="noopener noreferrer">📺 <span class="lang-en">LMS Video</span><span class="lang-ko">LMS 동영상</span></a>
       {%- endif -%}
-      {%- if item.hw -%}
+      {%- if item.hw and _hw_url -%}
       <a href="{{ item.hw }}" class="hw-link" target="_blank">{%- if item.hw_label -%}{{ item.hw_label }}{%- else -%}<span class="lang-en">HW</span><span class="lang-ko">과제</span> →{%- endif -%}</a>
       {%- endif -%}
       {%- if item.hw2 -%}

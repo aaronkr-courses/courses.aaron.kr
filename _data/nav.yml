@@ -4,12 +4,13 @@
 #   - Dynamic dropdown:   has category (pulls courses from site.courses collection)
 #   - Static dropdown:    has items array
 
-- title_en: "2026 Courses"
-  title_ko: "2026 강의"
+# Switch to category "2027-1" (Spring 2027) in March.
+- title_en: "Courses"
+  title_ko: "강의"
   dropdown_id: "dd-courses"
-  category: "2026-2"
-  semester_en: "Fall 2026"
-  semester_ko: "2026년 2학기"
+  category: "2027-winter"
+  semester_en: "Winter 2027"
+  semester_ko: "2026학년도 동계 계절학기"
   footer_en: "All Courses"
   footer_ko: "전체 강좌"
   footer_url: "/archive"

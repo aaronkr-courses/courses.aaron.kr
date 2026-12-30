@@ -1,0 +1,27 @@
+{%- comment -%}
+  Grade-change season banner (under the main menu, every page using default.html).
+  Shown by the visitor's own date (decision #30 style — no rebuild needed):
+  Jun 12 – Jul 15 (after spring grades) and Dec 12 – Jan 15 (after fall grades).
+  window.GRADE_SEASON is also read by the homepage "Grade Change Requests" button.
+{%- endcomment -%}
+<div class="grade-banner" id="grade-banner" hidden>
+  <div class="wrap">
+    <a href="{{ '/policies/grades/' | relative_url }}">
+      <strong><span class="lang-en">Grade Change Requests</span><span class="lang-ko">성적 변경 요청</span></strong>
+      <span class="gb-sub"><span class="lang-en">— read the policy before you e-mail me</span><span class="lang-ko">— 메일 보내기 전에 정책을 먼저 읽어 주세요</span></span>
+      <span class="gb-arrow">→</span>
+    </a>
+  </div>
+</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search).get('notice_date');
+  var t = p ? new Date(p + 'T12:00:00') : new Date();
+  var m = t.getMonth() + 1, d = t.getDate();
+  window.GRADE_SEASON = (m === 6 && d >= 12) || (m === 7 && d <= 15)
+                     || (m === 12 && d >= 12) || (m === 1 && d <= 15);
+  if (window.GRADE_SEASON && location.pathname.replace(/\/$/, '') !== '{{ "/policies/grades" | relative_url }}') {
+    document.getElementById('grade-banner').hidden = false;
+  }
+})();
+</script>

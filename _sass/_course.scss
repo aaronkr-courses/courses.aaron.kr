@@ -280,6 +280,16 @@ html:not(.ko) .bk-dual:hover .cov-alt, html:not(.ko) .bk-dual:focus .cov-alt { o
 .book-author { font-size: .78rem; color: var(--muted); margin-bottom: 2px; }
 .book-pub    { font-family: 'IBM Plex Mono', monospace; font-size: .63rem; color: var(--muted); margin-bottom: 7px; }
 .book-links { display: flex; flex-wrap: wrap; gap: 6px; }
+// References (guidelines / frameworks) — one linked row each, under the books
+.ref-heading { font-family: 'IBM Plex Mono', monospace; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 26px 0 4px; }
+.ref-list { list-style: none; }
+.ref-item { border-bottom: 1px solid var(--border);
+  a { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 12px 0; line-height: 1.6; color: var(--text); text-decoration: none; }
+  .ref-title { font-size: .88rem; font-weight: 600; }
+  .ref-by { font-size: .78rem; color: var(--muted); }
+  .ref-date { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: .66rem; color: var(--muted); }
+  a:hover .ref-title { color: var(--accent2); text-decoration: underline; text-underline-offset: 3px; }
+}
 .book-buy {
   font-family: 'IBM Plex Mono', monospace;
   font-size: .64rem;
@@ -481,3 +491,14 @@ a.ql-dd-item {
 }
 // Right-align the menu when its button sits near the right edge (set by JS)
 .ql-dd.align-right .ql-dd-menu { left: auto; right: 0; }
+
+// Multi-column document tables (GNUE resource pages: `{: .doc-table}` after a table) —
+// undo the "last column = number" styling; every column reads as plain text.
+.page-content table.doc-table {
+  td:last-child:not(:first-child), th:last-child:not(:first-child) {
+    text-align: left; font-family: inherit; color: var(--sub); font-size: inherit; font-weight: 400; white-space: normal;
+  }
+  td small, th small { display: inline; opacity: .8; }
+  td:first-child { white-space: nowrap; color: var(--text); }
+}
+.page-content h2 small, .page-content h3 small { font-size: .6em; color: var(--muted); font-weight: 400; margin-left: 6px; }

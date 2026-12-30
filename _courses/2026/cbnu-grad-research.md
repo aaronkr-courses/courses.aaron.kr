@@ -8,7 +8,6 @@ uni: cbnu
 img: assets/img/books/research-craft.jpg
 importance: 6
 category: 2026-2
-now: Yes
 grad: true
 data_file: 2026/cbnu_grad_research_lectures
 

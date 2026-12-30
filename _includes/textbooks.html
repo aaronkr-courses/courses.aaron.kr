@@ -53,3 +53,22 @@
   {%- endfor -%}
 
 </ul>
+
+{%- comment -%}
+  References: (front matter) — guidelines, frameworks, reports. No cover image, no store
+  buttons: one full-width linked row each — bold title, author/publisher, date at right.
+    References:
+      - title: "Guidance for Generative AI in Education and Research"
+        title_ko: "..."        # optional, Korean page
+        author: "UNESCO"
+        date: "2023"
+        link: https://...
+{%- endcomment -%}
+{%- if page.References -%}
+<ul class="ref-list">
+  <li class="ref-heading"><span class="lang-en">Guidelines &amp; Frameworks</span><span class="lang-ko">지침 · 프레임워크</span></li>
+  {%- for r in page.References -%}
+  <li class="ref-item"><a href="{{ r.link }}" target="_blank" rel="noopener noreferrer"><span class="ref-title">{% if r.title_ko %}<span class="lang-en">{{ r.title }}</span><span class="lang-ko">{{ r.title_ko }}</span>{% else %}{{ r.title }}{% endif %}</span><span class="ref-by">{{ r.author }}</span><span class="ref-date">{{ r.date }}</span></a></li>
+  {%- endfor -%}
+</ul>
+{%- endif -%}

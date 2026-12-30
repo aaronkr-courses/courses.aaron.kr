@@ -81,13 +81,13 @@ permalink: /
 {%- include final_notice.html courses=_fn_list home=true -%}
 </div>
 
-  <!-- ── Fall 2026 — Current Courses by University ───────────────────── -->
+  <!-- ── Current Courses by University ───────────────────── -->
   <div class="semester-section animate d4">
     <div class="section-top">
       <div class="section-heading-row">
         <span class="section-label">
-          <span class="lang-en">Fall 2026 — Courses</span>
-          <span class="lang-ko">2026년 2학기 — 강좌</span>
+          <span class="lang-en">Winter 2027 — Courses</span>
+          <span class="lang-ko">2026학년도 동계 계절학기 — 강좌</span>
         </span>
         <span class="section-line"></span>
       </div>
@@ -105,26 +105,16 @@ permalink: /
         <span class="lang-en">How to Get an A in My Courses</span>
         <span class="lang-ko">내 강좌에서 A를 받는 방법</span>
       </a>
-      <span id="grade-policy-cta" class="stb-link stb-secondary" style="display:none">
-        <span class="stb-sep">·</span>
-        <a href="{{ '/policies/grades' | relative_url }}">
-          <span class="lang-en">Grade Change Policy</span>
-          <span class="lang-ko">성적 변경 정책</span>
-        </a>
-      </span>
+      <a id="grade-policy-cta" href="{{ '/policies/grades/' | relative_url }}" class="stb-link stb-primary stb-alert" hidden>
+        <span class="stb-icon">⚖️</span>
+        <span class="lang-en">Grade Change Requests</span>
+        <span class="lang-ko">성적 변경 요청</span>
+      </a>
     </div>
     <script>
-    // Show grade-policy CTA only during complaint seasons:
-    // June 12 – July 15 (post spring grades) and Dec 12 – Jan 15 (post fall grades)
-    (function(){
-      var m = new Date().getMonth() + 1, d = new Date().getDate();
-      var show = (m === 6 && d >= 12) || (m === 7 && d <= 15)
-              || (m === 12 && d >= 12) || (m === 1 && d <= 15);
-      if (show) {
-        var el = document.getElementById('grade-policy-cta');
-        if (el) el.style.display = 'inline-flex';
-      }
-    })();
+    // Shown during grade-change seasons only — window.GRADE_SEASON is set by
+    // _includes/grade_banner.html (Jun 12–Jul 15, Dec 12–Jan 15).
+    if (window.GRADE_SEASON) document.getElementById('grade-policy-cta').hidden = false;
     </script>
 
     <div id="thumb-section">

@@ -30,27 +30,34 @@
 #                  wins (e.g. JBNU = English Wed before 13:00, then WKU = Korean).
 # ─────────────────────────────────────────────────────────────
 schedule:
-  - uni: ut
+  # 2027-1 (from March 2027). Wednesday is open until UT (re-application) or a moved
+  # JBNU/WKU course is confirmed — add that entry then.
+  - uni: jbnu
     display_day: 1
     days: [1]
-    lang: ko
-  - uni: jbnu
-    display_day: 2
-    days: [2, 3]
     lang: en
-    hours: { 3: [0, 13] }   # Wed morning only — WKU takes Wed afternoon
-  - uni: wku
-    display_day: 3
-    days: [3]
-    lang: ko
   - uni: cbnu
+    display_day: 2
+    days: [2]
+    lang: en
+  # - uni: ut
+  #   display_day: 3
+  #   days: [3]
+  #   lang: ko
+  - uni: kjnu
     display_day: 4
     days: [4]
-    lang: en
-  - uni: kjnu
+    lang: ko
+  - uni: jnue
     display_day: 5
     days: [5]
     lang: ko
+  # ── 2026-2 (archived) ──
+  # - uni: ut     / display_day: 1 / days: [1] / lang: ko
+  # - uni: jbnu   / display_day: 2 / days: [2, 3] / lang: en / hours: { 3: [0, 13] }
+  # - uni: wku    / display_day: 3 / days: [3] / lang: ko
+  # - uni: cbnu   / display_day: 4 / days: [4] / lang: en
+  # - uni: kjnu   / display_day: 5 / days: [5] / lang: ko
   # - uni: hb
   #   display_day: 3
   #   days: [3]
@@ -74,23 +81,26 @@ schedule:
 # matter — see _courses/2026/gnue-ai-edu.md) so visitors can jump straight to the
 # schedule/Zoom-or-LMS links for that day.
 # ─────────────────────────────────────────────────────────────
-sessions:
-  - start: "2027-01-04"
-    end: "2027-01-22"
-    icon: "❄"
-    label_en: "Winter Intensive — GNUE AI Convergence Education Project (Grad)"
-    label_ko: "계절학기 — 광주교대 AI융합교육프로젝트 (대학원)"
-    body_en: >
-      Teaching a condensed graduate course at Gwangju National University of Education,
-      Jan 4–22. A 15-week syllabus compressed into 15 daily 3-hour sessions: live Zoom
-      Jan 4–15 (6–9pm until Jan 12, then 2–5pm) and in person Jan 18–22 (2–5pm). Regular
-      weekday office hours are paused during this window — see the course page for that day's Zoom link.
-    body_ko: >
-      광주교육대학교에서 1월 4일부터 22일까지 대학원 계절학기 집중 강좌를 진행합니다.
-      15주 교육과정을 매일 3시간씩 15일로 압축하여, 1/4–15 실시간 Zoom(1/12까지 18–21시,
-      이후 14–17시), 1/18–22 대면(14–17시)으로 진행합니다. 이 기간 동안 평일 정규 상담 시간은
-      운영하지 않으며, 해당 일자의 Zoom 링크는 강좌 페이지에서 확인할 수 있습니다.
-    url: "/courses/2027/gnue-grad-ai-edu/"
+sessions: []
+# GNUE winter intensive (Jan 4–22 2027) — switched OFF Dec 30 2026: it is mostly online
+# Zoom, so the winter vacation banner below stays up instead (GNUE is mentioned there).
+# To show the session banner / "Day N/15" Today Pill again, restore this entry:
+#   - start: "2027-01-04"
+#     end: "2027-01-22"
+#     icon: "❄"
+#     label_en: "Winter Intensive — GNUE AI Convergence Education Project (Grad)"
+#     label_ko: "계절학기 — 광주교대 AI융합교육프로젝트 (대학원)"
+#     body_en: >
+#       Teaching a condensed graduate course at Gwangju National University of Education,
+#       Jan 4–22. A 15-week syllabus compressed into 15 daily 3-hour sessions: live Zoom
+#       Jan 4–15 (6–9pm until Jan 12, then 2–5pm) and in person Jan 18–22 (2–5pm). Regular
+#       weekday office hours are paused during this window — see the course page for that day's Zoom link.
+#     body_ko: >
+#       광주교육대학교에서 1월 4일부터 22일까지 대학원 계절학기 집중 강좌를 진행합니다.
+#       15주 교육과정을 매일 3시간씩 15일로 압축하여, 1/4–15 실시간 Zoom(1/12까지 18–21시,
+#       이후 14–17시), 1/18–22 대면(14–17시)으로 진행합니다. 이 기간 동안 평일 정규 상담 시간은
+#       운영하지 않으며, 해당 일자의 Zoom 링크는 강좌 페이지에서 확인할 수 있습니다.
+#     url: "/courses/2027/gnue-grad-ai-edu/"
 
 # ─────────────────────────────────────────────────────────────
 # Vacation / break windows — MM-DD (inclusive), checked against the
@@ -105,6 +115,21 @@ sessions:
 # fine — `start` may be numerically greater than `end`.
 # ─────────────────────────────────────────────────────────────
 vacation:
+  - start: "12-27"
+    end: "02-28"
+    icon: "❄"
+    label_en: "Winter Break 2026–27"
+    label_ko: "2026–27 겨울방학"
+    body_en: >
+      Fall semester grades are in, and regular campus office hours are paused until March.
+      From Jan 4–22 I'm teaching the GNUE graduate winter intensive (mostly live Zoom; in
+      person in Gwangju Jan 18–22). For grade questions, read the Grade Change policy first.
+      Otherwise KakaoTalk or e-mail, or book a meeting below.
+    body_ko: >
+      2학기 성적 입력이 끝났으며, 정규 캠퍼스 상담은 3월까지 쉽니다. 1월 4일~22일에는
+      광주교대 대학원 계절학기를 진행합니다 (대부분 실시간 Zoom, 1/18~22 광주 대면).
+      성적 문의는 먼저 성적 변경 정책을 읽어 주세요. 그 외에는 카카오톡이나 이메일,
+      또는 아래에서 미팅을 예약하세요.
   - start: "06-20"
     end: "08-31"
     icon: "☀"

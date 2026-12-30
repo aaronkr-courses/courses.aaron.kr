@@ -8,7 +8,6 @@ uni: cbnu
 img: assets/img/books/eng-soft-prod.jpg
 importance: 7
 category: 2026-2
-now: Yes
 grad: true
 data_file: 2026/cbnu_grad_soft_eng_lectures
 
