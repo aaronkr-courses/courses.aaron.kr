@@ -57,26 +57,45 @@ Main-Text:
     author: "이선 몰릭 (Ethan Mollick)"
     title: "<strong>듀얼 브레인</strong> (원제: Co-Intelligence)"
     publisher: "김영사 | 2025"
+    link: https://www.yes24.com/product/goods/205177944
+    image: books/dual-brain-2.0.jpg
 
   - text: "주교재"
+    author: "김진관, 김상섭, 이대형, 이상선, 윤신영 저"
     title: "<strong>요즘 교사를 위한 AI 디지털 수업 설계 가이드</strong> with 2022 개정 교육과정"
     publisher: "한빛미디어 | 2025년 08월 25일"
+    link: https://www.yes24.com/product/goods/151350143
+    image: books/ai-class.jpg
 
 Supplementary:
   - text: "참고문헌"
     author: "교육부 (Ministry of Education)"
     title: "<strong>수행평가 시 인공지능(AI) 활용 관리 방안</strong>"
     publisher: "교육부 | 2025년 12월 23일"
+    link: https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=104984&lev=0&m=020402
+    image: books/ai-moe.jpg
 
   - text: "참고문헌"
     author: "UNESCO"
     title: "<strong>Guidance for Generative AI in Education and Research</strong>"
     publisher: "UNESCO | 2023"
+    link: https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research
+    pdf: https://unesdoc.unesco.org/ark:/48223/pf0000386693/PDF/386693eng.pdf.multi
+    image: books/ai-unesco.jpg
+
+  - text: "참고문헌"
+    author: "살만 칸 저/박세연 역"
+    title: "<strong>나는 AI와 공부한다</strong> 우리가 알고 있는 교육의 종말"
+    publisher: "알에이치코리아(RHK) | 2025년 01월 27일"
+    link: https://www.yes24.com/product/goods/141231108
+    image: books/ai-and-me.jpg
 
   - text: "참고문헌"
     author: "Khan, Salman"
     title: "<strong>Brave New Words</strong> How AI Will Revolutionize Education (and Why That's a Good Thing)"
     publisher: "Viking | 2024"
+    link: https://www.yes24.com/product/goods/132615080
+    image: books/brave-new-words.jpg
 ---
 
 광주교육대학교 대학원 계절학기 집중 강좌입니다. 15주 분량의 과정을 15일(3시간/일) 일정으로 압축하여 진행하며, 대면 수업 5회(1/13, 14, 15, 20, 21), 실시간 Zoom 수업 7회, LMS 동영상 강의 3회(1/7, 8, 12)로 운영합니다.
