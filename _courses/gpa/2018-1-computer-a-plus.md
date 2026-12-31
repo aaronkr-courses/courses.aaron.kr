@@ -17,7 +17,7 @@ information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
     classroom: https://classroom.google.com/c/MTE0NzM1ODU5NzNa
-    "📄 Syllabus": https://docs.google.com/document/d/1ftYTwcsBX7zwdEX8f3zYhQ5Ke3QyfjvwuAJ0IYwzYE0/edit
+    "📄 Syllabus": /assets/pdf/2018/2018-1-GPA-computer-a-plus-syllabus.pdf
     "🏅 CompTIA A+": https://www.comptia.org/certifications/a
 
 Main-Text:

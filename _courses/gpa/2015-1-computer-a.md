@@ -17,7 +17,7 @@ information:
   - section: "Period 5"
     time: "Mon–Fri 1:10–2:00"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1O476gktQbE4JukmVRyCusuNTaB7QwFZ_DXkLPVxK7rM/edit
+    "📄 Syllabus": /assets/pdf/2015/2015-1-GPA-computer-a-syllabus.pdf
 
 grading_items:
   - label: "Attendance"

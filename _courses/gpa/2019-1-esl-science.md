@@ -17,7 +17,7 @@ information:
   - section: "GPA"
     location: "GPA @ Jeonju University (Science building)"
     classroom: https://classroom.google.com/c/MzIxNTAzNzk5MDVa
-    "📄 Syllabus": https://docs.google.com/document/d/1fpFNBfaTET7aQId-Mqhz-Ui8if2yR0xVdD-5yhi8KIQ/edit
+    "📄 Syllabus": /assets/pdf/2019/2019-1-GPA-esl-science-syllabus.pdf
 
 grading_items:
   - label: "Attendance"

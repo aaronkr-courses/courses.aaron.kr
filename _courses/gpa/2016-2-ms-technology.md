@@ -17,7 +17,7 @@ information:
   - section: "Period 5"
     time: "Mon–Fri 1:10–2:00"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1YBN3cgqv3zGg-FMmmRLMkYq-6pVHsDeQt_-xd3ffbL4/edit
+    "📄 Syllabus": /assets/pdf/2016/2016-2-GPA-ms-technology-syllabus.pdf
     "📚 GCF LearnFree": https://edu.gcfglobal.org/en/
 
 grading_items:

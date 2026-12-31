@@ -16,7 +16,7 @@ data_file: 2015/gpa_computer_b_spring_lectures
 information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1PQryFYJI4ddmRGh_IuTbX5cLHnFxhiieoCtjzmUIJGY/edit
+    "📄 Syllabus": /assets/pdf/2015/2015-1-GPA-computer-b-syllabus.pdf
     "🎓 Codecademy": https://www.codecademy.com
     "🎥 Udemy Course": https://www.udemy.com/course/complete-web-developer-course/
 

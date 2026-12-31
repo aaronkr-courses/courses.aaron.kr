@@ -16,7 +16,7 @@ data_file: 2014/gpa_computer_b_spring_lectures
 information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1T2hgXXnj_KRgfARketKBaRLdFXjX_5SwzlXDWqit-q8/edit
+    "📄 Syllabus": /assets/pdf/2014/2014-1-GPA-computer-b-syllabus.pdf
     "🎓 Codecademy": https://www.codecademy.com
     "🐰 Alice3": https://www.alice.org
 

@@ -17,7 +17,7 @@ information:
   - section: "Period 4"
     time: "Mon–Fri 11:25–12:15"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/10wtJR_iIspVbfRXKZDcOvjUR_6Qs_abdTVvHMw1feUE/edit
+    "📄 Syllabus": /assets/pdf/2015/2015-2-GPA-computer-a-syllabus.pdf
     "📚 GCF LearnFree": https://edu.gcfglobal.org/en/computerbasics/
 
 grading_items:

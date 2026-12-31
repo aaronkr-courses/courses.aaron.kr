@@ -17,8 +17,8 @@ information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
     classroom: https://classroom.google.com/c/MTE0NzUwNTUzMDBa
-    "📄 Syllabus": https://docs.google.com/document/d/1RcIwla_LNNFJrW-WXNTvOSVLrvea0wxl1VOmPLC82sg/edit
-    "📋 Course Doc": https://docs.google.com/document/d/1Z-r3zku-EEmHzsKXkxdSPAV0PfRTZlauzTh_RBQFbTg/edit
+    "📄 Syllabus": /assets/pdf/2018/2018-1-GPA-cs-discoveries-b-syllabus.pdf
+    "📋 Course Doc": /assets/pdf/2018/2018-1-GPA-cs-discoveries-b-course-doc-syllabus.pdf
     "💻 Code.org CSD": https://code.org/educate/csd
 ---
 

@@ -17,7 +17,7 @@ information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
     classroom: https://classroom.google.com/c/MTE0NzUwOTYwMDda
-    "📄 Syllabus": https://docs.google.com/document/d/1QjMV_oNe0heuC6hjyOHakLXnaCR16uIvIcEo6te1rtU/edit
+    "📄 Syllabus": /assets/pdf/2018/2018-1-GPA-yearbook-syllabus.pdf
     "📘 How to Teach Yearbook": https://www.walsworthyearbooks.com/how-to-teach-yearbook/
 ---
 

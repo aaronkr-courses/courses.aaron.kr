@@ -16,7 +16,7 @@ data_file: 2014/gpa_computer_a_spring_lectures
 information:
   - section: "Team-taught"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1Tw5Z6k5MZAGeBizoVWybTBmCXQtvTf-xykiH4oL8_co/edit
+    "📄 Syllabus": /assets/pdf/2014/2014-1-GPA-computer-a-syllabus.pdf
 
 grading_items:
   - label: "DEAR Reading Lab"

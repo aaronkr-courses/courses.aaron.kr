@@ -16,7 +16,7 @@ information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
     classroom: https://classroom.google.com/c/NDYyNTY3MzYzOVpa
-    "📄 Syllabus": https://docs.google.com/document/d/1-52O8S0hjNe8dEwmizrOpHGFRhfzBhK_JoyDliznuC0/edit
+    "📄 Syllabus": /assets/pdf/2017/2017-1-GPA-yearbook-syllabus.pdf
 ---
 
 Design and production of the school yearbook.

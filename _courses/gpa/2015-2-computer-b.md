@@ -17,7 +17,7 @@ information:
   - section: "Period 6"
     time: "Mon–Fri 2:05–3:15"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1z2EH03f-JOvPMGXa11_FrBHUtnj4R7Hbqk4x_L6EofE/edit
+    "📄 Syllabus": /assets/pdf/2015/2015-2-GPA-computer-b-syllabus.pdf
     "🎓 Codecademy": https://www.codecademy.com
 
 grading_items:

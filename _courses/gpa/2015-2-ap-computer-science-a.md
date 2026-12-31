@@ -15,7 +15,7 @@ grading_type: absolute
 information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1KPKpTSlHfFZWKH3WrFBq4G3zlspII9wQqNCVstasHFM/edit
+    "📄 Syllabus": /assets/pdf/2015/2015-2-GPA-ap-computer-science-a-syllabus.pdf
 
 prereqs:
   - en: "Computer B (or prior programming experience)"

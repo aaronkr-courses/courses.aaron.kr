@@ -17,7 +17,7 @@ information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
     classroom: https://classroom.google.com/c/MzIxNTAzNzk4OTZa
-    "📄 Syllabus": https://docs.google.com/document/d/1jcXt-94j8GlFPqe8RprXgcKTR4dp_U2DmkB5q-fvhCc/edit
+    "📄 Syllabus": /assets/pdf/2019/2019-1-GPA-computer-b-syllabus.pdf
     "✏️ CodePen": https://codepen.io
     "🎓 Codecademy": https://www.codecademy.com
     "🐙 GitHub": https://github.com

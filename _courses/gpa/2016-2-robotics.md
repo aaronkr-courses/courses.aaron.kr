@@ -15,7 +15,7 @@ grading_type: absolute
 information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1DKne08c5CfGw4k-njdJ7rXC-xkbJ2t4SIl1qi6UYPG4/edit
+    "📄 Syllabus": /assets/pdf/2016/2016-2-GPA-robotics-syllabus.pdf
 ---
 
 Introductory robotics.

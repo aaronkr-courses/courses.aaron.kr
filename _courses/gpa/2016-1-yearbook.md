@@ -17,8 +17,8 @@ information:
   - section: "Period 4"
     time: "Mon–Fri 11:25–12:15"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1-52O8S0hjNe8dEwmizrOpHGFRhfzBhK_JoyDliznuC0/edit
-    "📋 Course Doc": https://docs.google.com/document/d/14LnNVN11dvkuSpIFJGBYNDskLDSj2WFCDJTXDqecbSw/edit
+    "📄 Syllabus": /assets/pdf/2016/2016-1-GPA-yearbook-syllabus.pdf
+    "📋 Course Doc": /assets/pdf/2017/2017-1-GPA-yearbook-syllabus.pdf
     "🎨 Canva Design School": https://www.canva.com/designschool/
 
 grading_items:

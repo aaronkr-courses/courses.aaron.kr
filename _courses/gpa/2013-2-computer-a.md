@@ -16,7 +16,7 @@ data_file: 2013/gpa_computer_a_fall_lectures
 information:
   - section: "GPA"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/0ByE8AgviNv7gS2JjX3JKUjZHdXc/edit?resourcekey=0-XRuS0supVZz-cakNxSM4gw
+    "📄 Syllabus": /assets/pdf/2013/2013-2-GPA-computer-a-syllabus.pdf
 
 grading_items:
   - label: "Participation"

@@ -17,7 +17,7 @@ information:
   - section: "Period 6"
     time: "Mon–Fri 2:05–2:55"
     location: "GPA @ Jeonju University"
-    "📄 Syllabus": https://docs.google.com/document/d/1QLVWiMD0E38KReBcwpHc5OEOFZGP5imnHkmTj5f0vxU/edit
+    "📄 Syllabus": /assets/pdf/2016/2016-2-GPA-graphic-design-syllabus.pdf
     "🎨 Canva": https://www.canva.com
 
 grading_items:
