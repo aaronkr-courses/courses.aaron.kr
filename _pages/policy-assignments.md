@@ -74,7 +74,7 @@ related:
     </li>
     <li>
       <span class="pol-rule-num">04</span>
-      <span><span class="lang-en">Name every file <code>StudentNumber_Name_Assignment</code> (e.g. <code>202612345_홍길동_HW03.pdf</code>) and write your number and name inside it, as in the <a href="{{ '/policies/naming' | relative_url }}">Naming Policy (POL&nbsp;09)</a>.</span><span class="lang-ko">모든 파일 이름은 <code>학번_이름_과제</code>(예: <code>202612345_홍길동_HW03.pdf</code>)로 짓고, 파일 안에도 학번과 이름을 적습니다. <a href="{{ '/policies/naming' | relative_url }}">이름 규칙(POL&nbsp;09)</a>을 참고하세요.</span></span>
+      <span><span class="lang-en">Name every file <code>StudentNumber_Name_Assignment</code> (e.g. <code>202612345_홍길동_HW03.pdf</code>) and write your number and name inside it, as in the <a href="{{ '/policies/naming' | relative_url }}">Naming Policy (POL&nbsp;09)</a>. Job applications work the same way: <a href="{{ '/policies/naming' | relative_url }}#why">one wrong file name can cost you the job</a>.</span><span class="lang-ko">모든 파일 이름은 <code>학번_이름_과제</code>(예: <code>202612345_홍길동_HW03.pdf</code>)로 짓고, 파일 안에도 학번과 이름을 적습니다. <a href="{{ '/policies/naming' | relative_url }}">이름 규칙(POL&nbsp;09)</a>을 참고하세요. 취업 지원도 마찬가지입니다. <a href="{{ '/policies/naming' | relative_url }}#why">파일 이름 하나 때문에 일자리를 놓칠 수도 있습니다</a>.</span></span>
     </li>
   </ul>
 </div>

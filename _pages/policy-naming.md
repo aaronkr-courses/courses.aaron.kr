@@ -156,6 +156,15 @@ related:
     <span class="lang-en">Files are stored for several years after the course, as the university requires, and are reviewed long after they leave the LMS or Google Classroom. A file that cannot be matched to a student cannot be graded. I may ask you to rename and resubmit a file; please do so promptly.</span>
     <span class="lang-ko">제출 파일은 학교 규정에 따라 수업이 끝난 뒤에도 몇 년 동안 보관되며, LMS나 구글 클래스룸 밖에서 다시 확인하는 경우가 많습니다. 누구의 것인지 알 수 없는 파일은 채점할 수 없습니다. 파일 이름을 고쳐 다시 제출해 달라고 요청할 수 있으니, 요청을 받으면 바로 다시 제출해 주세요.</span>
   </p>
+  <h3><span class="lang-en">It happens to me, too</span><span class="lang-ko">저도 똑같이 합니다</span></h3>
+  <p>
+    <span class="lang-en">When I apply to teach at a Korean university, I upload my documents through an online recruitment system such as KORUS, and every school has its own rules. One wants every certificate combined into a single PDF; another wants them separate. One wants all of my papers; another wants only two. Each may tell me exactly how to name the files. If I get even one small thing wrong, such as a file name, I could miss out on the job, however good my teaching or research is.</span>
+    <span class="lang-ko">저도 대학 강사직에 지원할 때 KORUS 같은 온라인 채용 시스템에 서류를 올리는데, 학교마다 규칙이 다릅니다. 어떤 학교는 증명서를 모두 PDF 한 개로 합치라고 하고, 어떤 학교는 따로 내라고 합니다. 논문을 전부 내라는 곳도 있고, 두 편만 내라는 곳도 있습니다. 파일 이름까지 정해 주기도 합니다. 파일 이름처럼 작은 것 하나만 틀려도, 강의나 연구 실력과 상관없이 일자리를 놓칠 수 있습니다.</span>
+  </p>
+  <p>
+    <span class="lang-en">You will meet the same thing when you apply for jobs, scholarships, graduate school or a visa. Here, a wrong file name usually costs you a resubmission. Practice now, while the mistakes are cheap: read the instructions, follow them exactly, and check the file once more before you submit.</span>
+    <span class="lang-ko">여러분도 취업, 장학금, 대학원, 비자를 신청할 때 같은 일을 겪게 됩니다. 이 수업에서는 파일 이름이 틀려도 대개 다시 제출하면 됩니다. 실수해도 부담이 적은 지금 연습해 두세요. 안내를 읽고, 그대로 따르고, 제출하기 전에 파일을 한 번 더 확인하세요.</span>
+  </p>
   <div class="pol-highlight">
     <strong><span class="lang-en">Privacy:</span><span class="lang-ko">개인정보:</span></strong>
     <span class="lang-en"> Only your student number and name, nothing else: no phone number, birth date or 주민등록번호. Files are seen only by the instructor and are deleted when the retention period ends.</span>
