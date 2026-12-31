@@ -130,7 +130,7 @@ permalink: /tools/
     {%- endfor %}
   </div>
   {%- else %}
-  <p class="tools-empty"><span class="lang-en">Write-ups on how I work with PDFs, build slides and more — coming soon.</span><span class="lang-ko">PDF 작업, 슬라이드 만들기 등 작업 방법 정리 — 준비 중입니다.</span></p>
+  <p class="tools-empty"><span class="lang-en">How I teach, from entrance quizzes to turning a book into slides, is written for teachers on <a href="https://aaron-kr.github.io/ainedu.org/methods/">ainedu.org ↗</a>.</span><span class="lang-ko">입장 퀴즈부터 책을 슬라이드로 만드는 방법까지, 수업 방법은 교수자를 위해 <a href="https://aaron-kr.github.io/ainedu.org/methods/">ainedu.org ↗</a>에 정리했습니다.</span></p>
   {%- endif %}
 </section>
 </div>

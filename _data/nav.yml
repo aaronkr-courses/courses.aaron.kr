@@ -104,9 +104,10 @@
   footer_ko: "전체 도구"
   footer_url: "/tools"
   items:
-    - title_en: "My Methods"
-      title_ko: "작업 방법"
-      url: "/tools/#methods"
+    - title_en: "My Methods (for teachers)"
+      title_ko: "수업 방법 (교수자용)"
+      url: "https://aaron-kr.github.io/ainedu.org/methods/"   # → https://ainedu.org/methods/ when the domain is live
+      external: true
     - title_en: "Scientia AI — Research"
       title_ko: "Scientia AI — 연구 도구"
       url: "https://sci.aaron.kr/"

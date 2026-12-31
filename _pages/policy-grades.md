@@ -15,6 +15,7 @@ pol_applies_ko: "모든 강좌"
 glance: grades
 sections:
   - { id: overview,   en: Overview,                    ko: 개요 }
+  - { id: aplus,      en: "What an A+ Means",           ko: "A+의 의미" }
   - { id: basis,      en: "How Grades Are Calculated",  ko: "성적 산정 방법" }
   - { id: relative,   en: "상대평가 (Korean Courses)",   ko: "상대평가" }
   - { id: absolute,   en: "절대평가 (International)",    ko: "절대평가" }
@@ -48,6 +49,37 @@ related:
     <span class="lang-en">Grades are determined by your academic performance throughout the semester — not by your personality, how much I like you, how often you visit office hours, or how nicely you ask. This policy explains how grades are calculated, what <strong>상대평가</strong> (relative grading) means for Korean university courses, and the very limited circumstances under which a grade may be changed.</span>
     <span class="lang-ko">성적은 학기 전반에 걸친 학업 성취도로 결정됩니다 — 개인적인 성격, 교수와의 친밀도, 상담 시간 방문 빈도, 또는 요청 방식과는 무관합니다. 이 규정은 성적 산정 방식, <strong>상대평가</strong>의 의미, 그리고 성적 변경이 허용되는 매우 제한적인 상황을 설명합니다.</span>
   </p>
+</div>
+
+<div class="pol-content-section" id="aplus">
+  <h2><span class="lang-en">What an A+ Means</span><span class="lang-ko">A+의 의미</span></h2>
+  <p>
+    <span class="lang-en">An A+ tells the next person who reads it that you can do this work <strong>on your own</strong>. Companies, graduate schools and your classmates all rely on that being true.</span>
+    <span class="lang-ko">A+는 그 성적을 볼 다음 사람에게 이 학생이 이 일을 <strong>스스로</strong> 할 수 있다고 알려 줍니다. 회사도, 대학원도, 함께 공부한 친구들도 그것이 사실이라고 믿습니다.</span>
+  </p>
+  <ul class="pol-rule-list">
+    <li>
+      <span class="pol-rule-num">01</span>
+      <span>
+        <span class="lang-en"><strong>An A+ made by AI</strong> shows what the AI can do. Your interviewer already has the same AI.</span>
+        <span class="lang-ko"><strong>AI가 만든 A+</strong>는 AI가 할 수 있는 일을 보여 줄 뿐입니다. 면접관도 같은 AI를 가지고 있습니다.</span>
+      </span>
+    </li>
+    <li>
+      <span class="pol-rule-num">02</span>
+      <span>
+        <span class="lang-en"><strong>An A+ given because someone asked</strong> makes every earned A+ in the class worth less. That is why I do not give them.</span>
+        <span class="lang-ko"><strong>부탁해서 받은 A+</strong>는 노력해서 받은 모든 A+의 가치를 떨어뜨립니다. 그래서 저는 부탁으로 성적을 올려 주지 않습니다.</span>
+      </span>
+    </li>
+    <li>
+      <span class="pol-rule-num">03</span>
+      <span>
+        <span class="lang-en"><strong>The question worth asking</strong> comes early in the semester: "What should I work on?" I am always glad to answer that one.</span>
+        <span class="lang-ko"><strong>정말 물어볼 만한 질문</strong>은 학기 초에 하는 "무엇을 더 공부하면 될까요?"입니다. 이 질문에는 언제든 기쁘게 답하겠습니다.</span>
+      </span>
+    </li>
+  </ul>
 </div>
 
 <div class="pol-content-section" id="basis">

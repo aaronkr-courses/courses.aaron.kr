@@ -22,6 +22,11 @@ permalink: /resources/how-to-get-an-a/
 {% include glance_box.html key="lost-points" title=true %}
 </div>
 
+<p class="hta-aplus">
+  <span class="lang-en"><strong>An A+ should mean you can do the work without help.</strong> One made by AI, or given because someone asked, means nothing, and it takes something from everyone who earned theirs. <a href="/policies/grades/#aplus">What an A+ means</a></span>
+  <span class="lang-ko"><strong>A+는 도움 없이도 할 수 있다는 뜻이어야 합니다.</strong> AI가 만들었거나 부탁해서 받은 A+는 아무 의미가 없고, 노력해서 받은 학생들의 A+에서도 가치를 빼앗습니다. <a href="/policies/grades/#aplus">A+의 의미</a></span>
+</p>
+
 <div class="hta-page-layout">
 
   <aside class="hta-sidebar animate d3">
