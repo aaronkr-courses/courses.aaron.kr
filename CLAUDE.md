@@ -281,6 +281,8 @@ claude-courses/
 
 64. **Methods live on ainedu.org (Dec 31 2026)** — this site is for students, ainedu.org for teachers. "My Methods" (nav + `/tools/#methods`) links to ainedu.org `/methods/`; change both links (`_data/nav.yml`, `_pages/tools.md`) when the ainedu.org domain is live. `/policies/grades/#aplus` = what an A+ means, linked from How to Get an A.
 
+65. **Contact page tabs (Jan 1 2027)** — `/contact/` has two tabs: Office Hours and How to Email Me. `/contact#email` (or any id inside `_includes/contact_email.html`, e.g. `#email-letter`) opens the second. The recommendation-letter list there must match the checklist in ainedu-tools `templates/drive/paperwork/`. Never mention automatic replies on the page: Aaron decides on and sends every letter himself.
+
 ## Known Bugs & Fixes (historical record)
 
 These are non-obvious issues that have been encountered and fixed. If you encounter similar symptoms again, check here first.

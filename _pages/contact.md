@@ -23,6 +23,13 @@ permalink: /contact/
 </header>
 <div class="oh-page">
 
+  <div class="ct-tabs animate d3" role="tablist" aria-label="Contact">
+    <button type="button" class="ct-tab active" role="tab" id="tab-hours" aria-selected="true" aria-controls="hours" data-tab="hours"><span class="lang-en">Office Hours</span><span class="lang-ko">상담 시간</span></button>
+    <button type="button" class="ct-tab" role="tab" id="tab-email" aria-selected="false" aria-controls="email" data-tab="email" tabindex="-1"><span class="lang-en">How to Email Me</span><span class="lang-ko">이메일 쓰는 법</span></button>
+  </div>
+
+  <div id="hours" role="tabpanel" aria-labelledby="tab-hours">
+
   {%- comment -%}
     Session banner: populated at runtime from _data/office_hours.yml's `sessions`
     list (one-off intensive/winter-session teaching windows) via TodayPill.status().
@@ -120,6 +127,7 @@ permalink: /contact/
         <span class="lang-ko">공식 요청이나 기록이 필요한 사항에 적합합니다. 학번과 강좌명을 포함해 주세요. 평일 48시간 이내 답변.</span>
       </p>
       <a href="mailto:{{ site.email }}" class="contact-link cl-email">✉ {{ site.email | replace: '@', ' &#064; ' }}</a>
+      <a href="#email" class="contact-link cl-campus"><span class="lang-en">How to write →</span><span class="lang-ko">메일 쓰는 법 →</span></a>
     </div>
     <div class="contact-card c3">
       <span class="contact-watermark" aria-hidden="true">📍</span>
@@ -133,7 +141,7 @@ permalink: /contact/
     </div>
   </div>
 
-  <div class="oh-heading">
+  <div class="oh-heading" id="booking">
     <span class="oh-label"><span class="lang-en">Book a Meeting</span><span class="lang-ko">미팅 예약</span></span>
     <span class="oh-line"></span>
   </div>
@@ -180,6 +188,44 @@ Cal("inline", {
 Cal("ui", { hideEventTypeDetails: false, layout: "month_view", theme: document.documentElement.getAttribute('data-theme') || 'dark' });
 </script>
 
+  </div><!-- #hours -->
+
+  {%- comment -%} Second tab, opened by /contact#email. Text: _includes/contact_email.html {%- endcomment -%}
+  <div id="email" role="tabpanel" aria-labelledby="tab-email" hidden>
+{% include contact_email.html %}
+  </div>
+  <noscript><style>#email[hidden] { display: block; } .ct-tabs { display: none; }</style></noscript>
+
+<script>
+// Tabs: the hash picks the tab. #email or any id inside that panel opens it; everything else shows Office Hours.
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('.ct-tab'));
+  function show(name) {
+    tabs.forEach(function(t){
+      var on = t.dataset.tab === name;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.dataset.tab).hidden = !on;
+    });
+  }
+  function fromHash() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!el) { if (!location.hash) show('hours'); return; }
+    show(el.closest('#email') ? 'email' : 'hours');
+    (el.getAttribute('role') === 'tabpanel' ? tabs[0].parentNode : el).scrollIntoView();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(t.dataset.tab); history.replaceState(null, '', t.dataset.tab === 'email' ? '#email' : location.pathname + location.search); });
+    t.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = tabs[(i + 1) % tabs.length]; n.focus(); n.click();
+    });
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 </div><!-- .oh-page -->
 </div><!-- .wrap -->
 

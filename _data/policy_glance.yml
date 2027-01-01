@@ -28,8 +28,8 @@
       ko: '시험 1주일 전부터 다시 읽지 말고 <strong>스스로 문제를 풀며</strong> 공부하세요. 도움은 14주차가 아니라 <strong>4주차까지</strong> 요청하세요.'
 
 - key: lost-points
-  title: How Students Lost Points This Year
-  title_ko: 올해 학생들이 점수를 잃은 이유
+  title: How Students Lose Points
+  title_ko: 학생들이 점수를 잃는 이유
   url: /policies/
   bullets:
     - en: 'Work in the <strong>wrong folder</strong> or under a <strong>different name</strong> was not found when grading. Check where you put it and what you called it.'

@@ -286,6 +286,25 @@ a.related-card {
 .booking-note   { font-size: .78rem; color: var(--muted); }
 .booking-link   { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; color: var(--accent3); text-decoration: none; letter-spacing: .04em; }
 
+// ── Contact page tabs (Office Hours | How to Email Me) ───────────────────────
+.ct-tabs {
+  display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin: 0 0 30px;
+  scroll-margin-top: $nav-height + 20px;
+}
+.ct-tab {
+  background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace; font-size: .8rem; letter-spacing: .04em; color: var(--sub); padding: 12px 16px;
+  &:hover { color: var(--text); }
+  &.active { color: var(--accent3); border-bottom-color: var(--accent3); }
+}
+#booking, .ct-email [id] { scroll-margin-top: $nav-height + 20px; }
+.ct-email {
+  max-width: 860px;
+  > .hta-section:first-of-type { border-top: 0; }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: .92em; color: var(--accent3); }
+  .hta-section a:not(.contact-link), .hta-book-premise a { color: var(--accent2); }
+}
+
 // ── How to Get an A page ─────────────────────────────────────────────────────
 .hta-page { padding: 44px 0 0; }
 .hta-page-layout { display: grid; grid-template-columns: 230px 1fr; gap: 44px; align-items: start; }
