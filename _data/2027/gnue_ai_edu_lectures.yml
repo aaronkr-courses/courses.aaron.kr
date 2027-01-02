@@ -144,20 +144,28 @@
   supp: "요즘 교사 Part 04, Ch.02 (p.__)"
   hw: Starting line, revisited
   hw_ko: 출발선 다시 보기
-  logistics: "<strong>In person</strong><br>2-5pm<br>Teachable Machine · Entry"
-  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br>Teachable Machine · 엔트리"
+  logistics: "<strong>In person</strong><br>2-5pm<br>Hands-on: Google Apps Script"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br>구글 앱스 스크립트 실습"
 
 - date: 1/19
+  title: <strong>Adapting and Growing with AI in Education</strong>
+  title_ko: <strong>AI와 함께 적응하고 성장하기</strong>
+  readings: "Shah Ch.11 (pp. 218-222)<br>Khan Part IX: Work, Ch.2 + Ch.4 (p.__)"
+  readings_ko: "Shah 11장 (218-222쪽)<br>칸 9장-2·4 (__쪽)"
+  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Assignment 2 due</strong> (accepted until 23:59)"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>과제2 · 중간 보고서 제출</strong><br>(23:59까지 가능)"
+
+- date: 1/20
   title: "<strong>Project Development: Maker Lab & Consulting</strong>"
   title_ko: "<strong>프로젝트 개발: 메이커 실습 · 컨설팅</strong>"
   supp: "요즘 교사 Part 04 (review)"
   supp_ko: "요즘 교사 Part 04 (복습)"
   hw: Build one small thing
   hw_ko: 작은 도구 하나 만들기
-  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Assignment 2 due</strong> (accepted until 23:59)"
-  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>과제2 · 중간 보고서 제출</strong><br>(23:59까지 가능)"
+  logistics: "<strong>In person</strong><br>2-5pm<br>Teachable Machine · Entry"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br>Teachable Machine · 엔트리"
 
-- date: 1/20
+- date: 1/21
   title: <strong>Microteaching Preparation</strong>
   title_ko: <strong>마이크로티칭 준비</strong>
   hw: Rehearsal notes
@@ -165,18 +173,9 @@
   logistics: "<strong>In person</strong><br>2-5pm"
   logistics_ko: "<strong>대면</strong><br>14:00-17:00"
 
-- date: 1/21
-  exam: false   # "Final presentation" would otherwise trigger exam-row styling
-  title: <strong>Final Presentations I</strong>
-  title_ko: <strong>최종 발표 Ⅰ</strong>
-  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Presentation 2</strong>"
-  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>최종발표</strong>"
-
 - date: 1/22
-  exam: false
-  title: <strong>Adapting and Growing with AI in Education</strong>
-  title_ko: <strong>AI와 함께 적응하고 성장하기</strong>
-  readings: "Shah Ch.11 (pp. 218-222)<br>Khan Part IX: Work, Ch.2 + Ch.4 (p.__)"
-  readings_ko: "Shah 11장 (218-222쪽)<br>칸 9장-2·4 (__쪽)"
-  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Final Presentations II</strong><br>Portfolio due Sun 1/24"
-  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>최종 발표 Ⅱ</strong><br>포트폴리오 1/24(일) 마감"
+  exam: false   # "Final presentation" would otherwise trigger exam-row styling
+  title: <strong>Final Presentations</strong>
+  title_ko: <strong>최종 발표</strong>
+  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Presentation 2</strong><br>Portfolio due Sun 1/24"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>최종발표</strong><br>포트폴리오 1/24(일) 마감"

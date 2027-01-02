@@ -55,6 +55,7 @@ information:
       "🤖 챗봇 지침 · 깨뜨리기 기록지 (8일차)": /tools/teacher-kit/#prompts
       "🚦 우리 반 AI 사용 규칙 (9일차)": /tools/teacher-kit/#prompts
       "🔒 개인정보 점검표 (10일차)": /tools/teacher-kit/#prompts
+      "🧩 앱스 스크립트 실습 파일 (11일차)": /tools/teacher-kit/#prompts
       "🟢🟡🔴 교수자의 AI 사용 정책 (예시)": /policies/ai/
       "🎞 이 슬라이드를 만드는 방법": /tools/methods/pdf-to-slides/
       "🛠 교사를 위한 AI 도구": /tools/#teach
