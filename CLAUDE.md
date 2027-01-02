@@ -282,6 +282,7 @@ claude-courses/
 64. **Methods live on ainedu.org (Dec 31 2026)** — this site is for students, ainedu.org for teachers. "My Methods" (nav + `/tools/#methods`) links to ainedu.org `/methods/`; change both links (`_data/nav.yml`, `_pages/tools.md`) when the ainedu.org domain is live. `/policies/grades/#aplus` = what an A+ means, linked from How to Get an A.
 
 65. **Contact page tabs (Jan 1 2027)** — `/contact/` has two tabs: Office Hours and How to Email Me. `/contact#email` (or any id inside `_includes/contact_email.html`, e.g. `#email-letter`) opens the second. The recommendation-letter list there must match the checklist in ainedu-tools `templates/drive/paperwork/`. Never mention automatic replies on the page: Aaron decides on and sends every letter himself.
+66. **Teacher tools (Jan 2 2027)** — `/tools/#teach` = `_tools/teach/` (AI tools for teachers, made for GNUE). `/tools/teacher-kit/` (`_pages/tools-teacher-kit.md`) = weekly time audit calculator (localStorage only), reusable prompts, made-up practice data. The prompt files in `assets/prompts/*.md` are the single source: the page fetches them to show and copy. Never put front matter in them. Linked from the GNUE course page dropdown 🍎.
 
 ## Known Bugs & Fixes (historical record)
 

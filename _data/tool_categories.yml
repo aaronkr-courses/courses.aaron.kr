@@ -57,6 +57,13 @@
   intro_en: "Which assistant to reach for, and for what. Use them to learn, not to skip learning — read the AI Tool Use policy for what's allowed in each class."
   intro_ko: "어떤 도우미를 어디에 쓰면 좋은지 정리했습니다. 배우는 일을 건너뛰는 데가 아니라 배우는 데 쓰세요 — 수업별 허용 범위는 AI 사용 정책을 확인하세요."
 
+- id: teach
+  icon: "🍎"
+  en: AI Tools for Teachers
+  ko: 교사를 위한 AI 도구
+  intro_en: "For teachers and teacher-education classes, in order of purpose: quizzes, feedback, AI tutors, reflection, collecting work, ready-made teacher tools. Choose the problem first, then one or two tools. Check the age limit, the login and where student data is stored before students use anything."
+  intro_ko: "교사와 교육대학원 수업을 위한 도구입니다. 퀴즈, 피드백, AI 튜터, 성찰, 자료 수집, 교사용 도구 순서로 정리했습니다. 해결할 문제를 먼저 정하고 도구는 한두 개만 고르세요. 학생이 쓰기 전에 연령 제한, 로그인, 학생 정보의 저장 위치를 확인하세요."
+
 - id: research
   icon: "🔬"
   en: "Research & Papers"

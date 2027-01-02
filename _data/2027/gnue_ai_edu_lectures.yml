@@ -96,8 +96,8 @@
   hw: Time audit
   hw_ko: 업무 시간 점검
   zoom: "https://zoom.us/j/0000000007"
-  logistics: "Live Zoom<br>6-9pm<br>LMS · Classroom"
-  logistics_ko: "실시간 원격<br>18:00-21:00<br>LMS · 클래스룸 연동"
+  logistics: "Live Zoom<br>6-9pm<br>Google Classroom"
+  logistics_ko: "실시간 원격<br>18:00-21:00<br>Google Classroom 활용"
 
 - date: 1/13
   title: <strong>Boosting Engagement and Motivation</strong>
@@ -154,8 +154,8 @@
   supp_ko: "요즘 교사 Part 04 (복습)"
   hw: Build one small thing
   hw_ko: 작은 도구 하나 만들기
-  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Assignment 2 due</strong>"
-  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>과제2 · 중간 보고서 제출</strong>"
+  logistics: "<strong>In person</strong><br>2-5pm<br><strong>Assignment 2 due</strong> (accepted until 23:59)"
+  logistics_ko: "<strong>대면</strong><br>14:00-17:00<br><strong>과제2 · 중간 보고서 제출</strong><br>(23:59까지 가능)"
 
 - date: 1/20
   title: <strong>Microteaching Preparation</strong>

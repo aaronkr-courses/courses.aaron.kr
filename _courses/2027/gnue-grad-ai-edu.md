@@ -48,6 +48,15 @@ information:
     "📄 Full Syllabus": https://docs.google.com/document/d/1E6h7zogG263TiyP42Rn0fmswBNVkBpCmxrJM-_plwGc/edit
     "📚 Co-Reading List": https://docs.google.com/document/d/1py2YAL8b7bXEWJhct-z_uBIRi_Z-0ffnizk_pSgVBcQ/edit
     assignments_list: https://docs.google.com/document/d/11ZJ8VzE-vPRgJ1p4BfOJesxIbaJ3wVFzKUN3q2hdc1U/edit
+    "🍎 교사 도구·자료":
+      "🧰 교사 AI 자료실 (Teacher AI Kit)": /tools/teacher-kit/
+      "⏱ 업무 시간 계산기 (7일차)": /tools/teacher-kit/#time
+      "📝 프롬프트 파일 (7일차)": /tools/teacher-kit/#prompts
+      "🛠 교사를 위한 AI 도구": /tools/#teach
+      "✨ AI 도우미 비교": /tools/#ai-assist
+      "🌱 AI 첫걸음 (ainedu.org)": https://aaron-kr.github.io/ainedu.org/first-steps/
+      "📊 출석부 겸 성적표 (ainedu.org)": https://aaron-kr.github.io/ainedu.org/tools/attendance-sheet/
+      "📘 요즘 교사 교육 도구": https://aibook-gules.vercel.app/
 
 Main-Text:
   - text: "주교재"
