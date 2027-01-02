@@ -52,6 +52,11 @@ information:
       "🧰 교사 AI 자료실 (Teacher AI Kit)": /tools/teacher-kit/
       "⏱ 업무 시간 계산기 (7일차)": /tools/teacher-kit/#time
       "📝 프롬프트 파일 (7일차)": /tools/teacher-kit/#prompts
+      "🤖 챗봇 지침 · 깨뜨리기 기록지 (8일차)": /tools/teacher-kit/#prompts
+      "🚦 우리 반 AI 사용 규칙 (9일차)": /tools/teacher-kit/#prompts
+      "🔒 개인정보 점검표 (10일차)": /tools/teacher-kit/#prompts
+      "🟢🟡🔴 교수자의 AI 사용 정책 (예시)": /policies/ai/
+      "🎞 이 슬라이드를 만드는 방법": /tools/methods/pdf-to-slides/
       "🛠 교사를 위한 AI 도구": /tools/#teach
       "✨ AI 도우미 비교": /tools/#ai-assist
       "🌱 AI 첫걸음 (ainedu.org)": https://aaron-kr.github.io/ainedu.org/first-steps/

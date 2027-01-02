@@ -122,16 +122,15 @@ permalink: /tools/
     <a class="pol-card" href="{{ m.url | relative_url }}">
       <div class="pol-card-body">
         <span class="pol-code">METHOD &mdash; {{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-        <div class="pol-card-title">{{ m.title }}</div>
-        {%- if m.summary %}<div class="pol-excerpt">{{ m.summary }}</div>{% endif %}
+        <div class="pol-card-title">{% if m.title_ko %}<span class="lang-en">{{ m.title }}</span><span class="lang-ko">{{ m.title_ko }}</span>{% else %}{{ m.title }}{% endif %}</div>
+        {%- if m.summary %}<div class="pol-excerpt">{% if m.summary_ko %}<span class="lang-en">{{ m.summary }}</span><span class="lang-ko">{{ m.summary_ko }}</span>{% else %}{{ m.summary }}{% endif %}</div>{% endif %}
         <div class="pol-card-footer"><span class="pol-updated">{% if m.updated %}{{ m.updated | date: '%b %Y' }}{% endif %}</span><span class="pol-arrow">→</span></div>
       </div>
     </a>
     {%- endfor %}
   </div>
-  {%- else %}
-  <p class="tools-empty"><span class="lang-en">How I teach, from entrance quizzes to turning a book into slides, is written for teachers on <a href="https://aaron-kr.github.io/ainedu.org/methods/">ainedu.org ↗</a>.</span><span class="lang-ko">입장 퀴즈부터 책을 슬라이드로 만드는 방법까지, 수업 방법은 교수자를 위해 <a href="https://aaron-kr.github.io/ainedu.org/methods/">ainedu.org ↗</a>에 정리했습니다.</span></p>
   {%- endif %}
+  <p class="tools-note"><span class="lang-en">More for teachers, from entrance quizzes to grading, is on <a href="https://aaron-kr.github.io/ainedu.org/methods/">ainedu.org ↗</a>.</span><span class="lang-ko">입장 퀴즈부터 채점까지, 교수자를 위한 다른 방법은 <a href="https://aaron-kr.github.io/ainedu.org/methods/">ainedu.org ↗</a>에 있습니다.</span></p>
 </section>
 </div>
 

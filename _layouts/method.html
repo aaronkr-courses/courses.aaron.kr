@@ -5,8 +5,8 @@ layout: default
 <div class="wrap">
   <header class="page-header">
     <p class="eyebrow animate d1"><a href="{{ '/tools/#methods' | relative_url }}"><span class="lang-en">My Methods</span><span class="lang-ko">작업 방법</span></a></p>
-    <h1 class="animate d2">{{ page.title }}</h1>
-    {%- if page.summary %}<p class="hero-desc animate d3">{{ page.summary }}</p>{% endif %}
+    <h1 class="animate d2">{% if page.title_ko %}<span class="lang-en">{{ page.title }}</span><span class="lang-ko">{{ page.title_ko }}</span>{% else %}{{ page.title }}{% endif %}</h1>
+    {%- if page.summary %}<p class="hero-desc animate d3">{% if page.summary_ko %}<span class="lang-en">{{ page.summary }}</span><span class="lang-ko">{{ page.summary_ko }}</span>{% else %}{{ page.summary }}{% endif %}</p>{% endif %}
     {%- if page.updated %}<p class="method-updated animate d3">{{ page.updated | date: '%b %Y' }}</p>{% endif %}
   </header>
   <article class="page-content method-body">

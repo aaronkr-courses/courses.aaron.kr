@@ -8,15 +8,14 @@ pol_title_en: "AI &amp; ChatGPT<br><em>Use Policy</em>"
 pol_title_ko: "AI &amp; ChatGPT<br><em>사용 정책</em>"
 pol_effective_en: "September 2023"
 pol_effective_ko: "2023년 9월"
-pol_updated_en: "January 2025"
-pol_updated_ko: "2025년 1월"
+pol_updated_en: "January 2027"
+pol_updated_ko: "2027년 1월"
 pol_applies_en: "All courses"
 pol_applies_ko: "모든 강좌"
 glance: ai
 sections:
   - { id: overview,      en: Overview,      ko: 개요 }
-  - { id: permitted,     en: Permitted,     ko: 허용 }
-  - { id: prohibited,    en: Prohibited,    ko: 금지 }
+  - { id: three-colors,  en: "Green, yellow, red", ko: "초록 · 노랑 · 빨강" }
   - { id: disclosure,    en: Disclosure,    ko: 공개 }
   - { id: consequences,  en: Consequences,  ko: 결과 }
   - { id: rationale,     en: Rationale,     ko: 취지 }
@@ -49,36 +48,53 @@ related:
   </p>
   <div class="pol-highlight">
     <strong><span class="lang-en">Bottom line:</span><span class="lang-ko">핵심:</span></strong>
-    <span class="lang-en"> Use AI as a thinking partner and learning aid. Do not use it to generate the substance of work you submit as your own. Disclosure is always mandatory.</span>
-    <span class="lang-ko"> AI를 사고 파트너이자 학습 보조로 활용하세요. 본인의 것으로 제출하는 작업물의 실질적인 내용을 생성하는 데는 사용하지 마세요. 공개는 항상 의무입니다.</span>
+    <span class="lang-en"> Use AI as a thinking partner and learning aid. Do not let it write the work you hand in as your own. If AI helped with anything you hand in, say so.</span>
+    <span class="lang-ko"> AI를 사고 파트너이자 학습 보조로 활용하세요. 내 것으로 제출하는 과제를 AI가 대신 쓰게 하지 마세요. 제출물에 AI의 도움을 받았다면 반드시 밝히세요.</span>
   </div>
 </div>
 
-<div class="pol-content-section" id="permitted">
-  <h2><span class="lang-en">What is Permitted</span><span class="lang-ko">허용 사항</span></h2>
-  <ul class="pol-rule-list">
-    <li><span class="pol-rule-num">01</span><span><span class="lang-en">Using AI to <strong>brainstorm ideas</strong> or break down a problem &mdash; as long as the final work reflects your own analysis.</span><span class="lang-ko">문제를 <strong>브레인스토밍하거나</strong> 분석하는 데 AI 사용 &mdash; 단, 최종 작업물은 본인의 분석을 반영해야 합니다.</span></span></li>
-    <li><span class="pol-rule-num">02</span><span><span class="lang-en">Using AI to <strong>understand concepts</strong> from course material, as a supplement to textbooks.</span><span class="lang-ko">교과서 보충으로 수업 자료의 <strong>개념을 이해</strong>하는 데 AI 사용.</span></span></li>
-    <li><span class="pol-rule-num">03</span><span><span class="lang-en">Using AI to <strong>debug code</strong> you wrote, or to explain error messages. The solution logic must be yours.</span><span class="lang-ko">직접 작성한 코드를 <strong>디버깅</strong>하거나 오류 메시지를 이해하는 데 AI 사용. 해결 로직은 본인의 것이어야 합니다.</span></span></li>
-    <li><span class="pol-rule-num">04</span><span><span class="lang-en">Using AI to <strong>improve grammar or clarity</strong> of writing you have already drafted.</span><span class="lang-ko">이미 초안을 작성한 글의 <strong>문법이나 명확성을 개선</strong>하는 데 AI 사용.</span></span></li>
-  </ul>
-</div>
-
-<div class="pol-content-section" id="prohibited">
-  <h2><span class="lang-en">What is Prohibited</span><span class="lang-ko">금지 사항</span></h2>
-  <ul class="pol-rule-list">
-    <li><span class="pol-rule-num">01</span><span><span class="lang-en">Submitting AI-generated text as your own analysis, reasoning, or argumentation.</span><span class="lang-ko">AI가 생성한 텍스트를 본인의 분석, 추론, 논증으로 제출.</span></span></li>
-    <li><span class="pol-rule-num">02</span><span><span class="lang-en">Using AI to generate complete or near-complete solutions to homework or programming assignments.</span><span class="lang-ko">숙제나 프로그래밍 과제의 완전하거나 거의 완전한 해결책을 생성하는 데 AI 사용.</span></span></li>
-    <li><span class="pol-rule-num">03</span><span><span class="lang-en">Using any AI tool during exams, quizzes, or in-class assessments unless explicitly permitted.</span><span class="lang-ko">명시적으로 허용되지 않는 한 시험, 퀴즈, 수업 내 평가 중 AI 도구 사용.</span></span></li>
-    <li><span class="pol-rule-num">04</span><span><span class="lang-en">Failing to disclose AI use. Undisclosed use is academic dishonesty regardless of extent.</span><span class="lang-ko">AI 사용 미공개. 공개하지 않은 사용은 범위에 관계없이 학문적 부정행위입니다.</span></span></li>
-  </ul>
+<div class="pol-content-section" id="three-colors">
+  <h2><span class="lang-en">Green, Yellow, Red</span><span class="lang-ko">초록 · 노랑 · 빨강</span></h2>
+  <div class="pol-lights">
+    <div class="pol-light is-go" id="permitted">
+      <h3><span aria-hidden="true">🟢</span> <span class="lang-en">Allowed</span><span class="lang-ko">허용</span></h3>
+      <p><span class="lang-en">For studying. No note needed.</span><span class="lang-ko">공부할 때 쓰세요. 따로 밝히지 않아도 됩니다.</span></p>
+      <ul>
+      <li><span class="lang-en">Ask for an <strong>explanation</strong> of a concept</span><span class="lang-ko"><strong>개념 설명</strong> 듣기</span></li>
+      <li><span class="lang-en">Get a <strong>hint</strong> or extra practice problems</span><span class="lang-ko"><strong>힌트</strong>나 연습 문제 받기</span></li>
+      <li><span class="lang-en"><strong>Translate</strong> a word or sentence you don’t know</span><span class="lang-ko">모르는 단어나 문장 <strong>번역</strong>하기</span></li>
+      <li><span class="lang-en">Ask what an <strong>error message</strong> means</span><span class="lang-ko"><strong>오류 메시지</strong>의 뜻 묻기</span></li>
+      </ul>
+    </div>
+    <div class="pol-light is-tell" id="with-disclosure">
+      <h3><span aria-hidden="true">🟡</span> <span class="lang-en">Allowed if you say so</span><span class="lang-ko">밝히고 허용</span></h3>
+      <p><span class="lang-en">AI helped with what you hand in. Add a note.</span><span class="lang-ko">제출물에 AI의 도움을 받았다면 꼭 밝히세요.</span></p>
+      <ul>
+      <li><span class="lang-en">Brainstorm <strong>ideas</strong> or an outline</span><span class="lang-ko"><strong>아이디어</strong>나 개요 얻기</span></li>
+      <li><span class="lang-en">Fix a bug in <strong>code you wrote</strong></span><span class="lang-ko"><strong>내가 쓴 코드</strong>의 오류 고치기</span></li>
+      <li><span class="lang-en">Check grammar in <strong>text you wrote</strong></span><span class="lang-ko"><strong>내가 쓴 글</strong>의 문법 고치기</span></li>
+      <li><span class="lang-en">Use an <strong>AI image</strong> in slides or a project</span><span class="lang-ko">발표나 프로젝트에 <strong>AI 이미지</strong> 넣기</span></li>
+      </ul>
+    </div>
+    <div class="pol-light is-stop" id="prohibited">
+      <h3><span aria-hidden="true">🔴</span> <span class="lang-en">Not allowed</span><span class="lang-ko">금지</span></h3>
+      <p><span class="lang-en">This is academic dishonesty.</span><span class="lang-ko">부정행위입니다.</span></p>
+      <ul>
+      <li><span class="lang-en">Hand in <strong>AI-written</strong> text or code as your own</span><span class="lang-ko"><strong>AI가 만든</strong> 글이나 코드를 내 것처럼 제출하기</span></li>
+      <li><span class="lang-en">Use AI in a <strong>test or quiz</strong>, unless I allow it</span><span class="lang-ko">허락 없이 <strong>시험이나 퀴즈</strong>에서 쓰기</span></li>
+      <li><span class="lang-en"><strong>Hide</strong> that you used AI</span><span class="lang-ko">AI를 쓴 사실을 <strong>숨기기</strong></span></li>
+      <li><span class="lang-en">Put <strong>someone else’s personal information</strong> into AI</span><span class="lang-ko"><strong>다른 사람의 개인정보</strong>를 AI에 넣기</span></li>
+      </ul>
+    </div>
+  </div>
+  <p><span class="lang-en">Not sure which color it is? Treat it as yellow and add a note, or ask me first. If an assignment has its own AI rule, follow that rule.</span><span class="lang-ko">어느 색인지 모르겠다면 노랑으로 생각하고 밝히거나 먼저 물어보세요. 과제에 AI 규칙이 따로 있으면 그 규칙을 따르세요.</span></p>
 </div>
 
 <div class="pol-content-section" id="disclosure">
   <h2><span class="lang-en">Disclosure Requirements</span><span class="lang-ko">공개 요건</span></h2>
   <p>
-    <span class="lang-en">Add a disclosure statement at the end of any submission where AI was involved. Example:</span>
-    <span class="lang-ko">AI가 관여된 모든 제출물 끝에 공개 선언을 추가하세요. 예시:</span>
+    <span class="lang-en">For anything yellow, add a short note at the end of your work. Example:</span>
+    <span class="lang-ko">노랑에 해당하면 제출물 끝에 짧게 밝히세요. 예시:</span>
   </p>
   <div class="pol-highlight" style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;line-height:1.75">
     <strong><span class="lang-en">AI Disclosure:</span><span class="lang-ko">AI 공개:</span></strong>

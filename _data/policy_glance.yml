@@ -141,12 +141,12 @@
   url: /policies/ai/
   style: alert
   bullets:
-    - en: 'Use AI to <strong>learn</strong>: brainstorm, explain concepts, debug code <em>you</em> wrote, fix grammar.'
-      ko: 'AI는 <strong>배우는 데</strong> 쓰세요: 아이디어 정리, 개념 설명, <em>직접 쓴</em> 코드 디버깅, 문법 교정.'
-    - en: '<strong>Never</strong> submit AI-written answers or solutions as your own. No AI in tests unless I allow it.'
-      ko: 'AI가 쓴 답이나 풀이를 자기 것으로 제출하면 <strong>절대</strong> 안 됩니다. 허용하지 않는 한 시험에서 AI 사용 금지.'
-    - en: '<strong>Always disclose</strong> AI use at the end of your work. Undisclosed use counts as academic dishonesty.'
-      ko: 'AI를 썼다면 과제 끝에 <strong>반드시 밝히세요</strong>. 밝히지 않은 사용은 부정행위입니다.'
+    - en: '🟢 <strong>Allowed:</strong> AI for studying, such as explanations, hints, translation and error messages.'
+      ko: '🟢 <strong>허용:</strong> 개념 설명, 힌트, 번역, 오류 메시지처럼 공부할 때 쓰는 AI.'
+    - en: '🟡 <strong>Allowed if you say so:</strong> ideas, grammar, or fixing <em>your own</em> code. Add a note at the end of your work.'
+      ko: '🟡 <strong>밝히고 허용:</strong> 아이디어, 문법, <em>직접 쓴</em> 코드 고치기. 과제 끝에 꼭 밝히세요.'
+    - en: '🔴 <strong>Not allowed:</strong> AI-written work as your own, AI in tests, or hiding that you used it.'
+      ko: '🔴 <strong>금지:</strong> AI가 만든 것을 내 것처럼 제출하기, 시험에서 쓰기, 사용을 숨기기.'
 
 - key: grades
   title: Grade Changes
